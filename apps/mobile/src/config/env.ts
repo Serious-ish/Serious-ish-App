@@ -26,10 +26,22 @@ type RawEnv = Record<keyof PublicEnv, string | undefined>;
 
 const APP_ENVS: readonly AppEnv[] = ['development', 'staging', 'production'];
 
+// Analytics and crash data stay in the US region (FE-09, approved 2 November 2026; the privacy
+// notice says so). A PostHog address or Sentry DSN anywhere else is refused.
+export const POSTHOG_US_HOST = 'https://us.i.posthog.com';
+const SENTRY_US_DSN = /^https:\/\/[0-9a-f]+@o\d+\.ingest\.us\.sentry\.io\/\d+$/;
+
 export function parseEnv(raw: RawEnv): PublicEnv {
   const appEnv = raw.appEnv ?? 'development';
   if (!APP_ENVS.includes(appEnv as AppEnv)) {
     throw new Error(`EXPO_PUBLIC_APP_ENV must be one of ${APP_ENVS.join(', ')}`);
+  }
+
+  if (raw.posthogHost && raw.posthogHost !== POSTHOG_US_HOST) {
+    throw new Error(`EXPO_PUBLIC_POSTHOG_HOST must be ${POSTHOG_US_HOST} (US region)`);
+  }
+  if (raw.sentryDsn && !SENTRY_US_DSN.test(raw.sentryDsn)) {
+    throw new Error('EXPO_PUBLIC_SENTRY_DSN must be a Sentry US-region DSN (ingest.us.sentry.io)');
   }
 
   return {

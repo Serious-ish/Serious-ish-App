@@ -23,4 +23,20 @@ describe('parseEnv', () => {
   it('rejects an unknown environment', () => {
     expect(() => parseEnv({ ...blank, appEnv: 'prod' })).toThrow('EXPO_PUBLIC_APP_ENV');
   });
+
+  // FT-012: "The US data location is recorded for the privacy notice."
+  it('keeps analytics and crash data in the US region', () => {
+    const us = parseEnv({
+      ...blank,
+      posthogHost: 'https://us.i.posthog.com',
+      sentryDsn: 'https://0123abcd@o4508.ingest.us.sentry.io/4508',
+    });
+    expect(us.posthogHost).toBe('https://us.i.posthog.com');
+    expect(() => parseEnv({ ...blank, posthogHost: 'https://eu.i.posthog.com' })).toThrow(
+      'US region',
+    );
+    expect(() =>
+      parseEnv({ ...blank, sentryDsn: 'https://0123abcd@o4508.ingest.de.sentry.io/4508' }),
+    ).toThrow('US-region');
+  });
 });

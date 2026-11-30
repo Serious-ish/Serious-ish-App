@@ -192,6 +192,53 @@ Rules for database changes (TRD 3.2, Security 4):
   security, any table a signed-out request can touch, and any table members can write directly.
 - After a schema change, run `pnpm db:types` and commit the regenerated file; CI checks it.
 
+### Analytics and crash reports
+
+The app sends product analytics to PostHog and crash reports to Sentry (FT-012). The rules are
+in `apps/mobile/src/lib/analytics.ts` and `apps/mobile/src/lib/sentry.ts`.
+
+**Where the data is stored (for the privacy notice):** both services use their **US region**
+(FE-09, approved by the founder on 2 November 2026). PostHog is reached at
+`https://us.i.posthog.com` and Sentry at `*.ingest.us.sentry.io`. The app refuses to start
+with an address in any other region.
+
+**Analytics:**
+
+- Only the 19 events in the PRD's list are sent. A test fails if the app tracks anything else
+  or if the list here stops matching the PRD.
+- Each event carries only fixed values, such as `plan: elite` or a public event listing's ID,
+  never free text.
+- PostHog's automatic capture, session replay, surveys, feature flags and person profiles are
+  all off.
+- Events are tied to a random ID for the install, never to the member, and the ID changes at
+  sign-out.
+- Device names and IP-based location are removed.
+- If PostHog is unreachable, events wait and are retried. The app never waits for them.
+
+**Crash reports:**
+
+- User details, request bodies, headers, cookies, query strings and console output are removed.
+- Any email, phone number, date, coordinates or token in an error message is replaced with a
+  marker.
+- Screenshots and the view hierarchy are never attached.
+- A crash shows error G08 with a short reference (`Reference A1B2C3D4`). Support finds the report
+  by searching Sentry for `ref:A1B2C3D4`.
+
+**Setting up each environment (staging and production):**
+
+1. Create a PostHog organization in the **US** region, with one project per environment.
+2. In each PostHog project:
+   - turn on "Discard client IP data";
+   - turn off autocapture, heatmaps and session replay.
+3. Create a Sentry organization in the **US** region, with one React Native project per
+   environment.
+4. In each Sentry project, turn on "Prevent storing of IP addresses" and data scrubbing (on by
+   default).
+5. Set `EXPO_PUBLIC_POSTHOG_KEY`, `EXPO_PUBLIC_POSTHOG_HOST` and `EXPO_PUBLIC_SENTRY_DSN` as EAS
+   environment variables for that environment.
+
+Development builds leave them empty and send nothing.
+
 ### Checks
 
 Everything CI runs, in one command:

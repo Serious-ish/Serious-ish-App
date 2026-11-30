@@ -12,6 +12,8 @@ export const en = {
     minimum: 'minimum',
     maximum: 'maximum',
     tryAgain: 'Try again',
+    // Under G08 on the crash screen (Frontend Specification 9.17), so support can find the report.
+    reference: (code: string) => `Reference ${code}`,
   },
 
   // The tabs and screen titles (Frontend Specification 5.7 and 7.1).
