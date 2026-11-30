@@ -15,14 +15,15 @@ import {
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { ErrorState } from '@/components/ui/ErrorState';
 import { en } from '@/i18n/en';
 import { routeFor, useGate, type Group } from '@/lib/gate';
 import { queryClient } from '@/lib/queryClient';
-import { initSentry } from '@/lib/sentry';
+import { initAnalytics } from '@/lib/analytics';
+import { initSentry, reportCrash } from '@/lib/sentry';
 import { ThemeProvider } from '@/theme/ThemeProvider';
 import { useTheme } from '@/theme/useTheme';
 
@@ -30,13 +31,16 @@ import { useTheme } from '@/theme/useTheme';
 // phone never shows a white screen (TRD 2.6, FT-008). The theme is read synchronously.
 void SplashScreen.preventAutoHideAsync();
 initSentry();
+initAnalytics();
 
 // A crash anywhere shows the general error (G08), never the error's own text or stack
-// (Security 06). FT-012 adds the crash report and its reference code.
-export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
+// (Security 06). It is reported to Sentry once, and its short reference is shown so support can
+// find the report (Frontend Specification 9.17).
+export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
+  const [reference] = useState(() => reportCrash(error));
   return (
     <ThemeProvider>
-      <ErrorState message={en.errors.G08} onRetry={retry} />
+      <ErrorState message={en.errors.G08} onRetry={retry} reference={reference ?? undefined} />
     </ThemeProvider>
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 
+import { resetAnalytics } from './analytics';
 import { clearPhotoCache } from './photo-cache';
 import { queryClient } from './queryClient';
 import { supabase } from './supabase';
@@ -23,7 +24,8 @@ export function useSession(): SessionState {
 }
 
 // FT-008: sign-out removes the session and its key, the cached cards and the cached photos. The
-// appearance choice belongs to the phone and stays (2.8).
+// appearance choice belongs to the phone and stays (2.8). The next person on this phone also gets
+// a new analytics ID (FT-012).
 export async function signOut(): Promise<void> {
   if (supabase) {
     // Ask the server to end the session, then remove it from the phone even if that call failed.
@@ -31,5 +33,6 @@ export async function signOut(): Promise<void> {
     await supabase.auth.signOut({ scope: 'local' });
   }
   queryClient.clear();
+  resetAnalytics();
   await clearPhotoCache();
 }
