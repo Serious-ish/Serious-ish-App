@@ -144,6 +144,46 @@ To deploy, in this order:
 
 Locally, `supabase/functions/.env` needs test values for both.
 
+### Staff access and alerts
+
+The moderation page holds only the publishable key; staff reach cases through database
+functions under their own session (FT-011, migration `20261126000300_staff_access.sql`). Every
+staff call checks, in order:
+
+1. An active staff account with the right role, read fresh on every call.
+2. A second step with the authenticator app (`aal2`) passed within `staff_step_up_minutes`
+   (15, SEC-02), read from the time Supabase Auth records in the session token. Otherwise
+   `STAFF_MFA_REQUIRED` or `STAFF_STEP_UP_REQUIRED`, and the page asks for a fresh code.
+3. That the case is assigned to the caller (`CASE_ASSIGNED_ELSEWHERE` otherwise). A moderator
+   claims an unassigned case with `claim_case`; a case held by someone else moves only through
+   `request_case_takeover` and an admin's `decide_case_takeover`.
+4. An audit entry, written before anything is shown or changed. If it cannot be written the
+   call fails with `AUDIT_UNAVAILABLE` and nothing is returned or changed.
+
+`case_queue`, `case_for_review` and `decide_case` are what the moderation page (FT-048) calls.
+A permanent ban is refused until enforcement with a second approver arrives (FT-053, SEC-07).
+
+Break-glass (`start_break_glass`) gives an admin read-only access to one named case for at most
+an hour, with an incident ID and a written reason, and queues an alert. A job runs every minute
+and, while an alert is due, wakes the `ops-alerts` Edge Function, which emails the owner through
+Resend: case, incident, staff account and end time only, never the reason or case contents.
+
+To deploy, in this order:
+
+1. In Resend, verify the sending domain and create a send-only API key.
+2. Set the function secrets with `pnpm exec supabase secrets set --remote=<ref>`:
+   `RESEND_API_KEY`, `EMAIL_FROM`, `OPS_ALERT_EMAILS`, `MODERATION_BASE_URL`, and
+   `OPS_ALERTS_SECRET` (at least 32 random characters).
+3. `pnpm exec supabase db push --remote=<ref>`.
+4. In the project's SQL editor, store the job's two values in Vault: `project_url` (the
+   project's `https://<ref>.supabase.co`) and `ops_alerts_secret` (the same value as
+   `OPS_ALERTS_SECRET`), with `select vault.create_secret('<value>', '<name>');`. Until both
+   exist, alerts wait in the queue.
+5. `pnpm exec supabase functions deploy ops-alerts --remote=<ref>`.
+
+The moderation build fails if a Supabase secret key could reach it
+(`scripts/check-moderation-build.mjs`, run at the end of `next build`, so on Vercel too).
+
 Rules for database changes (TRD 3.2, Security 4):
 
 - Never edit a migration that has been applied; add a new dated file.
@@ -161,7 +201,7 @@ pnpm check
 ```
 
 Or one at a time: `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm test`,
-`pnpm check:public-env`, `pnpm check:secret-scan`.
+`pnpm test:scripts`, `pnpm check:public-env`, `pnpm check:secret-scan`.
 
 ## Continuous integration
 
@@ -290,25 +330,27 @@ their own two-step login.
 All secret. Set per project with `pnpm exec supabase secrets set --remote=<ref>`; they exist only on
 Supabase's servers.
 
-| Variable                      | Public / Secret             | Owner   | Used by                            | What it is                                        |
-| ----------------------------- | --------------------------- | ------- | ---------------------------------- | ------------------------------------------------- |
-| `SUPABASE_SECRET_KEY`         | Secret                      | Adi     | Functions writing protected tables | Supabase secret key; bypasses every rule          |
-| `VERIFICATION_VENDOR_API_KEY` | Secret                      | Adi     | `start-verification`               | Age-check vendor key                              |
-| `VERIFICATION_WEBHOOK_SECRET` | Secret                      | Adi     | `verification-webhook`             | Proves a result really came from the vendor       |
-| `VERIFICATION_TEMPLATE_ID`    | Secret                      | Adi     | `start-verification`               | The vendor's selfie-age and ID-fallback flow      |
-| `REVENUECAT_WEBHOOK_AUTH`     | Secret                      | Adi     | `revenuecat-webhook`               | Long random value RevenueCat sends in a header    |
-| `REVENUECAT_SECRET_API_KEY`   | Secret                      | Adi     | `revenuecat-webhook`               | Server key for subscriber lookups                 |
-| `AWS_ACCESS_KEY_ID`           | Secret                      | Adi     | `screen-photo`                     | Narrow AWS user: Rekognition only                 |
-| `AWS_SECRET_ACCESS_KEY`       | Secret                      | Adi     | `screen-photo`                     | Its secret                                        |
-| `AWS_REGION`                  | Secret store, not sensitive | Adi     | `screen-photo`                     | `ca-central-1`                                    |
-| `RESEND_API_KEY`              | Secret                      | Adi     | `notify-report`, `daily-summary`   | Send-only email key                               |
-| `EMAIL_FROM`                  | Secret store, not sensitive | Adi     | `notify-report`, `daily-summary`   | Verified sender address                           |
-| `MODERATOR_ALERT_EMAILS`      | Secret                      | Parveen | `notify-report`, `daily-summary`   | Reviewer and backup reviewer addresses            |
-| `MODERATION_BASE_URL`         | Secret store, not sensitive | Adi     | `notify-report`, `daily-summary`   | Moderation page address for email links           |
-| `EXPO_ACCESS_TOKEN`           | Secret                      | Adi     | `send-push`                        | Needed if Expo push security is on                |
-| `EVIDENCE_KEY_REF`            | Secret                      | Adi     | Report and case-view paths         | Reference to the evidence protection key (TRD-03) |
-| `AGE_PASS_THRESHOLD`          | Secret store, not sensitive | Adi     | `verification-webhook`             | Default 21; live value in `app_config`            |
-| `AGE_REVIEW_FLOOR`            | Secret store, not sensitive | Adi     | `verification-webhook`             | Default 18; live value in `app_config`            |
+| Variable                      | Public / Secret             | Owner   | Used by                                        | What it is                                        |
+| ----------------------------- | --------------------------- | ------- | ---------------------------------------------- | ------------------------------------------------- |
+| `SUPABASE_SECRET_KEY`         | Secret                      | Adi     | Functions writing protected tables             | Supabase secret key; bypasses every rule          |
+| `VERIFICATION_VENDOR_API_KEY` | Secret                      | Adi     | `start-verification`                           | Age-check vendor key                              |
+| `VERIFICATION_WEBHOOK_SECRET` | Secret                      | Adi     | `verification-webhook`                         | Proves a result really came from the vendor       |
+| `VERIFICATION_TEMPLATE_ID`    | Secret                      | Adi     | `start-verification`                           | The vendor's selfie-age and ID-fallback flow      |
+| `REVENUECAT_WEBHOOK_AUTH`     | Secret                      | Adi     | `revenuecat-webhook`                           | Long random value RevenueCat sends in a header    |
+| `REVENUECAT_SECRET_API_KEY`   | Secret                      | Adi     | `revenuecat-webhook`                           | Server key for subscriber lookups                 |
+| `AWS_ACCESS_KEY_ID`           | Secret                      | Adi     | `screen-photo`                                 | Narrow AWS user: Rekognition only                 |
+| `AWS_SECRET_ACCESS_KEY`       | Secret                      | Adi     | `screen-photo`                                 | Its secret                                        |
+| `AWS_REGION`                  | Secret store, not sensitive | Adi     | `screen-photo`                                 | `ca-central-1`                                    |
+| `RESEND_API_KEY`              | Secret                      | Adi     | `notify-report`, `daily-summary`, `ops-alerts` | Send-only email key                               |
+| `EMAIL_FROM`                  | Secret store, not sensitive | Adi     | `notify-report`, `daily-summary`, `ops-alerts` | Verified sender address                           |
+| `MODERATOR_ALERT_EMAILS`      | Secret                      | Parveen | `notify-report`, `daily-summary`               | Reviewer and backup reviewer addresses            |
+| `MODERATION_BASE_URL`         | Secret store, not sensitive | Adi     | `notify-report`, `daily-summary`, `ops-alerts` | Moderation page address for email links           |
+| `OPS_ALERT_EMAILS`            | Secret                      | Parveen | `ops-alerts`                                   | Owner addresses for break-glass alerts            |
+| `OPS_ALERTS_SECRET`           | Secret                      | Adi     | `ops-alerts`                                   | Proves the caller is the database's alert job     |
+| `EXPO_ACCESS_TOKEN`           | Secret                      | Adi     | `send-push`                                    | Needed if Expo push security is on                |
+| `EVIDENCE_KEY_REF`            | Secret                      | Adi     | Report and case-view paths                     | Reference to the evidence protection key (TRD-03) |
+| `AGE_PASS_THRESHOLD`          | Secret store, not sensitive | Adi     | `verification-webhook`                         | Default 21; live value in `app_config`            |
+| `AGE_REVIEW_FLOOR`            | Secret store, not sensitive | Adi     | `verification-webhook`                         | Default 18; live value in `app_config`            |
 
 ### Supabase dashboard settings (not variables)
 

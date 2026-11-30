@@ -48,6 +48,9 @@ jobs:
       - name: Tests
         run: pnpm test
 
+      - name: Script tests
+        run: pnpm test:scripts
+
       - name: Public variable check
         run: pnpm check:public-env
 
@@ -106,12 +109,14 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
-      # Throwaway webhook secrets for this run only, read by the local Edge Functions and by the
-      # webhook contract tests. Never real values, and never committed.
-      - name: Webhook test secrets
+      # Throwaway webhook and alert secrets for this run only, read by the local Edge Functions and
+      # by the API tests. Never real values, and never committed.
+      - name: Edge Function test secrets
         run: |
           printf 'REVENUECAT_WEBHOOK_AUTH=Bearer ci-%s\nVERIFICATION_WEBHOOK_SECRET=ci-%s\n' \
             "$(openssl rand -hex 24)" "$(openssl rand -hex 24)" > supabase/functions/.env
+          printf 'OPS_ALERTS_SECRET=ci-%s\nRESEND_API_KEY=ci-fake\nEMAIL_FROM=alerts@example.test\nOPS_ALERT_EMAILS=owner@example.test\nMODERATION_BASE_URL=https://moderation.example.test\n' \
+            "$(openssl rand -hex 24)" >> supabase/functions/.env
 
       # Applies every migration to an empty database, the same way staging and production do,
       # and starts the services the storage tests need (sign-in, API, storage, Edge Functions).

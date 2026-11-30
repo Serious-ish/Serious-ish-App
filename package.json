@@ -22,7 +22,8 @@
     "format:check": "prettier --check .",
     "check:public-env": "node scripts/check-public-env.mjs",
     "check:secret-scan": "bash scripts/test-secret-scan.sh",
-    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm check:public-env"
+    "test:scripts": "node --test \"scripts/*.test.mjs\"",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm test:scripts && pnpm check:public-env"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",
