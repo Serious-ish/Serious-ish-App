@@ -29,6 +29,15 @@ export const catalog = {
   REQUEST_ID_REQUIRED: { id: 'G02', show: 'screen' },
   REQUEST_ID_REUSED: { id: 'G02', show: 'screen' },
 
+  // Staff calls on the moderation page (FT-011). The app never sends these; the moderation page
+  // shows the same messages (Security & Access R05 to R07).
+  STAFF_MFA_REQUIRED: { id: 'R05', show: 'dialog' },
+  STAFF_STEP_UP_REQUIRED: { id: 'R05', show: 'dialog' },
+  AUDIT_UNAVAILABLE: { id: 'R06', show: 'screen' },
+  CASE_ASSIGNED_ELSEWHERE: { id: 'R07', show: 'screen' },
+  CASE_CLOSED: { id: 'G02', show: 'screen' },
+  SECOND_APPROVAL_REQUIRED: { id: 'G02', show: 'screen' },
+
   // Photos (FT-007)
   MIN_PHOTOS: { id: 'P08', show: 'banner' },
   POSITION_TAKEN: { id: 'P09', show: 'banner' },

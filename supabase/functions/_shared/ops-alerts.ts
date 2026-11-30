@@ -1,0 +1,206 @@
+// Emailing operational alerts to the owner (FT-011; Security & Access 5.5). Used by the
+// ops-alerts Edge Function; runtime-neutral, so the tests run it under Node.
+//
+// The database queues alerts (private.ops_alerts) and wakes the function every minute while
+// one is due. The function proves the caller with OPS_ALERTS_SECRET, takes the due alerts and
+// emails each through Resend. An alert holds IDs and times only, so an email never carries a
+// reason, a name or case contents: it says what happened and links to the audit log.
+
+import { timingSafeEqual } from './webhook.ts';
+
+export type OpsAlert = {
+  id: string;
+  kind: 'break_glass';
+  payload: Record<string, unknown>;
+  attempts: number;
+};
+
+export type Email = { subject: string; text: string; idempotencyKey: string };
+
+// The result of one send: ok, or a short failure code (never the provider's own text).
+export type SendResult = { ok: true } | { ok: false; code: string };
+
+export type AlertStore = {
+  claim: () => Promise<OpsAlert[]>;
+  complete: (id: string, errorCode: string | null) => Promise<void>;
+};
+
+export type LogEntry = {
+  outcome: 'sent' | 'failed' | 'bad_secret' | 'error';
+  ref?: string;
+  code?: string;
+};
+
+const MIN_SECRET_LENGTH = 32;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const INCIDENT = /^[A-Za-z0-9][A-Za-z0-9._-]{2,63}$/;
+
+// Composes the email for one alert, or null if the payload is not what the database writes.
+export function renderAlert(alert: OpsAlert, moderationUrl: string): Email | null {
+  if (alert.kind !== 'break_glass') return null;
+  const { report_id, staff_id, incident_id, expires_at } = alert.payload;
+  if (
+    typeof report_id !== 'string' ||
+    !UUID.test(report_id) ||
+    typeof staff_id !== 'string' ||
+    !UUID.test(staff_id) ||
+    typeof incident_id !== 'string' ||
+    !INCIDENT.test(incident_id) ||
+    typeof expires_at !== 'string' ||
+    Number.isNaN(Date.parse(expires_at))
+  ) {
+    return null;
+  }
+  const until = new Date(expires_at).toLocaleString('en-CA', {
+    timeZone: 'America/Toronto',
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  });
+  const audit = `${moderationUrl.replace(/\/+$/, '')}/audit`;
+  return {
+    subject: `Break-glass access started on case ${report_id.slice(0, 8)}`,
+    text: [
+      `An admin started emergency read-only access to one case.`,
+      ``,
+      `Case: ${report_id}`,
+      `Incident: ${incident_id}`,
+      `Staff account: ${staff_id}`,
+      `Access ends: ${until} (Toronto)`,
+      ``,
+      `The written reason and every view are in the audit log: ${audit}`,
+      `If you did not expect this, end the access and review it with the second developer.`,
+      ``,
+      `This email never includes case contents.`,
+    ].join('\n'),
+    idempotencyKey: `ops-alert-${alert.id}`,
+  };
+}
+
+// Sends through Resend's email API. The idempotency key stops a retried send arriving twice.
+export function resendSender(
+  settings: { apiKey: string; from: string; to: string[] },
+  fetchImpl: typeof fetch = fetch,
+) {
+  return async (email: Email): Promise<SendResult> => {
+    try {
+      const res = await fetchImpl('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${settings.apiKey}`,
+          'Content-Type': 'application/json',
+          'Idempotency-Key': email.idempotencyKey,
+        },
+        body: JSON.stringify({
+          from: settings.from,
+          to: settings.to,
+          subject: email.subject,
+          text: email.text,
+        }),
+      });
+      if (res.ok) return { ok: true };
+      return { ok: false, code: `http_${res.status}` };
+    } catch {
+      return { ok: false, code: 'network' };
+    }
+  };
+}
+
+export function requireSecret(name: string, value: string | undefined): string {
+  if (!value || value.length < MIN_SECRET_LENGTH) {
+    throw new Error(
+      `${name} must be set to a random value of at least ${MIN_SECRET_LENGTH} characters`,
+    );
+  }
+  return value;
+}
+
+export function parseRecipients(value: string | undefined): string[] {
+  const list = (value ?? '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (list.length === 0 || list.some((s) => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s))) {
+    throw new Error('OPS_ALERT_EMAILS must list at least one email address, separated by commas');
+  }
+  return list;
+}
+
+// Delivers every due alert once. Returns counts for the response.
+export async function deliverAlerts(
+  store: AlertStore,
+  send: (email: Email) => Promise<SendResult>,
+  moderationUrl: string,
+  log: (entry: LogEntry) => void,
+): Promise<{ sent: number; failed: number }> {
+  let sent = 0;
+  let failed = 0;
+  for (const alert of await store.claim()) {
+    const ref = alert.id.slice(0, 8);
+    const email = renderAlert(alert, moderationUrl);
+    const result: SendResult = email ? await send(email) : { ok: false, code: 'bad_payload' };
+    await store.complete(alert.id, result.ok ? null : result.code);
+    if (result.ok) {
+      sent++;
+      log({ outcome: 'sent', ref });
+    } else {
+      failed++;
+      log({ outcome: 'failed', ref, code: result.code });
+    }
+  }
+  return { sent, failed };
+}
+
+export type RpcClient = {
+  rpc: (
+    name: string,
+    args: Record<string, unknown>,
+  ) => PromiseLike<{ data: unknown; error: { code?: string } | null }>;
+};
+
+// The queue in the database, reached with the server key.
+export function databaseStore(client: RpcClient): AlertStore {
+  return {
+    claim: async () => {
+      const { data, error } = await client.rpc('claim_ops_alerts', { p_limit: 10 });
+      if (error || !Array.isArray(data)) throw new Error('claim_ops_alerts failed');
+      return data as OpsAlert[];
+    },
+    complete: async (id, errorCode) => {
+      const { error } = await client.rpc('complete_ops_alert', { p_id: id, p_error: errorCode });
+      if (error) throw new Error('complete_ops_alert failed');
+    },
+  };
+}
+
+export function createOpsAlertsHandler(
+  secret: string,
+  deps: {
+    store: AlertStore;
+    send: (email: Email) => Promise<SendResult>;
+    moderationUrl: string;
+    log?: (entry: LogEntry) => void;
+  },
+) {
+  const log = deps.log ?? ((entry: LogEntry) => console.log(JSON.stringify({ ops_alerts: entry })));
+  return async (req: Request): Promise<Response> => {
+    if (req.method !== 'POST') return reply(405, { code: 'METHOD_NOT_ALLOWED' });
+    if (!timingSafeEqual(req.headers.get('authorization') ?? '', `Bearer ${secret}`)) {
+      log({ outcome: 'bad_secret' });
+      return reply(401, { code: 'NOT_ALLOWED' });
+    }
+    try {
+      const counts = await deliverAlerts(deps.store, deps.send, deps.moderationUrl, log);
+      return reply(200, { ok: true, ...counts });
+    } catch {
+      log({ outcome: 'error' });
+      return reply(500, { code: 'SERVER_ERROR' });
+    }
+  };
+}
+
+function reply(status: number, body: unknown): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+  });
+}

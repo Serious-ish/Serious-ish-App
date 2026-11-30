@@ -859,9 +859,42 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "create_photo_slot":
+            "case_for_review":
+{ Args: { "p_report": string }; Returns: Json
+                           },
+"case_queue":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "assigned_to_me": boolean,"created_at": string,"id": string,"reason": Database["public"]['Enums']["report_reason"],"sla_due_at": string,"status": Database["public"]['Enums']["report_status"],"urgency": string
+            }[]
+                           },
+"claim_case":
+{ Args: { "p_report": string }; Returns: undefined
+                           },
+"claim_ops_alerts":
+{ Args: { "p_limit"?: number }; Returns: {
+              "attempts": number,"id": string,"kind": string,"payload": Json
+            }[]
+                           },
+"complete_ops_alert":
+{ Args: { "p_error"?: string,"p_id": string }; Returns: undefined
+                           },
+"create_photo_slot":
 { Args: { "p_position": number }; Returns: {
               "photo_id": string,"storage_path": string
+            }[]
+                           },
+"decide_case":
+{ Args: { "p_action": Database["public"]['Enums']["moderation_action"],"p_reason_note": string,"p_report": string }; Returns: string
+                           },
+"decide_case_takeover":
+{ Args: { "p_approve": boolean,"p_takeover": string }; Returns: undefined
+                           },
+"end_break_glass":
+{ Args: { "p_grant": string }; Returns: undefined
+                           },
+"list_case_takeovers":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "created_at": string,"id": string,"reason": string,"report_id": string,"requested_by": string
             }[]
                            },
 "photo_link_paths":
@@ -875,11 +908,17 @@ isOneToOne: false
 "remove_photo":
 { Args: { "p_photo_id": string }; Returns: undefined
                            },
+"request_case_takeover":
+{ Args: { "p_reason": string,"p_report": string }; Returns: string
+                           },
 "request_support":
 { Args: { "p_details": string,"p_type": string }; Returns: string
                            },
 "server_time":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"start_break_glass":
+{ Args: { "p_incident_id": string,"p_minutes"?: number,"p_reason": string,"p_report": string }; Returns: Json
                            },
 "submit_appeal":
 { Args: { "p_message": string }; Returns: string

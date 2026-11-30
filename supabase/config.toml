@@ -323,6 +323,11 @@ verify_jwt = false
 [functions.verification-webhook]
 verify_jwt = false
 
+# Alerts to the owner (FT-011). Called by the database's scheduled job, which has no member
+# token; the function proves the caller with OPS_ALERTS_SECRET instead.
+[functions.ops-alerts]
+verify_jwt = false
+
 [analytics]
 enabled = true
 port = 54327

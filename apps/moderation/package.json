@@ -8,7 +8,7 @@
   "scripts": {
     "tokens": "node ../../packages/design-tokens/build-css.ts app/generated/tokens.css",
     "dev": "pnpm tokens && next dev",
-    "build": "pnpm tokens && next build",
+    "build": "pnpm tokens && next build && node ../../scripts/check-moderation-build.mjs .next",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint ."

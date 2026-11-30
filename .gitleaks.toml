@@ -45,9 +45,9 @@ keywords = ["twilio"]
 
 [[rules]]
 id = "vendor-secret-assignment"
-description = "Age-check vendor, webhook, AWS, Expo or Sentry secret assigned a value"
-regex = '''(?i)\b[A-Z0-9_]*(VERIFICATION_VENDOR_API_KEY|VERIFICATION_WEBHOOK_SECRET|REVENUECAT_WEBHOOK_AUTH|REVENUECAT_SECRET_API_KEY|AWS_SECRET_ACCESS_KEY|EXPO_ACCESS_TOKEN|EXPO_TOKEN|SENTRY_AUTH_TOKEN|SUPABASE_ACCESS_TOKEN|SUPABASE_DB_PASSWORD|YOTI)[A-Z0-9_]*[ \t]*[:=][ \t]*['"]?[A-Za-z0-9_\-\.\/+=]{16,}'''
-keywords = ["verification_", "webhook", "revenuecat", "aws_secret", "expo_", "sentry_auth", "supabase_", "yoti"]
+description = "Age-check vendor, webhook, alert, AWS, Expo or Sentry secret assigned a value"
+regex = '''(?i)\b[A-Z0-9_]*(VERIFICATION_VENDOR_API_KEY|VERIFICATION_WEBHOOK_SECRET|REVENUECAT_WEBHOOK_AUTH|REVENUECAT_SECRET_API_KEY|AWS_SECRET_ACCESS_KEY|EXPO_ACCESS_TOKEN|EXPO_TOKEN|SENTRY_AUTH_TOKEN|SUPABASE_ACCESS_TOKEN|SUPABASE_DB_PASSWORD|OPS_ALERTS_SECRET|YOTI)[A-Z0-9_]*[ \t]*[:=][ \t]*['"]?[A-Za-z0-9_\-\.\/+=]{16,}'''
+keywords = ["verification_", "webhook", "revenuecat", "aws_secret", "expo_", "sentry_auth", "supabase_", "ops_alerts", "yoti"]
 
 [[rules]]
 id = "public-variable-holding-secret"
