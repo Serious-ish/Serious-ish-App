@@ -4,13 +4,20 @@ import Storage from 'expo-sqlite/kv-store';
 import { encryptedStorage } from './encryptedStorage';
 import { clearPhotoCache } from './photo-cache';
 import { queryClient } from './queryClient';
-import { signOut } from './session';
+import { act, renderHook } from '@testing-library/react-native';
+
+import { signOut, useSession } from './session';
 import { supabase } from './supabase';
 
 jest.mock('@sentry/react-native', () => ({ captureMessage: jest.fn(), init: jest.fn() }));
 jest.mock('./photo-cache', () => ({ clearPhotoCache: jest.fn(async () => {}) }));
 jest.mock('./supabase', () => ({
-  supabase: { auth: { signOut: jest.fn(async () => ({ error: null })) } },
+  supabase: {
+    auth: {
+      signOut: jest.fn(async () => ({ error: null })),
+      onAuthStateChange: jest.fn(() => ({ data: { subscription: { unsubscribe: jest.fn() } } })),
+    },
+  },
 }));
 jest.mock('expo-crypto', () => ({
   getRandomBytes: (n: number) => globalThis.crypto.getRandomValues(new Uint8Array(n)),
@@ -85,5 +92,24 @@ describe('signOut (FT-008)', () => {
     await signOut();
     expect(supabase!.auth.signOut).toHaveBeenLastCalledWith({ scope: 'local' });
     expect(clearPhotoCache).toHaveBeenCalled();
+  });
+});
+
+// FT-013: one shared session. A screen that mounts after sign-in (the index redirect, say) sees the
+// signed-in member at once; a copy per component started "not ready" and the redirect looped.
+describe('useSession', () => {
+  type Listener = (event: string, session: { user: { id: string } } | null) => void;
+  const listener = jest.mocked(supabase!.auth.onAuthStateChange).mock.calls[0]![0] as Listener;
+
+  it('gives a screen that mounts later the current session straight away', async () => {
+    listener('SIGNED_IN', { user: { id: 'member-1' } });
+    const { result } = await renderHook(useSession);
+    expect(result.current).toEqual({ ready: true, userId: 'member-1' });
+  });
+
+  it('follows sign-out in every screen', async () => {
+    const { result } = await renderHook(useSession);
+    await act(async () => listener('SIGNED_OUT', null));
+    expect(result.current).toEqual({ ready: true, userId: null });
   });
 });

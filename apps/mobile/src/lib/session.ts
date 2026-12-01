@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 
 import { resetAnalytics } from './analytics';
 import { clearPhotoCache } from './photo-cache';
@@ -8,19 +8,26 @@ import { supabase } from './supabase';
 export type SessionState = { ready: boolean; userId: string | null };
 
 // The first session check (Frontend Specification 7.2): the stored session is read once at launch,
-// then followed through every sign-in, refresh and sign-out.
+// then followed through every sign-in, refresh and sign-out. One shared copy for the whole app, so
+// a screen that mounts later (the index redirect, say) sees the current session straight away. A
+// copy per component started "not ready" on every mount, and the index redirect looped (FT-013).
+let state: SessionState = { ready: supabase === null, userId: null };
+const listeners = new Set<() => void>();
+
+supabase?.auth.onAuthStateChange((_event, session) => {
+  const userId = session?.user.id ?? null;
+  if (state.ready && state.userId === userId) return;
+  state = { ready: true, userId };
+  listeners.forEach((listener) => listener());
+});
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
 export function useSession(): SessionState {
-  const [state, setState] = useState<SessionState>({ ready: supabase === null, userId: null });
-
-  useEffect(() => {
-    if (!supabase) return;
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-      setState({ ready: true, userId: session?.user.id ?? null });
-    });
-    return () => data.subscription.unsubscribe();
-  }, []);
-
-  return state;
+  return useSyncExternalStore(subscribe, () => state);
 }
 
 // FT-008: sign-out removes the session and its key, the cached cards and the cached photos. The
