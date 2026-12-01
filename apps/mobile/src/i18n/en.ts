@@ -27,6 +27,8 @@ export const en = {
   },
   screens: {
     welcome: 'Welcome',
+    phone: 'Your number',
+    smsCode: 'Enter your code',
     details: 'Your details',
     profileStep: (step: number, of: number) => `Step ${step} of ${of}`,
     ageCheck: 'Age check',
@@ -35,6 +37,25 @@ export const en = {
   },
   gate: {
     paused: 'Your profile is hidden',
+  },
+
+  // Welcome, phone number and SMS code (FT-013; PRD A02 to A04). The tagline is draft copy for the
+  // founder's review (FE-04).
+  auth: {
+    wordmark: 'Serious-ish',
+    tagline: 'Dating for people who mean it.',
+    continueWithPhone: 'Continue with phone',
+    agreement: 'By continuing, you agree to our Terms and Privacy Policy.',
+    phoneIntro: 'We’ll text you a six-digit code. Canada and US numbers only.',
+    phoneLabel: 'Mobile number',
+    sendCode: 'Send code',
+    codeLabel: 'Six-digit code',
+    codeSentTo: (number: string) => `We sent a code to +1 ${number}.`,
+    verify: 'Verify',
+    resend: 'Resend code',
+    resendIn: (seconds: number) => `Resend code in ${seconds}s`,
+    resent: 'We sent a new code.',
+    wrongNumber: 'Wrong number?',
   },
 
   // The hold, restricted and deletion notices and their appeal and support path (FT-046). The

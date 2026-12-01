@@ -1,19 +1,42 @@
 import { space } from '@serious-ish/design-tokens';
 import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Screen } from '@/components/patterns/Screen';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
-import { env } from '@/config/env';
 import { en } from '@/i18n/en';
+import { useTheme } from '@/theme/useTheme';
 
-// Placeholder until FT-013 builds Welcome, phone and code sign-in.
+// A02 Welcome (FT-013): the wordmark and a one-line headline, centred (Frontend Specification 3.4),
+// with "Continue with phone". Google and Apple join this screen in FT-015.
 export default function Welcome() {
+  const { c } = useTheme();
+  const insets = useSafeAreaInsets();
   return (
-    <Screen title={en.screens.welcome}>
-      <View style={styles.body}>
-        <Text color="muted">Environment: {env.appEnv}</Text>
+    <View
+      style={[
+        styles.screen,
+        {
+          backgroundColor: c.bg,
+          paddingTop: insets.top + space['5xl'],
+          paddingBottom: insets.bottom + space.lg,
+        },
+      ]}
+    >
+      <View style={styles.headline}>
+        <Text variant="displayL" accessibilityRole="header" style={styles.centred}>
+          {en.auth.wordmark}
+        </Text>
+        <Text variant="bodyL" color="muted" style={styles.centred}>
+          {en.auth.tagline}
+        </Text>
+      </View>
+      <View style={styles.actions}>
+        <Button label={en.auth.continueWithPhone} onPress={() => router.push('/phone')} />
+        <Text variant="caption" color="muted" style={styles.centred}>
+          {en.auth.agreement}
+        </Text>
         {__DEV__ && (
           <Button
             label="Component gallery"
@@ -23,10 +46,13 @@ export default function Welcome() {
           />
         )}
       </View>
-    </Screen>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  body: { padding: space.lg, gap: space.md, alignItems: 'flex-start' },
+  screen: { flex: 1, paddingHorizontal: space.lg, justifyContent: 'space-between' },
+  headline: { gap: space.sm },
+  actions: { gap: space.md },
+  centred: { textAlign: 'center' },
 });

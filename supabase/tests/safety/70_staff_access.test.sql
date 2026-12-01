@@ -221,7 +221,8 @@ select ok(
 );
 select is(
   (select array_agg(k order by k) from private.ops_alerts a, jsonb_object_keys(a.payload) k
-    where a.kind = 'break_glass'),
+    where a.kind = 'break_glass'
+      and a.payload ->> 'grant_id' = (select g ->> 'grant_id' from grant_made)),
   array['expires_at', 'grant_id', 'incident_id', 'report_id', 'staff_id'],
   'starting it queues an alert to the owner with IDs and times only, never the reason'
 );

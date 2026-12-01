@@ -117,6 +117,13 @@ jobs:
             "$(openssl rand -hex 24)" "$(openssl rand -hex 24)" > supabase/functions/.env
           printf 'OPS_ALERTS_SECRET=ci-%s\nRESEND_API_KEY=ci-fake\nEMAIL_FROM=alerts@example.test\nOPS_ALERT_EMAILS=owner@example.test\nMODERATION_BASE_URL=https://moderation.example.test\n' \
             "$(openssl rand -hex 24)" >> supabase/functions/.env
+          # Phone sign-in (FT-013): Supabase Auth signs its Send SMS hook with this secret, so the
+          # config (supabase/.env) and the send-sms function share it. Twilio values are fakes;
+          # the tests use Supabase's test numbers or a fake Twilio.
+          hook="v1,whsec_$(openssl rand -base64 32)"
+          printf 'SEND_SMS_HOOK_SECRET=%s\nTWILIO_ACCOUNT_SID=ACci000000000000000000000000000000\nTWILIO_AUTH_TOKEN=ci-fake\nTWILIO_MESSAGING_SERVICE_SID=MGci000000000000000000000000000000\n' \
+            "$hook" >> supabase/functions/.env
+          printf 'SEND_SMS_HOOK_SECRET=%s\nSUPABASE_AUTH_SMS_TWILIO_AUTH_TOKEN=not-used\n' "$hook" > supabase/.env
 
       # Applies every migration to an empty database, the same way staging and production do,
       # and starts the services the storage tests need (sign-in, API, storage, Edge Functions).

@@ -192,6 +192,73 @@ Rules for database changes (TRD 3.2, Security 4):
   security, any table a signed-out request can touch, and any table members can write directly.
 - After a schema change, run `pnpm db:types` and commit the regenerated file; CI checks it.
 
+### Phone sign-in
+
+Members sign up and sign in with a +1 phone number and a six-digit text code (FT-013).
+
+**How it works:**
+
+- Supabase Auth makes the code and checks it.
+- Supabase doesn't text it. Its **Send SMS hook** posts each code to the `send-sms` Edge
+  Function.
+- `send-sms` asks the database whether this phone may get a code now
+  (`public.claim_phone_code_send`). Then it texts the code through Twilio.
+- A **Before User Created** hook (`private.hook_before_user_created`) refuses any number outside
+  +1 before an account exists.
+- The right code creates exactly one `members` row. The same number later signs in to that
+  account.
+
+**Approved limits** (Security & Access 2.4):
+
+| Limit                                 | Where it's enforced                          |
+| ------------------------------------- | -------------------------------------------- |
+| Codes are 6 digits and last 5 minutes | Supabase project settings                    |
+| 60 seconds between codes              | Supabase, and again in `send-sms`            |
+| At most 5 codes per phone per hour    | `send-sms`; the numbers live in `app_config` |
+| +1 numbers only                       | Both hooks                                   |
+
+Every send and refusal is logged in `private.phone_code_sends` by account ID and outcome only,
+never the number or the code.
+
+**Known gap:** Supabase limits wrong-code tries per network address (30 per 5 minutes), not per
+code. The approved "5 tries per code" isn't enforced on its own. Codes still expire after 5
+minutes, and the hourly send cap limits how many codes exist.
+
+**Local:**
+
+- `supabase/config.toml` turns phone sign-in and both hooks on.
+- The fictional numbers +1 416 555 0101 to 0103 always take the code `123456`, and no text is
+  sent.
+- `SEND_SMS_HOOK_SECRET` must be in both `supabase/.env` and `supabase/functions/.env`, with the
+  same `v1,whsec_...` value. Run `supabase functions serve` so the hook can reach `send-sms`.
+
+**Setting up each environment (staging, then production):**
+
+1. **Twilio:**
+   - Create a Messaging Service with a sender that can text Canada and the US. Check Canadian
+     sender rules with Twilio.
+   - Limit Messaging geographic permissions to Canada and the US.
+   - Turn on SMS pumping protection.
+2. **Function secrets:**
+   - Set `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and `TWILIO_MESSAGING_SERVICE_SID`.
+   - In the dashboard, go to **Authentication > Hooks > Send SMS**, choose HTTPS, enter
+     `https://<project-ref>.supabase.co/functions/v1/send-sms` and generate a secret. Leave the
+     hook off for now.
+   - Set that secret as `SEND_SMS_HOOK_SECRET`.
+3. Push the migration with `supabase db push --remote=<ref>`. Deploy `send-sms` with
+   `supabase functions deploy send-sms --remote=<ref>`.
+4. **Hooks:**
+   - Turn the Send SMS hook on.
+   - Add the **Before User Created** hook: Postgres, function
+     `private.hook_before_user_created`.
+5. **Phone sign-in** (**Authentication > Sign In / Providers > Phone**):
+   - Turn phone on and turn **phone confirmations** on. Without confirmations, Supabase marks a
+     number confirmed as soon as a code is asked for.
+   - Set **SMS OTP expiry** to `300` seconds and **SMS OTP length** to `6`.
+6. **Rate limits:** under **Authentication > Rate Limits**, raise "SMS sent per hour" above the
+   default 30 before launch. That limit covers the whole project. Leave "token verifications" at
+   30 per 5 minutes.
+
 ### Analytics and crash reports
 
 The app sends product analytics to PostHog and crash reports to Sentry (FT-012). The rules are
@@ -377,32 +444,36 @@ their own two-step login.
 All secret. Set per project with `pnpm exec supabase secrets set --remote=<ref>`; they exist only on
 Supabase's servers.
 
-| Variable                      | Public / Secret             | Owner   | Used by                                        | What it is                                        |
-| ----------------------------- | --------------------------- | ------- | ---------------------------------------------- | ------------------------------------------------- |
-| `SUPABASE_SECRET_KEY`         | Secret                      | Adi     | Functions writing protected tables             | Supabase secret key; bypasses every rule          |
-| `VERIFICATION_VENDOR_API_KEY` | Secret                      | Adi     | `start-verification`                           | Age-check vendor key                              |
-| `VERIFICATION_WEBHOOK_SECRET` | Secret                      | Adi     | `verification-webhook`                         | Proves a result really came from the vendor       |
-| `VERIFICATION_TEMPLATE_ID`    | Secret                      | Adi     | `start-verification`                           | The vendor's selfie-age and ID-fallback flow      |
-| `REVENUECAT_WEBHOOK_AUTH`     | Secret                      | Adi     | `revenuecat-webhook`                           | Long random value RevenueCat sends in a header    |
-| `REVENUECAT_SECRET_API_KEY`   | Secret                      | Adi     | `revenuecat-webhook`                           | Server key for subscriber lookups                 |
-| `AWS_ACCESS_KEY_ID`           | Secret                      | Adi     | `screen-photo`                                 | Narrow AWS user: Rekognition only                 |
-| `AWS_SECRET_ACCESS_KEY`       | Secret                      | Adi     | `screen-photo`                                 | Its secret                                        |
-| `AWS_REGION`                  | Secret store, not sensitive | Adi     | `screen-photo`                                 | `ca-central-1`                                    |
-| `RESEND_API_KEY`              | Secret                      | Adi     | `notify-report`, `daily-summary`, `ops-alerts` | Send-only email key                               |
-| `EMAIL_FROM`                  | Secret store, not sensitive | Adi     | `notify-report`, `daily-summary`, `ops-alerts` | Verified sender address                           |
-| `MODERATOR_ALERT_EMAILS`      | Secret                      | Parveen | `notify-report`, `daily-summary`               | Reviewer and backup reviewer addresses            |
-| `MODERATION_BASE_URL`         | Secret store, not sensitive | Adi     | `notify-report`, `daily-summary`, `ops-alerts` | Moderation page address for email links           |
-| `OPS_ALERT_EMAILS`            | Secret                      | Parveen | `ops-alerts`                                   | Owner addresses for break-glass alerts            |
-| `OPS_ALERTS_SECRET`           | Secret                      | Adi     | `ops-alerts`                                   | Proves the caller is the database's alert job     |
-| `EXPO_ACCESS_TOKEN`           | Secret                      | Adi     | `send-push`                                    | Needed if Expo push security is on                |
-| `EVIDENCE_KEY_REF`            | Secret                      | Adi     | Report and case-view paths                     | Reference to the evidence protection key (TRD-03) |
-| `AGE_PASS_THRESHOLD`          | Secret store, not sensitive | Adi     | `verification-webhook`                         | Default 21; live value in `app_config`            |
-| `AGE_REVIEW_FLOOR`            | Secret store, not sensitive | Adi     | `verification-webhook`                         | Default 18; live value in `app_config`            |
+| Variable                       | Public / Secret             | Owner   | Used by                                        | What it is                                        |
+| ------------------------------ | --------------------------- | ------- | ---------------------------------------------- | ------------------------------------------------- |
+| `SUPABASE_SECRET_KEY`          | Secret                      | Adi     | Functions writing protected tables             | Supabase secret key; bypasses every rule          |
+| `VERIFICATION_VENDOR_API_KEY`  | Secret                      | Adi     | `start-verification`                           | Age-check vendor key                              |
+| `VERIFICATION_WEBHOOK_SECRET`  | Secret                      | Adi     | `verification-webhook`                         | Proves a result really came from the vendor       |
+| `VERIFICATION_TEMPLATE_ID`     | Secret                      | Adi     | `start-verification`                           | The vendor's selfie-age and ID-fallback flow      |
+| `REVENUECAT_WEBHOOK_AUTH`      | Secret                      | Adi     | `revenuecat-webhook`                           | Long random value RevenueCat sends in a header    |
+| `REVENUECAT_SECRET_API_KEY`    | Secret                      | Adi     | `revenuecat-webhook`                           | Server key for subscriber lookups                 |
+| `AWS_ACCESS_KEY_ID`            | Secret                      | Adi     | `screen-photo`                                 | Narrow AWS user: Rekognition only                 |
+| `AWS_SECRET_ACCESS_KEY`        | Secret                      | Adi     | `screen-photo`                                 | Its secret                                        |
+| `AWS_REGION`                   | Secret store, not sensitive | Adi     | `screen-photo`                                 | `ca-central-1`                                    |
+| `RESEND_API_KEY`               | Secret                      | Adi     | `notify-report`, `daily-summary`, `ops-alerts` | Send-only email key                               |
+| `EMAIL_FROM`                   | Secret store, not sensitive | Adi     | `notify-report`, `daily-summary`, `ops-alerts` | Verified sender address                           |
+| `MODERATOR_ALERT_EMAILS`       | Secret                      | Parveen | `notify-report`, `daily-summary`               | Reviewer and backup reviewer addresses            |
+| `MODERATION_BASE_URL`          | Secret store, not sensitive | Adi     | `notify-report`, `daily-summary`, `ops-alerts` | Moderation page address for email links           |
+| `OPS_ALERT_EMAILS`             | Secret                      | Parveen | `ops-alerts`                                   | Owner addresses for break-glass alerts            |
+| `OPS_ALERTS_SECRET`            | Secret                      | Adi     | `ops-alerts`                                   | Proves the caller is the database's alert job     |
+| `SEND_SMS_HOOK_SECRET`         | Secret                      | Adi     | `send-sms`                                     | Proves the caller is Supabase Auth's SMS hook     |
+| `TWILIO_ACCOUNT_SID`           | Secret                      | Adi     | `send-sms`                                     | Twilio account that texts sign-in codes           |
+| `TWILIO_AUTH_TOKEN`            | Secret                      | Adi     | `send-sms`                                     | Twilio API token                                  |
+| `TWILIO_MESSAGING_SERVICE_SID` | Secret                      | Adi     | `send-sms`                                     | Twilio Messaging Service that picks the sender    |
+| `EXPO_ACCESS_TOKEN`            | Secret                      | Adi     | `send-push`                                    | Needed if Expo push security is on                |
+| `EVIDENCE_KEY_REF`             | Secret                      | Adi     | Report and case-view paths                     | Reference to the evidence protection key (TRD-03) |
+| `AGE_PASS_THRESHOLD`           | Secret store, not sensitive | Adi     | `verification-webhook`                         | Default 21; live value in `app_config`            |
+| `AGE_REVIEW_FLOOR`             | Secret store, not sensitive | Adi     | `verification-webhook`                         | Default 18; live value in `app_config`            |
 
 ### Supabase dashboard settings (not variables)
 
-Entered in each Supabase project's dashboard, never in the repository: the Twilio Verify account
-SID, auth token and service SID (Auth phone provider); Resend SMTP details (Auth email); Google
+Entered in each Supabase project's dashboard, never in the repository: the phone sign-in
+settings and both Auth hooks (see "Phone sign-in"); Resend SMTP details (Auth email); Google
 and Apple sign-in client IDs and the Apple key; and the `pg_cron` scheduling key, kept in Vault.
 
 ### CI and build (GitHub and Expo)

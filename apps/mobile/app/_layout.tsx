@@ -112,6 +112,8 @@ function GatedStack() {
         </Stack.Protected>
         <Stack.Protected guard={open('auth')}>
           <Stack.Screen name="(auth)/welcome" />
+          <Stack.Screen name="(auth)/phone" />
+          <Stack.Screen name="(auth)/sms-code" />
         </Stack.Protected>
         <Stack.Protected guard={open('onboarding')}>
           <Stack.Screen name="(onboarding)/details" />
