@@ -26,12 +26,14 @@ export type AlertStore = {
 };
 
 export type LogEntry = {
-  outcome: 'sent' | 'failed' | 'bad_secret' | 'error';
+  outcome: 'sent' | 'failed' | 'gave_up' | 'bad_secret' | 'error';
   ref?: string;
   code?: string;
 };
 
 const MIN_SECRET_LENGTH = 32;
+// The database stops handing out an alert after this many tries (public.claim_ops_alerts).
+export const MAX_ATTEMPTS = 10;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const INCIDENT = /^[A-Za-z0-9][A-Za-z0-9._-]{2,63}$/;
 
@@ -144,7 +146,10 @@ export async function deliverAlerts(
       log({ outcome: 'sent', ref });
     } else {
       failed++;
-      log({ outcome: 'failed', ref, code: result.code });
+      // The last try logs its own outcome, so alerting on the logs (FT-012, RL-002) can tell the
+      // owner an alert will never arrive (Security & Access R06).
+      const outcome = alert.attempts >= MAX_ATTEMPTS ? 'gave_up' : 'failed';
+      log({ outcome, ref, code: result.code });
     }
   }
   return { sent, failed };

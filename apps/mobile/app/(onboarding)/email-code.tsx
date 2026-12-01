@@ -1,6 +1,6 @@
 import { space } from '@serious-ish/design-tokens';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -15,6 +15,7 @@ import {
   verifyEmailCode,
   type EmailProblem,
 } from '@/features/auth/signUpDetails';
+import { useCountdown } from '@/features/auth/useCountdown';
 import { en } from '@/i18n/en';
 import { queryClient } from '@/lib/queryClient';
 import { useTheme } from '@/theme/useTheme';
@@ -32,14 +33,8 @@ export default function EmailCode() {
   const [resending, setResending] = useState(false);
   const [error, setError] = useState<EmailProblem | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const [wait, setWait] = useState(() => Number(params.wait) || RESEND_GAP_S);
+  const [wait, restartWait] = useCountdown(Number(params.wait) || RESEND_GAP_S);
   const checked = useRef('');
-
-  useEffect(() => {
-    if (wait <= 0) return;
-    const timer = setTimeout(() => setWait((s) => s - 1), 1000);
-    return () => clearTimeout(timer);
-  }, [wait]);
 
   const check = async (value: string) => {
     if (checking || value === checked.current) return;
@@ -64,13 +59,13 @@ export default function EmailCode() {
     const result = await requestEmailCode(email);
     setResending(false);
     if (result.ok) {
-      setWait(RESEND_GAP_S);
+      restartWait(RESEND_GAP_S);
       setCode('');
       checked.current = '';
       setNotice(en.auth.resent);
     } else {
       setError(result.problem);
-      if (result.problem.retryAfter) setWait(result.problem.retryAfter);
+      if (result.problem.retryAfter) restartWait(result.problem.retryAfter);
     }
   };
 

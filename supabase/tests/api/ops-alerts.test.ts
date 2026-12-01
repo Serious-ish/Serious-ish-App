@@ -17,6 +17,7 @@ import {
   createOpsAlertsHandler,
   databaseStore,
   deliverAlerts,
+  MAX_ATTEMPTS,
   parseRecipients,
   renderAlert,
   requireSecret,
@@ -132,6 +133,25 @@ describe('alerts to the owner', () => {
       assert.deepEqual(await offline(email), { ok: false, code: 'network' });
     });
 
+    it('logs a failed try as failed, and only the last one as gave_up (R06)', async () => {
+      const alerts = [
+        { ...breakGlassAlert(), attempts: 1 },
+        { ...breakGlassAlert(), attempts: MAX_ATTEMPTS },
+      ];
+      const logs: LogEntry[] = [];
+      const store = { claim: async () => alerts, complete: async () => {} };
+      await deliverAlerts(
+        store,
+        async () => ({ ok: false, code: 'network' }),
+        'https://m',
+        (e) => logs.push(e),
+      );
+      assert.deepEqual(
+        logs.map((e) => e.outcome),
+        ['failed', 'gave_up'],
+      );
+    });
+
     it('needs a long secret and at least one recipient to start', () => {
       assert.throws(() => requireSecret('OPS_ALERTS_SECRET', 'short'));
       assert.throws(() => parseRecipients(''));
@@ -185,6 +205,23 @@ describe('alerts to the owner', () => {
       assert.deepEqual(await state(id), { attempts: 1, sent: false, last_error: 'http_500' });
       await deliverAlerts(databaseStore(server), failing, 'https://m', () => {});
       assert.equal((await state(id))!.attempts, 1);
+    });
+
+    it('the last try logs gave_up, and the alert is not handed out again', async () => {
+      const id = await queue(breakGlassAlert().payload);
+      await db`update private.ops_alerts set attempts = ${MAX_ATTEMPTS - 1} where id = ${id}`;
+      const failing = async () => ({ ok: false as const, code: 'http_500' });
+      const logs: LogEntry[] = [];
+      await deliverAlerts(databaseStore(server), failing, 'https://m', (entry) => logs.push(entry));
+      assert.deepEqual(await state(id), {
+        attempts: MAX_ATTEMPTS,
+        sent: false,
+        last_error: 'http_500',
+      });
+      assert.ok(logs.some((e) => e.outcome === 'gave_up' && e.ref === id.slice(0, 8)));
+      await db`update private.ops_alerts set next_attempt_at = now() where id = ${id}`;
+      await deliverAlerts(databaseStore(server), failing, 'https://m', () => {});
+      assert.equal((await state(id))!.attempts, MAX_ATTEMPTS);
     });
 
     it('a payload the email cannot be made from is marked, not sent', async () => {

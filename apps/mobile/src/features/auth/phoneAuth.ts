@@ -1,6 +1,7 @@
 import type { AuthError } from '@supabase/supabase-js';
 
 import { en, type ErrorId } from '@/i18n/en';
+import { catalog, isKnownCode } from '@/lib/errorCatalog';
 import { supabase } from '@/lib/supabase';
 
 // Phone sign-up and sign-in (FT-013; Security & Access 2.4 and 6.2 A01 to A08). Supabase Auth makes
@@ -33,8 +34,10 @@ const problem = (id: ErrorId, show: AuthProblem['show'], retryAfter: number | nu
   retryAfter,
 });
 
-// Supabase Auth's replies, by what the person should see. The fixed codes in capitals come from
-// our own hooks (private.hook_before_user_created and the send-sms function).
+// Supabase Auth's replies, by what the person should see. Our own hooks
+// (private.hook_before_user_created and the send-sms function) send a fixed code in capitals as the
+// message, and the error catalogue decides what it shows (Security & Access 6.1: one map). Supabase's
+// own errors have no fixed code, so their status decides.
 export function describeAuthError(
   error: Pick<AuthError, 'status' | 'message'> & { code?: string },
   step: 'send' | 'verify',
@@ -44,14 +47,16 @@ export function describeAuthError(
   const status = error.status ?? 0;
   const text = error.message ?? '';
   if (status === 0) return problem('G01', 'banner');
-  if (text === 'UNSUPPORTED_COUNTRY') return problem('A02', 'inline');
-  if (text === 'SMS_UNAVAILABLE') return problem('A08', 'banner');
-  if (text === 'PHONE_CODE_LIMIT') return problem('A06', 'inline');
 
-  const wait = /after (\d+) seconds?/.exec(text);
-  if (text === 'PHONE_CODE_TOO_SOON' || wait) {
-    return problem('A05', 'inline', wait ? Number(wait[1]) : RESEND_GAP_S);
+  const entry = isKnownCode(text) ? catalog[text] : null;
+  if (entry && entry !== 'status') {
+    const retryAfter = entry.id === 'A05' ? RESEND_GAP_S : null;
+    return problem(entry.id, entry.show === 'inline' ? 'inline' : 'banner', retryAfter);
   }
+
+  // Supabase's own 60-second limit says how long is left.
+  const wait = /after (\d+) seconds?/.exec(text);
+  if (wait) return problem('A05', 'inline', Number(wait[1]));
   if (status === 429) return problem('A06', 'inline');
 
   if (step === 'verify' && (status === 403 || status === 400 || status === 401)) {

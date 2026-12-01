@@ -10,7 +10,7 @@ select set_config('search_path', concat_ws(', ', 'public', 'extensions',
   (select n.nspname from pg_extension e join pg_namespace n on n.oid = e.extnamespace
     where e.extname = 'pgtap')), true);
 
-select plan(39);
+select plan(40);
 
 -- Who can reach what ---------------------------------------------------------------------------
 select ok(
@@ -200,6 +200,8 @@ select is(
 );
 select is(pg_temp.receive('revenuecat', 'evt-f1', 'member-9', now() - interval '1 minute'),
   'duplicate', 'delivered again, it changes nothing more');
+select is(pg_temp.receive('revenuecat', 'evt-f0', 'member-9', now() - interval '5 minutes'),
+  'superseded', 'an older event arriving after a failed one is not applied over its state check');
 
 select * from finish();
 rollback;
