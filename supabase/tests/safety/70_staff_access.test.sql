@@ -9,20 +9,21 @@ select set_config('search_path', concat_ws(', ', 'public', 'extensions',
   (select n.nspname from pg_extension e join pg_namespace n on n.oid = e.extnamespace
     where e.extname = 'pgtap')), true);
 
-select plan(53);
+select plan(57);
 
 -- Fixtures -------------------------------------------------------------------------------------
 insert into auth.users (id, aud, role, email, created_at, updated_at)
 select ('00000000-0000-0000-0000-0000000007' || x)::uuid, 'authenticated', 'authenticated',
        'staff-' || x || '@example.test', now(), now()
-from unnest(array['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'b1', 'b2']) x;
+from unnest(array['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'b1', 'b2']) x;
 insert into public.staff (auth_user_id, role, active, mfa_enrolled_at) values
   ('00000000-0000-0000-0000-0000000007a1', 'moderator', true, now()),     -- moderator A
   ('00000000-0000-0000-0000-0000000007a2', 'moderator', true, now()),     -- moderator B
   ('00000000-0000-0000-0000-0000000007a3', 'admin', true, now()),
   ('00000000-0000-0000-0000-0000000007a4', 'age_reviewer', true, now()),
   ('00000000-0000-0000-0000-0000000007a5', 'moderator', false, now()),    -- left the team
-  ('00000000-0000-0000-0000-0000000007a6', 'moderator', true, null);      -- no second factor
+  ('00000000-0000-0000-0000-0000000007a6', 'moderator', true, null),      -- no second factor
+  ('00000000-0000-0000-0000-0000000007a7', 'moderator', true, now());     -- moderator C
 insert into public.members (id, status) values
   ('00000000-0000-0000-0000-0000000007b1', 'active'),
   ('00000000-0000-0000-0000-0000000007b2', 'active');
@@ -147,10 +148,26 @@ select throws_ok($$ select public.case_for_review('00000000-0000-0000-0000-00000
 select pg_temp.as_user('a1');
 select throws_ok($$ select public.decide_case_takeover((select id from takeover), true) $$,
   'PT403', 'NOT_ALLOWED', 'a moderator cannot approve a takeover');
+select pg_temp.as_user('a7');
+create temp table other_takeover as
+  select public.request_case_takeover('00000000-0000-0000-0000-0000000007c1',
+                                      'Moderator C can cover this case today') as id;
 select pg_temp.as_user('a3');
-select is((select count(*)::int from public.list_case_takeovers()), 1, 'an admin sees the open request');
+select is((select count(*)::int from public.list_case_takeovers()), 2, 'an admin sees both open requests');
 select lives_ok($$ select public.decide_case_takeover((select id from takeover), true) $$,
   'an admin approves the takeover');
+select is((select count(*)::int from public.list_case_takeovers()), 0,
+  'approving one request closes the other open request for the same case');
+select is(
+  (select status || ':' || (decided_by = '00000000-0000-0000-0000-0000000007a3')::text
+     from private.case_takeovers where id = (select id from other_takeover)),
+  'rejected:true', 'the other request is closed by the admin who approved');
+select throws_ok($$ select public.decide_case_takeover((select id from other_takeover), true) $$,
+  'PT404', 'NOT_AVAILABLE', 'so it can no longer move the case away from the moderator who just got it');
+select is(
+  (select (metadata ->> 'other_requests_closed')::int from public.audit_log
+    where action = 'case.takeover_approve' order by created_at desc limit 1),
+  1, 'the approval''s audit entry says how many other requests it closed');
 select pg_temp.as_user('a1');
 select throws_ok($$ select public.case_for_review('00000000-0000-0000-0000-0000000007c1') $$,
   'PT403', 'CASE_ASSIGNED_ELSEWHERE', 'after the takeover the previous moderator is refused');
