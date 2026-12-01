@@ -75,12 +75,18 @@ export default function RootLayout() {
 function GatedStack() {
   const { c, mode } = useTheme();
   const gate = useGate();
+  // The gate is not ready before the first session check (the splash stays up) and again for a
+  // moment after each sign-in, until the member is read. Once shown, the screens stay: taking
+  // them away would unmount the navigator, which redirects and loops. Meanwhile the gate's
+  // interim answer (Welcome) keeps the sign-in screens open (FT-013).
+  const [shown, setShown] = useState(false);
+  if (gate.ready && !shown) setShown(true);
 
   useEffect(() => {
     if (gate.ready) SplashScreen.hide();
   }, [gate.ready]);
 
-  if (!gate.ready) return null;
+  if (!gate.ready && !shown) return null;
   const open = (group: Group) => routeFor(gate.place).group === group;
   const base = mode === 'dark' ? DarkTheme : DefaultTheme;
   const navigationTheme = {
