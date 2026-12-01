@@ -45,6 +45,11 @@ export const catalog = {
   PHONE_CODE_LIMIT: { id: 'A06', show: 'inline' },
   SMS_UNAVAILABLE: { id: 'A08', show: 'banner' },
 
+  // Name and email (FT-014). DOB_LOCKED and EMAIL_NOT_VERIFIED guard steps the app never skips.
+  NAME_INVALID: { id: 'P01', show: 'inline' },
+  DOB_LOCKED: { id: 'G02', show: 'screen' },
+  EMAIL_NOT_VERIFIED: { id: 'G02', show: 'screen' },
+
   // Photos (FT-007)
   MIN_PHOTOS: { id: 'P08', show: 'banner' },
   POSITION_TAKEN: { id: 'P09', show: 'banner' },

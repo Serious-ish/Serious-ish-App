@@ -71,10 +71,13 @@ async function newPhoneUser(phone: string) {
 const hookBody = (userId: string, phone: string, otp = '482913') =>
   JSON.stringify({ user: { id: userId, phone }, sms: { otp } });
 
-// The fictional 555-01xx numbers belong to these tests; earlier runs' accounts are removed.
+// The fictional 555-01xx numbers belong to these tests; earlier runs' accounts are removed. 0104 to
+// 0106 belong to the name and email test, which runs at the same time.
+const OTHER_TEST = ['14165550104', '14165550105', '14165550106'];
 async function clearTestNumbers() {
-  await db`delete from public.members where id in (select id from auth.users where phone like '1416555%')`;
-  await db`delete from auth.users where phone like '1416555%'`;
+  await db`delete from public.members where id in (select id from auth.users
+             where phone like '1416555%' and phone <> all(${OTHER_TEST}))`;
+  await db`delete from auth.users where phone like '1416555%' and phone <> all(${OTHER_TEST})`;
 }
 
 describe('phone sign-in', () => {

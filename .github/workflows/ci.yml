@@ -126,9 +126,10 @@ jobs:
           printf 'SEND_SMS_HOOK_SECRET=%s\nSUPABASE_AUTH_SMS_TWILIO_AUTH_TOKEN=not-used\n' "$hook" > supabase/.env
 
       # Applies every migration to an empty database, the same way staging and production do,
-      # and starts the services the storage tests need (sign-in, API, storage, Edge Functions).
+      # and starts the services the tests need (sign-in, API, storage, Edge Functions, and the mail
+      # catcher the email-code test reads).
       - name: Start the local backend and apply migrations
-        run: pnpm exec supabase start --agent no -x studio,imgproxy,logflare,vector,supavisor,realtime,mailpit
+        run: pnpm exec supabase start --agent no -x studio,imgproxy,logflare,vector,supavisor,realtime
 
       - name: Access-rule and audit tests (pgTAP)
         run: pnpm exec supabase test db
