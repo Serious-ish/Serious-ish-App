@@ -259,6 +259,39 @@ minutes, and the hourly send cap limits how many codes exist.
    default 30 before launch. That limit covers the whole project. Leave "token verifications" at
    30 per 5 minutes.
 
+### Name and email
+
+After the phone step, members give their first and last name and confirm an email with a six-digit
+code (FT-014).
+
+**How it works:**
+
+- `public.save_my_name` saves the name into `member_identity`, which no member or staff role can
+  read directly. A member reads back only their own name, through `public.my_sign_up_details`.
+- The name is trimmed, and a blank, emoji-only or over-50-character name is refused (P01).
+- The date of birth stays empty until FT-017 asks for it. Once set, it cannot change.
+- The email is changed and confirmed through Supabase Auth's email change: Supabase emails the code
+  (through Resend) and checks it. Codes are 6 digits, last 5 minutes and work once, with 60 seconds
+  between sends.
+- A member cannot go live (pending to active) without a confirmed phone and a confirmed email.
+
+**Local:** codes land in the local mail catcher (Mailpit) at http://127.0.0.1:54324.
+
+**Setting up each environment:**
+
+1. **Resend SMTP:** in **Authentication > Emails > SMTP Settings**, turn on custom SMTP:
+   - host `smtp.resend.com`, port `465`, user `resend`;
+   - password: a Resend API key with sending access limited to the sending domain;
+   - sender: an address on the verified domain, such as `codes@serious-ish.com`.
+2. **Email code settings** (**Authentication > Sign In / Providers > Email**):
+   - **Email OTP Expiration** `300` seconds and **Email OTP Length** `6`;
+   - **Secure email change** on.
+3. **Template:** paste `supabase/templates/email_change.html` into the **Change email address**
+   template, with the subject `Your Serious-ish email code`.
+4. **Rate limits:** under **Authentication > Rate Limits**, set "Emails sent per hour" to suit the
+   launch (custom SMTP lifts the default of 2).
+5. Push the migration with `supabase db push --remote=<ref>`.
+
 ### Analytics and crash reports
 
 The app sends product analytics to PostHog and crash reports to Sentry (FT-012). The rules are

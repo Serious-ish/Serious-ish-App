@@ -347,14 +347,14 @@ isOneToOne: false
                   ]
                 },"member_identity": {
                   Row: {
-                    "created_at": string,"date_of_birth": string,"dob_locked_at": string,"first_name": string,"last_name": string,"member_id": string,"updated_at": string
+                    "created_at": string,"date_of_birth": string | null,"dob_locked_at": string | null,"first_name": string,"last_name": string,"member_id": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"date_of_birth": string,"dob_locked_at"?: string,"first_name": string,"last_name": string,"member_id": string,"updated_at"?: string
+                    "created_at"?: string,"date_of_birth"?: string | null,"dob_locked_at"?: string | null,"first_name": string,"last_name": string,"member_id": string,"updated_at"?: string
                   }
                   Update: {
-                    "created_at"?: string,"date_of_birth"?: string,"dob_locked_at"?: string,"first_name"?: string,"last_name"?: string,"member_id"?: string,"updated_at"?: string
+                    "created_at"?: string,"date_of_birth"?: string | null,"dob_locked_at"?: string | null,"first_name"?: string,"last_name"?: string,"member_id"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -903,6 +903,9 @@ isOneToOne: false
 "mark_phone_code_failed":
 { Args: { "p_user_id": string }; Returns: undefined
                            },
+"my_sign_up_details":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "photo_link_paths":
 { Args: { "p_photo_ids": (string)[] }; Returns: {
               "photo_id": string,"storage_path": string
@@ -919,6 +922,9 @@ isOneToOne: false
                            },
 "request_support":
 { Args: { "p_details": string,"p_type": string }; Returns: string
+                           },
+"save_my_name":
+{ Args: { "p_first_name": string,"p_last_name": string }; Returns: undefined
                            },
 "server_time":
 { Args: Record<PropertyKey, never>; Returns: string

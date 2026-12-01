@@ -123,6 +123,8 @@ function GatedStack() {
         </Stack.Protected>
         <Stack.Protected guard={open('onboarding')}>
           <Stack.Screen name="(onboarding)/details" />
+          <Stack.Screen name="(onboarding)/email" />
+          <Stack.Screen name="(onboarding)/email-code" />
           <Stack.Screen name="(onboarding)/profile/[step]" />
           <Stack.Screen name="(onboarding)/age-check" />
           <Stack.Screen name="(onboarding)/review" />

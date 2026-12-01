@@ -29,6 +29,8 @@ export const en = {
     welcome: 'Welcome',
     phone: 'Your number',
     smsCode: 'Enter your code',
+    email: 'Your email',
+    emailCode: 'Check your email',
     details: 'Your details',
     profileStep: (step: number, of: number) => `Step ${step} of ${of}`,
     ageCheck: 'Age check',
@@ -56,6 +58,17 @@ export const en = {
     resendIn: (seconds: number) => `Resend code in ${seconds}s`,
     resent: 'We sent a new code.',
     wrongNumber: 'Wrong number?',
+    // A05 to A07 (FT-014).
+    nameIntro: 'Only your first name is shown to other members.',
+    firstName: 'First name',
+    lastName: 'Last name',
+    continue: 'Continue',
+    emailIntro: 'We’ll email you a six-digit code to confirm it. Other members never see it.',
+    emailLabel: 'Email',
+    emailCodeSentTo: (email: string) => `We sent a code to ${email}.`,
+    changeEmail: 'Change email',
+    // Until FT-017 adds the date of birth.
+    nextDateOfBirth: 'Next: your date of birth.',
   },
 
   // The hold, restricted and deletion notices and their appeal and support path (FT-046). The

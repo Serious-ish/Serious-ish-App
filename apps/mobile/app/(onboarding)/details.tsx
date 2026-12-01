@@ -1,7 +1,131 @@
-import { Screen } from '@/components/patterns/Screen';
-import { en } from '@/i18n/en';
+import { space } from '@serious-ish/design-tokens';
+import { useQuery } from '@tanstack/react-query';
+import { router } from 'expo-router';
+import { useState } from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-// Placeholder until FT-014 and FT-017: name, email, email code and date of birth.
+import { Banner } from '@/components/ui/Banner';
+import { Button } from '@/components/ui/Button';
+import { Header } from '@/components/ui/Header';
+import { Text } from '@/components/ui/Text';
+import { TextField } from '@/components/ui/TextField';
+import {
+  isBlank,
+  NAME_MAX,
+  readEmailState,
+  readSignUpDetails,
+  saveName,
+  signUpKeys,
+} from '@/features/auth/signUpDetails';
+import { en } from '@/i18n/en';
+import { ApiError } from '@/lib/api';
+import { describeError } from '@/lib/errorCatalog';
+import { queryClient } from '@/lib/queryClient';
+import { useTheme } from '@/theme/useTheme';
+
+// A05 Name (FT-014), the first sign-up step after the phone. First and last name are required;
+// only the first name is ever shown to others. A saved name is filled back in, so coming back from
+// the email steps never loses it. Once the email is confirmed, the date of birth comes next
+// (FT-017; until then this screen says so).
 export default function Details() {
-  return <Screen title={en.screens.details} />;
+  const { c } = useTheme();
+  const insets = useSafeAreaInsets();
+  const saved = useQuery({ queryKey: signUpKeys.details, queryFn: readSignUpDetails });
+  const email = useQuery({ queryKey: ['email-state'], queryFn: readEmailState });
+  const [first, setFirst] = useState('');
+  const [last, setLast] = useState('');
+  const [filled, setFilled] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [missing, setMissing] = useState(false);
+  const [refused, setRefused] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  // Fill the form once with what the server already has, unless the person has started typing.
+  if (!filled && saved.data) {
+    setFirst(saved.data.first_name);
+    setLast(saved.data.last_name);
+    setFilled(true);
+  }
+
+  const done = saved.data && email.data?.confirmed;
+
+  const save = async () => {
+    setError(null);
+    if (isBlank(first) || isBlank(last)) {
+      setMissing(true);
+      return;
+    }
+    setSaving(true);
+    try {
+      await saveName(first, last);
+      await queryClient.invalidateQueries({ queryKey: signUpKeys.details });
+      router.push('/email');
+    } catch (thrown) {
+      const view = describeError(thrown instanceof ApiError ? thrown : new ApiError('', null));
+      if (view.id === 'P01') setRefused(true);
+      else setError(view.message);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <View style={[styles.screen, { backgroundColor: c.bg }]}>
+      <Header title={en.screens.details} />
+      <ScrollView
+        contentContainerStyle={[styles.body, { paddingBottom: space.lg + insets.bottom }]}
+        keyboardShouldPersistTaps="handled"
+        automaticallyAdjustKeyboardInsets
+      >
+        {error && <Banner kind="error" message={error} />}
+        {done ? (
+          <Text>{en.auth.nextDateOfBirth}</Text>
+        ) : (
+          <>
+            <Text>{en.auth.nameIntro}</Text>
+            <TextField
+              label={en.auth.firstName}
+              value={first}
+              onChangeText={(v) => {
+                setFirst(v);
+                setFilled(true);
+                setMissing(false);
+                setRefused(false);
+              }}
+              error={(missing && isBlank(first)) || refused ? en.errors.P01! : undefined}
+              maxLength={NAME_MAX}
+              autoCapitalize="words"
+              autoComplete="given-name"
+              textContentType="givenName"
+              returnKeyType="next"
+            />
+            <TextField
+              label={en.auth.lastName}
+              value={last}
+              onChangeText={(v) => {
+                setLast(v);
+                setFilled(true);
+                setMissing(false);
+                setRefused(false);
+              }}
+              error={missing && isBlank(last) ? en.errors.P01! : undefined}
+              maxLength={NAME_MAX}
+              autoCapitalize="words"
+              autoComplete="family-name"
+              textContentType="familyName"
+              returnKeyType="done"
+              onSubmitEditing={save}
+            />
+            <Button label={en.auth.continue} onPress={save} loading={saving} />
+          </>
+        )}
+      </ScrollView>
+    </View>
+  );
 }
+
+const styles = StyleSheet.create({
+  screen: { flex: 1 },
+  body: { padding: space.lg, gap: space.lg },
+});
