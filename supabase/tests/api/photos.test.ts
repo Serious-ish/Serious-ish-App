@@ -121,6 +121,79 @@ describe('location data', () => {
   it('refuses a file that is not a JPEG', () => {
     assert.throws(() => stripJpegMetadata(text('\x89PNG\r\n')), NotAJpegError);
   });
+
+  // Phones add extra images or a video after the main image (MPF secondary images, Motion
+  // Photos), each with its own Exif and location, indexed by an APP2 "MPF" segment.
+  it('drops everything after the main image, and the MPF index that points to it', () => {
+    const mpf = segment(0xe2, text('MPF\0 secondary image at offset 1234'));
+    const second = Uint8Array.from([0xff, 0xd8, ...EXIF_WITH_GPS, ...IMAGE]);
+    const motionPhoto = text('ftypmp42 video GPSLatitude 43.6532');
+    const original = Uint8Array.from([
+      0xff,
+      0xd8,
+      ...JFIF,
+      ...mpf,
+      ...IMAGE,
+      ...second,
+      ...motionPhoto,
+    ]);
+    const stripped = stripJpegMetadata(original);
+    assert.ok(
+      contains(original, 'GPSLatitude'),
+      'the test photo carries a location after the image',
+    );
+    assert.deepEqual([...stripped], [0xff, 0xd8, ...JFIF, ...IMAGE]);
+  });
+
+  it('keeps a colour profile in APP2', () => {
+    const icc = segment(0xe2, Uint8Array.from([...text('ICC_PROFILE\0'), 1, 1, 0, 0, 2, 0]));
+    const original = Uint8Array.from([0xff, 0xd8, ...JFIF, ...icc, ...IMAGE]);
+    assert.deepEqual([...stripJpegMetadata(original)], [...original]);
+  });
+
+  // A progressive JPEG has several scans, with tables (and possibly metadata) between them.
+  it('removes metadata between the scans of a progressive JPEG and keeps every scan', () => {
+    const scan = (data: number[]) =>
+      Uint8Array.from([0xff, 0xda, 0x00, 0x08, 1, 1, 0, 0, 0x3f, 0, ...data]);
+    // Scan data with an escaped 0xFF (FF 00) and a restart marker (FF D0) inside it.
+    const first = scan([0x12, 0xff, 0x00, 0x34, 0xff, 0xd0, 0x56]);
+    const huffman = segment(
+      0xc4,
+      Uint8Array.from([0x10, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7]),
+    );
+    const last = scan([0x78, 0x9a]);
+    const original = Uint8Array.from([
+      0xff,
+      0xd8,
+      ...JFIF,
+      ...first,
+      ...EXIF_WITH_GPS,
+      ...COMMENT,
+      ...huffman,
+      ...last,
+      0xff,
+      0xd9,
+    ]);
+    const stripped = stripJpegMetadata(original);
+    assert.ok(!contains(stripped, 'GPS'), 'no GPS data left');
+    assert.ok(!contains(stripped, 'Example Street'), 'no comment left');
+    assert.deepEqual(
+      [...stripped],
+      [0xff, 0xd8, ...JFIF, ...first, ...huffman, ...last, 0xff, 0xd9],
+    );
+  });
+
+  it('ends a photo whose data runs to the end of the file', () => {
+    const cut = Uint8Array.from([0xff, 0xd8, ...JFIF, ...IMAGE.subarray(0, -2)]);
+    assert.deepEqual([...stripJpegMetadata(cut)], [...cut, 0xff, 0xd9]);
+  });
+
+  it('refuses a file with no image data', () => {
+    assert.throws(
+      () => stripJpegMetadata(Uint8Array.from([0xff, 0xd8, ...JFIF, 0xff, 0xd9])),
+      NotAJpegError,
+    );
+  });
 });
 
 describe('private photo storage', () => {
