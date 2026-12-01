@@ -8,7 +8,12 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import Details from '../app/(onboarding)/details';
 import Email from '../app/(onboarding)/email';
 import EmailCode from '../app/(onboarding)/email-code';
-import { cleanEmail, describeEmailError, isValidEmail } from '@/features/auth/signUpDetails';
+import {
+  cleanEmail,
+  describeEmailError,
+  isValidEmail,
+  nameProblem,
+} from '@/features/auth/signUpDetails';
 import { en } from '@/i18n/en';
 import { ApiError, rpc } from '@/lib/api';
 import { queryClient } from '@/lib/queryClient';
@@ -120,16 +125,42 @@ describe('A05 Name', () => {
     expect(screen.getByDisplayValue('Patel')).toBeTruthy();
   });
 
-  it('shows the server’s refusal under the fields (P01)', async () => {
+  it('shows a name that can’t be used under its own field (P03), and sends nothing', async () => {
+    await show(<Details />);
+    await type(en.auth.firstName, 'Maya');
+    await type(en.auth.lastName, 'Patel 😀');
+    await press(en.auth.continue);
+    expect(screen.getAllByText(en.errors.P03!)).toHaveLength(1);
+    expect(screen.queryByText(en.errors.P01!)).toBeNull();
+    expect(rpc).not.toHaveBeenCalledWith('save_my_name', expect.anything(), expect.anything());
+    await type(en.auth.lastName, 'Patel');
+    expect(screen.queryByText(en.errors.P03!)).toBeNull();
+  });
+
+  it.each([
+    ['', 'P01'],
+    ['   ', 'P01'],
+    ['Maya', null],
+    ['  Mary   Ann ', null],
+    ['Zoë-Anne O’Brien', null],
+    ['😀', 'P03'],
+    ['Maya ❤️', 'P03'],
+    ['Ma\u0007ya', 'P03'],
+    ['M'.repeat(51), 'P03'],
+  ] as const)('checks %j the way the server does (%s)', (name, id) => {
+    expect(nameProblem(name)).toBe(id);
+  });
+
+  it('shows a refusal the app did not expect above the form', async () => {
     jest.mocked(rpc).mockImplementation(async (name: string) => {
       if (name === 'save_my_name') throw new ApiError('NAME_INVALID', 422);
       return details;
     });
     await show(<Details />);
-    await type(en.auth.firstName, '😀');
+    await type(en.auth.firstName, 'Maya');
     await type(en.auth.lastName, 'Patel');
     await press(en.auth.continue);
-    expect(screen.getByText(en.errors.P01!)).toBeTruthy();
+    expect(screen.getByText(en.errors.P03!)).toBeTruthy();
     expect(router.push).not.toHaveBeenCalled();
   });
 

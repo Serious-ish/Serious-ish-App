@@ -6,10 +6,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import { en } from '@/i18n/en';
+import { openLegal } from '@/lib/legal';
 import { useTheme } from '@/theme/useTheme';
 
 // A02 Welcome (FT-013): the wordmark and a one-line headline, centred (Frontend Specification 3.4),
-// with "Continue with phone". Google and Apple join this screen in FT-015.
+// with "Continue with phone" and links to the Terms and Privacy Policy. Google and Apple join this
+// screen in FT-015.
 export default function Welcome() {
   const { c } = useTheme();
   const insets = useSafeAreaInsets();
@@ -35,7 +37,26 @@ export default function Welcome() {
       <View style={styles.actions}>
         <Button label={en.auth.continueWithPhone} onPress={() => router.push('/phone')} />
         <Text variant="caption" color="muted" style={styles.centred}>
-          {en.auth.agreement}
+          {en.auth.agreement(
+            <Text
+              key="terms"
+              variant="caption"
+              style={styles.link}
+              accessibilityRole="link"
+              onPress={() => openLegal('terms')}
+            >
+              {en.auth.terms}
+            </Text>,
+            <Text
+              key="privacy"
+              variant="caption"
+              style={styles.link}
+              accessibilityRole="link"
+              onPress={() => openLegal('privacy')}
+            >
+              {en.auth.privacy}
+            </Text>,
+          )}
         </Text>
         {__DEV__ && (
           <Button
@@ -55,4 +76,5 @@ const styles = StyleSheet.create({
   headline: { gap: space.sm },
   actions: { gap: space.md },
   centred: { textAlign: 'center' },
+  link: { textDecorationLine: 'underline' },
 });

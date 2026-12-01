@@ -11,8 +11,8 @@ import { Header } from '@/components/ui/Header';
 import { Text } from '@/components/ui/Text';
 import { TextField } from '@/components/ui/TextField';
 import {
-  isBlank,
   NAME_MAX,
+  nameProblem,
   readEmailState,
   readSignUpDetails,
   saveName,
@@ -37,8 +37,8 @@ export default function Details() {
   const [last, setLast] = useState('');
   const [filled, setFilled] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [missing, setMissing] = useState(false);
-  const [refused, setRefused] = useState(false);
+  // Set by the first Continue; from then on each field shows its own problem as it changes.
+  const [checked, setChecked] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   // Fill the form once with what the server already has, unless the person has started typing.
@@ -50,21 +50,25 @@ export default function Details() {
 
   const done = saved.data && email.data?.confirmed;
 
+  const fieldError = (name: string) => {
+    const id = checked ? nameProblem(name) : null;
+    return id ? en.errors[id]! : undefined;
+  };
+
   const save = async () => {
     setError(null);
-    if (isBlank(first) || isBlank(last)) {
-      setMissing(true);
-      return;
-    }
+    setChecked(true);
+    if (nameProblem(first) || nameProblem(last)) return;
     setSaving(true);
     try {
       await saveName(first, last);
       await queryClient.invalidateQueries({ queryKey: signUpKeys.details });
       router.push('/email');
     } catch (thrown) {
+      // The app checks the same rules first, so a refusal from the server is unusual: say so above
+      // the form rather than guess which name it was.
       const view = describeError(thrown instanceof ApiError ? thrown : new ApiError('', null));
-      if (view.id === 'P01') setRefused(true);
-      else setError(view.message);
+      setError(view.message);
     } finally {
       setSaving(false);
     }
@@ -90,10 +94,8 @@ export default function Details() {
               onChangeText={(v) => {
                 setFirst(v);
                 setFilled(true);
-                setMissing(false);
-                setRefused(false);
               }}
-              error={(missing && isBlank(first)) || refused ? en.errors.P01! : undefined}
+              error={fieldError(first)}
               maxLength={NAME_MAX}
               autoCapitalize="words"
               autoComplete="given-name"
@@ -106,10 +108,8 @@ export default function Details() {
               onChangeText={(v) => {
                 setLast(v);
                 setFilled(true);
-                setMissing(false);
-                setRefused(false);
               }}
-              error={missing && isBlank(last) ? en.errors.P01! : undefined}
+              error={fieldError(last)}
               maxLength={NAME_MAX}
               autoCapitalize="words"
               autoComplete="family-name"
