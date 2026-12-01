@@ -34,8 +34,17 @@ export const saveName = (firstName: string, lastName: string) =>
     { schema: z.unknown(), kind: 'write' },
   );
 
-// Only spaces or nothing (edge case F02) is caught here; the server repeats every check.
-export const isBlank = (name: string) => name.trim() === '';
+// The same rules as the server's private.clean_name, so a problem shows under the field it belongs
+// to: P01 for a blank name (edge case F02), P03 for one that can't be used (emoji, control
+// characters or over 50 characters once spaces are collapsed; F03). The server repeats every check.
+const EMOJI = /[\u{1F000}-\u{1FAFF}☀-➿️‍]/u;
+const CONTROL = /\p{Cc}/u;
+export function nameProblem(name: string): 'P01' | 'P03' | null {
+  const clean = name.replace(/\s+/g, ' ').trim();
+  if (clean === '') return 'P01';
+  if (clean.length > NAME_MAX || EMOJI.test(clean) || CONTROL.test(clean)) return 'P03';
+  return null;
+}
 
 // Trimmed and lower-cased before sending (Frontend Specification 5.4).
 export const cleanEmail = (email: string) => email.trim().toLowerCase();

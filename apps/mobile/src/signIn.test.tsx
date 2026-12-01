@@ -2,6 +2,7 @@ import { palette } from '@serious-ish/design-tokens';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import type { ReactElement } from 'react';
+import { AppState, Linking } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import Phone from '../app/(auth)/phone';
@@ -14,6 +15,8 @@ import {
   toE164,
 } from '@/features/auth/phoneAuth';
 import { en } from '@/i18n/en';
+import { catalog } from '@/lib/errorCatalog';
+import { legalUrls } from '@/lib/legal';
 import { supabase } from '@/lib/supabase';
 import { ThemeContext } from '@/theme/ThemeProvider';
 
@@ -98,6 +101,16 @@ describe('what each reply shows', () => {
     expect(describeAuthError(error, 'send')).toMatchObject({ id: 'A05', retryAfter: 42 });
   });
 
+  it.each([
+    'UNSUPPORTED_COUNTRY',
+    'PHONE_CODE_TOO_SOON',
+    'PHONE_CODE_LIMIT',
+    'SMS_UNAVAILABLE',
+  ] as const)('takes %s from the error catalogue, the one map of codes', (code) => {
+    const entry = catalog[code];
+    expect(describeAuthError({ status: 422, message: code }, 'send')).toMatchObject(entry);
+  });
+
   it('calls a refused code expired once 5 minutes have passed (A04)', () => {
     const error = { status: 403, message: 'Token has expired or is invalid' };
     expect(describeAuthError(error, 'verify', sentAt, sentAt + CODE_LIFETIME_MS).id).toBe('A04');
@@ -110,6 +123,19 @@ describe('Welcome (A02)', () => {
     expect(screen.getByText(en.auth.wordmark)).toBeTruthy();
     fireEvent.press(button(en.auth.continueWithPhone));
     expect(router.push).toHaveBeenCalledWith('/phone');
+  });
+
+  it('opens the Terms and the Privacy Policy as links', async () => {
+    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+    await show(<Welcome />);
+    await act(async () => {
+      fireEvent.press(screen.getByRole('link', { name: en.auth.terms }));
+    });
+    await act(async () => {
+      fireEvent.press(screen.getByRole('link', { name: en.auth.privacy }));
+    });
+    expect(open.mock.calls).toEqual([[legalUrls.terms], [legalUrls.privacy]]);
+    open.mockRestore();
   });
 });
 
@@ -228,6 +254,19 @@ describe('SMS code (A04)', () => {
     expect(auth.signInWithOtp).toHaveBeenCalledWith({ phone: '+14165550123' });
     expect(screen.getByText(en.auth.resent)).toBeTruthy();
     expect(button(en.auth.resendIn(60))).toBeTruthy();
+  });
+
+  it('shows the true time left after coming back from reading the text', async () => {
+    // React Native's test setup already makes AppState.addEventListener a mock.
+    const listen = jest.mocked(AppState.addEventListener);
+    await show(<SmsCode />);
+    const onChange = listen.mock.calls.at(-1)![1];
+    // In the background no timer runs, but the clock moves on 45 seconds.
+    const later = performance.now() + 45_000;
+    const clock = jest.spyOn(performance, 'now').mockReturnValue(later);
+    await act(async () => onChange('active'));
+    expect(button(en.auth.resendIn(15))).toBeTruthy();
+    clock.mockRestore();
   });
 
   it('“Wrong number?” goes back to the number, which is kept there', async () => {
