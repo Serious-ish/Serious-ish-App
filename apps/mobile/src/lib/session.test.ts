@@ -31,14 +31,16 @@ jest.mock('expo-secure-store', () => {
     deleteItemAsync: jest.fn(async (k: string) => void store.delete(k)),
   };
 });
+// Synchronous calls only: an async one would race the theme's synchronous open at launch
+// ("cannot commit - no transaction is active"), so the async API is left out and would fail here.
 jest.mock('expo-sqlite/kv-store', () => {
   const store = new Map<string, string>();
   return {
     __esModule: true,
     default: {
-      getItem: jest.fn(async (k: string) => store.get(k) ?? null),
-      setItem: jest.fn(async (k: string, v: string) => void store.set(k, v)),
-      removeItem: jest.fn(async (k: string) => void store.delete(k)),
+      getItemSync: jest.fn((k: string) => store.get(k) ?? null),
+      setItemSync: jest.fn((k: string, v: string) => void store.set(k, v)),
+      removeItemSync: jest.fn((k: string) => store.delete(k)),
     },
   };
 });
@@ -53,7 +55,7 @@ describe('the stored session (Frontend Specification 8.3)', () => {
 
   it('keeps only the key in the secure store, and only ciphertext in local storage', async () => {
     await encryptedStorage.setItem('sb-auth-token', session);
-    const [, stored] = jest.mocked(Storage.setItem).mock.lastCall!;
+    const [, stored] = jest.mocked(Storage.setItemSync).mock.lastCall!;
     expect(stored).not.toContain('secret-access-token');
     expect(stored).toMatch(/^[0-9a-f]+$/);
     const [, key, options] = jest.mocked(SecureStore.setItemAsync).mock.lastCall!;
@@ -73,7 +75,7 @@ describe('the stored session (Frontend Specification 8.3)', () => {
     await encryptedStorage.removeItem('sb-auth-token');
     await expect(encryptedStorage.getItem('sb-auth-token')).resolves.toBeNull();
     expect(SecureStore.deleteItemAsync).toHaveBeenCalledWith('session-key.sb-auth-token');
-    expect(Storage.removeItem).toHaveBeenCalledWith('session.sb-auth-token');
+    expect(Storage.removeItemSync).toHaveBeenCalledWith('session.sb-auth-token');
   });
 });
 
@@ -84,7 +86,7 @@ describe('signOut (FT-008)', () => {
     expect(supabase!.auth.signOut).toHaveBeenCalledWith({ scope: 'local' });
     expect(clear).toHaveBeenCalled();
     expect(clearPhotoCache).toHaveBeenCalled();
-    expect(Storage.removeItem).not.toHaveBeenCalledWith('appearance');
+    expect(Storage.removeItemSync).not.toHaveBeenCalledWith('appearance');
   });
 
   it('still clears the phone when the server cannot be reached', async () => {
