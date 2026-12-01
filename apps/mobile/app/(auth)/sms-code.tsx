@@ -1,6 +1,6 @@
 import { space } from '@serious-ish/design-tokens';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -11,12 +11,14 @@ import { Header } from '@/components/ui/Header';
 import { Text } from '@/components/ui/Text';
 import { formatPhone } from '@/components/ui/TextField';
 import { RESEND_GAP_S, requestCode, verifyCode, type AuthProblem } from '@/features/auth/phoneAuth';
+import { useCountdown } from '@/features/auth/useCountdown';
 import { en } from '@/i18n/en';
 import { useTheme } from '@/theme/useTheme';
 
 // A04 SMS code (FT-013). Six boxes that take a typed, pasted or suggested code and check it as
 // soon as all six are in. A wrong or expired code shows its error under the boxes and keeps the
-// number; "Resend code" waits out a 60-second countdown that mirrors the server's limit.
+// number; "Resend code" waits out a 60-second countdown that mirrors the server's limit. It counts
+// to a fixed time, so it stays right while the person is away reading the text.
 // On success the session changes and the status gate opens the next step on its own.
 export default function SmsCode() {
   const { c } = useTheme();
@@ -29,15 +31,8 @@ export default function SmsCode() {
   const [resending, setResending] = useState(false);
   const [error, setError] = useState<AuthProblem | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const [wait, setWait] = useState(() => Number(params.wait) || RESEND_GAP_S);
+  const [wait, restartWait] = useCountdown(Number(params.wait) || RESEND_GAP_S);
   const checked = useRef('');
-
-  // The resend countdown, one second at a time.
-  useEffect(() => {
-    if (wait <= 0) return;
-    const timer = setTimeout(() => setWait((s) => s - 1), 1000);
-    return () => clearTimeout(timer);
-  }, [wait]);
 
   const check = async (value: string) => {
     // A suggested code can arrive twice (autofill, then the change event); check it once.
@@ -59,13 +54,13 @@ export default function SmsCode() {
     setResending(false);
     if (result.ok) {
       setSentAt(Date.now());
-      setWait(RESEND_GAP_S);
+      restartWait(RESEND_GAP_S);
       setCode('');
       checked.current = '';
       setNotice(en.auth.resent);
     } else {
       setError(result.problem);
-      if (result.problem.retryAfter) setWait(result.problem.retryAfter);
+      if (result.problem.retryAfter) restartWait(result.problem.retryAfter);
     }
   };
 

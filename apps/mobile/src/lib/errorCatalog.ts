@@ -46,7 +46,8 @@ export const catalog = {
   SMS_UNAVAILABLE: { id: 'A08', show: 'banner' },
 
   // Name and email (FT-014). DOB_LOCKED and EMAIL_NOT_VERIFIED guard steps the app never skips.
-  NAME_INVALID: { id: 'P01', show: 'inline' },
+  // A blank name never reaches the server (P01 is shown first), so a refusal means it can't be used.
+  NAME_INVALID: { id: 'P03', show: 'inline' },
   DOB_LOCKED: { id: 'G02', show: 'screen' },
   EMAIL_NOT_VERIFIED: { id: 'G02', show: 'screen' },
 

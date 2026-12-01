@@ -47,7 +47,11 @@ export const en = {
     wordmark: 'Serious-ish',
     tagline: 'Dating for people who mean it.',
     continueWithPhone: 'Continue with phone',
-    agreement: 'By continuing, you agree to our Terms and Privacy Policy.',
+    // "By continuing, you agree to our Terms and Privacy Policy.", with the two names as links.
+    agreement: <T>(terms: T, privacy: T) =>
+      ['By continuing, you agree to our ', terms, ' and ', privacy, '.'] as const,
+    terms: 'Terms',
+    privacy: 'Privacy Policy',
     phoneIntro: 'We’ll text you a six-digit code. Canada and US numbers only.',
     phoneLabel: 'Mobile number',
     sendCode: 'Send code',
