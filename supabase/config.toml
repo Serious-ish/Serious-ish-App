@@ -196,18 +196,25 @@ otp_expiry = 3600
 # content_path = "./supabase/templates/invite.html"
 
 [auth.sms]
-# Turns the SMS provider on or off. Off locally until Twilio Verify is set up (FT-013).
-enabled = false
-# If enabled, users need to confirm their phone number before signing in.
-enable_confirmations = false
-# Template for sending OTP to users
-template = "Your code is {{ .Code }}"
-# Controls the minimum amount of time that must pass before sending another sms otp.
-max_frequency = "5s"
+# Phone sign-up and sign-in (FT-013). Supabase makes and checks the code; the Send SMS hook below
+# hands it to the send-sms Edge Function, which applies the per-phone limits and texts it through
+# Twilio. The code's length (6) and lifetime (5 minutes) are set per hosted project in the
+# dashboard (Auth > Providers > Phone); see the README.
+enabled = true
+# A new number counts as confirmed only once its code is checked. Off, Supabase confirms it as
+# soon as a code is requested, and the account would exist before the code is right.
+enable_confirmations = true
+# Not used: the send-sms function writes the text.
+template = "Your Serious-ish code is {{ .Code }}"
+# 60 seconds between codes for one number (Security & Access 2.4). The function checks it too.
+max_frequency = "60s"
 
-# Use pre-defined map of phone number to OTP for testing.
-# [auth.sms.test_otp]
-# 4152127777 = "123456"
+# Local only: these fictional numbers (555-01xx) get a fixed code and no text. Never set on a
+# hosted project.
+[auth.sms.test_otp]
+14165550101 = "123456"
+14165550102 = "123456"
+14165550103 = "123456"
 
 # Configure logged in session timeouts.
 # [auth.sessions]
@@ -216,10 +223,16 @@ max_frequency = "5s"
 # Force log out if the user has been inactive longer than the specified duration.
 # inactivity_timeout = "8h"
 
-# This hook runs before a new user is created and allows developers to reject the request based on the incoming user object.
-# [auth.hook.before_user_created]
-# enabled = true
-# uri = "pg-functions://postgres/auth/before-user-created-hook"
+# Refuses a new sign-in record for a phone number outside +1 (FT-013, SEC-03).
+[auth.hook.before_user_created]
+enabled = true
+uri = "pg-functions://postgres/private/hook_before_user_created"
+
+# Supabase passes each phone code to send-sms instead of texting it itself (FT-013).
+[auth.hook.send_sms]
+enabled = true
+uri = "http://host.docker.internal:54321/functions/v1/send-sms"
+secrets = "env(SEND_SMS_HOOK_SECRET)"
 
 # This hook runs before a token is issued and allows you to add additional claims based on the authentication method used.
 # [auth.hook.custom_access_token]
@@ -227,10 +240,13 @@ max_frequency = "5s"
 # uri = "pg-functions://<database>/<schema>/<hook_name>"
 
 # Configure one of the supported SMS providers: `twilio`, `twilio_verify`, `messagebird`, `textlocal`, `vonage`.
+# Local only: the CLI turns phone sign-in off unless a provider is on, so Twilio is on with values
+# that are never used (the Send SMS hook above does the sending). Hosted projects need no
+# provider credentials here.
 [auth.sms.twilio]
-enabled = false
-account_sid = ""
-message_service_sid = ""
+enabled = true
+account_sid = "ACnotusedlocally"
+message_service_sid = "MGnotusedlocally"
 # DO NOT commit your Twilio auth token to git. Use environment variable substitution instead:
 auth_token = "env(SUPABASE_AUTH_SMS_TWILIO_AUTH_TOKEN)"
 
@@ -326,6 +342,10 @@ verify_jwt = false
 # Alerts to the owner (FT-011). Called by the database's scheduled job, which has no member
 # token; the function proves the caller with OPS_ALERTS_SECRET instead.
 [functions.ops-alerts]
+verify_jwt = false
+
+# Called by Supabase Auth's Send SMS hook, which signs each call (FT-013).
+[functions.send-sms]
 verify_jwt = false
 
 [analytics]

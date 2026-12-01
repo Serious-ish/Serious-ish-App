@@ -875,6 +875,9 @@ isOneToOne: false
               "attempts": number,"id": string,"kind": string,"payload": Json
             }[]
                            },
+"claim_phone_code_send":
+{ Args: { "p_phone": string,"p_user_id": string }; Returns: string
+                           },
 "complete_ops_alert":
 { Args: { "p_error"?: string,"p_id": string }; Returns: undefined
                            },
@@ -896,6 +899,9 @@ isOneToOne: false
 { Args: Record<PropertyKey, never>; Returns: {
               "created_at": string,"id": string,"reason": string,"report_id": string,"requested_by": string
             }[]
+                           },
+"mark_phone_code_failed":
+{ Args: { "p_user_id": string }; Returns: undefined
                            },
 "photo_link_paths":
 { Args: { "p_photo_ids": (string)[] }; Returns: {

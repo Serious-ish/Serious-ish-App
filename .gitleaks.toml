@@ -44,6 +44,12 @@ regex = '''(?i)\b[A-Z0-9_]*TWILIO[A-Z0-9_]*(TOKEN|SECRET)[A-Z0-9_]*[ \t]*[:=][ \
 keywords = ["twilio"]
 
 [[rules]]
+id = "standard-webhooks-secret"
+description = "Supabase Auth hook secret (Standard Webhooks)"
+regex = '''\bwhsec_[A-Za-z0-9+/]{32,}={0,2}'''
+keywords = ["whsec_"]
+
+[[rules]]
 id = "vendor-secret-assignment"
 description = "Age-check vendor, webhook, alert, AWS, Expo or Sentry secret assigned a value"
 regex = '''(?i)\b[A-Z0-9_]*(VERIFICATION_VENDOR_API_KEY|VERIFICATION_WEBHOOK_SECRET|REVENUECAT_WEBHOOK_AUTH|REVENUECAT_SECRET_API_KEY|AWS_SECRET_ACCESS_KEY|EXPO_ACCESS_TOKEN|EXPO_TOKEN|SENTRY_AUTH_TOKEN|SUPABASE_ACCESS_TOKEN|SUPABASE_DB_PASSWORD|OPS_ALERTS_SECRET|YOTI)[A-Z0-9_]*[ \t]*[:=][ \t]*['"]?[A-Za-z0-9_\-\.\/+=]{16,}'''

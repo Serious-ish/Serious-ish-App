@@ -172,7 +172,8 @@ describe('what actually leaves the phone', () => {
     expect(sent).not.toContain('chat_message_sent');
     for (const value of Object.values(personal)) expect(sent).not.toContain(value);
     expect(sent).not.toMatch(/[\w.+-]+@[\w-]+\.[\w.]+/); // an email
-    expect(sent).not.toMatch(/\+?1?\d{10}\b/); // a phone number
+    // A phone number: ten digits standing alone, not a run of digits inside a random ID.
+    expect(sent).not.toMatch(/(?<![\w-])\+?1?\d{10}(?![\w-])/);
     expect(sent).not.toMatch(/-?\d{1,3}\.\d{3,},\s*-?\d{1,3}\.\d{3,}/); // coordinates
     expect(sent).not.toMatch(/\$device_name|\$set|\$ip/);
   });

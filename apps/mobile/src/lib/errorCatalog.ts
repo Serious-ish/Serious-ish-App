@@ -38,6 +38,13 @@ export const catalog = {
   CASE_CLOSED: { id: 'G02', show: 'screen' },
   SECOND_APPROVAL_REQUIRED: { id: 'G02', show: 'screen' },
 
+  // Phone sign-in (FT-013). Supabase Auth returns these as the message of its error, from our
+  // sign-up check and the send-sms function; src/features/auth/phoneAuth.ts reads them.
+  UNSUPPORTED_COUNTRY: { id: 'A02', show: 'inline' },
+  PHONE_CODE_TOO_SOON: { id: 'A05', show: 'inline' },
+  PHONE_CODE_LIMIT: { id: 'A06', show: 'inline' },
+  SMS_UNAVAILABLE: { id: 'A08', show: 'banner' },
+
   // Photos (FT-007)
   MIN_PHOTOS: { id: 'P08', show: 'banner' },
   POSITION_TAKEN: { id: 'P09', show: 'banner' },
