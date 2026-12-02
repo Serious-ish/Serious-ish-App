@@ -366,6 +366,11 @@ verify_jwt = false
 [functions.send-sms]
 verify_jwt = false
 
+# Photo screening (FT-023). Called by the database's scheduled job, which has no member token;
+# the function proves the caller with PHOTO_SCREENING_SECRET instead.
+[functions.screen-photo]
+verify_jwt = false
+
 [analytics]
 enabled = true
 port = 54327

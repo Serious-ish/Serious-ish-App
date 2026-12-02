@@ -881,6 +881,11 @@ isOneToOne: false
 "claim_phone_code_send":
 { Args: { "p_phone": string,"p_user_id": string }; Returns: string
                            },
+"claim_photos_for_screening":
+{ Args: { "p_limit"?: number }; Returns: {
+              "min_label_confidence": number,"photo_id": string,"position": number,"storage_path": string
+            }[]
+                           },
 "complete_ops_alert":
 { Args: { "p_error"?: string,"p_id": string }; Returns: undefined
                            },
@@ -895,11 +900,17 @@ isOneToOne: false
 "decide_case_takeover":
 { Args: { "p_approve": boolean,"p_takeover": string }; Returns: undefined
                            },
+"decide_photo_review":
+{ Args: { "p_decision": string,"p_photo_id": string }; Returns: undefined
+                           },
 "discard_my_unfinished_sign_in":
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },
 "end_break_glass":
 { Args: { "p_grant": string }; Returns: undefined
+                           },
+"fail_photo_screening":
+{ Args: { "p_error": string,"p_photo_id": string }; Returns: undefined
                            },
 "list_case_takeovers":
 { Args: Record<PropertyKey, never>; Returns: {
@@ -920,11 +931,19 @@ isOneToOne: false
 "receive_webhook_event":
 { Args: { "p_also_affects"?: (string)[],"p_event_id": string,"p_event_type": string,"p_occurred_at": string,"p_payload_hash": string,"p_provider": string,"p_subject": string }; Returns: string
                            },
+"record_photo_screening":
+{ Args: { "p_faces": Json,"p_labels": Json,"p_photo_id": string,"p_unreadable"?: boolean }; Returns: {
+              "decision": Database["public"]['Enums']["photo_status"],"reason": string
+            }[]
+                           },
 "remove_photo":
 { Args: { "p_photo_id": string }; Returns: undefined
                            },
 "request_case_takeover":
 { Args: { "p_reason": string,"p_report": string }; Returns: string
+                           },
+"request_photo_review":
+{ Args: { "p_photo_id": string }; Returns: undefined
                            },
 "request_support":
 { Args: { "p_details": string,"p_type": string }; Returns: string

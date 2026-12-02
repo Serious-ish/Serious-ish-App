@@ -102,6 +102,87 @@ loop stops there. The 31st is refused with `PHOTO_SLOT_LIMIT`, which the app sho
 If `pnpm db:start` skips storage on a machine that was linked to a hosted project, delete
 `supabase/.temp/storage-version`: it holds the hosted storage version, which is not published.
 
+### Photo screening
+
+Every new or replaced photo is screened with AWS Rekognition, in Canada (Central), before anyone
+else can see it (FT-023).
+
+**How it works:**
+
+- Every 10 seconds, a database job checks for uploaded photos. If one is waiting, it wakes the
+  `screen-photo` Edge Function (`private.dispatch_photo_screening`). The photo is `scanning`, and
+  hidden even from its owner, until a decision is made.
+- The function removes the photo's metadata and asks Rekognition for two things: moderation
+  labels and faces. Its AWS key can do nothing else. It copies the cleaned photo into `photos`,
+  then hands the results to the database.
+- The database decides (`record_photo_screening`) using the `photo_screening` settings in
+  `app_config`:
+  - **Rejected anywhere:** a label in `blocked_labels`, or a label whose parent is listed,
+    with at least `min_label_confidence`.
+  - **Card photo (position 1):** needs exactly one clear face: confident, large enough, sharp
+    enough and bright enough. Other people far in the background don't count.
+- The reason a photo was rejected is in `photos.rejection_reason`, which the member can read:
+  `explicit_content`, `no_clear_face`, `more_than_one_face` or `unreadable`. The app shows P07.
+- Every decision is kept in `private.photo_screening_decisions`, with the settings it used.
+  Staff decisions are in the audit log too.
+- The faces found in every photo are kept, not only the card photo's. Moving a photo into
+  position 1 later (FT-024) can check it with `private.photo_face_problem`.
+
+**When something goes wrong:**
+
+- If Rekognition is down, the photo stays hidden and is tried again: 1, 2, 4 ... minutes apart,
+  at most an hour, `max_attempts` times. Then it waits for a person.
+- A member can ask, once, for a rejected photo to be looked at again
+  (`request_photo_review`).
+- A moderator decides waiting photos with `decide_photo_review`:
+  - `approve`: a screened photo becomes visible;
+  - `reject`: it stays hidden;
+  - `retry`: screening starts again.
+
+  The moderation page (FT-048) will call it.
+
+**Settings** (`photo_screening` in `app_config`): they start cautious and are tuned in the beta.
+The blocked categories and face limits are waiting for the founder's confirmation.
+
+**Local:** without AWS keys, set `PHOTO_SCREENING_LOCAL=approve_all` and a
+`PHOTO_SCREENING_SECRET` in `supabase/functions/.env`. `approve_all` approves every readable
+photo, and the function refuses it anywhere but the local stack. To let the job call the served
+function, store two values in the local database's Vault:
+
+- `project_url`: `http://host.docker.internal:54321`
+- `photo_screening_secret`: the same value as `PHOTO_SCREENING_SECRET`
+
+Use `select vault.create_secret('<value>', '<name>');`.
+
+**Setting up each environment (staging, then production):**
+
+1. **AWS:** in the company's AWS account, create a user for this environment with only this
+   policy, and an access key for it. Turn on a billing alert.
+
+   ```json
+   {
+     "Version": "2012-10-17",
+     "Statement": [
+       {
+         "Effect": "Allow",
+         "Action": ["rekognition:DetectModerationLabels", "rekognition:DetectFaces"],
+         "Resource": "*",
+         "Condition": { "StringEquals": { "aws:RequestedRegion": "ca-central-1" } }
+       }
+     ]
+   }
+   ```
+
+2. **Function secrets:** set them with `pnpm exec supabase secrets set --remote=<ref>`:
+   - `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`;
+   - `AWS_REGION=ca-central-1`;
+   - `PHOTO_SCREENING_SECRET`, at least 32 random characters.
+3. Push the migration with `pnpm exec supabase db push --remote=<ref>`. Deploy with
+   `pnpm exec supabase functions deploy screen-photo --remote=<ref>`.
+4. **Vault:** in the SQL editor, store `photo_screening_secret` (the same value as
+   `PHOTO_SCREENING_SECRET`) with `select vault.create_secret('<value>', '<name>');`.
+   `project_url` is already there if ops alerts are set up. Until both exist, photos wait hidden.
+
 ### Server time and duplicate requests
 
 The server's clock is the only one that counts (FT-006). Deadlines are stored in UTC and
@@ -576,6 +657,8 @@ Supabase's servers.
 | `AWS_ACCESS_KEY_ID`            | Secret                      | Adi     | `screen-photo`                                 | Narrow AWS user: Rekognition only                 |
 | `AWS_SECRET_ACCESS_KEY`        | Secret                      | Adi     | `screen-photo`                                 | Its secret                                        |
 | `AWS_REGION`                   | Secret store, not sensitive | Adi     | `screen-photo`                                 | `ca-central-1`                                    |
+| `PHOTO_SCREENING_SECRET`       | Secret                      | Adi     | `screen-photo`                                 | Proves the caller is the database's screening job |
+| `PHOTO_SCREENING_LOCAL`        | Local only                  | Adi     | `supabase/functions/.env`                      | `approve_all` approves without AWS; local only    |
 | `RESEND_API_KEY`               | Secret                      | Adi     | `notify-report`, `daily-summary`, `ops-alerts` | Send-only email key                               |
 | `EMAIL_FROM`                   | Secret store, not sensitive | Adi     | `notify-report`, `daily-summary`, `ops-alerts` | Verified sender address                           |
 | `MODERATOR_ALERT_EMAILS`       | Secret                      | Parveen | `notify-report`, `daily-summary`               | Reviewer and backup reviewer addresses            |
