@@ -228,6 +228,9 @@ max_frequency = "60s"
 14165550104 = "123456"
 14165550105 = "123456"
 14165550106 = "123456"
+# 0107 and 0108: signing out, and two sign-ins at once (FT-016).
+14165550107 = "123456"
+14165550108 = "123456"
 
 # Configure logged in session timeouts.
 # [auth.sessions]

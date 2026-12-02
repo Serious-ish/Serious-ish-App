@@ -10,7 +10,7 @@ select set_config('search_path', concat_ws(', ', 'public', 'extensions',
   (select n.nspname from pg_extension e join pg_namespace n on n.oid = e.extnamespace
     where e.extname = 'pgtap')), true);
 
-select plan(33);
+select plan(34);
 
 -- Fixtures: A and B are active, C is pending ------------------------------------------------
 insert into auth.users (id, aud, role, email, created_at, updated_at) values
@@ -21,6 +21,11 @@ insert into public.members (id, status) values
   ('00000000-0000-0000-0000-00000000000a', 'active'),
   ('00000000-0000-0000-0000-00000000000b', 'active'),
   ('00000000-0000-0000-0000-00000000000c', 'pending');
+-- Each member is signed in on one phone; the session ID is the member's own ID, for short.
+insert into auth.sessions (id, user_id, created_at, updated_at)
+select id, id, now(), now() from public.members
+ where id in ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-00000000000b',
+              '00000000-0000-0000-0000-00000000000c');
 
 -- B already has two approved photos and one still waiting for screening.
 insert into public.photos (id, member_id, storage_path, position, moderation_status) values
@@ -35,7 +40,8 @@ insert into public.photos (id, member_id, storage_path, position, moderation_sta
 create function pg_temp.act_as(p_id uuid) returns void language plpgsql as $$
 begin
   perform set_config('request.jwt.claims',
-    json_build_object('sub', p_id, 'role', 'authenticated', 'aal', 'aal1')::text, true);
+    json_build_object('sub', p_id, 'role', 'authenticated', 'aal', 'aal1',
+                      'session_id', p_id)::text, true);
   execute 'set local role authenticated';
 end;
 $$;
@@ -77,6 +83,19 @@ select lives_ok(
          (select storage_path from slot)),
   'a member can upload to the slot they reserved'
 );
+create temp table slot2 as select * from public.create_photo_slot(2::smallint);
+select set_config('request.jwt.claims', json_build_object(
+  'sub', '00000000-0000-0000-0000-00000000000a', 'role', 'authenticated', 'aal', 'aal1',
+  'session_id', gen_random_uuid())::text, true);
+select throws_ok(
+  format($$ insert into storage.objects (bucket_id, name) values ('photos-intake', %L) $$,
+         (select storage_path from slot2)),
+  '42501', null,
+  'a token from a signed-out session cannot upload, even to a reserved slot (FT-016)'
+);
+set local role postgres;
+delete from public.photos where id = (select photo_id from slot2);
+select pg_temp.act_as('00000000-0000-0000-0000-00000000000a');
 select throws_ok(
   $$ insert into storage.objects (bucket_id, name)
      values ('photos-intake', '00000000-0000-0000-0000-00000000000b/mine-now.jpg') $$,

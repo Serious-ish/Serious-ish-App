@@ -239,7 +239,7 @@ minutes, and the hourly send cap limits how many codes exist.
 **Local:**
 
 - `supabase/config.toml` turns phone sign-in and both hooks on.
-- The fictional numbers +1 416 555 0101 to 0103 always take the code `123456`, and no text is
+- The fictional numbers +1 416 555 0101 to 0108 always take the code `123456`, and no text is
   sent.
 - `SEND_SMS_HOOK_SECRET` must be in both `supabase/.env` and `supabase/functions/.env`, with the
   same `v1,whsec_...` value. Run `supabase functions serve` so the hook can reach `send-sms`.
@@ -309,6 +309,40 @@ code (FT-014).
 4. **Rate limits:** under **Authentication > Rate Limits**, set "Emails sent per hour" to suit the
    launch (custom SMTP lifts the default of 2).
 5. Push the migration with `supabase db push --remote=<ref>`.
+
+### Account linking and sessions
+
+Who can get into an account, and for how long (FT-016, Security & Access 2.3 and 2.4).
+
+**Google and Apple never join an existing account on their own.** Supabase Auth links a new
+Google or Apple sign-in to any account with the same email, and that can't be turned off. A
+trigger on `auth.identities` (`private.guard_sign_in_link`) refuses the link for a member or staff
+account, so the sign-in fails without saying an account exists, and the app shows A13. A member
+adds Google or Apple only from inside the app: `public.allow_sign_in_link` needs a phone code
+entered in the last 10 minutes, and opens a 5-minute window for one link. A brand-new account
+signing up with Google goes through as before; it stays pending until the phone and email steps
+pass.
+
+**Signing out works at once.** Signing out, on one phone or everywhere, deletes the session.
+Every Data API request checks that its token's session still exists
+(`request_guard.check_request`, PostgREST's pre-request), and so does the photo upload rule. A
+token for a deleted session gets `401 SESSION_REVOKED` on its next request, not when it runs out.
+
+**At most 10 new accounts an hour from one network address.** The Before User Created hook counts
+them in `private.sign_up_networks`, which keeps a SHA-256 hash of the address and the time, never
+the address, for a day (`private.prune_sign_up_networks`, hourly). Private and loopback addresses
+aren't counted, so local development is never limited. The limit is `sign_ups_per_network_per_hour`
+in `app_config`.
+
+**Still to come:** 5 wrong tries per code, and a limit per device, are part two of FT-016.
+
+**Setting up each environment:**
+
+1. Under **Authentication > Sign In / Providers > Email**, turn **off** "Enable magic links and
+   email OTP" (email sign-in). Members sign in with their phone; with email sign-in off, a code in
+   a session is always a phone code. Then check that adding an email (FT-014) still sends its
+   code.
+2. Push the migration with `supabase db push --remote=<ref>`.
 
 ### Analytics and crash reports
 

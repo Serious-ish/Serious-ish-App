@@ -45,6 +45,14 @@ export const catalog = {
   PHONE_CODE_LIMIT: { id: 'A06', show: 'inline' },
   SMS_UNAVAILABLE: { id: 'A08', show: 'banner' },
 
+  // Account linking and sessions (FT-016). A social sign-in refused because the email belongs to
+  // an existing account surfaces as Supabase Auth's own failure; A13 sends the person to the
+  // phone, without saying an account exists. A revoked session is asked to sign in again.
+  SIGN_IN_LINK_NOT_ALLOWED: { id: 'A13', show: 'banner' },
+  PHONE_PROOF_REQUIRED: { id: 'A17', show: 'dialog' },
+  SESSION_REVOKED: { id: 'A15', show: 'dialog' },
+  TOO_MANY_SIGN_UPS: { id: 'A06', show: 'inline' },
+
   // Name and email (FT-014). DOB_LOCKED and EMAIL_NOT_VERIFIED guard steps the app never skips.
   // A blank name never reaches the server (P01 is shown first), so a refusal means it can't be used.
   NAME_INVALID: { id: 'P03', show: 'inline' },
