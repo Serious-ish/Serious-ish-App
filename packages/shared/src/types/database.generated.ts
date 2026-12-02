@@ -895,6 +895,9 @@ isOneToOne: false
 "decide_case_takeover":
 { Args: { "p_approve": boolean,"p_takeover": string }; Returns: undefined
                            },
+"discard_my_unfinished_sign_in":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
 "end_break_glass":
 { Args: { "p_grant": string }; Returns: undefined
                            },

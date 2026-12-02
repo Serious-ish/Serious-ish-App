@@ -53,6 +53,16 @@ export const en = {
     terms: 'Terms',
     privacy: 'Privacy Policy',
     phoneIntro: 'We’ll text you a six-digit code. Canada and US numbers only.',
+    // Google and Apple (FT-015). Apple's button draws its own words.
+    continueWithGoogle: 'Continue with Google',
+    addPhoneIntro:
+      'Add your mobile number to finish signing up. We’ll text you a six-digit code. Canada and US numbers only.',
+    providerName: { apple: 'Apple', google: 'Google' },
+    linkTitle: (provider: string) => `Add ${provider} sign-in?`,
+    linkBody: (provider: string) =>
+      `You’ll be able to sign in with ${provider} as well as your phone number.`,
+    linkAdd: (provider: string) => `Add ${provider}`,
+    notNow: 'Not now',
     phoneLabel: 'Mobile number',
     sendCode: 'Send code',
     codeLabel: 'Six-digit code',

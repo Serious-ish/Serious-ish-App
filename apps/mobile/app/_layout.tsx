@@ -19,6 +19,7 @@ import { useEffect, useState } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { ErrorState } from '@/components/ui/ErrorState';
+import { LinkOffer } from '@/features/auth/LinkOffer';
 import { en } from '@/i18n/en';
 import { routeFor, useGate, type Group } from '@/lib/gate';
 import { queryClient } from '@/lib/queryClient';
@@ -118,6 +119,9 @@ function GatedStack() {
         </Stack.Protected>
         <Stack.Protected guard={open('auth')}>
           <Stack.Screen name="(auth)/welcome" />
+        </Stack.Protected>
+        {/* A Google or Apple sign-up adds its phone on the same screens (FT-015). */}
+        <Stack.Protected guard={open('auth') || open('add-phone')}>
           <Stack.Screen name="(auth)/phone" />
           <Stack.Screen name="(auth)/sms-code" />
         </Stack.Protected>
@@ -157,6 +161,8 @@ function GatedStack() {
           <Stack.Screen name="(dev)/gallery" />
         </Stack.Protected>
       </Stack>
+      {/* Offered once in the account, never over a sign-in, system, held or closed screen. */}
+      <LinkOffer signedIn={open('onboarding') || open('tabs')} />
     </NavigationTheme>
   );
 }

@@ -39,6 +39,7 @@ export type Place =
   | { to: 'maintenance' }
   | { to: 'unavailable'; error: ApiError }
   | { to: 'welcome' }
+  | { to: 'add-phone' }
   | { to: 'details' }
   | { to: 'profile-step'; step: number }
   | { to: 'age-check' }
@@ -50,11 +51,14 @@ export type Place =
   | { to: 'restricted' }
   | { to: 'deleted' };
 
-export function decide(config: RemoteConfig, member: Member | null): Place {
+// member: null when signed out; 'none' for a Google or Apple sign-up that hasn't added a phone, so
+// has no member yet (the member is made when the phone is confirmed; FT-015, DEC-01).
+export function decide(config: RemoteConfig, member: Member | 'none' | null): Place {
   // System screens come before any other (7.1).
   if (isBelowMinimum(appVersion, config.minAppVersion)) return { to: 'update-required' };
   if (config.maintenance) return { to: 'maintenance' };
   if (!member) return { to: 'welcome' };
+  if (member === 'none') return { to: 'add-phone' };
 
   switch (member.status) {
     case 'active':
@@ -97,6 +101,7 @@ export type Group =
   | 'maintenance'
   | 'unavailable'
   | 'auth'
+  | 'add-phone'
   | 'onboarding'
   | 'tabs'
   | 'hold'
@@ -112,6 +117,8 @@ export function routeFor(place: Place): { group: Group; href: string } {
       return { group: place.to, href: `/${place.to}` };
     case 'welcome':
       return { group: 'auth', href: '/welcome' };
+    case 'add-phone':
+      return { group: 'add-phone', href: '/phone?mode=add' };
     case 'details':
     case 'age-check':
     case 'review':
@@ -132,18 +139,19 @@ export function routeFor(place: Place): { group: Group; href: string } {
 
 const memberRows = z
   .array(z.object({ status: z.enum(memberStatuses), age_check_status: z.enum(ageStatuses) }))
-  .length(1);
+  .max(1);
 const profileRows = z.array(z.object({ onboarding_step: z.number().int() })).max(1);
 
 // The member's own rows only: row-level security returns nothing else (9.4).
-async function readMember(): Promise<Member> {
+async function readMember(): Promise<Member | 'none'> {
   const [[member], [profile]] = await Promise.all([
     read('members', 'select=status,age_check_status', memberRows),
     read('profiles', 'select=onboarding_step', profileRows),
   ]);
+  if (!member) return 'none';
   return {
-    status: member!.status,
-    ageCheck: member!.age_check_status,
+    status: member.status,
+    ageCheck: member.age_check_status,
     onboardingStep: profile?.onboarding_step ?? null,
   };
 }

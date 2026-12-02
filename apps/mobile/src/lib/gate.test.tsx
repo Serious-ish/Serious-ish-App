@@ -29,7 +29,7 @@ const member = (over: Partial<Member> = {}): Member => ({
 });
 
 describe('decide', () => {
-  it.each<[string, Member | null, Place]>([
+  it.each<[string, Member | 'none' | null, Place]>([
     ['no session', null, { to: 'welcome' }],
     ['active', member(), { to: 'tabs', paused: false }],
     ['paused', member({ status: 'paused' }), { to: 'tabs', paused: true }],
@@ -76,12 +76,14 @@ describe('decide', () => {
       member({ status: 'pending', ageCheck: 'blocked' }),
       { to: 'age-blocked' },
     ],
+    // FT-015: the member is made when the phone is confirmed (DEC-01).
+    ['a Google or Apple sign-up that hasn’t added a phone', 'none', { to: 'add-phone' }],
   ])('%s', (_, who, place) => {
     expect(decide(openConfig, who)).toEqual(place);
   });
 
   it('shows Update required before anything else when the app is too old', () => {
-    for (const who of [null, member(), member({ status: 'held' })]) {
+    for (const who of [null, 'none' as const, member(), member({ status: 'held' })]) {
       expect(decide({ minAppVersion: '1.3.0', maintenance: true }, who)).toEqual({
         to: 'update-required',
       });
@@ -107,6 +109,7 @@ describe('one place at a time', () => {
     'maintenance',
     'unavailable',
     'auth',
+    'add-phone',
     'onboarding',
     'tabs',
     'hold',
@@ -116,6 +119,7 @@ describe('one place at a time', () => {
   ];
   const everyPlace = [
     null,
+    'none' as const,
     ...memberStatuses.flatMap((status) =>
       ageStatuses.flatMap((ageCheck) =>
         [null, 0, 6, 11].map((onboardingStep) => ({ status, ageCheck, onboardingStep })),
@@ -129,6 +133,13 @@ describe('one place at a time', () => {
       expect(groups.filter((g) => g === group)).toHaveLength(1);
       expect(href).toMatch(/^\//);
     }
+  });
+
+  it('sends a Google or Apple sign-up to add its phone, with Welcome closed (FT-015)', () => {
+    expect(routeFor(decide(openConfig, 'none'))).toEqual({
+      group: 'add-phone',
+      href: '/phone?mode=add',
+    });
   });
 
   it('keeps the tabs closed for every blocking status, so a deep link to a tab is refused', () => {
@@ -196,6 +207,15 @@ describe('useGate reads the status from the server only', () => {
     const { result } = await renderHook(useGate, { wrapper });
     await waitFor(() => expect(result.current.ready).toBe(true));
     expect(result.current.place).toEqual({ to: 'profile-step', step: 7 });
+  });
+
+  it('signed in with Google or Apple but no member yet: add the phone (FT-015)', async () => {
+    jest.mocked(useSession).mockReturnValue({ ready: true, userId: 'social-1' });
+    replies.members = { status: 200, body: [] };
+    replies.profiles = { status: 200, body: [] };
+    const { result } = await renderHook(useGate, { wrapper });
+    await waitFor(() => expect(result.current.ready).toBe(true));
+    expect(result.current.place).toEqual({ to: 'add-phone' });
   });
 
   it('reads maintenance mode from remote config', async () => {

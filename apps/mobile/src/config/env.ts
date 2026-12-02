@@ -20,6 +20,10 @@ export interface PublicEnv {
   posthogKey: string;
   posthogHost: string;
   sentryDsn: string;
+  // Google sign-in (FT-015): the web client ID is the one Supabase checks the token against; the
+  // iOS one opens Google's sheet on iPhone. Both are public. Empty: no Google button.
+  googleWebClientId: string;
+  googleIosClientId: string;
 }
 
 type RawEnv = Record<keyof PublicEnv, string | undefined>;
@@ -53,6 +57,8 @@ export function parseEnv(raw: RawEnv): PublicEnv {
     posthogKey: raw.posthogKey ?? '',
     posthogHost: raw.posthogHost ?? '',
     sentryDsn: raw.sentryDsn ?? '',
+    googleWebClientId: raw.googleWebClientId ?? '',
+    googleIosClientId: raw.googleIosClientId ?? '',
   };
 }
 
@@ -65,4 +71,6 @@ export const env: PublicEnv = parseEnv({
   posthogKey: process.env.EXPO_PUBLIC_POSTHOG_KEY,
   posthogHost: process.env.EXPO_PUBLIC_POSTHOG_HOST,
   sentryDsn: process.env.EXPO_PUBLIC_SENTRY_DSN,
+  googleWebClientId: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID,
+  googleIosClientId: process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID,
 });

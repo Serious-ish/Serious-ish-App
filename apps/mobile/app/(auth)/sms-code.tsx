@@ -10,7 +10,13 @@ import { CodeInput } from '@/components/ui/CodeInput';
 import { Header } from '@/components/ui/Header';
 import { Text } from '@/components/ui/Text';
 import { formatPhone } from '@/components/ui/TextField';
-import { RESEND_GAP_S, requestCode, verifyCode, type AuthProblem } from '@/features/auth/phoneAuth';
+import {
+  RESEND_GAP_S,
+  requestCode,
+  verifyCode,
+  type AuthProblem,
+  type Mode,
+} from '@/features/auth/phoneAuth';
 import { useCountdown } from '@/features/auth/useCountdown';
 import { en } from '@/i18n/en';
 import { useTheme } from '@/theme/useTheme';
@@ -19,12 +25,19 @@ import { useTheme } from '@/theme/useTheme';
 // soon as all six are in. A wrong or expired code shows its error under the boxes and keeps the
 // number; "Resend code" waits out a 60-second countdown that mirrors the server's limit. It counts
 // to a fixed time, so it stays right while the person is away reading the text.
-// On success the session changes and the status gate opens the next step on its own.
+// On success the session changes and the status gate opens the next step on its own. With
+// mode=add, the code confirms the phone a Google or Apple sign-up is adding (FT-015).
 export default function SmsCode() {
   const { c } = useTheme();
   const insets = useSafeAreaInsets();
-  const params = useLocalSearchParams<{ phone: string; sentAt?: string; wait?: string }>();
+  const params = useLocalSearchParams<{
+    phone: string;
+    sentAt?: string;
+    wait?: string;
+    mode?: Mode;
+  }>();
   const phone = params.phone ?? '';
+  const mode = params.mode ?? 'sign-in';
   const [sentAt, setSentAt] = useState(() => Number(params.sentAt) || Date.now());
   const [code, setCode] = useState('');
   const [checking, setChecking] = useState(false);
@@ -41,7 +54,7 @@ export default function SmsCode() {
     setChecking(true);
     setError(null);
     setNotice(null);
-    const result = await verifyCode(phone, value, sentAt);
+    const result = await verifyCode(phone, value, sentAt, mode);
     setChecking(false);
     if (!result.ok) setError(result.problem);
   };
@@ -50,9 +63,11 @@ export default function SmsCode() {
     setResending(true);
     setError(null);
     setNotice(null);
-    const result = await requestCode(phone);
+    const result = await requestCode(phone, mode);
     setResending(false);
     if (result.ok) {
+      // Adding a number that turned out to have an account switched to signing in to it.
+      if (result.mode !== mode) router.setParams({ mode: result.mode });
       setSentAt(Date.now());
       restartWait(RESEND_GAP_S);
       setCode('');

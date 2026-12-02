@@ -19,6 +19,9 @@ export const APPROVED_PUBLIC_VARIABLES = new Set([
   'EXPO_PUBLIC_POSTHOG_KEY',
   'EXPO_PUBLIC_POSTHOG_HOST',
   'EXPO_PUBLIC_SENTRY_DSN',
+  // Google sign-in client IDs; public by design (Frontend Specification 9.1, FT-015)
+  'EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID',
+  'EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID',
   // Moderation page (TRD 7.5)
   'NEXT_PUBLIC_SUPABASE_URL',
   'NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY',
