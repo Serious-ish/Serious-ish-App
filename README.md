@@ -95,6 +95,10 @@ Function, last 10 minutes and are given only for approved photos the caller may 
 `private.photo_visible_to` refuses unscreened photos, blocks either way, unmatches, deletions,
 holds and inactive members.
 
+A member can reserve at most 30 slots in any 24 hours (`photo_slots_per_day` in `app_config`;
+founder decision, 1 December 2026). Removed photos still count, so uploading and removing in a
+loop stops there. The 31st is refused with `PHOTO_SLOT_LIMIT`, which the app shows as G03.
+
 If `pnpm db:start` skips storage on a machine that was linked to a hosted project, delete
 `supabase/.temp/storage-version`: it holds the hosted storage version, which is not published.
 
@@ -167,6 +171,9 @@ Break-glass (`start_break_glass`) gives an admin read-only access to one named c
 an hour, with an incident ID and a written reason, and queues an alert. A job runs every minute
 and, while an alert is due, wakes the `ops-alerts` Edge Function, which emails the owner through
 Resend: case, incident, staff account and end time only, never the reason or case contents.
+A break-glass read of the case leaves out the evidence: the admin sees how many evidence items
+there are and when each expires, never their contents (Security & Access 5.5; founder decision,
+1 December 2026).
 
 To deploy, in this order:
 
@@ -219,6 +226,11 @@ Members sign up and sign in with a +1 phone number and a six-digit text code (FT
 
 Every send and refusal is logged in `private.phone_code_sends` by account ID and outcome only,
 never the number or the code.
+
+**Retention:** a phone sign-up whose code was never entered is deleted after 7 days by a daily
+job (`private.prune_unconfirmed_sign_ups`, 03:41 UTC). Only sign-ups with no member row, no
+confirmed email and no Google or Apple sign-in are deleted. The founder approved this on
+1 December 2026; it belongs in the Security & Access 8.1 retention schedule.
 
 **Known gap:** Supabase limits wrong-code tries per network address (30 per 5 minutes), not per
 code. The approved "5 tries per code" isn't enforced on its own. Codes still expire after 5
@@ -317,7 +329,7 @@ with an address in any other region.
 - PostHog's automatic capture, session replay, surveys, feature flags and person profiles are
   all off.
 - Events are tied to a random ID for the install, never to the member, and the ID changes at
-  sign-out.
+  sign-out. There is no `identify()` call (confirmed by the founder on 1 December 2026).
 - Device names and IP-based location are removed.
 - If PostHog is unreachable, events wait and are retried. The app never waits for them.
 

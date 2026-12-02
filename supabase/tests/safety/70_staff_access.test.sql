@@ -9,7 +9,7 @@ select set_config('search_path', concat_ws(', ', 'public', 'extensions',
   (select n.nspname from pg_extension e join pg_namespace n on n.oid = e.extnamespace
     where e.extname = 'pgtap')), true);
 
-select plan(57);
+select plan(60);
 
 -- Fixtures -------------------------------------------------------------------------------------
 insert into auth.users (id, aud, role, email, created_at, updated_at)
@@ -41,7 +41,9 @@ insert into public.reports (id, reporter_id, reported_member_id, reason, urgency
    '00000000-0000-0000-0000-0000000007a1', now() + interval '22 hours');
 insert into public.report_evidence (report_id, evidence_kind, payload, key_version, expires_at) values
   ('00000000-0000-0000-0000-0000000007c1', 'profile_snapshot', '\x01', 'v1', now() + interval '90 days'),
-  ('00000000-0000-0000-0000-0000000007c1', 'message_context', '\x02', 'v1', now() - interval '1 day');
+  ('00000000-0000-0000-0000-0000000007c1', 'message_context', '\x02', 'v1', now() - interval '1 day'),
+  ('00000000-0000-0000-0000-0000000007c3', 'message_context', '\x03', 'v1', now() + interval '90 days'),
+  ('00000000-0000-0000-0000-0000000007c3', 'profile_snapshot', '\x04', 'v1', now() - interval '1 day');
 
 -- Signs in as p_id. p_step_minutes_ago: when the authenticator step was passed (null: never).
 create function pg_temp.as_user(p_id text, p_aal text default 'aal2', p_step_minutes_ago int default 1)
@@ -243,8 +245,15 @@ select is(
   array['expires_at', 'grant_id', 'incident_id', 'report_id', 'staff_id'],
   'starting it queues an alert to the owner with IDs and times only, never the reason'
 );
-select is((select (public.case_for_review('00000000-0000-0000-0000-0000000007c3') ->> 'read_only')), 'true',
+create temp table glass_view as select public.case_for_review('00000000-0000-0000-0000-0000000007c3') as c;
+select is((select c ->> 'read_only' from glass_view), 'true',
   'during the grant the admin can read that one case');
+select ok((select not (c ? 'evidence') from glass_view),
+  'a break-glass read never includes the evidence itself (Security & Access 5.5)');
+select is((select (c ->> 'evidence_count')::int from glass_view), 1,
+  'it says how many live evidence items the case has');
+select is((select jsonb_array_length(c -> 'evidence_expires_at') from glass_view), 1,
+  'and when each of them expires');
 select is(
   (select metadata ->> 'via' from public.audit_log
     where action = 'case.view' and subject_id = '00000000-0000-0000-0000-0000000007c3'),

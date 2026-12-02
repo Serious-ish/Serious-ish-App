@@ -10,7 +10,7 @@ select set_config('search_path', concat_ws(', ', 'public', 'extensions',
   (select n.nspname from pg_extension e join pg_namespace n on n.oid = e.extnamespace
     where e.extname = 'pgtap')), true);
 
-select plan(30);
+select plan(33);
 
 -- Fixtures: A and B are active, C is pending ------------------------------------------------
 insert into auth.users (id, aud, role, email, created_at, updated_at) values
@@ -249,6 +249,36 @@ select is(
   array['00000000-0000-0000-0000-0000000000b2', '00000000-0000-0000-0000-0000000000b3']::uuid[],
   'a removed photo gets no new links; the remaining approved ones still do'
 );
+
+-- At most 30 slots a day (founder decision, 1 December 2026). C reserved one above; 29 more
+-- reservations today, removed since, bring C to the cap.
+insert into public.photos (member_id, storage_path, position, moderation_status)
+select '00000000-0000-0000-0000-00000000000c', '00000000-0000-0000-0000-00000000000c/' || n || '.jpg',
+       2, 'removed'
+from generate_series(1, 29) n;
+select pg_temp.act_as('00000000-0000-0000-0000-00000000000c');
+select throws_ok(
+  $$ select * from public.create_photo_slot(2::smallint) $$,
+  'PT429', 'PHOTO_SLOT_LIMIT',
+  'the 31st slot in 24 hours is refused, removed photos included'
+);
+set local role postgres;
+update public.photos set created_at = now() - interval '25 hours'
+ where member_id = '00000000-0000-0000-0000-00000000000c' and moderation_status = 'removed';
+select pg_temp.act_as('00000000-0000-0000-0000-00000000000c');
+select lives_ok(
+  $$ select * from public.create_photo_slot(2::smallint) $$,
+  'reservations older than 24 hours no longer count'
+);
+set local role postgres;
+update public.app_config set value_json = '2' where key = 'photo_slots_per_day';
+select pg_temp.act_as('00000000-0000-0000-0000-00000000000c');
+select throws_ok(
+  $$ select * from public.create_photo_slot(3::smallint) $$,
+  'PT429', 'PHOTO_SLOT_LIMIT',
+  'the cap is read from app_config'
+);
+set local role postgres;
 
 select * from finish();
 rollback;

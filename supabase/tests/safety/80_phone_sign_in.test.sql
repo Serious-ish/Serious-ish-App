@@ -10,7 +10,7 @@ select set_config('search_path', concat_ws(', ', 'public', 'extensions',
   (select n.nspname from pg_extension e join pg_namespace n on n.oid = e.extnamespace
     where e.extname = 'pgtap')), true);
 
-select plan(27);
+select plan(34);
 
 -- +1 only (SEC-03) -----------------------------------------------------------------------------
 select ok(private.is_supported_phone('14165550123'), 'a Toronto number is supported');
@@ -97,6 +97,49 @@ values ('00000000-0000-0000-0000-0000000008a4', 'authenticated', 'authenticated'
         '14165550199', now(), now(), now());
 select ok(exists (select 1 from public.members where id = '00000000-0000-0000-0000-0000000008a4'),
   'an account created already confirmed gets its member too');
+
+-- Unconfirmed sign-ups go after 7 days (founder decision, 1 December 2026) ----------------------
+-- b1: code never entered, 8 days old: deleted. b2: the same, 6 days old: kept.
+-- b3: 8 days old but confirmed, with a member: kept. b4: 8 days old, email confirmed: kept.
+-- b5: 8 days old, signed up with Google (FT-015), phone not yet confirmed: kept.
+insert into auth.users (id, aud, role, phone, phone_confirmed_at, email, email_confirmed_at,
+                        created_at, updated_at)
+values
+  ('00000000-0000-0000-0000-0000000008b1', 'authenticated', 'authenticated', '14165550161', null,
+   null, null, now() - interval '8 days', now()),
+  ('00000000-0000-0000-0000-0000000008b2', 'authenticated', 'authenticated', '14165550162', null,
+   null, null, now() - interval '6 days', now()),
+  ('00000000-0000-0000-0000-0000000008b3', 'authenticated', 'authenticated', '14165550163', now(),
+   null, null, now() - interval '8 days', now()),
+  ('00000000-0000-0000-0000-0000000008b4', 'authenticated', 'authenticated', '14165550164', null,
+   'b4@example.test', now(), now() - interval '8 days', now()),
+  ('00000000-0000-0000-0000-0000000008b5', 'authenticated', 'authenticated', '14165550165', null,
+   'b5@example.test', null, now() - interval '8 days', now());
+insert into auth.identities (provider_id, user_id, identity_data, provider, created_at, updated_at)
+values
+  ('00000000-0000-0000-0000-0000000008b1', '00000000-0000-0000-0000-0000000008b1',
+   '{"sub": "00000000-0000-0000-0000-0000000008b1"}', 'phone', now(), now()),
+  ('google-b5', '00000000-0000-0000-0000-0000000008b5', '{"sub": "google-b5"}', 'google',
+   now(), now());
+
+select is(private.prune_unconfirmed_sign_ups(), 1, 'one unconfirmed sign-up is old enough to go');
+select ok(not exists (select 1 from auth.users where id = '00000000-0000-0000-0000-0000000008b1'),
+  'a phone sign-up whose code was never entered is deleted after 7 days');
+select ok(not exists (select 1 from auth.identities where user_id = '00000000-0000-0000-0000-0000000008b1'),
+  'with its sign-in identity');
+select ok(exists (select 1 from auth.users where id = '00000000-0000-0000-0000-0000000008b2'),
+  'one under 7 days old is kept');
+select is((select count(*)::int from auth.users where id in (
+    '00000000-0000-0000-0000-0000000008b3', '00000000-0000-0000-0000-0000000008b4',
+    '00000000-0000-0000-0000-0000000008b5')), 3,
+  'a confirmed member, a confirmed email and a Google account are never touched');
+select ok(exists (select 1 from cron.job where jobname = 'prune-unconfirmed-sign-ups'
+                    and schedule = '41 3 * * *'),
+  'the cleanup runs daily');
+select ok(
+  not has_function_privilege('authenticated', 'private.prune_unconfirmed_sign_ups()', 'EXECUTE')
+    and not has_function_privilege('service_role', 'private.prune_unconfirmed_sign_ups()', 'EXECUTE'),
+  'only the scheduled job runs the cleanup');
 
 -- Who can call what -----------------------------------------------------------------------------
 select ok(

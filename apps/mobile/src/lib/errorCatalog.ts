@@ -56,6 +56,8 @@ export const catalog = {
   POSITION_TAKEN: { id: 'P09', show: 'banner' },
   TOO_MANY_PHOTOS: { id: 'P04', show: 'banner' },
   INVALID_POSITION: { id: 'G02', show: 'banner' },
+  // 30 photo slots a day (founder decision, 1 December 2026); only a loop reaches it.
+  PHOTO_SLOT_LIMIT: { id: 'G03', show: 'banner' },
 } as const satisfies Record<string, Entry | 'status'>;
 
 export type ErrorCode = keyof typeof catalog;
