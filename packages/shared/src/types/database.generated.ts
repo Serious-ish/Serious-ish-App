@@ -859,7 +859,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "case_for_review":
+            "allow_sign_in_link":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
+"case_for_review":
 { Args: { "p_report": string }; Returns: Json
                            },
 "case_queue":

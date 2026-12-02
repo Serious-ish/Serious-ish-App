@@ -303,6 +303,56 @@ describe('phone sign-in', () => {
       assert.equal(n, 0);
     });
 
+    it('signing out refuses the old token on its next request, not an hour later', async () => {
+      const phone = '+14165550107';
+      const auth = signedOut().auth;
+      assert.equal((await auth.signInWithOtp({ phone })).error, null);
+      const { data, error } = await auth.verifyOtp({ phone, token: '123456', type: 'sms' });
+      assert.equal(error, null);
+      const token = data.session!.access_token;
+      const ask = () =>
+        fetch(`${API_URL}/rest/v1/members?select=id`, {
+          headers: { apikey: PUBLISHABLE_KEY, authorization: `Bearer ${token}` },
+        });
+
+      assert.equal((await ask()).status, 200, 'the token works while signed in');
+      assert.equal((await auth.signOut({ scope: 'local' })).error, null);
+      const refused = await ask();
+      assert.equal(refused.status, 401);
+      assert.equal(((await refused.json()) as { message: string }).message, 'SESSION_REVOKED');
+    });
+
+    it('two sign-ins at once for a new number make one account and one member', async () => {
+      const phone = '+14165550108';
+      const auth = signedOut().auth;
+      assert.equal((await auth.signInWithOtp({ phone })).error, null);
+      await Promise.all([
+        auth.verifyOtp({ phone, token: '123456', type: 'sms' }),
+        signedOut().auth.verifyOtp({ phone, token: '123456', type: 'sms' }),
+      ]);
+      const [{ n }] =
+        await db`select count(*)::int as n from auth.users where phone = '14165550108'`;
+      assert.equal(n, 1);
+      assert.equal(await membersFor('14165550108'), 1);
+    });
+
+    it('asking for a code says nothing about whether the number has an account', async () => {
+      // 0101 has an account by now; 0103 has never been used.
+      await db`update auth.users set confirmation_sent_at = now() - interval '2 minutes',
+                 recovery_sent_at = now() - interval '2 minutes' where phone = '14165550101'`;
+      const known = await signedOut().auth.signInWithOtp({ phone: '+14165550101' });
+      const unknown = await signedOut().auth.signInWithOtp({ phone: '+14165550103' });
+      // Supabase also returns messageId: 'test-otp' for the known test number and nothing for the
+      // new one. The app never reads it; whether a real number differs the same way is checked on
+      // staging (pull request notes).
+      const visible = (r: typeof known) => ({
+        error: r.error,
+        user: r.data.user,
+        session: r.data.session,
+      });
+      assert.deepEqual(visible(known), visible(unknown));
+    });
+
     it('a real number goes through send-sms; with no working Twilio it is A08', async (t) => {
       if (!requireServed(t)) return;
       const { error } = await signedOut().auth.signInWithOtp({ phone: '+14165550199' });
