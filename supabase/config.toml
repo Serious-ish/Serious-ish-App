@@ -233,6 +233,9 @@ max_frequency = "60s"
 # 0107 and 0108: signing out, and two sign-ins at once (FT-016).
 14165550107 = "123456"
 14165550108 = "123456"
+# 0109 and 0110: five tries per code, signing in and adding a phone (FT-016).
+14165550109 = "123456"
+14165550110 = "123456"
 
 # Configure logged in session timeouts.
 # [auth.sessions]
@@ -364,6 +367,11 @@ verify_jwt = false
 
 # Called by Supabase Auth's Send SMS hook, which signs each call (FT-013).
 [functions.send-sms]
+verify_jwt = false
+
+# Checking phone codes (FT-016). The app calls it before it has a session, with the publishable
+# key, so Supabase's sign-in check is off; adding a phone checks the session itself.
+[functions.verify-phone-code]
 verify_jwt = false
 
 # Photo screening (FT-023). Called by the database's scheduled job, which has no member token;

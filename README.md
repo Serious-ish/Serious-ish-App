@@ -286,11 +286,13 @@ Members sign up and sign in with a +1 phone number and a six-digit text code (FT
 
 **How it works:**
 
-- Supabase Auth makes the code and checks it.
-- Supabase doesn't text it. Its **Send SMS hook** posts each code to the `send-sms` Edge
-  Function.
+- Supabase Auth makes its code, but doesn't text it. Its **Send SMS hook** posts each code to the
+  `send-sms` Edge Function.
 - `send-sms` asks the database whether this phone may get a code now
-  (`public.claim_phone_code_send`). Then it texts the code through Twilio.
+  (`public.claim_phone_code_send`). Then it texts a code of its own through Twilio, and keeps
+  Supabase's sealed (see "Five tries per code" below).
+- The app checks the code with the `verify-phone-code` Edge Function, which then has Supabase
+  Auth start the session.
 - A **Before User Created** hook (`private.hook_before_user_created`) refuses any number outside
   +1 before an account exists.
 - The right code creates exactly one `members` row. The same number later signs in to that
@@ -298,12 +300,15 @@ Members sign up and sign in with a +1 phone number and a six-digit text code (FT
 
 **Approved limits** (Security & Access 2.4):
 
-| Limit                                 | Where it's enforced                          |
-| ------------------------------------- | -------------------------------------------- |
-| Codes are 6 digits and last 5 minutes | Supabase project settings                    |
-| 60 seconds between codes              | Supabase, and again in `send-sms`            |
-| At most 5 codes per phone per hour    | `send-sms`; the numbers live in `app_config` |
-| +1 numbers only                       | Both hooks                                   |
+| Limit                                   | Where it's enforced                                    |
+| --------------------------------------- | ------------------------------------------------------ |
+| Codes are 6 digits and last 5 minutes   | Supabase project settings, and `verify-phone-code`     |
+| 5 tries per code, then a new code       | `verify-phone-code` (`public.check_phone_code`)        |
+| 60 seconds between codes                | Supabase, and again in `send-sms`                      |
+| At most 5 codes per phone per hour      | `send-sms`; the numbers live in `app_config`           |
+| 20 wrong codes per network per hour     | `verify-phone-code`; `phone_code_checks` in app_config |
+| 10 wrong codes per app install per hour | `verify-phone-code`; `phone_code_checks` in app_config |
+| +1 numbers only                         | Both hooks                                             |
 
 Every send and refusal is logged in `private.phone_code_sends` by account ID and outcome only,
 never the number or the code.
@@ -313,15 +318,38 @@ job (`private.prune_unconfirmed_sign_ups`, 03:41 UTC). Only sign-ups with no mem
 confirmed email and no Google or Apple sign-in are deleted. The founder approved this on
 1 December 2026; it belongs in the Security & Access 8.1 retention schedule.
 
-**Known gap:** Supabase limits wrong-code tries per network address (30 per 5 minutes), not per
-code. The approved "5 tries per code" isn't enforced on its own. Codes still expire after 5
-minutes, and the hourly send cap limits how many codes exist.
+**Five tries per code** (FT-016). Supabase Auth checks its own codes with no per-code limit, and
+anyone can call its verify endpoint directly. So the member never gets Supabase's code:
+
+- `send-sms` makes a second random code and texts that. It stores a keyed hash of it, and
+  Supabase's code sealed with AES-GCM, in `private.phone_codes`. The key is `PHONE_CODE_KEY`, an
+  Edge Function secret the database never sees.
+- `verify-phone-code` sends the typed code's hash to `public.check_phone_code`. A wrong code
+  counts; the fifth ends the code, and the member asks for a new one (A06). A code works once and
+  for 5 minutes.
+- Only a right code unseals Supabase's, which the function hands to Supabase Auth's verify
+  endpoint with a secret API key and the member's address (`Sb-Forwarded-For`), so Supabase's
+  per-address limits count the member, not the function. The session goes back to the app.
+- Wrong codes are also counted per network address and per app install (a random ID the app keeps
+  in the secure store), as SHA-256 hashes only, for a day (`private.phone_code_misses`). The
+  install ID only slows abuse: deleting the app makes a new one.
+- A wrong code and a number with no account get the same reply.
+- When texts across all numbers reach `sends_alert_per_hour` (100) in an hour, an `sms_spike`
+  alert emails the owner, at most once an hour.
+
+Supabase's test numbers never get a text, so they have no code of ours. `verify-phone-code`
+passes their code straight to Supabase only when they're in `PHONE_TEST_NUMBERS`, which is set
+locally and on staging and **never in production**.
+
+A Google or Apple account adding its phone gets its code the same way, for the new number
+(`phone_change`), and must send its own session with the check.
 
 **Local:**
 
 - `supabase/config.toml` turns phone sign-in and both hooks on.
-- The fictional numbers +1 416 555 0101 to 0108 always take the code `123456`, and no text is
-  sent.
+- The fictional numbers +1 416 555 0101 to 0110 always take the code `123456`, and no text is
+  sent. List them in `PHONE_TEST_NUMBERS` in `supabase/functions/.env` (digits, comma-separated).
+- Set `PHONE_CODE_KEY` in `supabase/functions/.env` to `openssl rand -base64 32`.
 - `SEND_SMS_HOOK_SECRET` must be in both `supabase/.env` and `supabase/functions/.env`, with the
   same `v1,whsec_...` value. Run `supabase functions serve` so the hook can reach `send-sms`.
 
@@ -338,8 +366,13 @@ minutes, and the hourly send cap limits how many codes exist.
      `https://<project-ref>.supabase.co/functions/v1/send-sms` and generate a secret. Leave the
      hook off for now.
    - Set that secret as `SEND_SMS_HOOK_SECRET`.
-3. Push the migration with `supabase db push --remote=<ref>`. Deploy `send-sms` with
-   `supabase functions deploy send-sms --remote=<ref>`.
+   - Set `PHONE_CODE_KEY` to a new `openssl rand -base64 32` for each environment.
+   - Staging only: set `PHONE_TEST_NUMBERS` to the test numbers set in the dashboard. Never in
+     production.
+3. Push the migration with `supabase db push --remote=<ref>`. Deploy both functions with
+   `supabase functions deploy send-sms verify-phone-code --remote=<ref>`. Deploy them together:
+   once `send-sms` texts its own codes, only `verify-phone-code` can check them, and an app build
+   older than FT-016 part two can't sign in by phone.
 4. **Hooks:**
    - Turn the Send SMS hook on.
    - Add the **Before User Created** hook: Postgres, function
@@ -350,7 +383,8 @@ minutes, and the hourly send cap limits how many codes exist.
    - Set **SMS OTP expiry** to `300` seconds and **SMS OTP length** to `6`.
 6. **Rate limits:** under **Authentication > Rate Limits**, raise "SMS sent per hour" above the
    default 30 before launch. That limit covers the whole project. Leave "token verifications" at
-   30 per 5 minutes.
+   30 per 5 minutes. Under **IP Address Forwarding**, turn on `Sb-Forwarded-For`, so the limits
+   count each member's own address when `verify-phone-code` calls Supabase Auth.
 
 ### Name and email
 
@@ -415,7 +449,14 @@ the address, for a day (`private.prune_sign_up_networks`, hourly). Private and l
 aren't counted, so local development is never limited. The limit is `sign_ups_per_network_per_hour`
 in `app_config`.
 
-**Still to come:** 5 wrong tries per code, and a limit per device, are part two of FT-016.
+**Codes:** five tries per code and the limits per network and app install are under "Phone
+sign-in" above (FT-016 part two).
+
+**Known gap: a signed-in Google or Apple account can learn whether a number has an account.**
+Adding a phone (`updateUser({ phone })`) gets `phone_exists` back from Supabase Auth for a number
+that already has one, before any code is sent, and no hook can change that reply. The app shows
+nothing that gives this away, and Supabase limits those requests per network address (30 per
+5 minutes). Agreed on 2 December 2026 to document rather than redesign Yash's add-phone flow.
 
 **Setting up each environment:**
 
@@ -666,6 +707,8 @@ Supabase's servers.
 | `OPS_ALERT_EMAILS`             | Secret                      | Parveen | `ops-alerts`                                   | Owner addresses for break-glass alerts            |
 | `OPS_ALERTS_SECRET`            | Secret                      | Adi     | `ops-alerts`                                   | Proves the caller is the database's alert job     |
 | `SEND_SMS_HOOK_SECRET`         | Secret                      | Adi     | `send-sms`                                     | Proves the caller is Supabase Auth's SMS hook     |
+| `PHONE_CODE_KEY`               | Secret                      | Adi     | `send-sms`, `verify-phone-code`                | Hashes our codes and seals Supabase's             |
+| `PHONE_TEST_NUMBERS`           | Local and staging only      | Adi     | `verify-phone-code`                            | Supabase test numbers; never set in production    |
 | `TWILIO_ACCOUNT_SID`           | Secret                      | Adi     | `send-sms`                                     | Twilio account that texts sign-in codes           |
 | `TWILIO_AUTH_TOKEN`            | Secret                      | Adi     | `send-sms`                                     | Twilio API token                                  |
 | `TWILIO_MESSAGING_SERVICE_SID` | Secret                      | Adi     | `send-sms`                                     | Twilio Messaging Service that picks the sender    |

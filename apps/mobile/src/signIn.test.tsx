@@ -19,7 +19,7 @@ import {
 import { LinkOffer } from '@/features/auth/LinkOffer';
 import { setPendingLink } from '@/features/auth/socialAuth';
 import { en } from '@/i18n/en';
-import { ApiError, rpc } from '@/lib/api';
+import { ApiError, edge, rpc } from '@/lib/api';
 import { catalog } from '@/lib/errorCatalog';
 import { legalUrls } from '@/lib/legal';
 import { queryClient } from '@/lib/queryClient';
@@ -44,6 +44,7 @@ jest.mock('@/lib/supabase', () => ({
     auth: {
       signInWithOtp: jest.fn(),
       verifyOtp: jest.fn(),
+      setSession: jest.fn(),
       updateUser: jest.fn(),
       getSession: jest.fn(),
       signInWithIdToken: jest.fn(),
@@ -52,7 +53,11 @@ jest.mock('@/lib/supabase', () => ({
     },
   },
 }));
-jest.mock('@/lib/api', () => ({ ...jest.requireActual('@/lib/api'), rpc: jest.fn() }));
+jest.mock('@/lib/api', () => ({
+  ...jest.requireActual('@/lib/api'),
+  rpc: jest.fn(),
+  edge: jest.fn(),
+}));
 jest.mock('@/lib/session', () => ({
   ...jest.requireActual('@/lib/session'),
   signOut: jest.fn(async () => {}),
@@ -105,6 +110,7 @@ jest.mock('@react-native-google-signin/google-signin', () => ({
 const auth = supabase!.auth as unknown as Record<
   | 'signInWithOtp'
   | 'verifyOtp'
+  | 'setSession'
   | 'updateUser'
   | 'getSession'
   | 'signInWithIdToken'
@@ -131,6 +137,8 @@ beforeEach(() => {
   jest.mocked(useLocalSearchParams).mockReturnValue({});
   auth.signInWithOtp.mockResolvedValue({ error: null });
   auth.verifyOtp.mockResolvedValue({ error: null });
+  auth.setSession.mockResolvedValue({ error: null });
+  jest.mocked(edge).mockResolvedValue({ access_token: 'access', refresh_token: 'refresh' });
   auth.updateUser.mockResolvedValue({ error: null });
   auth.signInWithIdToken.mockResolvedValue({ error: null });
   auth.linkIdentity.mockResolvedValue({ error: null });
@@ -310,16 +318,22 @@ describe('SMS code (A04)', () => {
     expect(screen.getByText(en.auth.codeSentTo('(416) 555-0123'))).toBeTruthy();
     await typeCode('123 456');
     await typeCode('123456');
-    expect(auth.verifyOtp).toHaveBeenCalledTimes(1);
-    expect(auth.verifyOtp).toHaveBeenCalledWith({
-      phone: '+14165550123',
-      token: '123456',
-      type: 'sms',
+    // The server checks it (five tries per code, FT-016) and passes back Supabase's session.
+    expect(edge).toHaveBeenCalledTimes(1);
+    expect(edge).toHaveBeenCalledWith(
+      'verify-phone-code',
+      { phone: '+14165550123', code: '123456', type: 'sms' },
+      expect.objectContaining({ kind: 'write' }),
+    );
+    expect(auth.verifyOtp).not.toHaveBeenCalled();
+    expect(auth.setSession).toHaveBeenCalledWith({
+      access_token: 'access',
+      refresh_token: 'refresh',
     });
   });
 
   it('shows a wrong code under the boxes and keeps the number (A03)', async () => {
-    auth.verifyOtp.mockResolvedValueOnce(authError(403, 'Token has expired or is invalid'));
+    jest.mocked(edge).mockRejectedValueOnce(new ApiError('PHONE_CODE_WRONG', 400));
     await show(<SmsCode />, 'dark');
     await typeCode('000000');
     expect(screen.getByText(en.errors.A03!)).toBeTruthy();
@@ -331,10 +345,32 @@ describe('SMS code (A04)', () => {
       phone: '4165550123',
       sentAt: String(Date.now() - CODE_LIFETIME_MS - 1000),
     });
-    auth.verifyOtp.mockResolvedValueOnce(authError(403, 'Token has expired or is invalid'));
+    jest.mocked(edge).mockRejectedValueOnce(new ApiError('PHONE_CODE_WRONG', 400));
     await show(<SmsCode />);
     await typeCode('123456');
     expect(screen.getByText(en.errors.A04!)).toBeTruthy();
+  });
+
+  it('says when the server calls the code expired (A04)', async () => {
+    jest.mocked(edge).mockRejectedValueOnce(new ApiError('PHONE_CODE_EXPIRED', 400));
+    await show(<SmsCode />);
+    await typeCode('123456');
+    expect(screen.getByText(en.errors.A04!)).toBeTruthy();
+  });
+
+  it('after the fifth wrong try, says there were too many and starts no session (A06)', async () => {
+    jest.mocked(edge).mockRejectedValueOnce(new ApiError('PHONE_CODE_LOCKED', 429));
+    await show(<SmsCode />);
+    await typeCode('123456');
+    expect(screen.getByText(en.errors.A06!)).toBeTruthy();
+    expect(auth.setSession).not.toHaveBeenCalled();
+  });
+
+  it('offline, it says so (G01)', async () => {
+    jest.mocked(edge).mockRejectedValueOnce(new ApiError('OFFLINE', null));
+    await show(<SmsCode />);
+    await typeCode('123456');
+    expect(screen.getByText(en.errors.G01!)).toBeTruthy();
   });
 
   it('lets a new code be asked for only after the 60-second countdown', async () => {
@@ -593,12 +629,13 @@ describe('adding the phone after Google or Apple (FT-015, DEC-01)', () => {
     });
     const invalidate = jest.spyOn(queryClient, 'invalidateQueries');
     await show(<SmsCode />);
+    jest.mocked(edge).mockResolvedValueOnce({});
     await typeCode('123456');
-    expect(auth.verifyOtp).toHaveBeenCalledWith({
-      phone: '+14165550123',
-      token: '123456',
-      type: 'phone_change',
-    });
+    expect(edge).toHaveBeenCalledWith(
+      'verify-phone-code',
+      { phone: '+14165550123', code: '123456', type: 'phone_change' },
+      expect.objectContaining({ kind: 'write' }),
+    );
     expect(invalidate).toHaveBeenCalledWith({ queryKey: ['gate'] });
   });
 });

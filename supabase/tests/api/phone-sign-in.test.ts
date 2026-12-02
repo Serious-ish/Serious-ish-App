@@ -22,6 +22,7 @@ import {
   type LogEntry,
   type SendResult,
 } from '../../functions/_shared/send-sms.ts';
+import { phoneCodeKeys } from '../../functions/_shared/phone-code.ts';
 
 const local = JSON.parse(
   execFileSync('pnpm', ['exec', 'supabase', 'status', '-o', 'json'], {
@@ -43,6 +44,7 @@ const signedOut = () =>
   });
 
 const HOOK_SECRET = `v1,whsec_${Buffer.from('a'.repeat(32)).toString('base64')}`;
+const CODE_KEYS = await phoneCodeKeys(Buffer.alloc(32, 7).toString('base64'));
 
 // Signs a body the way Supabase Auth signs its hook calls (Standard Webhooks).
 function signed(body: string, at = Math.floor(Date.now() / 1000), secret = HOOK_SECRET) {
@@ -72,8 +74,19 @@ const hookBody = (userId: string, phone: string, otp = '482913') =>
   JSON.stringify({ user: { id: userId, phone }, sms: { otp } });
 
 // The fictional 555-01xx numbers belong to these tests; earlier runs' accounts are removed. 0104 to
-// 0106 belong to the name and email test, which runs at the same time.
-const OTHER_TEST = ['14165550104', '14165550105', '14165550106'];
+// 0106 belong to the name and email test, and 0109, 0110 and 0120 to 0123 to the code-tries test
+// (phone-code-tries.test.ts), which run at the same time.
+const OTHER_TEST = [
+  '14165550104',
+  '14165550105',
+  '14165550106',
+  '14165550109',
+  '14165550110',
+  '14165550120',
+  '14165550121',
+  '14165550122',
+  '14165550123',
+];
 async function clearTestNumbers() {
   await db`delete from public.members where id in (select id from auth.users
              where phone like '1416555%' and phone <> all(${OTHER_TEST}))`;
@@ -154,6 +167,9 @@ describe('phone sign-in', () => {
     const logs: LogEntry[] = [];
     const handler = createSendSmsHandler(HOOK_SECRET, {
       store: databaseCodeStore(server),
+      keys: CODE_KEYS,
+      // The code texted is ours, not Supabase's (FT-016); fixed here so the text can be checked.
+      newCode: () => '715264',
       text: async (to, body) => {
         texts.push({ to, body });
         return twilio;
@@ -173,7 +189,7 @@ describe('phone sign-in', () => {
     it('texts the code to the +1 number once the limits allow it', async () => {
       const user = await newPhoneUser('14165550111');
       assert.deepEqual(await call(user, '14165550111'), { status: 200, body: {} });
-      assert.deepEqual(texts.at(-1), { to: '+14165550111', body: smsBody('482913') });
+      assert.deepEqual(texts.at(-1), { to: '+14165550111', body: smsBody('715264') });
     });
 
     it('refuses a second code within 60 seconds without texting (A05)', async () => {
@@ -228,7 +244,7 @@ describe('phone sign-in', () => {
     it('never logs the phone number or the code', () => {
       const logged = JSON.stringify(logs);
       assert.ok(logs.length > 0);
-      assert.doesNotMatch(logged, /1416555|482913/);
+      assert.doesNotMatch(logged, /1416555|482913|715264/);
       for (const entry of logs) {
         assert.deepEqual(
           Object.keys(entry).filter((k) => !['outcome', 'ref', 'code'].includes(k)),

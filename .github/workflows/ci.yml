@@ -124,6 +124,11 @@ jobs:
           printf 'SEND_SMS_HOOK_SECRET=%s\nTWILIO_ACCOUNT_SID=ACci000000000000000000000000000000\nTWILIO_AUTH_TOKEN=ci-fake\nTWILIO_MESSAGING_SERVICE_SID=MGci000000000000000000000000000000\n' \
             "$hook" >> supabase/functions/.env
           printf 'SEND_SMS_HOOK_SECRET=%s\nSUPABASE_AUTH_SMS_TWILIO_AUTH_TOKEN=not-used\n' "$hook" > supabase/.env
+          # Five tries per code (FT-016): the key send-sms and verify-phone-code share, and the
+          # test numbers from config.toml, which get no text.
+          printf 'PHONE_CODE_KEY=%s\nPHONE_TEST_NUMBERS=%s\n' "$(openssl rand -base64 32)" \
+            "$(sed -n '/^\[auth.sms.test_otp\]/,/^$/p' supabase/config.toml | grep -oE '^[0-9]+' | paste -sd, -)" \
+            >> supabase/functions/.env
 
       # Applies every migration to an empty database, the same way staging and production do,
       # and starts the services the tests need (sign-in, API, storage, Edge Functions, and the mail
