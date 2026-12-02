@@ -9,6 +9,8 @@ const blank = {
   posthogKey: undefined,
   posthogHost: undefined,
   sentryDsn: undefined,
+  googleWebClientId: undefined,
+  googleIosClientId: undefined,
 };
 
 describe('parseEnv', () => {

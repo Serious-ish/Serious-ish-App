@@ -24,6 +24,18 @@ const appId: Record<AppEnv, string> = {
   production: 'com.seriousish.app',
 };
 
+// Google sign-in on iPhone returns to the app through the iOS client ID reversed (FT-015). The
+// library's plugin needs it, so builds without a Google client ID leave the plugin out.
+const googleIosClientId = process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID ?? '';
+const googlePlugin: [string, { iosUrlScheme: string }][] = googleIosClientId
+  ? [
+      [
+        '@react-native-google-signin/google-signin',
+        { iosUrlScheme: googleIosClientId.split('.').reverse().join('.') },
+      ],
+    ]
+  : [];
+
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: `Serious-ish${nameSuffix[appEnv]}`,
@@ -37,6 +49,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ios: {
     bundleIdentifier: appId[appEnv],
     supportsTablet: false,
+    usesAppleSignIn: true,
   },
   android: {
     package: appId[appEnv],
@@ -52,6 +65,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   plugins: [
     'expo-router',
     'expo-sqlite',
+    'expo-apple-authentication',
+    ...googlePlugin,
     [
       'expo-splash-screen',
       {

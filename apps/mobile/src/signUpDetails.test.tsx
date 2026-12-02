@@ -27,7 +27,14 @@ jest.mock('expo-router', () => ({
   useLocalSearchParams: jest.fn(),
 }));
 jest.mock('@/lib/supabase', () => ({
-  supabase: { auth: { updateUser: jest.fn(), verifyOtp: jest.fn(), getUser: jest.fn() } },
+  supabase: {
+    auth: {
+      updateUser: jest.fn(),
+      verifyOtp: jest.fn(),
+      getUser: jest.fn(),
+      onAuthStateChange: jest.fn(() => ({ data: { subscription: { unsubscribe: jest.fn() } } })),
+    },
+  },
 }));
 jest.mock('@/lib/api', () => {
   const actual = jest.requireActual('@/lib/api');

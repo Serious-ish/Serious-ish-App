@@ -88,6 +88,14 @@ export const photo = {
   splashRed: '#A62625',
 } as const;
 
+// Google's sign-in button (FT-015). Google's brand rules set these colours, not our palette: white
+// with a grey outline on light screens, near-black on dark ones, and the "G" in its own four colours.
+export const googleButton = {
+  light: { fill: '#FFFFFF', outline: '#747775', text: '#1F1F1F' },
+  dark: { fill: '#131314', outline: '#8E918F', text: '#E3E3E3' },
+  logo: { red: '#EA4335', blue: '#4285F4', yellow: '#FBBC05', green: '#34A853' },
+} as const;
+
 // Colour Palette: glass panels (--glass, --glassdeep) blur by 18 points.
 export const glassBlur = 18;
 

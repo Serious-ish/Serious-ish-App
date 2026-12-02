@@ -425,6 +425,40 @@ in `app_config`.
    code.
 2. Push the migration with `supabase db push --remote=<ref>`.
 
+### Google and Apple sign-in
+
+Welcome offers Apple (iPhone only) and Google beside the phone (FT-015, DEC-01).
+
+- **A new Google or Apple account isn't a member yet.** The member row is made when a phone is
+  confirmed, so the app sends the account to add its phone on the same phone and code screens.
+  Name, email and the rest follow as for a phone sign-up.
+- **A number that already has an account.** The unfinished sign-up drops itself
+  (`public.discard_my_unfinished_sign_in`), and a code goes to that number as for any sign-in.
+  Nothing on screen says the number is known.
+- **Adding Google or Apple to an account.** Right after a phone code, the app offers once to add
+  the Google or Apple sign-in that couldn't be used on its own.
+- **Removing sign-in methods.** Manual linking also lets anyone signed in remove a sign-in
+  method. A trigger refuses removing a member's or staff phone or email one
+  (`SIGN_IN_METHOD_REQUIRED`), since that would clear the confirmed number.
+
+**Setting up each environment** (none of this is in the repository):
+
+1. **Google Cloud:** a web client, an iOS client, and an Android client for each signing key.
+   Put the web and iOS client IDs in `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` and
+   `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID`.
+2. **Apple Developer:** turn on Sign in with Apple for each bundle ID.
+3. **Supabase, Authentication > Sign In / Providers:**
+   - **Google:** every client ID, web first. Turn on "Skip nonce check", because Google's iPhone
+     library adds a nonce the app can't see.
+   - **Apple:** the bundle IDs as client IDs. Turn on its "email optional" setting
+     (`email_optional`). The app asks Apple for the name only, so a hidden-email relay address
+     never stands in for the member's email (edge case A03), and the email comes from the email
+     step.
+4. **Supabase:** turn on "Allow manual linking". Locally it's `enable_manual_linking` in
+   `config.toml`.
+5. **A development build** (`eas build --profile development`). Google's library isn't in
+   Expo Go, so the Google button is hidden there.
+
 ### Analytics and crash reports
 
 The app sends product analytics to PostHog and crash reports to Sentry (FT-012). The rules are
@@ -580,16 +614,18 @@ moderation screens), **Parveen** (founder: owns every business account).
 
 Read only through `apps/mobile/src/config/env.ts`.
 
-| Variable                               | Public / Secret | Owner | Where the real value lives    | What it is                                             |
-| -------------------------------------- | --------------- | ----- | ----------------------------- | ------------------------------------------------------ |
-| `EXPO_PUBLIC_APP_ENV`                  | Public          | Adi   | Set by each EAS build profile | `development`, `staging` or `production`               |
-| `EXPO_PUBLIC_SUPABASE_URL`             | Public          | Adi   | EAS environment variables     | That environment's Supabase project address            |
-| `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Public          | Adi   | EAS environment variables     | Supabase publishable key; database rules decide access |
-| `EXPO_PUBLIC_REVENUECAT_IOS_KEY`       | Public          | Adi   | EAS environment variables     | RevenueCat public SDK key for the App Store            |
-| `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`   | Public          | Adi   | EAS environment variables     | RevenueCat public SDK key for Google Play              |
-| `EXPO_PUBLIC_POSTHOG_KEY`              | Public          | Adi   | EAS environment variables     | PostHog project key (US region)                        |
-| `EXPO_PUBLIC_POSTHOG_HOST`             | Public          | Adi   | EAS environment variables     | PostHog US cloud address                               |
-| `EXPO_PUBLIC_SENTRY_DSN`               | Public          | Adi   | EAS environment variables     | Where crash reports are sent (US region)               |
+| Variable                               | Public / Secret | Owner | Where the real value lives    | What it is                                               |
+| -------------------------------------- | --------------- | ----- | ----------------------------- | -------------------------------------------------------- |
+| `EXPO_PUBLIC_APP_ENV`                  | Public          | Adi   | Set by each EAS build profile | `development`, `staging` or `production`                 |
+| `EXPO_PUBLIC_SUPABASE_URL`             | Public          | Adi   | EAS environment variables     | That environment's Supabase project address              |
+| `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Public          | Adi   | EAS environment variables     | Supabase publishable key; database rules decide access   |
+| `EXPO_PUBLIC_REVENUECAT_IOS_KEY`       | Public          | Adi   | EAS environment variables     | RevenueCat public SDK key for the App Store              |
+| `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`   | Public          | Adi   | EAS environment variables     | RevenueCat public SDK key for Google Play                |
+| `EXPO_PUBLIC_POSTHOG_KEY`              | Public          | Adi   | EAS environment variables     | PostHog project key (US region)                          |
+| `EXPO_PUBLIC_POSTHOG_HOST`             | Public          | Adi   | EAS environment variables     | PostHog US cloud address                                 |
+| `EXPO_PUBLIC_SENTRY_DSN`               | Public          | Adi   | EAS environment variables     | Where crash reports are sent (US region)                 |
+| `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`     | Public          | Adi   | EAS environment variables     | Google sign-in web client; Supabase checks tokens for it |
+| `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID`     | Public          | Adi   | EAS environment variables     | Google sign-in iOS client; also the app's return scheme  |
 
 ### Moderation page (`apps/moderation/.env.example`)
 

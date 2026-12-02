@@ -52,6 +52,8 @@ export const catalog = {
   PHONE_PROOF_REQUIRED: { id: 'A17', show: 'dialog' },
   SESSION_REVOKED: { id: 'A15', show: 'dialog' },
   TOO_MANY_SIGN_UPS: { id: 'A06', show: 'inline' },
+  // Google and Apple (FT-015). The app never removes a sign-in method, so only a bug sends this.
+  SIGN_IN_METHOD_REQUIRED: { id: 'G02', show: 'screen' },
 
   // Name and email (FT-014). DOB_LOCKED and EMAIL_NOT_VERIFIED guard steps the app never skips.
   // A blank name never reaches the server (P01 is shown first), so a refusal means it can't be used.
