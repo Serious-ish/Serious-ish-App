@@ -281,13 +281,19 @@ code (FT-014).
 
 1. **Resend SMTP:** in **Authentication > Emails > SMTP Settings**, turn on custom SMTP:
    - host `smtp.resend.com`, port `465`, user `resend`;
-   - password: a Resend API key with sending access limited to the sending domain;
-   - sender: an address on the verified domain, such as `codes@serious-ish.com`.
+   - password: a Resend API key with sending access limited to `mail.serious-ish.com`, one key
+     per environment;
+   - sender `codes@mail.serious-ish.com`, sender name `Serious-ish`.
+
+   `mail.serious-ish.com` is verified in Resend (US region) with its DKIM and sending records in
+   GoDaddy. Click and open tracking stay off. The root domain's DMARC record covers it.
+
 2. **Email code settings** (**Authentication > Sign In / Providers > Email**):
    - **Email OTP Expiration** `300` seconds and **Email OTP Length** `6`;
    - **Secure email change** on.
 3. **Template:** paste `supabase/templates/email_change.html` into the **Change email address**
-   template, with the subject `Your Serious-ish email code`.
+   template (**Source** view), with the subject `Your Serious-ish email code`. Supabase sends
+   this template because a member who signed up by phone adds their email as an email change.
 4. **Rate limits:** under **Authentication > Rate Limits**, set "Emails sent per hour" to suit the
    launch (custom SMTP lifts the default of 2).
 5. Push the migration with `supabase db push --remote=<ref>`.
