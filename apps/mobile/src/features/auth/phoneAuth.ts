@@ -2,18 +2,21 @@ import type { AuthError } from '@supabase/supabase-js';
 import { z } from 'zod';
 
 import { en, type ErrorId } from '@/i18n/en';
-import { ApiError, rpc } from '@/lib/api';
+import { ApiError, edge, rpc } from '@/lib/api';
 import { catalog, isKnownCode } from '@/lib/errorCatalog';
 import { gateKeys } from '@/lib/gate';
+import { installId } from '@/lib/installId';
 import { queryClient } from '@/lib/queryClient';
 import { signOut } from '@/lib/session';
 import { supabase } from '@/lib/supabase';
 
 import { setPendingLink } from './socialAuth';
 
-// Phone sign-up and sign-in (FT-013; Security & Access 2.4 and 6.2 A01 to A08). Supabase Auth makes
-// and checks the six-digit code; the server's send-sms function applies the per-phone limits and
-// texts it. The app never holds a Twilio credential: it only calls Supabase Auth.
+// Phone sign-up and sign-in (FT-013; Security & Access 2.4 and 6.2 A01 to A08). Supabase Auth starts
+// each code; the server's send-sms function applies the per-phone limits and texts a code of its
+// own. The app checks that code with the verify-phone-code function, which allows five tries per
+// code and then has Supabase Auth start the session (FT-016). The app never holds a Twilio
+// credential.
 
 // Security & Access 2.4: codes last 5 minutes; a new one can be asked for after 60 seconds.
 export const CODE_LIFETIME_MS = 5 * 60 * 1000;
@@ -119,9 +122,16 @@ async function signInInstead(digits: string): Promise<SendResult> {
   return requestCode(digits, 'sign-in');
 }
 
-// Checks the code. On success Supabase stores the session, and the status gate moves the person
-// on: a new number to the next sign-up step, an existing one to where they left off. In 'add'
-// mode the confirmed phone makes the Google or Apple account a member (20261130000100).
+// The session Supabase Auth starts once the code is right, passed back by verify-phone-code.
+const verifiedSchema = z.object({
+  access_token: z.string().optional(),
+  refresh_token: z.string().optional(),
+});
+
+// Checks the code with the server (five tries per code, FT-016). On success the session is
+// stored, and the status gate moves the person on: a new number to the next sign-up step, an
+// existing one to where they left off. In 'add' mode the confirmed phone makes the Google or
+// Apple account a member (20261130000100).
 export async function verifyCode(
   digits: string,
   code: string,
@@ -131,17 +141,52 @@ export async function verifyCode(
   if (!/^[0-9]{6}$/.test(code)) return { ok: false, problem: problem('A03', 'inline') };
   if (!supabase) return { ok: false, problem: problem('G02', 'banner') };
   try {
-    const { error } = await supabase.auth.verifyOtp({
-      phone: toE164(digits),
-      token: code,
-      type: mode === 'add' ? 'phone_change' : 'sms',
-    });
-    if (error) return { ok: false, problem: describeAuthError(error, 'verify', sentAt) };
-    // Adding a phone keeps the same account, so the session doesn't change; the gate reads the
-    // new member row again itself.
+    const device = await installId();
+    const verified = await edge(
+      'verify-phone-code',
+      { phone: toE164(digits), code, type: mode === 'add' ? 'phone_change' : 'sms' },
+      {
+        schema: verifiedSchema,
+        kind: 'write',
+        ...(device && { headers: { 'x-device-id': device } }),
+      },
+    );
+    if (verified.access_token && verified.refresh_token) {
+      const { error } = await supabase.auth.setSession({
+        access_token: verified.access_token,
+        refresh_token: verified.refresh_token,
+      });
+      if (error) return { ok: false, problem: problem('G02', 'banner') };
+    } else if (mode === 'sign-in') {
+      return { ok: false, problem: problem('G02', 'banner') };
+    }
+    // Adding a phone keeps the same account; the gate reads the new member row again itself.
     if (mode === 'add') await queryClient.invalidateQueries({ queryKey: gateKeys.member });
     return { ok: true };
-  } catch {
-    return { ok: false, problem: problem('G01', 'banner') };
+  } catch (error) {
+    return { ok: false, problem: describeVerifyError(error, sentAt) };
   }
+}
+
+// What a refused check shows. The server says which (A03, A04, A06); a code typed after its 5
+// minutes is called expired even when the server only knows it as wrong (a code from a number
+// whose account it can't say exists).
+export function describeVerifyError(
+  error: unknown,
+  sentAt?: number,
+  now = Date.now(),
+): AuthProblem {
+  if (!(error instanceof ApiError) || error.status === null) return problem('G01', 'banner');
+  if (
+    error.code === 'PHONE_CODE_WRONG' &&
+    sentAt !== undefined &&
+    now - sentAt >= CODE_LIFETIME_MS
+  ) {
+    return problem('A04', 'inline');
+  }
+  const entry = isKnownCode(error.code) ? catalog[error.code] : null;
+  if (entry && entry !== 'status') {
+    return problem(entry.id, entry.show === 'inline' ? 'inline' : 'banner');
+  }
+  return problem(error.status === 401 ? 'A15' : 'G02', 'banner');
 }

@@ -10,7 +10,7 @@ import { timingSafeEqual } from './webhook.ts';
 
 export type OpsAlert = {
   id: string;
-  kind: 'break_glass';
+  kind: 'break_glass' | 'sms_spike';
   payload: Record<string, unknown>;
   attempts: number;
 };
@@ -39,6 +39,7 @@ const INCIDENT = /^[A-Za-z0-9][A-Za-z0-9._-]{2,63}$/;
 
 // Composes the email for one alert, or null if the payload is not what the database writes.
 export function renderAlert(alert: OpsAlert, moderationUrl: string): Email | null {
+  if (alert.kind === 'sms_spike') return renderSmsSpike(alert);
   if (alert.kind !== 'break_glass') return null;
   const { report_id, staff_id, incident_id, expires_at } = alert.payload;
   if (
@@ -73,6 +74,40 @@ export function renderAlert(alert: OpsAlert, moderationUrl: string): Email | nul
       `If you did not expect this, end the access and review it with the second developer.`,
       ``,
       `This email never includes case contents.`,
+    ].join('\n'),
+    idempotencyKey: `ops-alert-${alert.id}`,
+  };
+}
+
+// Texted sign-in codes reached the hourly threshold (FT-016; Security & Access 2.4 "warn
+// operations of SMS-cost spikes"). Counts only: never a number.
+function renderSmsSpike(alert: OpsAlert): Email | null {
+  const { sent_last_hour, threshold, at } = alert.payload;
+  if (
+    !Number.isInteger(sent_last_hour) ||
+    !Number.isInteger(threshold) ||
+    typeof at !== 'string' ||
+    Number.isNaN(Date.parse(at))
+  ) {
+    return null;
+  }
+  const when = new Date(at).toLocaleString('en-CA', {
+    timeZone: 'America/Toronto',
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  });
+  return {
+    subject: `Sign-in texts reached ${sent_last_hour as number} in an hour`,
+    text: [
+      `Sign-in codes texted in the last hour reached the alert threshold.`,
+      ``,
+      `Texts in the hour: ${sent_last_hour as number}`,
+      `Threshold: ${threshold as number} (phone_code_checks in app_config)`,
+      `At: ${when} (Toronto)`,
+      ``,
+      `This may be SMS pumping. Check Twilio's usage and SMS pumping protection, and Supabase's`,
+      `"SMS sent per hour" limit. Each number is still limited to 5 codes an hour.`,
+      `You'll get at most one of these an hour.`,
     ].join('\n'),
     idempotencyKey: `ops-alert-${alert.id}`,
   };

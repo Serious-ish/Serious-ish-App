@@ -870,6 +870,11 @@ isOneToOne: false
               "assigned_to_me": boolean,"created_at": string,"id": string,"reason": Database["public"]['Enums']["report_reason"],"sla_due_at": string,"status": Database["public"]['Enums']["report_status"],"urgency": string
             }[]
                            },
+"check_phone_code":
+{ Args: { "p_code_hash": string,"p_device": string,"p_network": string,"p_phone": string,"p_user_id": string }; Returns: {
+              "outcome": string,"sealed_code": string,"tries_left": number,"user_id": string
+            }[]
+                           },
 "claim_case":
 { Args: { "p_report": string }; Returns: undefined
                            },
@@ -905,6 +910,9 @@ isOneToOne: false
                            },
 "discard_my_unfinished_sign_in":
 { Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"drop_phone_code":
+{ Args: { "p_purpose": string,"p_user_id": string }; Returns: undefined
                            },
 "end_break_glass":
 { Args: { "p_grant": string }; Returns: undefined
@@ -956,6 +964,9 @@ isOneToOne: false
                            },
 "start_break_glass":
 { Args: { "p_incident_id": string,"p_minutes"?: number,"p_reason": string,"p_report": string }; Returns: Json
+                           },
+"store_phone_code":
+{ Args: { "p_code_hash": string,"p_purpose": string,"p_sealed_code": string,"p_user_id": string }; Returns: undefined
                            },
 "submit_appeal":
 { Args: { "p_message": string }; Returns: string

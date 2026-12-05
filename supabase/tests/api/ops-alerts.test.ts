@@ -98,6 +98,24 @@ describe('alerts to the owner', () => {
       );
       assert.equal(renderAlert(breakGlassAlert({ report_id: 'not-a-case' }), 'https://m'), null);
     });
+
+    it('warns when sign-in texts spike, with counts only (FT-016)', () => {
+      const spike = (payload: Record<string, unknown>): OpsAlert => ({
+        id: randomUUID(),
+        kind: 'sms_spike',
+        attempts: 1,
+        payload,
+      });
+      const at = new Date().toISOString();
+      const email = renderAlert(spike({ sent_last_hour: 140, threshold: 100, at }), 'https://m')!;
+      assert.equal(email.subject, 'Sign-in texts reached 140 in an hour');
+      assert.match(email.text, /Threshold: 100/);
+      assert.doesNotMatch(email.text, /\+?1?416/);
+      assert.equal(
+        renderAlert(spike({ sent_last_hour: '140\nBcc: a@b.c', threshold: 100, at }), 'https://m'),
+        null,
+      );
+    });
   });
 
   describe('sending', () => {

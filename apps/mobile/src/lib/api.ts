@@ -45,6 +45,8 @@ type CallOptions<T> = {
   kind: 'read' | 'write';
   requestId?: string;
   timeoutMs?: number;
+  // Extra request headers, e.g. the install ID the code check counts (FT-016).
+  headers?: Record<string, string>;
 };
 
 // A database function through Supabase REST (PostgREST).
@@ -118,6 +120,7 @@ async function send<T>(path: string, body: object | null, options: CallOptions<T
         apikey: env.supabasePublishableKey,
         'Content-Type': 'application/json',
         'x-app-version': appVersion,
+        ...options.headers,
         ...(token && { Authorization: `Bearer ${token}` }),
       },
       ...(body && { body: JSON.stringify(body) }),

@@ -44,6 +44,13 @@ export const catalog = {
   PHONE_CODE_TOO_SOON: { id: 'A05', show: 'inline' },
   PHONE_CODE_LIMIT: { id: 'A06', show: 'inline' },
   SMS_UNAVAILABLE: { id: 'A08', show: 'banner' },
+  // Checking the code (FT-016): the verify-phone-code function. A wrong code and a number with
+  // no account get the same reply. LOCKED: the fifth wrong try ended the code, so a new one is
+  // needed; TRIES: too many wrong codes from this network or phone for now.
+  PHONE_CODE_WRONG: { id: 'A03', show: 'inline' },
+  PHONE_CODE_EXPIRED: { id: 'A04', show: 'inline' },
+  PHONE_CODE_LOCKED: { id: 'A06', show: 'inline' },
+  PHONE_CODE_TRIES: { id: 'A06', show: 'inline' },
 
   // Account linking and sessions (FT-016). A social sign-in refused because the email belongs to
   // an existing account surfaces as Supabase Auth's own failure; A13 sends the person to the

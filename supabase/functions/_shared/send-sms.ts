@@ -4,7 +4,13 @@
 // Supabase Auth makes each six-digit code and, through its Send SMS hook, posts it here instead
 // of texting it. The call is signed with the hook secret (Standard Webhooks). This function asks
 // the database whether the phone may get a code now (public.claim_phone_code_send: +1 only, 60
-// seconds apart, five an hour, every request logged) and only then texts it through Twilio.
+// seconds apart, five an hour, every request logged) and only then texts a code through Twilio.
+//
+// The code texted is not Supabase's (FT-016 part two, phone-code.ts): a second random code is
+// texted, and a hash of it is stored with Supabase's code sealed, so the verify-phone-code
+// function can allow five tries per code. A Google or Apple account adding its phone gets its
+// code for the new number ("phone_change"); Supabase sends that number as sms.phone and
+// user.new_phone, with user.phone empty.
 //
 // A refusal goes back to Supabase as a hook error, which Supabase returns to the app as that
 // HTTP status with the message below as a fixed code:
@@ -12,6 +18,13 @@
 //   UNSUPPORTED_COUNTRY (422, A02), SMS_UNAVAILABLE (503, A08).
 // Logs hold an outcome and a short account reference only: never the phone number or the code.
 
+import {
+  hashCode,
+  newCode as randomCode,
+  sealCode,
+  type PhoneCodeKeys,
+  type Purpose,
+} from './phone-code.ts';
 import { timingSafeEqual } from './webhook.ts';
 
 export type Claim = 'ok' | 'too_soon' | 'hourly_limit' | 'unsupported_country';
@@ -19,6 +32,8 @@ export type Claim = 'ok' | 'too_soon' | 'hourly_limit' | 'unsupported_country';
 export type CodeStore = {
   claim: (userId: string, phone: string) => Promise<Claim>;
   markFailed: (userId: string) => Promise<void>;
+  storeCode: (userId: string, purpose: Purpose, codeHash: string, sealed: string) => Promise<void>;
+  dropCode: (userId: string, purpose: Purpose) => Promise<void>;
 };
 
 export type SendResult = { ok: true } | { ok: false; code: string };
@@ -128,13 +143,37 @@ export function databaseCodeStore(client: RpcClient): CodeStore {
       const { error } = await client.rpc('mark_phone_code_failed', { p_user_id: userId });
       if (error) throw new Error('mark_phone_code_failed failed');
     },
+    storeCode: async (userId, purpose, codeHash, sealed) => {
+      const { error } = await client.rpc('store_phone_code', {
+        p_user_id: userId,
+        p_purpose: purpose,
+        p_code_hash: codeHash,
+        p_sealed_code: sealed,
+      });
+      if (error) throw new Error('store_phone_code failed');
+    },
+    dropCode: async (userId, purpose) => {
+      const { error } = await client.rpc('drop_phone_code', {
+        p_user_id: userId,
+        p_purpose: purpose,
+      });
+      if (error) throw new Error('drop_phone_code failed');
+    },
   };
 }
 
 export function createSendSmsHandler(
   hookSecret: string,
-  deps: { store: CodeStore; text: Texter; log?: (entry: LogEntry) => void; now?: () => number },
+  deps: {
+    store: CodeStore;
+    text: Texter;
+    keys: PhoneCodeKeys;
+    newCode?: () => string;
+    log?: (entry: LogEntry) => void;
+    now?: () => number;
+  },
 ) {
+  const makeCode = deps.newCode ?? randomCode;
   const log = deps.log ?? ((entry: LogEntry) => console.log(JSON.stringify({ send_sms: entry })));
   return async (req: Request): Promise<Response> => {
     if (req.method !== 'POST') return reply(405, { code: 'METHOD_NOT_ALLOWED' });
@@ -146,11 +185,13 @@ export function createSendSmsHandler(
       return reply(401, { code: 'NOT_ALLOWED' });
     }
 
-    let userId: unknown, phone: unknown, otp: unknown;
+    let userId: unknown, phone: unknown, newPhone: unknown, otp: unknown;
     try {
       const payload = JSON.parse(raw);
       userId = payload?.user?.id;
-      phone = payload?.user?.phone;
+      // The number the code goes to. Adding a phone sends the new one here and as user.new_phone.
+      phone = payload?.sms?.phone || payload?.user?.phone;
+      newPhone = payload?.user?.new_phone;
       otp = payload?.sms?.otp;
     } catch {
       // Falls through to the shape check.
@@ -167,6 +208,10 @@ export function createSendSmsHandler(
     }
     const ref = userId.slice(0, 8);
     const digits = phone.replace(/^\+/, '');
+    const purpose: Purpose =
+      typeof newPhone === 'string' && newPhone.replace(/^\+/, '') === digits
+        ? 'phone_change'
+        : 'sms';
 
     try {
       const claim = await deps.store.claim(userId, digits);
@@ -178,8 +223,17 @@ export function createSendSmsHandler(
       // The database refuses anything else first; this is a second lock on the same door.
       if (!PHONE.test(digits)) return hookError(422, 'UNSUPPORTED_COUNTRY');
 
-      const sent = await deps.text(`+${digits}`, smsBody(otp));
+      // Supabase's code stays sealed in the database; the member gets ours.
+      const code = makeCode();
+      await deps.store.storeCode(
+        userId,
+        purpose,
+        await hashCode(deps.keys, purpose, digits, code),
+        await sealCode(deps.keys, purpose, digits, otp),
+      );
+      const sent = await deps.text(`+${digits}`, smsBody(code));
       if (!sent.ok) {
+        await deps.store.dropCode(userId, purpose);
         await deps.store.markFailed(userId);
         log({ outcome: 'send_failed', ref, code: sent.code });
         return hookError(503, 'SMS_UNAVAILABLE');
