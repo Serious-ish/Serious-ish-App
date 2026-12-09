@@ -3,10 +3,16 @@ import { en } from '@/i18n/en';
 import { useGate } from '@/lib/gate';
 import { requestSupport } from '@/lib/support';
 
-// Open to held, suspended and deleted members (the root layout's guard).
+// Open to held, suspended, deleted and under-18 members (the root layout's guard). From the
+// under-18 block screen (A09), the message asks for a date of birth correction.
 export default function Support() {
   const { place } = useGate();
-  const type = place.to === 'deleted' ? 'deletion_query' : 'other';
+  const type =
+    place.to === 'deleted'
+      ? 'deletion_query'
+      : place.to === 'age-blocked'
+        ? 'dob_correction'
+        : 'other';
   return (
     <MessageForm
       title={en.notices.contactSupport}

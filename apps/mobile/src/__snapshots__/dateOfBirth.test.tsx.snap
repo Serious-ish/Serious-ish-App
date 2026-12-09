@@ -1,0 +1,379 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`P01 The basics: date of birth saves a date, then shows only the age and the support route (dark) 1`] = `
+<RNCSafeAreaProvider
+  onInsetsChange={[Function]}
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    style={
+      [
+        {
+          "flex": 1,
+        },
+        {
+          "backgroundColor": "#141010",
+        },
+      ]
+    }
+  >
+    <View
+      style={
+        [
+          {
+            "paddingHorizontal": 20,
+          },
+          {
+            "backgroundColor": "#141010",
+            "paddingTop": 0,
+          },
+          false,
+        ]
+      }
+    >
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "minHeight": 56,
+          }
+        }
+      >
+        <Text
+          accessibilityRole="header"
+          maxFontSizeMultiplier={1.4}
+          numberOfLines={1}
+          style={
+            [
+              {
+                "fontFamily": "Sora_600SemiBold",
+                "fontSize": 24,
+                "lineHeight": 30,
+              },
+              {
+                "color": "#F3F1F1",
+              },
+              undefined,
+            ]
+          }
+        >
+          The basics
+        </Text>
+      </View>
+    </View>
+    <RCTScrollView
+      automaticallyAdjustKeyboardInsets={true}
+      contentContainerStyle={
+        [
+          {
+            "gap": 20,
+            "padding": 20,
+          },
+          {
+            "paddingBottom": 20,
+          },
+        ]
+      }
+      keyboardShouldPersistTaps="handled"
+    >
+      <View>
+        <Text
+          accessibilityRole="header"
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Sora_600SemiBold",
+                "fontSize": 17,
+                "lineHeight": 22,
+              },
+              {
+                "color": "#F3F1F1",
+              },
+              undefined,
+            ]
+          }
+        >
+          Date of birth
+        </Text>
+        <View
+          style={
+            {
+              "flexDirection": "row",
+              "gap": 12,
+            }
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 999,
+                  "justifyContent": "center",
+                  "minHeight": 32,
+                  "paddingHorizontal": 12,
+                },
+                {
+                  "backgroundColor": "#302221",
+                },
+              ]
+            }
+          >
+            <Text
+              maxFontSizeMultiplier={1.2}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_500Medium",
+                    "fontSize": 14,
+                    "lineHeight": 18,
+                  },
+                  {
+                    "color": "#F3F1F1",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Age 36
+            </Text>
+          </View>
+        </View>
+        <Text
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_400Regular",
+                "fontSize": 16,
+                "lineHeight": 24,
+              },
+              {
+                "color": "#A59797",
+              },
+              undefined,
+            ]
+          }
+        >
+          Only your age is shown on your profile. If your date of birth is wrong, contact support.
+        </Text>
+        <Text
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_400Regular",
+                "fontSize": 16,
+                "lineHeight": 24,
+              },
+              {
+                "color": "#F3F1F1",
+              },
+              undefined,
+            ]
+          }
+        >
+          Next: your location, hometown and height.
+        </Text>
+      </View>
+    </RCTScrollView>
+  </View>
+</RNCSafeAreaProvider>
+`;
+
+exports[`P01 The basics: date of birth saves a date, then shows only the age and the support route (light) 1`] = `
+<RNCSafeAreaProvider
+  onInsetsChange={[Function]}
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    style={
+      [
+        {
+          "flex": 1,
+        },
+        {
+          "backgroundColor": "#FFFFFF",
+        },
+      ]
+    }
+  >
+    <View
+      style={
+        [
+          {
+            "paddingHorizontal": 20,
+          },
+          {
+            "backgroundColor": "#FFFFFF",
+            "paddingTop": 0,
+          },
+          false,
+        ]
+      }
+    >
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "minHeight": 56,
+          }
+        }
+      >
+        <Text
+          accessibilityRole="header"
+          maxFontSizeMultiplier={1.4}
+          numberOfLines={1}
+          style={
+            [
+              {
+                "fontFamily": "Sora_600SemiBold",
+                "fontSize": 24,
+                "lineHeight": 30,
+              },
+              {
+                "color": "#361616",
+              },
+              undefined,
+            ]
+          }
+        >
+          The basics
+        </Text>
+      </View>
+    </View>
+    <RCTScrollView
+      automaticallyAdjustKeyboardInsets={true}
+      contentContainerStyle={
+        [
+          {
+            "gap": 20,
+            "padding": 20,
+          },
+          {
+            "paddingBottom": 20,
+          },
+        ]
+      }
+      keyboardShouldPersistTaps="handled"
+    >
+      <View>
+        <Text
+          accessibilityRole="header"
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Sora_600SemiBold",
+                "fontSize": 17,
+                "lineHeight": 22,
+              },
+              {
+                "color": "#361616",
+              },
+              undefined,
+            ]
+          }
+        >
+          Date of birth
+        </Text>
+        <View
+          style={
+            {
+              "flexDirection": "row",
+              "gap": 12,
+            }
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 999,
+                  "justifyContent": "center",
+                  "minHeight": 32,
+                  "paddingHorizontal": 12,
+                },
+                {
+                  "backgroundColor": "#F5D8D5",
+                },
+              ]
+            }
+          >
+            <Text
+              maxFontSizeMultiplier={1.2}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_500Medium",
+                    "fontSize": 14,
+                    "lineHeight": 18,
+                  },
+                  {
+                    "color": "#361616",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Age 36
+            </Text>
+          </View>
+        </View>
+        <Text
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_400Regular",
+                "fontSize": 16,
+                "lineHeight": 24,
+              },
+              {
+                "color": "#886363",
+              },
+              undefined,
+            ]
+          }
+        >
+          Only your age is shown on your profile. If your date of birth is wrong, contact support.
+        </Text>
+        <Text
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_400Regular",
+                "fontSize": 16,
+                "lineHeight": 24,
+              },
+              {
+                "color": "#361616",
+              },
+              undefined,
+            ]
+          }
+        >
+          Next: your location, hometown and height.
+        </Text>
+      </View>
+    </RCTScrollView>
+  </View>
+</RNCSafeAreaProvider>
+`;

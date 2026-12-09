@@ -76,6 +76,12 @@ describe('decide', () => {
       member({ status: 'pending', ageCheck: 'blocked' }),
       { to: 'age-blocked' },
     ],
+    // FT-017: the date of birth blocks before any profile step is saved.
+    [
+      'pending, under 18 by date of birth',
+      member({ status: 'pending', ageCheck: 'blocked', onboardingStep: null }),
+      { to: 'age-blocked' },
+    ],
     // FT-015: the member is made when the phone is confirmed (DEC-01).
     ['a Google or Apple sign-up that hasn’t added a phone', 'none', { to: 'add-phone' }],
   ])('%s', (_, who, place) => {

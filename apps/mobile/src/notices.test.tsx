@@ -5,6 +5,7 @@ import { router } from 'expo-router';
 import type { ReactElement } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import AgeBlocked from '../app/age-blocked';
 import Appeal from '../app/appeal';
 import Deleted from '../app/deleted';
 import HoldNotice from '../app/hold-notice';
@@ -13,6 +14,7 @@ import Support from '../app/support';
 import { en } from '@/i18n/en';
 import { ApiError } from '@/lib/api';
 import { useGate } from '@/lib/gate';
+import { signOut } from '@/lib/session';
 import { requestSupport, submitAppeal } from '@/lib/support';
 import { ThemeContext } from '@/theme/ThemeProvider';
 
@@ -20,6 +22,7 @@ jest.mock('@sentry/react-native', () => ({ captureMessage: jest.fn(), init: jest
 jest.mock('expo-sqlite/kv-store', () => ({ __esModule: true, default: {} }));
 jest.mock('expo-router', () => ({ router: { push: jest.fn(), back: jest.fn() } }));
 jest.mock('@/lib/gate', () => ({ useGate: jest.fn() }));
+jest.mock('@/lib/session', () => ({ signOut: jest.fn(async () => undefined) }));
 jest.mock('@/lib/support', () => ({
   MESSAGE_MAX: 1000,
   submitAppeal: jest.fn(),
@@ -57,6 +60,7 @@ describe('notices (7.2)', () => {
     ['held', HoldNotice, en.errors.R03, en.notices.heldBlocked, true],
     ['suspended', Restricted, en.errors.A18, en.notices.restrictedBlocked, true],
     ['deleted', Deleted, en.errors.X03, en.notices.deletedBody, false],
+    ['under 18', AgeBlocked, en.errors.V01, en.notices.ageBlockedBody, false],
   ])(
     '%s: its message, what it blocks and only the actions it allows',
     async (_, Page, message, body, appeal) => {
@@ -79,6 +83,20 @@ describe('notices (7.2)', () => {
 
   it.each(['light', 'dark'] as const)('draws from the theme in %s', async (mode) => {
     await show(<Restricted />, mode);
+    expect(screen.toJSON()).toMatchSnapshot();
+  });
+
+  // A09 (FT-017): no way past it but support or signing out; the gate keeps every other screen shut.
+  it('under 18 offers Sign out, and only there', async () => {
+    await show(<Restricted />);
+    expect(screen.queryByRole('button', { name: en.notices.signOut })).toBeNull();
+    await show(<AgeBlocked />);
+    await fireEvent.press(button(en.notices.signOut));
+    expect(signOut).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(['light', 'dark'] as const)('under 18 draws from the theme in %s', async (mode) => {
+    await show(<AgeBlocked />, mode);
     expect(screen.toJSON()).toMatchSnapshot();
   });
 });
@@ -137,6 +155,7 @@ describe('support', () => {
     ['hold', 'other'],
     ['restricted', 'other'],
     ['deleted', 'deletion_query'],
+    ['age-blocked', 'dob_correction'],
   ] as const)('from the %s notice it sends a %s request', async (to, kind) => {
     jest.mocked(useGate).mockReturnValue({ ready: true, place: { to } });
     jest.mocked(requestSupport).mockResolvedValue('request-1');

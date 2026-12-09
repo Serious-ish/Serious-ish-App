@@ -956,6 +956,9 @@ isOneToOne: false
 "request_support":
 { Args: { "p_details": string,"p_type": string }; Returns: string
                            },
+"save_my_date_of_birth":
+{ Args: { "p_date": string }; Returns: string
+                           },
 "save_my_name":
 { Args: { "p_first_name": string,"p_last_name": string }; Returns: undefined
                            },

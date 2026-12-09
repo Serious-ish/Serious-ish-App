@@ -81,8 +81,27 @@ export const en = {
     emailLabel: 'Email',
     emailCodeSentTo: (email: string) => `We sent a code to ${email}.`,
     changeEmail: 'Change email',
-    // Until FT-017 adds the date of birth.
-    nextDateOfBirth: 'Next: your date of birth.',
+  },
+
+  // P01 The basics, its date of birth part (FT-017; PRD A08; Frontend Specification 5.4).
+  // Location, hometown and height join it in FT-022. The notice is the specification's wording;
+  // the rest is draft copy for the founder's review (FE-04).
+  basics: {
+    title: 'The basics',
+    dateOfBirth: 'Date of birth',
+    month: 'Month',
+    day: 'Day',
+    year: 'Year',
+    notice: 'You can’t change this later.',
+    learnMore: 'Learn more',
+    lockedTitle: 'Your date of birth is locked',
+    lockedBody:
+      'Once it’s saved, your date of birth can’t be changed in the app, and only your age is shown on your profile. If it’s wrong, contact support and we’ll review a correction.',
+    age: (age: number) => `Age ${age}`,
+    saved:
+      'Only your age is shown on your profile. If your date of birth is wrong, contact support.',
+    // Until FT-022 adds the rest of this step.
+    next: 'Next: your location, hometown and height.',
   },
 
   // The hold, restricted and deletion notices and their appeal and support path (FT-046). The
@@ -94,8 +113,11 @@ export const en = {
     restrictedBlocked: 'You can’t use Discover, chats or events, or upgrade your plan.',
     deletedBody:
       'We’ve received your request to delete your account. To ask about it or about your data, contact support.',
+    // A09, under 18 (FT-017). Its headline is V01.
+    ageBlockedBody: 'If your date of birth was entered wrong, contact support and we’ll review it.',
     appeal: 'Appeal',
     contactSupport: 'Contact support',
+    signOut: 'Sign out',
     appealIntro: 'Tell us why we should look at this decision again.',
     appealLabel: 'Your appeal',
     appealSend: 'Send appeal',

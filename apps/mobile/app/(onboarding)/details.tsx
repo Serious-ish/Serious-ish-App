@@ -1,6 +1,6 @@
 import { space } from '@serious-ish/design-tokens';
 import { useQuery } from '@tanstack/react-query';
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -26,8 +26,8 @@ import { useTheme } from '@/theme/useTheme';
 
 // A05 Name (FT-014), the first sign-up step after the phone. First and last name are required;
 // only the first name is ever shown to others. A saved name is filled back in, so coming back from
-// the email steps never loses it. Once the email is confirmed, the date of birth comes next
-// (FT-017; until then this screen says so).
+// the email steps never loses it. Once the name is saved and the email confirmed, it moves on to
+// profile step 1, The basics, which starts with the date of birth (FT-017).
 export default function Details() {
   const { c } = useTheme();
   const insets = useSafeAreaInsets();
@@ -74,6 +74,8 @@ export default function Details() {
     }
   };
 
+  if (done) return <Redirect href="/profile/1" />;
+
   return (
     <View style={[styles.screen, { backgroundColor: c.bg }]}>
       <Header title={en.screens.details} />
@@ -83,43 +85,37 @@ export default function Details() {
         automaticallyAdjustKeyboardInsets
       >
         {error && <Banner kind="error" message={error} />}
-        {done ? (
-          <Text>{en.auth.nextDateOfBirth}</Text>
-        ) : (
-          <>
-            <Text>{en.auth.nameIntro}</Text>
-            <TextField
-              label={en.auth.firstName}
-              value={first}
-              onChangeText={(v) => {
-                setFirst(v);
-                setFilled(true);
-              }}
-              error={fieldError(first)}
-              maxLength={NAME_MAX}
-              autoCapitalize="words"
-              autoComplete="given-name"
-              textContentType="givenName"
-              returnKeyType="next"
-            />
-            <TextField
-              label={en.auth.lastName}
-              value={last}
-              onChangeText={(v) => {
-                setLast(v);
-                setFilled(true);
-              }}
-              error={fieldError(last)}
-              maxLength={NAME_MAX}
-              autoCapitalize="words"
-              autoComplete="family-name"
-              textContentType="familyName"
-              returnKeyType="done"
-              onSubmitEditing={save}
-            />
-            <Button label={en.auth.continue} onPress={save} loading={saving} />
-          </>
-        )}
+        <Text>{en.auth.nameIntro}</Text>
+        <TextField
+          label={en.auth.firstName}
+          value={first}
+          onChangeText={(v) => {
+            setFirst(v);
+            setFilled(true);
+          }}
+          error={fieldError(first)}
+          maxLength={NAME_MAX}
+          autoCapitalize="words"
+          autoComplete="given-name"
+          textContentType="givenName"
+          returnKeyType="next"
+        />
+        <TextField
+          label={en.auth.lastName}
+          value={last}
+          onChangeText={(v) => {
+            setLast(v);
+            setFilled(true);
+          }}
+          error={fieldError(last)}
+          maxLength={NAME_MAX}
+          autoCapitalize="words"
+          autoComplete="family-name"
+          textContentType="familyName"
+          returnKeyType="done"
+          onSubmitEditing={save}
+        />
+        <Button label={en.auth.continue} onPress={save} loading={saving} />
       </ScrollView>
     </View>
   );

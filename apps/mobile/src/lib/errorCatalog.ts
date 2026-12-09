@@ -68,6 +68,12 @@ export const catalog = {
   DOB_LOCKED: { id: 'G02', show: 'screen' },
   EMAIL_NOT_VERIFIED: { id: 'G02', show: 'screen' },
 
+  // Date of birth (FT-017). The app checks the date first, so DOB_INVALID is rare. UNDER_18 and
+  // DOB_REQUIRED guard the profile and going live; the app reaches neither without an adult date.
+  DOB_INVALID: { id: 'V02', show: 'inline' },
+  UNDER_18: { id: 'V01', show: 'screen' },
+  DOB_REQUIRED: { id: 'G02', show: 'screen' },
+
   // Photos (FT-007)
   MIN_PHOTOS: { id: 'P08', show: 'banner' },
   POSITION_TAKEN: { id: 'P09', show: 'banner' },
