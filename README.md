@@ -396,7 +396,13 @@ code (FT-014).
 - `public.save_my_name` saves the name into `member_identity`, which no member or staff role can
   read directly. A member reads back only their own name, through `public.my_sign_up_details`.
 - The name is trimmed, and a blank, emoji-only or over-50-character name is refused (P01).
-- The date of birth stays empty until FT-017 asks for it. Once set, it cannot change.
+- The date of birth is asked next, at the top of profile step 1, "The basics" (FT-017), through
+  `public.save_my_date_of_birth`. The server refuses an impossible, future or pre-1900 date (V02),
+  works out the age on today's date in Toronto and locks the date. Members read back only their
+  age. A wrong date is corrected through support.
+- Under 18, the member's age check is set to `blocked`: the app shows the block screen (V01) on
+  every launch, and no profile row can be created and no member can go live without a date of
+  birth that is 18 or over, whatever code tries.
 - The email is changed and confirmed through Supabase Auth's email change: Supabase emails the code
   (through Resend) and checks it. Codes are 6 digits, last 5 minutes and work once, with 60 seconds
   between sends.

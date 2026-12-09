@@ -1,7 +1,7 @@
 import { palette } from '@serious-ish/design-tokens';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { router, useLocalSearchParams } from 'expo-router';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import type { ReactElement } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -25,6 +25,7 @@ jest.mock('expo-sqlite/kv-store', () => ({ __esModule: true, default: {} }));
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), back: jest.fn(), dismissTo: jest.fn() },
   useLocalSearchParams: jest.fn(),
+  Redirect: jest.fn(() => null),
 }));
 jest.mock('@/lib/supabase', () => ({
   supabase: {
@@ -126,7 +127,7 @@ describe('A05 Name', () => {
   });
 
   it('fills in a name saved earlier, so coming back never loses it', async () => {
-    details = { first_name: 'Maya', last_name: 'Patel', has_date_of_birth: false };
+    details = { first_name: 'Maya', last_name: 'Patel', has_date_of_birth: false, age: null };
     await show(<Details />);
     expect(await screen.findByDisplayValue('Maya')).toBeTruthy();
     expect(screen.getByDisplayValue('Patel')).toBeTruthy();
@@ -171,13 +172,15 @@ describe('A05 Name', () => {
     expect(router.push).not.toHaveBeenCalled();
   });
 
-  it('once the email is confirmed, the date of birth comes next', async () => {
-    details = { first_name: 'Maya', last_name: 'Patel', has_date_of_birth: false };
+  it('once the email is confirmed, moves on to The basics for the date of birth', async () => {
+    details = { first_name: 'Maya', last_name: 'Patel', has_date_of_birth: false, age: null };
     auth.getUser.mockResolvedValue(
       userWith({ email: 'maya@example.test', email_confirmed_at: '2026-12-01T00:00:00Z' }),
     );
     await show(<Details />);
-    expect(await screen.findByText(en.auth.nextDateOfBirth)).toBeTruthy();
+    await waitFor(() =>
+      expect(jest.mocked(Redirect).mock.calls.at(-1)?.[0]).toEqual({ href: '/profile/1' }),
+    );
   });
 });
 

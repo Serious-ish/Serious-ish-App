@@ -29,7 +29,7 @@ select pg_temp.as_member('a1');
 set local role authenticated;
 select lives_ok($$ select public.save_my_name('  Maya   Rose ', 'Patel') $$, 'a pending member saves a name');
 select is(public.my_sign_up_details(),
-  '{"first_name": "Maya Rose", "last_name": "Patel", "has_date_of_birth": false}'::jsonb,
+  '{"first_name": "Maya Rose", "last_name": "Patel", "has_date_of_birth": false, "age": null}'::jsonb,
   'the name comes back trimmed, spaces collapsed, with no date of birth yet');
 select lives_ok($$ select public.save_my_name('Maya', 'Patel-Singh') $$, 'the name can be corrected before going live');
 select is(public.my_sign_up_details() ->> 'last_name', 'Patel-Singh', 'the correction is kept');

@@ -7,20 +7,23 @@ import { Button } from '@/components/ui/Button';
 import { WarningCircleIcon } from '@/components/ui/icons';
 import { Text } from '@/components/ui/Text';
 import { en } from '@/i18n/en';
+import { signOut } from '@/lib/session';
 import { useTheme } from '@/theme/useTheme';
 
 type Props = {
-  // The catalogue's message for the status (R03, A18, X03).
+  // The catalogue's message for the status (R03, A18, X03, V01).
   message: string;
   // What the status blocks, or what the member can still do.
   body: string;
   appeal?: boolean;
+  // Under 18 (A09): the PRD's "Close". An app can't close itself, so it signs out.
+  signOut?: boolean;
 };
 
 // A blocking notice (Frontend Specification 7.1, 7.2; FT-046): one full screen with no tabs and
 // only the actions the status allows. The status gate keeps every other screen closed, so it
 // cannot be dismissed into the app; Appeal and Contact support push on top of it.
-export function Notice({ message, body, appeal = false }: Props) {
+export function Notice({ message, body, appeal = false, signOut: canSignOut = false }: Props) {
   const { c } = useTheme();
   const insets = useSafeAreaInsets();
   return (
@@ -46,6 +49,9 @@ export function Notice({ message, body, appeal = false }: Props) {
           variant={appeal ? 'secondary' : 'primary'}
           onPress={() => router.push('/support')}
         />
+        {canSignOut && (
+          <Button label={en.notices.signOut} variant="secondary" onPress={() => void signOut()} />
+        )}
       </View>
     </View>
   );

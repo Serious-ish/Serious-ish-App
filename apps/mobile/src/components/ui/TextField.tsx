@@ -72,7 +72,9 @@ type Props = Omit<TextInputProps, 'style' | 'editable' | 'multiline' | 'value' |
   onChangeText: (value: string) => void;
   type?: FieldType;
   helper?: string;
-  error?: string;
+  // true: the error outline only, when one message under a row of fields says what's wrong (the
+  // date of birth's Month, Day and Year).
+  error?: string | true;
   disabled?: boolean;
   optional?: boolean;
   // Shows the "120 / 500" counter. Limits come from the server.
@@ -126,7 +128,7 @@ export function TextField({
         )}
         <TextInput
           accessibilityLabel={name}
-          accessibilityHint={error ?? helper}
+          accessibilityHint={typeof error === 'string' ? error : helper}
           accessibilityState={{ disabled }}
           editable={!disabled}
           value={phone ? formatPhone(value) : value}
@@ -148,9 +150,9 @@ export function TextField({
           {...rest}
         />
       </View>
-      {(error || helper || maxLength !== undefined) && (
+      {(typeof error === 'string' || helper || maxLength !== undefined) && (
         <View style={styles.below}>
-          {error ? (
+          {typeof error === 'string' ? (
             <FieldError message={error} />
           ) : (
             helper && (

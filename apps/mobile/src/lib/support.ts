@@ -7,7 +7,7 @@ import { rpc } from './api';
 
 export const MESSAGE_MAX = 1000; // the database refuses longer text
 
-export type SupportType = 'deletion_query' | 'other';
+export type SupportType = 'deletion_query' | 'dob_correction' | 'other';
 
 // 'support' means there was nothing to appeal, so support got the message instead (error R08).
 export const submitAppeal = (message: string) =>

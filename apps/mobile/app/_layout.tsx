@@ -151,7 +151,9 @@ function GatedStack() {
         <Stack.Protected guard={open('hold') || open('restricted')}>
           <Stack.Screen name="appeal" />
         </Stack.Protected>
-        <Stack.Protected guard={open('hold') || open('restricted') || open('deleted')}>
+        <Stack.Protected
+          guard={open('hold') || open('restricted') || open('deleted') || open('age-blocked')}
+        >
           <Stack.Screen name="support" />
         </Stack.Protected>
         <Stack.Protected guard={open('age-blocked')}>

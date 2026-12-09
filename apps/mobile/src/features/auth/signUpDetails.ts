@@ -2,6 +2,8 @@ import { z } from 'zod';
 
 import { en, type ErrorId } from '@/i18n/en';
 import { rpc } from '@/lib/api';
+import { gateKeys } from '@/lib/gate';
+import { queryClient } from '@/lib/queryClient';
 import { supabase } from '@/lib/supabase';
 
 import { RESEND_GAP_S } from './phoneAuth';
@@ -18,6 +20,8 @@ const details = z
     first_name: z.string(),
     last_name: z.string(),
     has_date_of_birth: z.boolean(),
+    // Worked out on the server; the date itself never comes back (FT-017).
+    age: z.number().int().nullable(),
   })
   .nullable();
 export type SignUpDetails = z.infer<typeof details>;
@@ -44,6 +48,45 @@ export function nameProblem(name: string): 'P01' | 'P03' | null {
   if (clean === '') return 'P01';
   if (clean.length > NAME_MAX || EMOJI.test(clean) || CONTROL.test(clean)) return 'P03';
   return null;
+}
+
+// Date of birth (FT-017; PRD A08): Month, Day and a four-digit Year. The app refuses only a date
+// that can't be one (31 February, a future year, before 1900; edge case F06, error V02). The server
+// repeats that, works out the age and locks the date.
+export const isoDate = (month: string, day: string, year: string) =>
+  `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+
+export function dateOfBirthProblem(
+  month: string,
+  day: string,
+  year: string,
+  today = new Date(),
+): 'V02' | null {
+  if (!/^\d{1,2}$/.test(month) || !/^\d{1,2}$/.test(day) || !/^\d{4}$/.test(year)) return 'V02';
+  const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
+  const iso = isoDate(month, day, year);
+  // A date that rolls over (31 February becomes 3 March) isn't the date typed.
+  if (date.toISOString().slice(0, 10) !== iso) return 'V02';
+  const local = isoDate(
+    String(today.getMonth() + 1),
+    String(today.getDate()),
+    String(today.getFullYear()),
+  );
+  return iso <= '1900-01-01' || iso > local ? 'V02' : null;
+}
+
+// 'under_18' locks the date and blocks the member: the gate then opens the block screen (A09).
+export async function saveDateOfBirth(month: string, day: string, year: string) {
+  const result = await rpc(
+    'save_my_date_of_birth',
+    { p_date: isoDate(month, day, year) },
+    { schema: z.enum(['adult', 'under_18']), kind: 'write' },
+  );
+  await Promise.all([
+    queryClient.invalidateQueries({ queryKey: signUpKeys.details }),
+    queryClient.invalidateQueries({ queryKey: gateKeys.member }),
+  ]);
+  return result;
 }
 
 // Trimmed and lower-cased before sending (Frontend Specification 5.4).
