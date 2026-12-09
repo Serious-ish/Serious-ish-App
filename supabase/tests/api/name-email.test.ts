@@ -77,7 +77,12 @@ describe('name, email and email code', () => {
         null,
       );
       const { data } = await sb.rpc('my_sign_up_details');
-      assert.deepEqual(data, { first_name: 'Maya', last_name: 'Patel', has_date_of_birth: false });
+      assert.deepEqual(data, {
+        first_name: 'Maya',
+        last_name: 'Patel',
+        has_date_of_birth: false,
+        age: null,
+      });
     });
 
     it('refuses a blank, emoji-only or overlong name (P01)', async () => {
