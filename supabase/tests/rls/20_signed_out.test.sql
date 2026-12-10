@@ -12,7 +12,7 @@ select set_config('search_path', concat_ws(', ', 'public', 'extensions',
 select plan(3);
 
 -- One row in a table members can normally read, to prove anon is refused, not just empty.
-insert into public.interests (name, category) values ('Hiking', 'Outdoors');
+insert into public.interests (name, category) values ('Hiking', 'Outdoors') on conflict (name) do nothing;
 
 create function pg_temp.tables_anon_can(p_operation text)
 returns text[] language plpgsql as $$
