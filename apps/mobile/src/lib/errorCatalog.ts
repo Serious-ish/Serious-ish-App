@@ -74,6 +74,14 @@ export const catalog = {
   UNDER_18: { id: 'V01', show: 'screen' },
   DOB_REQUIRED: { id: 'G02', show: 'screen' },
 
+  // Profile builder (FT-022). The app sends only listed answers, so these are rare. A point
+  // outside the Toronto area is shown above the map. The app never asks to go live with an
+  // unfinished profile.
+  PROFILE_REQUIRED: { id: 'P02', show: 'inline' },
+  PROFILE_INVALID: { id: 'P03', show: 'inline' },
+  LOCATION_OUTSIDE_AREA: { id: 'P03', show: 'banner' },
+  PROFILE_INCOMPLETE: { id: 'G02', show: 'screen' },
+
   // Photos (FT-007)
   MIN_PHOTOS: { id: 'P08', show: 'banner' },
   POSITION_TAKEN: { id: 'P09', show: 'banner' },

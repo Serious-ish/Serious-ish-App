@@ -14,6 +14,7 @@ export { HeartIcon } from 'phosphor-react-native/src/icons/Heart';
 export { HouseIcon } from 'phosphor-react-native/src/icons/House';
 export { InfoIcon } from 'phosphor-react-native/src/icons/Info';
 export { LightningIcon } from 'phosphor-react-native/src/icons/Lightning';
+export { MapPinIcon } from 'phosphor-react-native/src/icons/MapPin';
 export { SealCheckIcon } from 'phosphor-react-native/src/icons/SealCheck';
 export { TrashIcon } from 'phosphor-react-native/src/icons/Trash';
 export { UserIcon } from 'phosphor-react-native/src/icons/User';

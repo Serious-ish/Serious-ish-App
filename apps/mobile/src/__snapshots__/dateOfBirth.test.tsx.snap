@@ -69,47 +69,47 @@ exports[`P01 The basics: date of birth saves a date, then shows only the age and
         </Text>
       </View>
     </View>
-    <RCTScrollView
-      automaticallyAdjustKeyboardInsets={true}
-      contentContainerStyle={
-        [
-          {
-            "gap": 20,
-            "padding": 20,
-          },
-          {
-            "paddingBottom": 20,
-          },
-        ]
+    <View
+      style={
+        {
+          "gap": 8,
+          "paddingHorizontal": 20,
+        }
       }
-      keyboardShouldPersistTaps="handled"
     >
-      <View>
-        <Text
-          accessibilityRole="header"
-          maxFontSizeMultiplier={1.4}
+      <View
+        accessibilityLabel="1 of 11"
+        accessibilityRole="progressbar"
+        accessibilityValue={
+          {
+            "max": 100,
+            "min": 0,
+            "now": 9,
+          }
+        }
+        accessible={true}
+        style={
+          {
+            "flexDirection": "row",
+            "gap": 4,
+          }
+        }
+      >
+        <View
           style={
             [
               {
-                "fontFamily": "Sora_600SemiBold",
-                "fontSize": 17,
-                "lineHeight": 22,
+                "borderRadius": 999,
+                "height": 4,
               },
               {
-                "color": "#F3F1F1",
+                "flex": 1,
+                "overflow": "hidden",
               },
-              undefined,
+              {
+                "backgroundColor": "#3D3333",
+              },
             ]
-          }
-        >
-          Date of birth
-        </Text>
-        <View
-          style={
-            {
-              "flexDirection": "row",
-              "gap": 12,
-            }
           }
         >
           <View
@@ -117,36 +117,47 @@ exports[`P01 The basics: date of birth saves a date, then shows only the age and
               [
                 {
                   "borderRadius": 999,
-                  "justifyContent": "center",
-                  "minHeight": 32,
-                  "paddingHorizontal": 12,
+                  "height": 4,
                 },
                 {
-                  "backgroundColor": "#302221",
+                  "backgroundColor": "#CE4746",
+                  "width": "9.090909090909092%",
                 },
               ]
             }
-          >
-            <Text
-              maxFontSizeMultiplier={1.2}
-              style={
-                [
-                  {
-                    "fontFamily": "Outfit_500Medium",
-                    "fontSize": 14,
-                    "lineHeight": 18,
-                  },
-                  {
-                    "color": "#F3F1F1",
-                  },
-                  undefined,
-                ]
-              }
-            >
-              Age 36
-            </Text>
-          </View>
+          />
         </View>
+      </View>
+      <Text
+        maxFontSizeMultiplier={1.4}
+        style={
+          [
+            {
+              "fontFamily": "Outfit_400Regular",
+              "fontSize": 12,
+              "lineHeight": 16,
+            },
+            {
+              "color": "#A59797",
+            },
+            undefined,
+          ]
+        }
+      >
+        1 of 11
+      </Text>
+    </View>
+    <RCTScrollView
+      automaticallyAdjustKeyboardInsets={true}
+      contentContainerStyle={
+        {
+          "gap": 20,
+          "padding": 20,
+        }
+      }
+      keyboardShouldPersistTaps="handled"
+    >
+      <View>
         <Text
           maxFontSizeMultiplier={1.4}
           style={
@@ -163,28 +174,544 @@ exports[`P01 The basics: date of birth saves a date, then shows only the age and
             ]
           }
         >
-          Only your age is shown on your profile. If your date of birth is wrong, contact support.
+          Your birth date and location are required. Both shape who you see first.
         </Text>
-        <Text
-          maxFontSizeMultiplier={1.4}
+        <View
+          style={
+            {
+              "gap": 12,
+            }
+          }
+        >
+          <Text
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                },
+                {
+                  "color": "#F3F1F1",
+                },
+                undefined,
+              ]
+            }
+          >
+            Date of birth
+          </Text>
+          <View
+            style={
+              {
+                "flexDirection": "row",
+              }
+            }
+          >
+            <View
+              style={
+                [
+                  {
+                    "borderRadius": 999,
+                    "justifyContent": "center",
+                    "minHeight": 32,
+                    "paddingHorizontal": 12,
+                  },
+                  {
+                    "backgroundColor": "#302221",
+                  },
+                ]
+              }
+            >
+              <Text
+                maxFontSizeMultiplier={1.2}
+                style={
+                  [
+                    {
+                      "fontFamily": "Outfit_500Medium",
+                      "fontSize": 14,
+                      "lineHeight": 18,
+                    },
+                    {
+                      "color": "#F3F1F1",
+                    },
+                    undefined,
+                  ]
+                }
+              >
+                Age 36
+              </Text>
+            </View>
+          </View>
+          <Text
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_400Regular",
+                  "fontSize": 12,
+                  "lineHeight": 16,
+                },
+                {
+                  "color": "#A59797",
+                },
+                undefined,
+              ]
+            }
+          >
+            Only your age is shown on your profile. If your date of birth is wrong, contact support.
+          </Text>
+        </View>
+        <View
+          style={
+            {
+              "gap": 12,
+            }
+          }
+        >
+          <Text
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                },
+                {
+                  "color": "#F3F1F1",
+                },
+                undefined,
+              ]
+            }
+          >
+            Location
+          </Text>
+          <Text
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_400Regular",
+                  "fontSize": 16,
+                  "lineHeight": 24,
+                },
+                {
+                  "color": "#A59797",
+                },
+                undefined,
+              ]
+            }
+          >
+            We use your neighbourhood to suggest people near you. Only a rounded area is saved, and others see a broad area at most.
+          </Text>
+          <View
+            accessibilityLabel="Choose my neighbourhood"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": false,
+                "checked": undefined,
+                "disabled": false,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "minHeight": 56,
+                "minWidth": 48,
+              }
+            }
+          >
+            <View
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderRadius": 999,
+                    "flexDirection": "row",
+                    "flexGrow": 1,
+                    "gap": 8,
+                    "justifyContent": "center",
+                  },
+                  {
+                    "paddingHorizontal": 24,
+                    "paddingVertical": 8,
+                  },
+                  {
+                    "backgroundColor": "#2B2121",
+                  },
+                  {
+                    "borderColor": "#3D3333",
+                    "borderWidth": 1.5,
+                  },
+                  {
+                    "boxShadow": "0 1px 3px rgba(0,0,0,0.44), inset 0 1px 0 rgba(255,255,255,.07)",
+                  },
+                  {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                ]
+              }
+            >
+              <Text
+                maxFontSizeMultiplier={1.2}
+                style={
+                  [
+                    {
+                      "fontFamily": "Outfit_600SemiBold",
+                      "fontSize": 17,
+                      "lineHeight": 22,
+                    },
+                    {
+                      "color": "#F3F1F1",
+                    },
+                    [
+                      false,
+                      false,
+                    ],
+                  ]
+                }
+              >
+                Choose my neighbourhood
+              </Text>
+            </View>
+          </View>
+        </View>
+        <View
+          style={
+            {
+              "gap": 8,
+            }
+          }
+        >
+          <Text
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                },
+                {
+                  "color": "#F3F1F1",
+                },
+                undefined,
+              ]
+            }
+          >
+            Hometown (optional)
+          </Text>
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 16,
+                  "flexDirection": "row",
+                  "gap": 8,
+                  "paddingHorizontal": 16,
+                },
+                {
+                  "alignItems": "center",
+                  "minHeight": 56,
+                },
+                {
+                  "backgroundColor": "#2B2121",
+                },
+                {
+                  "borderColor": "#A59797",
+                  "borderWidth": 1.5,
+                },
+              ]
+            }
+          >
+            <TextInput
+              accessibilityLabel="Hometown (optional)"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              autoCapitalize="words"
+              editable={true}
+              maxFontSizeMultiplier={1.4}
+              maxLength={50}
+              onBlur={[Function]}
+              onChangeText={[Function]}
+              onFocus={[Function]}
+              placeholderTextColor="#A59797"
+              scrollEnabled={false}
+              selectionColor="#CE4746"
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 16,
+                    "lineHeight": 24,
+                  },
+                  {
+                    "alignSelf": "stretch",
+                    "flex": 1,
+                  },
+                  {
+                    "color": "#F3F1F1",
+                  },
+                  false,
+                ]
+              }
+              value=""
+            />
+          </View>
+          <View
+            style={
+              {
+                "flexDirection": "row",
+                "gap": 8,
+                "marginTop": -2,
+              }
+            }
+          >
+            <Text
+              maxFontSizeMultiplier={1.4}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 12,
+                    "lineHeight": 16,
+                  },
+                  {
+                    "color": "#A59797",
+                  },
+                  {
+                    "marginLeft": "auto",
+                  },
+                ]
+              }
+            >
+              0 / 50
+            </Text>
+          </View>
+        </View>
+        <View
+          style={
+            {
+              "gap": 8,
+            }
+          }
+        >
+          <Text
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                },
+                {
+                  "color": "#F3F1F1",
+                },
+                undefined,
+              ]
+            }
+          >
+            Height in cm (optional)
+          </Text>
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 16,
+                  "flexDirection": "row",
+                  "gap": 8,
+                  "paddingHorizontal": 16,
+                },
+                {
+                  "alignItems": "center",
+                  "minHeight": 56,
+                },
+                {
+                  "backgroundColor": "#2B2121",
+                },
+                {
+                  "borderColor": "#A59797",
+                  "borderWidth": 1.5,
+                },
+              ]
+            }
+          >
+            <TextInput
+              accessibilityLabel="Height in cm (optional)"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              editable={true}
+              keyboardType="number-pad"
+              maxFontSizeMultiplier={1.4}
+              onBlur={[Function]}
+              onChangeText={[Function]}
+              onFocus={[Function]}
+              placeholderTextColor="#A59797"
+              scrollEnabled={false}
+              selectionColor="#CE4746"
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 16,
+                    "lineHeight": 24,
+                  },
+                  {
+                    "alignSelf": "stretch",
+                    "flex": 1,
+                  },
+                  {
+                    "color": "#F3F1F1",
+                  },
+                  false,
+                ]
+              }
+              value=""
+            />
+          </View>
+        </View>
+      </View>
+    </RCTScrollView>
+    <View
+      style={
+        [
+          {
+            "gap": 12,
+            "paddingHorizontal": 20,
+          },
+          {
+            "paddingBottom": 20,
+          },
+        ]
+      }
+    >
+      <View
+        accessibilityLabel="Continue"
+        accessibilityRole="button"
+        accessibilityState={
+          {
+            "busy": false,
+            "checked": undefined,
+            "disabled": false,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          {
+            "minHeight": 56,
+            "minWidth": 48,
+          }
+        }
+      >
+        <View
           style={
             [
               {
-                "fontFamily": "Outfit_400Regular",
-                "fontSize": 16,
-                "lineHeight": 24,
+                "alignItems": "center",
+                "borderRadius": 999,
+                "flexDirection": "row",
+                "flexGrow": 1,
+                "gap": 8,
+                "justifyContent": "center",
               },
               {
-                "color": "#F3F1F1",
+                "paddingHorizontal": 24,
+                "paddingVertical": 8,
               },
+              {
+                "backgroundColor": "#CE4746",
+              },
+              false,
               undefined,
+              {
+                "transform": [
+                  {
+                    "scale": 1,
+                  },
+                ],
+              },
             ]
           }
         >
-          Next: your location, hometown and height.
-        </Text>
+          <Text
+            maxFontSizeMultiplier={1.2}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_600SemiBold",
+                  "fontSize": 17,
+                  "lineHeight": 22,
+                },
+                {
+                  "color": "#FFFFFF",
+                },
+                [
+                  false,
+                  false,
+                ],
+              ]
+            }
+          >
+            Continue
+          </Text>
+        </View>
       </View>
-    </RCTScrollView>
+    </View>
   </View>
 </RNCSafeAreaProvider>
 `;
@@ -258,47 +785,47 @@ exports[`P01 The basics: date of birth saves a date, then shows only the age and
         </Text>
       </View>
     </View>
-    <RCTScrollView
-      automaticallyAdjustKeyboardInsets={true}
-      contentContainerStyle={
-        [
-          {
-            "gap": 20,
-            "padding": 20,
-          },
-          {
-            "paddingBottom": 20,
-          },
-        ]
+    <View
+      style={
+        {
+          "gap": 8,
+          "paddingHorizontal": 20,
+        }
       }
-      keyboardShouldPersistTaps="handled"
     >
-      <View>
-        <Text
-          accessibilityRole="header"
-          maxFontSizeMultiplier={1.4}
+      <View
+        accessibilityLabel="1 of 11"
+        accessibilityRole="progressbar"
+        accessibilityValue={
+          {
+            "max": 100,
+            "min": 0,
+            "now": 9,
+          }
+        }
+        accessible={true}
+        style={
+          {
+            "flexDirection": "row",
+            "gap": 4,
+          }
+        }
+      >
+        <View
           style={
             [
               {
-                "fontFamily": "Sora_600SemiBold",
-                "fontSize": 17,
-                "lineHeight": 22,
+                "borderRadius": 999,
+                "height": 4,
               },
               {
-                "color": "#361616",
+                "flex": 1,
+                "overflow": "hidden",
               },
-              undefined,
+              {
+                "backgroundColor": "#E9D2D2",
+              },
             ]
-          }
-        >
-          Date of birth
-        </Text>
-        <View
-          style={
-            {
-              "flexDirection": "row",
-              "gap": 12,
-            }
           }
         >
           <View
@@ -306,36 +833,47 @@ exports[`P01 The basics: date of birth saves a date, then shows only the age and
               [
                 {
                   "borderRadius": 999,
-                  "justifyContent": "center",
-                  "minHeight": 32,
-                  "paddingHorizontal": 12,
+                  "height": 4,
                 },
                 {
-                  "backgroundColor": "#F5D8D5",
+                  "backgroundColor": "#A62625",
+                  "width": "9.090909090909092%",
                 },
               ]
             }
-          >
-            <Text
-              maxFontSizeMultiplier={1.2}
-              style={
-                [
-                  {
-                    "fontFamily": "Outfit_500Medium",
-                    "fontSize": 14,
-                    "lineHeight": 18,
-                  },
-                  {
-                    "color": "#361616",
-                  },
-                  undefined,
-                ]
-              }
-            >
-              Age 36
-            </Text>
-          </View>
+          />
         </View>
+      </View>
+      <Text
+        maxFontSizeMultiplier={1.4}
+        style={
+          [
+            {
+              "fontFamily": "Outfit_400Regular",
+              "fontSize": 12,
+              "lineHeight": 16,
+            },
+            {
+              "color": "#886363",
+            },
+            undefined,
+          ]
+        }
+      >
+        1 of 11
+      </Text>
+    </View>
+    <RCTScrollView
+      automaticallyAdjustKeyboardInsets={true}
+      contentContainerStyle={
+        {
+          "gap": 20,
+          "padding": 20,
+        }
+      }
+      keyboardShouldPersistTaps="handled"
+    >
+      <View>
         <Text
           maxFontSizeMultiplier={1.4}
           style={
@@ -352,28 +890,541 @@ exports[`P01 The basics: date of birth saves a date, then shows only the age and
             ]
           }
         >
-          Only your age is shown on your profile. If your date of birth is wrong, contact support.
+          Your birth date and location are required. Both shape who you see first.
         </Text>
-        <Text
-          maxFontSizeMultiplier={1.4}
+        <View
+          style={
+            {
+              "gap": 12,
+            }
+          }
+        >
+          <Text
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                },
+                {
+                  "color": "#361616",
+                },
+                undefined,
+              ]
+            }
+          >
+            Date of birth
+          </Text>
+          <View
+            style={
+              {
+                "flexDirection": "row",
+              }
+            }
+          >
+            <View
+              style={
+                [
+                  {
+                    "borderRadius": 999,
+                    "justifyContent": "center",
+                    "minHeight": 32,
+                    "paddingHorizontal": 12,
+                  },
+                  {
+                    "backgroundColor": "#F5D8D5",
+                  },
+                ]
+              }
+            >
+              <Text
+                maxFontSizeMultiplier={1.2}
+                style={
+                  [
+                    {
+                      "fontFamily": "Outfit_500Medium",
+                      "fontSize": 14,
+                      "lineHeight": 18,
+                    },
+                    {
+                      "color": "#361616",
+                    },
+                    undefined,
+                  ]
+                }
+              >
+                Age 36
+              </Text>
+            </View>
+          </View>
+          <Text
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_400Regular",
+                  "fontSize": 12,
+                  "lineHeight": 16,
+                },
+                {
+                  "color": "#886363",
+                },
+                undefined,
+              ]
+            }
+          >
+            Only your age is shown on your profile. If your date of birth is wrong, contact support.
+          </Text>
+        </View>
+        <View
+          style={
+            {
+              "gap": 12,
+            }
+          }
+        >
+          <Text
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                },
+                {
+                  "color": "#361616",
+                },
+                undefined,
+              ]
+            }
+          >
+            Location
+          </Text>
+          <Text
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_400Regular",
+                  "fontSize": 16,
+                  "lineHeight": 24,
+                },
+                {
+                  "color": "#886363",
+                },
+                undefined,
+              ]
+            }
+          >
+            We use your neighbourhood to suggest people near you. Only a rounded area is saved, and others see a broad area at most.
+          </Text>
+          <View
+            accessibilityLabel="Choose my neighbourhood"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": false,
+                "checked": undefined,
+                "disabled": false,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "minHeight": 56,
+                "minWidth": 48,
+              }
+            }
+          >
+            <View
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderRadius": 999,
+                    "flexDirection": "row",
+                    "flexGrow": 1,
+                    "gap": 8,
+                    "justifyContent": "center",
+                  },
+                  {
+                    "paddingHorizontal": 24,
+                    "paddingVertical": 8,
+                  },
+                  {
+                    "backgroundColor": "#FFFFFF",
+                  },
+                  false,
+                  {
+                    "boxShadow": "0 1px 3px rgba(54,22,22,0.08)",
+                  },
+                  {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                ]
+              }
+            >
+              <Text
+                maxFontSizeMultiplier={1.2}
+                style={
+                  [
+                    {
+                      "fontFamily": "Outfit_600SemiBold",
+                      "fontSize": 17,
+                      "lineHeight": 22,
+                    },
+                    {
+                      "color": "#361616",
+                    },
+                    [
+                      false,
+                      false,
+                    ],
+                  ]
+                }
+              >
+                Choose my neighbourhood
+              </Text>
+            </View>
+          </View>
+        </View>
+        <View
+          style={
+            {
+              "gap": 8,
+            }
+          }
+        >
+          <Text
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                },
+                {
+                  "color": "#361616",
+                },
+                undefined,
+              ]
+            }
+          >
+            Hometown (optional)
+          </Text>
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 16,
+                  "flexDirection": "row",
+                  "gap": 8,
+                  "paddingHorizontal": 16,
+                },
+                {
+                  "alignItems": "center",
+                  "minHeight": 56,
+                },
+                {
+                  "backgroundColor": "#FFFFFF",
+                },
+                {
+                  "borderColor": "#886363",
+                  "borderWidth": 1.5,
+                },
+              ]
+            }
+          >
+            <TextInput
+              accessibilityLabel="Hometown (optional)"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              autoCapitalize="words"
+              editable={true}
+              maxFontSizeMultiplier={1.4}
+              maxLength={50}
+              onBlur={[Function]}
+              onChangeText={[Function]}
+              onFocus={[Function]}
+              placeholderTextColor="#886363"
+              scrollEnabled={false}
+              selectionColor="#A62625"
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 16,
+                    "lineHeight": 24,
+                  },
+                  {
+                    "alignSelf": "stretch",
+                    "flex": 1,
+                  },
+                  {
+                    "color": "#361616",
+                  },
+                  false,
+                ]
+              }
+              value=""
+            />
+          </View>
+          <View
+            style={
+              {
+                "flexDirection": "row",
+                "gap": 8,
+                "marginTop": -2,
+              }
+            }
+          >
+            <Text
+              maxFontSizeMultiplier={1.4}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 12,
+                    "lineHeight": 16,
+                  },
+                  {
+                    "color": "#886363",
+                  },
+                  {
+                    "marginLeft": "auto",
+                  },
+                ]
+              }
+            >
+              0 / 50
+            </Text>
+          </View>
+        </View>
+        <View
+          style={
+            {
+              "gap": 8,
+            }
+          }
+        >
+          <Text
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14,
+                  "lineHeight": 18,
+                },
+                {
+                  "color": "#361616",
+                },
+                undefined,
+              ]
+            }
+          >
+            Height in cm (optional)
+          </Text>
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 16,
+                  "flexDirection": "row",
+                  "gap": 8,
+                  "paddingHorizontal": 16,
+                },
+                {
+                  "alignItems": "center",
+                  "minHeight": 56,
+                },
+                {
+                  "backgroundColor": "#FFFFFF",
+                },
+                {
+                  "borderColor": "#886363",
+                  "borderWidth": 1.5,
+                },
+              ]
+            }
+          >
+            <TextInput
+              accessibilityLabel="Height in cm (optional)"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              editable={true}
+              keyboardType="number-pad"
+              maxFontSizeMultiplier={1.4}
+              onBlur={[Function]}
+              onChangeText={[Function]}
+              onFocus={[Function]}
+              placeholderTextColor="#886363"
+              scrollEnabled={false}
+              selectionColor="#A62625"
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 16,
+                    "lineHeight": 24,
+                  },
+                  {
+                    "alignSelf": "stretch",
+                    "flex": 1,
+                  },
+                  {
+                    "color": "#361616",
+                  },
+                  false,
+                ]
+              }
+              value=""
+            />
+          </View>
+        </View>
+      </View>
+    </RCTScrollView>
+    <View
+      style={
+        [
+          {
+            "gap": 12,
+            "paddingHorizontal": 20,
+          },
+          {
+            "paddingBottom": 20,
+          },
+        ]
+      }
+    >
+      <View
+        accessibilityLabel="Continue"
+        accessibilityRole="button"
+        accessibilityState={
+          {
+            "busy": false,
+            "checked": undefined,
+            "disabled": false,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          {
+            "minHeight": 56,
+            "minWidth": 48,
+          }
+        }
+      >
+        <View
           style={
             [
               {
-                "fontFamily": "Outfit_400Regular",
-                "fontSize": 16,
-                "lineHeight": 24,
+                "alignItems": "center",
+                "borderRadius": 999,
+                "flexDirection": "row",
+                "flexGrow": 1,
+                "gap": 8,
+                "justifyContent": "center",
               },
               {
-                "color": "#361616",
+                "paddingHorizontal": 24,
+                "paddingVertical": 8,
               },
+              {
+                "backgroundColor": "#A62625",
+              },
+              false,
               undefined,
+              {
+                "transform": [
+                  {
+                    "scale": 1,
+                  },
+                ],
+              },
             ]
           }
         >
-          Next: your location, hometown and height.
-        </Text>
+          <Text
+            maxFontSizeMultiplier={1.2}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_600SemiBold",
+                  "fontSize": 17,
+                  "lineHeight": 22,
+                },
+                {
+                  "color": "#FBF4F4",
+                },
+                [
+                  false,
+                  false,
+                ],
+              ]
+            }
+          >
+            Continue
+          </Text>
+        </View>
       </View>
-    </RCTScrollView>
+    </View>
   </View>
 </RNCSafeAreaProvider>
 `;

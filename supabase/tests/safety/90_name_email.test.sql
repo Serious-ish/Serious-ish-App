@@ -73,6 +73,11 @@ select lives_ok($$ update public.member_identity set last_name = 'Patel'
   'other fields still change');
 
 -- No going live without a confirmed email --------------------------------------------------------
+-- A finished profile, so only the email decides here (the profile check is in 89_profile_builder).
+insert into public.profiles (member_id, display_name, gender, area_label, onboarding_step)
+values ('00000000-0000-0000-0000-0000000009a1', 'Maya', 'woman', 'Leslieville', 11);
+insert into public.discovery_preferences (member_id, seeking_genders, age_max)
+values ('00000000-0000-0000-0000-0000000009a1', '{everyone}', 99);
 select throws_ok($$ update public.members set status = 'active'
                      where id = '00000000-0000-0000-0000-0000000009a1' $$,
   'PT409', 'EMAIL_NOT_VERIFIED', 'a member without an email cannot go live');

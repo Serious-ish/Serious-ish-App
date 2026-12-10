@@ -533,14 +533,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "area_label": string,"bio": string | null,"created_at": string,"currently_studying": boolean | null,"display_name": string,"drinking": string | null,"education_level": string | null,"employer": string | null,"ethnicity": string | null,"gender": string,"has_children": string | null,"height_cm": number | null,"hidden_fields": (string)[],"job_title": string | null,"member_id": string,"onboarding_step": number,"other_habits": Json | null,"politics": string | null,"pronouns": string | null,"relationship_intent": string,"religion": string | null,"school": string | null,"sexual_orientation": string | null,"smoking": string | null,"updated_at": string,"wants_children": string | null
+                    "area_label": string,"bio": string | null,"created_at": string,"currently_studying": boolean | null,"display_name": string,"drinking": string | null,"education_level": string | null,"employer": string | null,"ethnicity": string | null,"gender": string | null,"has_children": string | null,"height_cm": number | null,"hometown": string | null,"hidden_fields": (string)[],"job_title": string | null,"member_id": string,"onboarding_step": number,"other_habits": Json | null,"politics": string | null,"pronouns": string | null,"relationship_intent": string,"religion": string | null,"school": string | null,"sexual_orientation": string | null,"smoking": string | null,"updated_at": string,"wants_children": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "area_label": string,"bio"?: string | null,"created_at"?: string,"currently_studying"?: boolean | null,"display_name": string,"drinking"?: string | null,"education_level"?: string | null,"employer"?: string | null,"ethnicity"?: string | null,"gender": string,"has_children"?: string | null,"height_cm"?: number | null,"hidden_fields"?: (string)[],"job_title"?: string | null,"member_id": string,"onboarding_step"?: number,"other_habits"?: Json | null,"politics"?: string | null,"pronouns"?: string | null,"relationship_intent"?: string,"religion"?: string | null,"school"?: string | null,"sexual_orientation"?: string | null,"smoking"?: string | null,"updated_at"?: string,"wants_children"?: string | null
+                    "area_label": string,"bio"?: string | null,"created_at"?: string,"currently_studying"?: boolean | null,"display_name": string,"drinking"?: string | null,"education_level"?: string | null,"employer"?: string | null,"ethnicity"?: string | null,"gender"?: string | null,"has_children"?: string | null,"height_cm"?: number | null,"hometown"?: string | null,"hidden_fields"?: (string)[],"job_title"?: string | null,"member_id": string,"onboarding_step"?: number,"other_habits"?: Json | null,"politics"?: string | null,"pronouns"?: string | null,"relationship_intent"?: string,"religion"?: string | null,"school"?: string | null,"sexual_orientation"?: string | null,"smoking"?: string | null,"updated_at"?: string,"wants_children"?: string | null
                   }
                   Update: {
-                    "area_label"?: string,"bio"?: string | null,"created_at"?: string,"currently_studying"?: boolean | null,"display_name"?: string,"drinking"?: string | null,"education_level"?: string | null,"employer"?: string | null,"ethnicity"?: string | null,"gender"?: string,"has_children"?: string | null,"height_cm"?: number | null,"hidden_fields"?: (string)[],"job_title"?: string | null,"member_id"?: string,"onboarding_step"?: number,"other_habits"?: Json | null,"politics"?: string | null,"pronouns"?: string | null,"relationship_intent"?: string,"religion"?: string | null,"school"?: string | null,"sexual_orientation"?: string | null,"smoking"?: string | null,"updated_at"?: string,"wants_children"?: string | null
+                    "area_label"?: string,"bio"?: string | null,"created_at"?: string,"currently_studying"?: boolean | null,"display_name"?: string,"drinking"?: string | null,"education_level"?: string | null,"employer"?: string | null,"ethnicity"?: string | null,"gender"?: string | null,"has_children"?: string | null,"height_cm"?: number | null,"hometown"?: string | null,"hidden_fields"?: (string)[],"job_title"?: string | null,"member_id"?: string,"onboarding_step"?: number,"other_habits"?: Json | null,"politics"?: string | null,"pronouns"?: string | null,"relationship_intent"?: string,"religion"?: string | null,"school"?: string | null,"sexual_orientation"?: string | null,"smoking"?: string | null,"updated_at"?: string,"wants_children"?: string | null
                   }
                   Relationships: [
                     {
@@ -961,6 +961,9 @@ isOneToOne: false
                            },
 "save_my_name":
 { Args: { "p_first_name": string,"p_last_name": string }; Returns: undefined
+                           },
+"save_my_profile_step":
+{ Args: { "p_answers": Json,"p_step": number }; Returns: undefined
                            },
 "server_time":
 { Args: Record<PropertyKey, never>; Returns: string
