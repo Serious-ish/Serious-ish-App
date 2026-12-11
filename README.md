@@ -407,6 +407,12 @@ code (FT-014).
   (through Resend) and checks it. Codes are 6 digits, last 5 minutes and work once, with 60 seconds
   between sends.
 - A member cannot go live (pending to active) without a confirmed phone and a confirmed email.
+- The 11 profile steps (FT-022) save one at a time through `public.save_my_profile_step`, in order,
+  each checked against fixed answer lists. A member who stops resumes at the first unfinished step.
+  Location is rounded to two decimal places (about 1 km) and named after the nearest Toronto
+  neighbourhood within 25 km; a point further out is refused. Without location access the member is
+  placed in the wider Toronto area. A member cannot go live without finishing all 11 steps.
+  Photos (step 10) and prompts (step 11) can be passed through until FT-024 and FT-025.
 
 **Local:** codes land in the local mail catcher (Mailpit) at http://127.0.0.1:54324.
 

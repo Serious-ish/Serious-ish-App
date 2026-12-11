@@ -67,6 +67,17 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-sqlite',
     'expo-apple-authentication',
     ...googlePlugin,
+    // While the app is open only, for the neighbourhood map in The basics (FT-022). The point is
+    // rounded on the server and the raw reading is never stored.
+    [
+      'expo-location',
+      {
+        locationWhenInUsePermission:
+          'Serious-ish uses your location to suggest people near your neighbourhood. Only a rounded area is saved.',
+        isIosBackgroundLocationEnabled: false,
+        isAndroidBackgroundLocationEnabled: false,
+      },
+    ],
     [
       'expo-splash-screen',
       {

@@ -63,3 +63,18 @@ jest.mock('expo-blur', () => {
     BlurTargetView: (props) => createElement(View, props),
   };
 });
+
+// react-native-maps is native only. A plain view stands in; tests move the map by calling its
+// onRegionChangeComplete handler.
+jest.mock('react-native-maps', () => {
+  const { createElement } = jest.requireActual('react');
+  const { View } = jest.requireActual('react-native');
+  return { __esModule: true, default: (props) => createElement(View, { testID: 'map', ...props }) };
+});
+
+// expo-location: tests set what the permission prompt and the position return.
+jest.mock('expo-location', () => ({
+  Accuracy: { Balanced: 3 },
+  requestForegroundPermissionsAsync: jest.fn(),
+  getCurrentPositionAsync: jest.fn(),
+}));

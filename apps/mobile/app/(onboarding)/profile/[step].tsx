@@ -1,14 +1,20 @@
-import { useLocalSearchParams } from 'expo-router';
+import { Redirect, useLocalSearchParams } from 'expo-router';
 
-import { Screen } from '@/components/patterns/Screen';
 import { TheBasics } from '@/features/profile/TheBasics';
-import { en } from '@/i18n/en';
-import { PROFILE_STEPS } from '@/lib/gate';
+import { furthestStep } from '@/features/profile/profileSteps';
+import { ProfileStepScreen } from '@/features/profile/steps';
+import { useGate } from '@/lib/gate';
 
-// Step 1, The basics, starts with the date of birth (FT-017). The rest are placeholders until
-// FT-022 builds the 11 profile steps.
+// The 11 profile steps (FT-022). Any finished step can be opened again; a later one only once the
+// steps before it are saved (the server refuses it too). Anything else goes to the first
+// unfinished step.
 export default function ProfileStep() {
   const { step } = useLocalSearchParams<{ step: string }>();
-  if (step === '1') return <TheBasics />;
-  return <Screen title={en.screens.profileStep(Number(step), PROFILE_STEPS)} />;
+  const { place } = useGate();
+  const furthest = furthestStep(place);
+  const n = Number(step);
+  if (!Number.isInteger(n) || n < 1 || n > furthest) {
+    return <Redirect href={{ pathname: '/profile/[step]', params: { step: String(furthest) } }} />;
+  }
+  return n === 1 ? <TheBasics /> : <ProfileStepScreen step={n} />;
 }

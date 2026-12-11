@@ -6,7 +6,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Banner } from '@/components/ui/Banner';
 import { Button } from '@/components/ui/Button';
-import { Chip } from '@/components/ui/Chip';
 import { Dialog } from '@/components/ui/Dialog';
 import { Header } from '@/components/ui/Header';
 import { Text } from '@/components/ui/Text';
@@ -22,10 +21,13 @@ import { ApiError } from '@/lib/api';
 import { describeError } from '@/lib/errorCatalog';
 import { useTheme } from '@/theme/useTheme';
 
-// P01 The basics (Frontend Specification 7.4; the date of birth is FT-017, location, hometown and
+import { BasicsForm } from './BasicsForm';
+
+// P01 The basics (Frontend Specification 7.5; the date of birth is FT-017, location, hometown and
 // height are FT-022). The date of birth is asked here once, as Month, Day and a four-digit Year
 // with no calendar (5.4), and locks once saved. From then on the step shows only the age, in a red
-// pill. Under 18 the server blocks the member and the status gate opens the block screen (A09).
+// pill, above the rest of the step (BasicsForm). Under 18 the server blocks the member and the
+// status gate opens the block screen (A09).
 export function TheBasics() {
   const { c } = useTheme();
   const insets = useSafeAreaInsets();
@@ -71,6 +73,9 @@ export function TheBasics() {
     </View>
   );
 
+  // Once the date is saved, the rest of the step: only the age is shown from then on.
+  if (age !== null) return <BasicsForm age={age} />;
+
   return (
     <View style={[styles.screen, { backgroundColor: c.bg }]}>
       <Header title={en.basics.title} />
@@ -83,15 +88,7 @@ export function TheBasics() {
         <Text variant="h3" accessibilityRole="header">
           {en.basics.dateOfBirth}
         </Text>
-        {details.isPending ? null : age !== null ? (
-          <>
-            <View style={styles.row}>
-              <Chip label={en.basics.age(age)} selected />
-            </View>
-            <Text color="muted">{en.basics.saved}</Text>
-            <Text>{en.basics.next}</Text>
-          </>
-        ) : (
+        {details.isPending ? null : (
           <>
             <View>
               <View style={styles.row}>

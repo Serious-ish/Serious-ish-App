@@ -1,0 +1,322 @@
+import { palette } from '@serious-ish/design-tokens';
+import { QueryClientProvider } from '@tanstack/react-query';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import * as Location from 'expo-location';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
+import type { ReactElement } from 'react';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+import ProfileStep from '../app/(onboarding)/profile/[step]';
+import { feetAndInches, furthestStep } from '@/features/profile/profileSteps';
+import { en } from '@/i18n/en';
+import { ApiError, read, rpc } from '@/lib/api';
+import { useGate, type Place } from '@/lib/gate';
+import { queryClient } from '@/lib/queryClient';
+import { ThemeContext } from '@/theme/ThemeProvider';
+
+jest.mock('@sentry/react-native', () => ({ captureMessage: jest.fn(), init: jest.fn() }));
+jest.mock('expo-sqlite/kv-store', () => ({ __esModule: true, default: {} }));
+jest.mock('expo-router', () => ({
+  router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: jest.fn(() => true) },
+  useLocalSearchParams: jest.fn(),
+  Redirect: jest.fn(() => null),
+}));
+jest.mock('@/lib/supabase', () => ({ supabase: null }));
+jest.mock('@/lib/api', () => {
+  const actual = jest.requireActual('@/lib/api');
+  return { ...actual, rpc: jest.fn(), read: jest.fn() };
+});
+jest.mock('@/lib/gate', () => ({ ...jest.requireActual('@/lib/gate'), useGate: jest.fn() }));
+// FT-022: the 11 profile steps. The server's own checks are in
+// supabase/tests/safety/89_profile_builder.test.sql.
+
+const interests = Array.from({ length: 6 }, (_, i) => ({
+  id: `00000000-0000-0000-0000-00000000000${i}`,
+  name: `Interest ${i}`,
+  category: i < 3 ? 'Outdoors' : 'Games',
+}));
+const row = (over: object = {}) => ({
+  area_label: 'Leslieville',
+  hometown: null,
+  height_cm: null,
+  gender: null,
+  pronouns: null,
+  sexual_orientation: null,
+  ethnicity: null,
+  relationship_intent: 'Still figuring out',
+  education_level: null,
+  school: null,
+  currently_studying: null,
+  employer: null,
+  job_title: null,
+  has_children: null,
+  wants_children: null,
+  religion: null,
+  politics: null,
+  drinking: null,
+  smoking: null,
+  other_habits: null,
+  hidden_fields: [],
+  onboarding_step: 1,
+  ...over,
+});
+
+let profile: object | null;
+const place = (p: Place) => jest.mocked(useGate).mockReturnValue({ ready: true, place: p });
+beforeEach(() => {
+  jest.clearAllMocks();
+  queryClient.clear();
+  profile = null;
+  place({ to: 'profile-step', step: 11 });
+  jest
+    .mocked(rpc)
+    .mockImplementation(async (name: string) =>
+      name === 'my_sign_up_details'
+        ? { first_name: 'Maya', last_name: 'Patel', has_date_of_birth: true, age: 29 }
+        : null,
+    );
+  jest.mocked(read).mockImplementation(async (table: string) => {
+    if (table === 'profiles') return profile ? [profile] : [];
+    if (table === 'interests') return interests;
+    return [];
+  });
+});
+afterEach(() => queryClient.clear());
+
+const show = (ui: ReactElement, mode: 'light' | 'dark' = 'light') =>
+  render(ui, {
+    wrapper: ({ children }) => (
+      <SafeAreaProvider
+        initialMetrics={{
+          frame: { x: 0, y: 0, width: 393, height: 852 },
+          insets: { top: 0, left: 0, right: 0, bottom: 0 },
+        }}
+      >
+        <ThemeContext value={{ c: palette[mode], mode, preference: mode, setPreference: () => {} }}>
+          <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+        </ThemeContext>
+      </SafeAreaProvider>
+    ),
+  });
+const openStep = async (step: number, mode: 'light' | 'dark' = 'light') => {
+  jest.mocked(useLocalSearchParams).mockReturnValue({ step: String(step) });
+  await show(<ProfileStep />, mode);
+};
+const press = async (name: string) => {
+  const target = await screen.findByRole('button', { name });
+  await act(async () => fireEvent.press(target));
+};
+const tap = async (name: string) => {
+  const target = await screen.findByRole('checkbox', { name });
+  await act(async () => fireEvent.press(target));
+};
+const saved = (step: number) =>
+  jest
+    .mocked(rpc)
+    .mock.calls.find(
+      ([name, args]) =>
+        name === 'save_my_profile_step' && (args as { p_step: number }).p_step === step,
+    )?.[1] as { p_answers: Record<string, unknown> } | undefined;
+
+describe('the step guard', () => {
+  it.each<[Place, number]>([
+    [{ to: 'details' }, 1],
+    [{ to: 'profile-step', step: 4 }, 4],
+    [{ to: 'age-check' }, 11],
+  ])('%o may open up to step %i', (p, step) => expect(furthestStep(p)).toBe(step));
+
+  it('sends a later step back to the first unfinished one', async () => {
+    place({ to: 'profile-step', step: 3 });
+    await openStep(7);
+    expect(jest.mocked(Redirect).mock.calls.at(-1)?.[0]).toEqual({
+      href: { pathname: '/profile/[step]', params: { step: '3' } },
+    });
+  });
+
+  it('shows feet and inches for a height in cm', () => {
+    expect(feetAndInches(168)).toEqual({ feet: 5, inches: 6 });
+  });
+});
+
+describe('P01 The basics', () => {
+  it('needs a location answer before it saves', async () => {
+    await openStep(1);
+    await press(en.auth.continue);
+    expect(screen.getByText(en.errors.P02!)).toBeTruthy();
+    expect(saved(1)).toBeUndefined();
+  });
+
+  it.each(['light', 'dark'] as const)(
+    'without location access, explains and continues in the wider area (%s)',
+    async (mode) => {
+      jest.mocked(Location.requestForegroundPermissionsAsync).mockResolvedValue({
+        granted: false,
+      } as never);
+      await openStep(1, mode);
+      expect(await screen.findByText(en.basics.age(29))).toBeTruthy();
+      await press(en.basics.useLocation);
+      expect(screen.getByText(en.basics.deniedBody)).toBeTruthy();
+      await press(en.basics.continueWithout);
+      expect(screen.getByText(en.basics.locationWider)).toBeTruthy();
+      expect(screen.toJSON()).toMatchSnapshot();
+      await press(en.auth.continue);
+      expect(saved(1)?.p_answers).toEqual({ location: null, hometown: '', height_cm: null });
+      expect(router.push).toHaveBeenCalledWith({
+        pathname: '/profile/[step]',
+        params: { step: '2' },
+      });
+    },
+  );
+
+  it('with access, the map point is rounded to about 1 km before it is sent', async () => {
+    jest
+      .mocked(Location.requestForegroundPermissionsAsync)
+      .mockResolvedValue({ granted: true } as never);
+    jest.mocked(Location.getCurrentPositionAsync).mockResolvedValue({
+      coords: { latitude: 43.70001, longitude: -79.4 },
+    } as never);
+    await openStep(1);
+    await press(en.basics.useLocation);
+    const map = await screen.findByTestId('map');
+    await act(async () =>
+      map.props.onRegionChangeComplete({
+        latitude: 43.66317,
+        longitude: -79.33368,
+        latitudeDelta: 0.02,
+        longitudeDelta: 0.02,
+      }),
+    );
+    await press(en.basics.mapConfirm);
+    await act(async () =>
+      fireEvent.changeText(screen.getByLabelText(`${en.basics.height} ${en.ui.optional}`), '168'),
+    );
+    expect(screen.getByText(en.basics.heightHelper(5, 6))).toBeTruthy();
+    await press(en.auth.continue);
+    expect(saved(1)?.p_answers).toEqual({
+      location: { lat: 43.66, lng: -79.33 },
+      hometown: '',
+      height_cm: 168,
+    });
+  });
+
+  it('coming back shows the saved neighbourhood and keeps it', async () => {
+    profile = row({ hometown: 'Hamilton, ON', height_cm: 170 });
+    await openStep(1);
+    expect(await screen.findByText('Leslieville')).toBeTruthy();
+    await press(en.auth.continue);
+    expect(saved(1)?.p_answers).toEqual({ hometown: 'Hamilton, ON', height_cm: 170 });
+  });
+
+  it('refuses an impossible height under the field', async () => {
+    profile = row();
+    await openStep(1);
+    await act(async () =>
+      fireEvent.changeText(
+        await screen.findByLabelText(`${en.basics.height} ${en.ui.optional}`),
+        '300',
+      ),
+    );
+    await press(en.auth.continue);
+    expect(screen.getByText(en.errors.P03!)).toBeTruthy();
+    expect(saved(1)).toBeUndefined();
+  });
+});
+
+describe('the other steps', () => {
+  beforeEach(() => {
+    profile = row({ onboarding_step: 9 });
+  });
+
+  it.each(['light', 'dark'] as const)(
+    'P02 needs a gender and keeps hide choices (%s)',
+    async (mode) => {
+      await openStep(2, mode);
+      await press(en.auth.continue);
+      expect(screen.getByText(en.errors.P02!)).toBeTruthy();
+      expect(saved(2)).toBeUndefined();
+      await tap(en.profile.options.woman!);
+      await tap('she/her');
+      await act(async () =>
+        fireEvent(
+          screen.getByRole('switch', { name: en.profile.identity.hidePronouns }),
+          'valueChange',
+          true,
+        ),
+      );
+      expect(screen.toJSON()).toMatchSnapshot();
+      await press(en.auth.continue);
+      expect(saved(2)?.p_answers).toEqual({
+        gender: 'woman',
+        pronouns: 'she/her',
+        sexuality: null,
+        ethnicity: null,
+        hidden: ['pronouns'],
+      });
+    },
+  );
+
+  it('P03 starts at Everyone, specific choices turn it off, and a skipped intent is left to the server', async () => {
+    profile = row({ onboarding_step: 2 });
+    await openStep(3);
+    await tap(en.profile.options.women!);
+    await tap(en.profile.options.non_binary_people!);
+    await press(en.auth.continue);
+    expect(saved(3)?.p_answers).toEqual({ seeking: ['women', 'non_binary_people'], intent: null });
+  });
+
+  it('P03 needs someone to date', async () => {
+    await openStep(3);
+    await tap(en.profile.options.everyone!);
+    await press(en.auth.continue);
+    expect(screen.getByText(en.errors.P02!)).toBeTruthy();
+    expect(saved(3)).toBeUndefined();
+  });
+
+  it('P06 can hide the answer from the profile', async () => {
+    await openStep(6);
+    await tap(en.profile.options.buddhist!);
+    await act(async () =>
+      fireEvent(
+        screen.getByRole('switch', { name: en.profile.hideFromProfile }),
+        'valueChange',
+        true,
+      ),
+    );
+    await press(en.auth.continue);
+    expect(saved(6)?.p_answers).toEqual({ religion: 'buddhist', hidden: ['religion'] });
+  });
+
+  it('P04 can be skipped', async () => {
+    await openStep(4);
+    await press(en.profile.skip);
+    expect(saved(4)?.p_answers).toEqual({});
+  });
+
+  it('P09 takes up to five interests', async () => {
+    await openStep(9);
+    for (const i of interests) await tap(i.name);
+    expect(screen.getByText(en.profile.choose(5, 5))).toBeTruthy();
+    await press(en.auth.continue);
+    expect(saved(9)?.p_answers).toEqual({ interests: interests.slice(0, 5).map((i) => i.id) });
+  });
+
+  it('a refused answer shows above the step and the answers stay', async () => {
+    jest.mocked(rpc).mockRejectedValueOnce(new ApiError('PROFILE_INVALID', 422));
+    await openStep(7);
+    await tap(en.profile.options.moderate!);
+    await press(en.auth.continue);
+    expect(screen.getByText(en.errors.P03!)).toBeTruthy();
+    expect(
+      screen.getByRole('checkbox', { name: en.profile.options.moderate! }).props.accessibilityState,
+    ).toEqual({
+      checked: true,
+    });
+  });
+
+  it('after step 11 the status gate decides what comes next', async () => {
+    profile = row({ onboarding_step: 10 });
+    await openStep(11);
+    await press(en.auth.continue);
+    expect(router.replace).toHaveBeenCalledWith('/');
+  });
+});
