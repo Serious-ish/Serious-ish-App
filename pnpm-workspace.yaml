@@ -17,3 +17,4 @@ overrides:
   minimatch@>=7.0.0 <11.0.10: ^11.0.10 # jest, typescript-eslint
   glob@>=9.0.0 <14.0.6: ^14.0.6 # jest
   css-what@<8.1.0: ^8.1.0 # react-native-svg, via css-select
+  plist@<5.0.1: ^5.0.1 # expo config plugins, via xcode and simple-plist
