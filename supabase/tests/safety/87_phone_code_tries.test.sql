@@ -1,5 +1,6 @@
--- Five tries per phone code, per-network and per-device limits on wrong codes, and the alert when
--- texts spike (FT-016 part two; Security & Access 2.4; edge cases A03, A04, A06). The Edge
+-- Five tries per phone code, per-network and per-device limits on wrong codes, the alert when
+-- texts spike, and taking back a test number's miss (FT-016 part two; Security & Access 2.4; edge
+-- cases A03, A04, A06). The Edge
 -- Functions' side (the second code, sealing Supabase's, and signing in) is in
 -- supabase/tests/api/phone-code-tries.test.ts.
 begin;
@@ -9,7 +10,7 @@ select set_config('search_path', concat_ws(', ', 'public', 'extensions',
   (select n.nspname from pg_extension e join pg_namespace n on n.oid = e.extnamespace
     where e.extname = 'pgtap')), true);
 
-select plan(31);
+select plan(35);
 
 -- p1 signs in with a phone; p2 is a Google account adding a phone; p3 and p4 for the limits.
 insert into auth.users (id, aud, role, phone, phone_change, created_at, updated_at) values
@@ -146,7 +147,28 @@ select is((select count(*)::int from private.ops_alerts where kind = 'sms_spike'
 select is(public.claim_phone_code_send('00000000-0000-0000-0000-000000000ad1', '14165550181'),
   'too_soon', 'the per-phone limits are unchanged');
 
--- 8. Clean-up ---------------------------------------------------------------------------------------------
+-- 8. A test number's right code is taken back (20261221000100) ----------------------------------------
+select ok(
+  not has_function_privilege('authenticated', 'public.forgive_phone_code_miss(text,text)', 'EXECUTE')
+    and not has_function_privilege('anon', 'public.forgive_phone_code_miss(text,text)', 'EXECUTE')
+    and has_function_privilege('service_role', 'public.forgive_phone_code_miss(text,text)', 'EXECUTE'),
+  'only the server key can take back a miss');
+delete from private.phone_code_misses;
+select from pg_temp.check('14165550189', 'b', p_network => '203.0.113.60', p_device => 'bbbbbbbb-0000-4000-8000-000000000002');
+select from pg_temp.check('14165550189', 'b', p_network => '203.0.113.60', p_device => 'bbbbbbbb-0000-4000-8000-000000000002');
+select from pg_temp.check('14165550189', 'b', p_network => '203.0.113.61', p_device => null);
+select public.forgive_phone_code_miss('203.0.113.60', 'BBBBBBBB-0000-4000-8000-000000000002');
+select is((select count(*)::int from private.phone_code_misses), 2,
+  'it takes back exactly one miss, hashed the same way (the install ID in any case)');
+select public.forgive_phone_code_miss('203.0.113.62', null);
+select is((select count(*)::int from private.phone_code_misses), 2,
+  'a network and install with no recent miss take nothing back');
+update private.phone_code_misses set created_at = now() - interval '6 minutes';
+select public.forgive_phone_code_miss('203.0.113.61', null);
+select is((select count(*)::int from private.phone_code_misses), 2,
+  'nor does a miss older than 5 minutes');
+
+-- 9. Clean-up ---------------------------------------------------------------------------------------------
 select pg_temp.store('ad3', 'a');
 update private.phone_codes set expires_at = now() - interval '2 hours';
 update private.phone_code_misses set created_at = now() - interval '25 hours';

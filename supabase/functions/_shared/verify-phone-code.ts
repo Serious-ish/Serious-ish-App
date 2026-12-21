@@ -34,6 +34,8 @@ export type CodeChecker = {
     network: string | null;
     device: string | null;
   }) => Promise<CheckResult>;
+  // Takes back the miss a check just logged, for a test number whose code Supabase then accepted.
+  forgiveMiss: (args: { network: string | null; device: string | null }) => Promise<void>;
 };
 
 // Supabase Auth, as this function needs it.
@@ -84,6 +86,13 @@ export function databaseCodeChecker(client: {
         sealed: row.sealed_code ?? null,
         triesLeft: row.tries_left ?? null,
       };
+    },
+    forgiveMiss: async ({ network, device }) => {
+      const { error } = await client.rpc('forgive_phone_code_miss', {
+        p_network: network,
+        p_device: device,
+      });
+      if (error) throw new Error('forgive_phone_code_miss failed');
     },
   };
 }
@@ -199,11 +208,13 @@ export function createVerifyPhoneCodeHandler(deps: {
       const ref = (result.userId ?? userId ?? '').slice(0, 8) || undefined;
 
       let supabaseCode: string;
+      const testNumber = result.outcome === 'no_code' && testNumbers.has(digits);
       if (result.outcome === 'ok' && result.sealed) {
         supabaseCode = await unsealCode(deps.keys, type, digits, result.sealed);
-      } else if (result.outcome === 'no_code' && testNumbers.has(digits)) {
+      } else if (testNumber) {
         // Supabase's test numbers never get a text, so there is no code of ours: the typed code
-        // goes to Supabase as it is. Wrong ones are still counted per network and install.
+        // goes to Supabase as it is. The check counted it as a miss; that is taken back below if
+        // Supabase accepts it, so only wrong ones count per network and install.
         log({ outcome: 'test_number' });
         supabaseCode = code;
       } else {
@@ -219,6 +230,10 @@ export function createVerifyPhoneCodeHandler(deps: {
         network,
       });
       if (verified.status >= 200 && verified.status < 300) {
+        if (testNumber) {
+          // The session is already made; a failure here only leaves one extra miss counted.
+          await deps.codes.forgiveMiss({ network, device }).catch(() => {});
+        }
         log({ outcome: 'ok', ref });
         return reply(200, verified.body);
       }
