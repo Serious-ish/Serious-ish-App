@@ -429,8 +429,13 @@ code (FT-014).
   Location is rounded to two decimal places (about 1 km) and named after the nearest Toronto
   neighbourhood within 25 km; a point further out is refused. Without location access the member is
   placed in the wider Toronto area. A member cannot go live without finishing all 11 steps.
-  Photos (step 10) needs two approved photos (see Photo storage). Prompts (step 11) can be passed
-  through until FT-025.
+  Photos (step 10) needs two approved photos (see Photo storage). Prompts and
+  the bio (step 11) are optional.
+- Prompts and bio (FT-025) save through `public.save_my_prompts`: up to three answers of 150
+  characters and a bio of 300. Text with an email address, a link, a phone number or a term in
+  `private.blocked_terms` is refused, so an answer that is stored is already approved. The app's
+  limits are in `apps/mobile/src/features/profile/prompts.ts`. To retire a question, set
+  `prompts.is_active` to false; members who answered it keep it.
 
 **Local:** codes land in the local mail catcher (Mailpit) at http://127.0.0.1:54324.
 
