@@ -4076,6 +4076,288 @@ exports[`dark theme Cards › Basic 1`] = `
 </View>
 `;
 
+exports[`dark theme Cards › Prompt 1`] = `
+<View
+  style={
+    {
+      "flex": 1,
+    }
+  }
+>
+  <RNCSafeAreaProvider
+    onInsetsChange={[Function]}
+    style={
+      [
+        {
+          "flex": 1,
+        },
+        undefined,
+      ]
+    }
+  >
+    <View
+      style={
+        [
+          {
+            "borderRadius": 16,
+            "gap": 8,
+            "padding": 16,
+          },
+          {
+            "backgroundColor": "#302221",
+          },
+        ]
+      }
+    >
+      <View
+        accessibilityLabel="My simple pleasures. Coffee before anyone else is up."
+        accessible={true}
+        style={
+          {
+            "gap": 8,
+          }
+        }
+      >
+        <Text
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Sora_600SemiBold",
+                "fontSize": 11,
+                "letterSpacing": 0.8,
+                "lineHeight": 14,
+                "textTransform": "uppercase",
+              },
+              {
+                "color": "#F3F1F1",
+              },
+              {
+                "opacity": 0.7,
+              },
+            ]
+          }
+        >
+          My simple pleasures
+        </Text>
+        <Text
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_400Regular",
+                "fontSize": 17,
+                "lineHeight": 26,
+              },
+              {
+                "color": "#F3F1F1",
+              },
+              undefined,
+            ]
+          }
+        >
+          Coffee before anyone else is up.
+        </Text>
+      </View>
+    </View>
+  </RNCSafeAreaProvider>
+</View>
+`;
+
+exports[`dark theme Cards › Prompt, own 1`] = `
+<View
+  style={
+    {
+      "flex": 1,
+    }
+  }
+>
+  <RNCSafeAreaProvider
+    onInsetsChange={[Function]}
+    style={
+      [
+        {
+          "flex": 1,
+        },
+        undefined,
+      ]
+    }
+  >
+    <View
+      style={
+        [
+          {
+            "borderRadius": 16,
+            "gap": 8,
+            "padding": 16,
+          },
+          {
+            "backgroundColor": "#302221",
+          },
+        ]
+      }
+    >
+      <View
+        accessibilityLabel="My simple pleasures. Coffee before anyone else is up."
+        accessible={true}
+        style={
+          {
+            "gap": 8,
+          }
+        }
+      >
+        <Text
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Sora_600SemiBold",
+                "fontSize": 11,
+                "letterSpacing": 0.8,
+                "lineHeight": 14,
+                "textTransform": "uppercase",
+              },
+              {
+                "color": "#F3F1F1",
+              },
+              {
+                "opacity": 0.7,
+              },
+            ]
+          }
+        >
+          My simple pleasures
+        </Text>
+        <Text
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_400Regular",
+                "fontSize": 17,
+                "lineHeight": 26,
+              },
+              {
+                "color": "#F3F1F1",
+              },
+              undefined,
+            ]
+          }
+        >
+          Coffee before anyone else is up.
+        </Text>
+      </View>
+      <View
+        style={
+          {
+            "alignSelf": "flex-end",
+          }
+        }
+      >
+        <View
+          accessibilityHint="My simple pleasures"
+          accessibilityLabel="Edit"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": false,
+              "checked": undefined,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          hitSlop={
+            {
+              "bottom": 2,
+              "top": 2,
+            }
+          }
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "minHeight": 44,
+              "minWidth": 48,
+            }
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "borderRadius": 999,
+                  "flexDirection": "row",
+                  "flexGrow": 1,
+                  "gap": 8,
+                  "justifyContent": "center",
+                },
+                {
+                  "paddingHorizontal": 8,
+                },
+                {
+                  "backgroundColor": "transparent",
+                },
+                false,
+                undefined,
+                {
+                  "transform": [
+                    {
+                      "scale": 1,
+                    },
+                  ],
+                },
+              ]
+            }
+          >
+            <Text
+              maxFontSizeMultiplier={1.2}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 14,
+                    "lineHeight": 20,
+                  },
+                  {
+                    "color": "#F3F1F1",
+                  },
+                  [
+                    false,
+                    false,
+                  ],
+                ]
+              }
+            >
+              Edit
+            </Text>
+          </View>
+        </View>
+      </View>
+    </View>
+  </RNCSafeAreaProvider>
+</View>
+`;
+
 exports[`dark theme Cards › Settings group 1`] = `
 <View
   style={
@@ -18694,6 +18976,288 @@ exports[`light theme Cards › Basic 1`] = `
       >
         Cards hold related content on --raise.
       </Text>
+    </View>
+  </RNCSafeAreaProvider>
+</View>
+`;
+
+exports[`light theme Cards › Prompt 1`] = `
+<View
+  style={
+    {
+      "flex": 1,
+    }
+  }
+>
+  <RNCSafeAreaProvider
+    onInsetsChange={[Function]}
+    style={
+      [
+        {
+          "flex": 1,
+        },
+        undefined,
+      ]
+    }
+  >
+    <View
+      style={
+        [
+          {
+            "borderRadius": 16,
+            "gap": 8,
+            "padding": 16,
+          },
+          {
+            "backgroundColor": "#F5D8D5",
+          },
+        ]
+      }
+    >
+      <View
+        accessibilityLabel="My simple pleasures. Coffee before anyone else is up."
+        accessible={true}
+        style={
+          {
+            "gap": 8,
+          }
+        }
+      >
+        <Text
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Sora_600SemiBold",
+                "fontSize": 11,
+                "letterSpacing": 0.8,
+                "lineHeight": 14,
+                "textTransform": "uppercase",
+              },
+              {
+                "color": "#361616",
+              },
+              {
+                "opacity": 0.7,
+              },
+            ]
+          }
+        >
+          My simple pleasures
+        </Text>
+        <Text
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_400Regular",
+                "fontSize": 17,
+                "lineHeight": 26,
+              },
+              {
+                "color": "#361616",
+              },
+              undefined,
+            ]
+          }
+        >
+          Coffee before anyone else is up.
+        </Text>
+      </View>
+    </View>
+  </RNCSafeAreaProvider>
+</View>
+`;
+
+exports[`light theme Cards › Prompt, own 1`] = `
+<View
+  style={
+    {
+      "flex": 1,
+    }
+  }
+>
+  <RNCSafeAreaProvider
+    onInsetsChange={[Function]}
+    style={
+      [
+        {
+          "flex": 1,
+        },
+        undefined,
+      ]
+    }
+  >
+    <View
+      style={
+        [
+          {
+            "borderRadius": 16,
+            "gap": 8,
+            "padding": 16,
+          },
+          {
+            "backgroundColor": "#F5D8D5",
+          },
+        ]
+      }
+    >
+      <View
+        accessibilityLabel="My simple pleasures. Coffee before anyone else is up."
+        accessible={true}
+        style={
+          {
+            "gap": 8,
+          }
+        }
+      >
+        <Text
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Sora_600SemiBold",
+                "fontSize": 11,
+                "letterSpacing": 0.8,
+                "lineHeight": 14,
+                "textTransform": "uppercase",
+              },
+              {
+                "color": "#361616",
+              },
+              {
+                "opacity": 0.7,
+              },
+            ]
+          }
+        >
+          My simple pleasures
+        </Text>
+        <Text
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_400Regular",
+                "fontSize": 17,
+                "lineHeight": 26,
+              },
+              {
+                "color": "#361616",
+              },
+              undefined,
+            ]
+          }
+        >
+          Coffee before anyone else is up.
+        </Text>
+      </View>
+      <View
+        style={
+          {
+            "alignSelf": "flex-end",
+          }
+        }
+      >
+        <View
+          accessibilityHint="My simple pleasures"
+          accessibilityLabel="Edit"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": false,
+              "checked": undefined,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          hitSlop={
+            {
+              "bottom": 2,
+              "top": 2,
+            }
+          }
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "minHeight": 44,
+              "minWidth": 48,
+            }
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "borderRadius": 999,
+                  "flexDirection": "row",
+                  "flexGrow": 1,
+                  "gap": 8,
+                  "justifyContent": "center",
+                },
+                {
+                  "paddingHorizontal": 8,
+                },
+                {
+                  "backgroundColor": "transparent",
+                },
+                false,
+                undefined,
+                {
+                  "transform": [
+                    {
+                      "scale": 1,
+                    },
+                  ],
+                },
+              ]
+            }
+          >
+            <Text
+              maxFontSizeMultiplier={1.2}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 14,
+                    "lineHeight": 20,
+                  },
+                  {
+                    "color": "#361616",
+                  },
+                  [
+                    false,
+                    false,
+                  ],
+                ]
+              }
+            >
+              Edit
+            </Text>
+          </View>
+        </View>
+      </View>
     </View>
   </RNCSafeAreaProvider>
 </View>
