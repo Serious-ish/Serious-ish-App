@@ -29,6 +29,7 @@ export function StepFrame({
   onContinue,
   onSkip,
   saving = false,
+  blocked,
   error,
   children,
 }: {
@@ -38,6 +39,8 @@ export function StepFrame({
   onContinue: () => void;
   onSkip?: () => void;
   saving?: boolean;
+  // Why Continue cannot be used yet, shown above it (7.5: a disabled button always says why).
+  blocked?: string | null;
   error?: string | null;
   children: ReactNode;
 }) {
@@ -69,7 +72,17 @@ export function StepFrame({
         {children}
       </ScrollView>
       <View style={[styles.footer, { paddingBottom: space.lg + insets.bottom }]}>
-        <Button label={en.auth.continue} onPress={onContinue} loading={saving} />
+        {blocked && (
+          <Text variant="caption" color="muted" accessibilityLiveRegion="polite">
+            {blocked}
+          </Text>
+        )}
+        <Button
+          label={en.auth.continue}
+          onPress={onContinue}
+          loading={saving}
+          disabled={Boolean(blocked)}
+        />
         {onSkip && <Button label={en.profile.skip} variant="text" onPress={onSkip} />}
       </View>
     </View>

@@ -35,6 +35,10 @@ insert into public.photos (id, member_id, storage_path, position, moderation_sta
    '00000000-0000-0000-0000-00000000000b/b2.jpg', 2, 'approved'),
   ('00000000-0000-0000-0000-0000000000b3', '00000000-0000-0000-0000-00000000000b',
    '00000000-0000-0000-0000-00000000000b/b3.jpg', 3, 'uploaded');
+-- One clear face each, so another photo can take over when the card photo goes (FT-024).
+update public.photos set screening_labels =
+  '{"labels": [], "faces": [{"confidence": 99, "width": 0.4, "sharpness": 90, "brightness": 80}]}'
+where member_id = '00000000-0000-0000-0000-00000000000b';
 
 -- Acts as a signed-in member until the test switches back to the database owner.
 create function pg_temp.act_as(p_id uuid) returns void language plpgsql as $$

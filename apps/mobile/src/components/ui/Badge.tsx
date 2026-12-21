@@ -4,7 +4,14 @@ import { StyleSheet, Text as NativeText, View } from 'react-native';
 import { en } from '@/i18n/en';
 import { useTheme } from '@/theme/useTheme';
 
-import { CrownIcon, LightningIcon, SealCheckIcon } from './icons';
+import {
+  CheckCircleIcon,
+  CrownIcon,
+  InfoIcon,
+  LightningIcon,
+  SealCheckIcon,
+  WarningCircleIcon,
+} from './icons';
 import { Text } from './Text';
 
 // 5.7: pill 20 high, padding 8, Sora 600 11. The profile seal and the count badge are 16.
@@ -54,6 +61,36 @@ export function PlanBadge({
   );
 }
 
+// Where a member's own photo stands (7.5): always words and an icon, never colour alone.
+const statuses = {
+  warning: { colour: 'warn', Glyph: InfoIcon },
+  success: { colour: 'ok', Glyph: CheckCircleIcon },
+  error: { colour: 'err', Glyph: WarningCircleIcon },
+} as const;
+
+// Without a kind it is a plain word on a photo, such as Main.
+export function StatusBadge({
+  kind,
+  label: words,
+}: {
+  kind?: keyof typeof statuses;
+  label: string;
+}) {
+  const status = kind && statuses[kind];
+  return (
+    <View style={[styles.pill, styles.status, { backgroundColor: photo.tag }]} accessible>
+      {status && <status.Glyph weight="fill" size={SMALL} color={onPhoto[status.colour]} />}
+      <NativeText
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        style={[label, styles.words, { color: onPhoto.ink }]}
+      >
+        {words}
+      </NativeText>
+    </View>
+  );
+}
+
 // The count on the Matches and Chat tabs: never a number over 9 (5.7).
 export function CountBadge({ count }: { count: number }) {
   const { c } = useTheme();
@@ -77,6 +114,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.xs,
     borderRadius: radius.pill,
   },
+  // Fits a third of a narrow phone's width.
+  status: { maxWidth: '100%', paddingHorizontal: space.xxs },
+  words: { flexShrink: 1 },
   count: {
     minWidth: SMALL,
     height: SMALL,

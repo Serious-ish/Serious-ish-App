@@ -99,6 +99,21 @@ A member can reserve at most 30 slots in any 24 hours (`photo_slots_per_day` in 
 founder decision, 1 December 2026). Removed photos still count, so uploading and removing in a
 loop stops there. The 31st is refused with `PHOTO_SLOT_LIMIT`, which the app shows as G03.
 
+The app's side is the photos step (FT-024, `apps/mobile/src/features/profile/photos.ts`). It
+resizes each photo to 2048 px, saves it as a JPEG and removes its metadata, location included,
+before anything is sent; the server strips it again. The stripper is one file,
+`supabase/functions/_shared/jpeg-metadata.ts`, which `apps/mobile/metro.config.js` lets the app
+bundle. A prepared photo is kept on the phone until it has arrived, so an interrupted upload can be
+sent again to the same slot, even after a restart.
+
+- **Order:** `reorder_photos` takes every current photo in its new order; position 1 is the card
+  photo. An approved photo can only become the card if it shows one clear face, else
+  `CARD_PHOTO_FACE`.
+- **Removing:** `remove_photo` closes the gap. When the card photo goes, the next approved photo
+  with one clear face takes its place; if there is none, position 1 stays empty for a new photo.
+- **Minimum:** saving step 10 and going live both need two approved photos, one of them the card
+  photo (`private.require_photos`). A live member cannot drop below that.
+
 If `pnpm db:start` skips storage on a machine that was linked to a hosted project, delete
 `supabase/.temp/storage-version`: it holds the hosted storage version, which is not published.
 
@@ -126,7 +141,7 @@ else can see it (FT-023).
 - Every decision is kept in `private.photo_screening_decisions`, with the settings it used.
   Staff decisions are in the audit log too.
 - The faces found in every photo are kept, not only the card photo's. Moving a photo into
-  position 1 later (FT-024) can check it with `private.photo_face_problem`.
+  position 1 later is checked with `private.photo_face_problem` (FT-024).
 
 **When something goes wrong:**
 
@@ -414,7 +429,8 @@ code (FT-014).
   Location is rounded to two decimal places (about 1 km) and named after the nearest Toronto
   neighbourhood within 25 km; a point further out is refused. Without location access the member is
   placed in the wider Toronto area. A member cannot go live without finishing all 11 steps.
-  Photos (step 10) and prompts (step 11) can be passed through until FT-024 and FT-025.
+  Photos (step 10) needs two approved photos (see Photo storage). Prompts (step 11) can be passed
+  through until FT-025.
 
 **Local:** codes land in the local mail catcher (Mailpit) at http://127.0.0.1:54324.
 

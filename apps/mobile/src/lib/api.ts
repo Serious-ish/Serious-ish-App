@@ -1,5 +1,6 @@
 import Constants from 'expo-constants';
 import { randomUUID } from 'expo-crypto';
+import type { File } from 'expo-file-system';
 import { z } from 'zod';
 
 import { env } from '@/config/env';
@@ -33,7 +34,8 @@ export const setSession = (next: Session) => {
 
 export const appVersion = Constants.expoConfig?.version ?? '0';
 
-const TIMEOUT_MS = 15_000; // 30_000 for photo uploads (9.2)
+const TIMEOUT_MS = 15_000;
+const UPLOAD_TIMEOUT_MS = 30_000; // photo uploads (9.2)
 const RETRY_DELAYS_MS = [1_000, 3_000, 8_000];
 // A longer wait than this is shown to the person (G03) rather than waited out.
 const MAX_WAIT_S = 10;
@@ -77,14 +79,29 @@ export const read = <T>(table: string, query: string, schema: z.ZodType<T>) =>
 
 async function call<T>(path: string, args: object | null, options: CallOptions<T>): Promise<T> {
   const body = args && options.requestId ? { ...args, client_request_id: options.requestId } : args;
-  const retries = options.kind === 'read' || options.requestId ? RETRY_DELAYS_MS : [];
+  return withRetries(
+    () => send(path, body, options),
+    options.kind === 'read' || options.requestId !== undefined,
+  );
+}
+
+// A photo's bytes to the place create_photo_slot reserved for it (9.5). Each photo has its own
+// path and is never overwritten, so repeating an upload cannot store it twice.
+export const uploadPhoto = (
+  storagePath: string,
+  file: File,
+  onProgress: (share: number) => void,
+): Promise<void> => withRetries(() => sendPhoto(storagePath, file, onProgress), true);
+
+async function withRetries<T>(attemptOnce: () => Promise<T>, repeatable: boolean): Promise<T> {
+  const retries = repeatable ? RETRY_DELAYS_MS : [];
   let refreshed = false;
   let waited = false;
   let attempt = 0;
 
   for (;;) {
     try {
-      return await send(path, body, options);
+      return await attemptOnce();
     } catch (thrown) {
       const error = thrown as ApiError;
       // 401: refresh the session once, then ask the person to sign in again (A15).
@@ -105,23 +122,29 @@ async function call<T>(path: string, args: object | null, options: CallOptions<T
   }
 }
 
-const transient = (error: ApiError) =>
+export const transient = (error: ApiError) =>
   error.code === 'OFFLINE' || error.code === 'TIMEOUT' || (error.status ?? 0) >= 500;
+
+function sessionHeaders(): Record<string, string> {
+  const token = session.accessToken();
+  return {
+    apikey: env.supabasePublishableKey,
+    'x-app-version': appVersion,
+    ...(token && { Authorization: `Bearer ${token}` }),
+  };
+}
 
 async function send<T>(path: string, body: object | null, options: CallOptions<T>): Promise<T> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), options.timeoutMs ?? TIMEOUT_MS);
-  const token = session.accessToken();
   const sentAt = performance.now();
   try {
     const res = await fetch(env.supabaseUrl + path, {
       method: body ? 'POST' : 'GET',
       headers: {
-        apikey: env.supabasePublishableKey,
         'Content-Type': 'application/json',
-        'x-app-version': appVersion,
         ...options.headers,
-        ...(token && { Authorization: `Bearer ${token}` }),
+        ...sessionHeaders(),
       },
       ...(body && { body: JSON.stringify(body) }),
       signal: controller.signal,
@@ -141,6 +164,53 @@ async function send<T>(path: string, body: object | null, options: CallOptions<T
   } finally {
     clearTimeout(timer);
   }
+}
+
+async function sendPhoto(
+  storagePath: string,
+  file: File,
+  onProgress: (share: number) => void,
+): Promise<void> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), UPLOAD_TIMEOUT_MS);
+  try {
+    const res = await file.upload(
+      `${env.supabaseUrl}/storage/v1/object/photos-intake/${storagePath}`,
+      {
+        headers: { ...sessionHeaders(), 'Content-Type': 'image/jpeg', 'x-upsert': 'false' },
+        mimeType: 'image/jpeg',
+        sessionType: 'foreground',
+        signal: controller.signal,
+        onProgress: ({ bytesSent, totalBytes }) => onProgress(bytesSent / Math.max(1, totalBytes)),
+      },
+    );
+    if (res.status >= 200 && res.status < 300) return;
+    throw storageError(res.status, res.body);
+  } catch (thrown) {
+    if (thrown instanceof ApiError) {
+      // An earlier try got through and only its reply was lost.
+      if (thrown.status === 409) return;
+      throw thrown;
+    }
+    throw new ApiError(controller.signal.aborted ? 'TIMEOUT' : 'OFFLINE', null);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// Storage often replies 400 with the real status in the body ({ statusCode: '413', message }).
+function storageError(httpStatus: number, body: string): ApiError {
+  let reply: { statusCode?: unknown; message?: unknown } = {};
+  try {
+    reply = Object(JSON.parse(body));
+  } catch {
+    // Not JSON: go by the HTTP status.
+  }
+  const status = Number(reply.statusCode) || httpStatus;
+  if (status === 413 || status === 415) return new ApiError('PHOTO_FILE', status);
+  // An expired session arrives as 403, like a real refusal; only the first is worth a refresh.
+  const expired = status === 403 && /jwt|"exp"/i.test(String(reply.message));
+  return new ApiError('', expired ? 401 : status);
 }
 
 // Edge Functions reply { code: 'NOT_ALLOWED' }. Database functions raise the code as the message

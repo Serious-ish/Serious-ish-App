@@ -81,6 +81,16 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         isAndroidBackgroundLocationEnabled: false,
       },
     ],
+    // Profile photos (FT-024). The photo library opens through the system picker, which shares only
+    // the photos the member picks. No video, so no microphone.
+    [
+      'expo-image-picker',
+      {
+        photosPermission: 'Serious-ish uses the photos you choose for your profile.',
+        cameraPermission: 'Serious-ish uses your camera to take photos for your profile.',
+        microphonePermission: false,
+      },
+    ],
     [
       'expo-splash-screen',
       {

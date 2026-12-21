@@ -127,8 +127,15 @@ select lives_ok(format('select public.save_my_profile_step(9, %L)', jsonb_build_
 select is((select count(*)::integer from public.member_interests), 5, 'the five are kept');
 
 -- P10 and P11, then going live ---------------------------------------------------------------------
+-- The photo rules themselves are in storage/46_photo_order.
+reset role;
+set local role postgres;
+insert into public.photos (member_id, storage_path, position, moderation_status)
+values ('00000000-0000-0000-0000-0000000007c1', '00000000-0000-0000-0000-0000000007c1/1.jpg', 1, 'approved'), ('00000000-0000-0000-0000-0000000007c1', '00000000-0000-0000-0000-0000000007c1/2.jpg', 2, 'approved');
+select pg_temp.as_member('c1');
+set local role authenticated;
 select lives_ok($$ select public.save_my_profile_step(10, '{}') $$,
-  'photos moves the step on until FT-024 builds it');
+  'two approved photos finish the photos step');
 select lives_ok($$ select public.save_my_profile_step(11, '{}') $$,
   'prompts move the step on until FT-025 builds them');
 

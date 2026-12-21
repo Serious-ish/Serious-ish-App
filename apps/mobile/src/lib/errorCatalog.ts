@@ -17,6 +17,8 @@ export const catalog = {
   OFFLINE: { id: 'G01', show: 'banner' },
   TIMEOUT: { id: 'G02', show: 'screen' },
   BAD_REPLY: { id: 'G02', show: 'screen' },
+  // A photo that is the wrong type, or still too big once resized (FT-024).
+  PHOTO_FILE: { id: 'P04', show: 'banner' },
 
   // General
   NOT_ALLOWED: 'status',
@@ -84,6 +86,8 @@ export const catalog = {
 
   // Photos (FT-007)
   MIN_PHOTOS: { id: 'P08', show: 'banner' },
+  // The first photo is the card photo and needs one clear face (FT-023, FT-024).
+  CARD_PHOTO_FACE: { id: 'P07', show: 'banner' },
   POSITION_TAKEN: { id: 'P09', show: 'banner' },
   TOO_MANY_PHOTOS: { id: 'P04', show: 'banner' },
   INVALID_POSITION: { id: 'G02', show: 'banner' },
