@@ -920,6 +920,9 @@ isOneToOne: false
 "fail_photo_screening":
 { Args: { "p_error": string,"p_photo_id": string }; Returns: undefined
                            },
+"forgive_phone_code_miss":
+{ Args: { "p_device": string,"p_network": string }; Returns: undefined
+                           },
 "list_case_takeovers":
 { Args: Record<PropertyKey, never>; Returns: {
               "created_at": string,"id": string,"reason": string,"report_id": string,"requested_by": string

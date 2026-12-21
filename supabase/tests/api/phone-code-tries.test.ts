@@ -321,6 +321,49 @@ describe('five tries per phone code', () => {
       }
     });
 
+    it('counts a test number’s wrong code, but not its right one', async () => {
+      const withTestNumbers = createVerifyPhoneCodeHandler({
+        keys: KEYS,
+        codes: databaseCodeChecker(server),
+        auth: supabaseAuthApi({ url: API_URL, secretKey: SECRET_KEY }),
+        testNumbers: new Set([SIGN_IN]),
+        log: (entry) => logs.push(entry),
+      });
+      const headers = {
+        'content-type': 'application/json',
+        'x-forwarded-for': '203.0.113.90',
+        'x-device-id': randomUUID(),
+      };
+      const call = async (code: string) => {
+        const res = await withTestNumbers(
+          new Request('http://local/verify-phone-code', {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ phone: `+${SIGN_IN}`, code, type: 'sms' }),
+          }),
+        );
+        return { status: res.status, body: (await res.json()) as Record<string, unknown> };
+      };
+      const misses = async () =>
+        (
+          await db`select count(*)::int as n from private.phone_code_misses
+                   where created_at > now() - interval '1 minute'`
+        )[0]!.n as number;
+
+      await db`delete from private.phone_codes where user_id = ${userId}`;
+      await db`delete from private.phone_code_misses`;
+      await db`update auth.users set confirmation_sent_at = now() - interval '2 minutes',
+                 recovery_sent_at = now() - interval '2 minutes' where id = ${userId}`;
+      assert.equal((await signedOut().auth.signInWithOtp({ phone: `+${SIGN_IN}` })).error, null);
+
+      assert.deepEqual(await call('000000'), { status: 400, body: { code: 'PHONE_CODE_WRONG' } });
+      assert.equal(await misses(), 1, 'the wrong code is counted');
+      const right = await call(SUPABASE_TEST_CODE);
+      assert.equal(right.status, 200);
+      assert.equal((right.body.user as { id: string }).id, userId);
+      assert.equal(await misses(), 1, 'the right one is not');
+    });
+
     it('adds a phone to a Google or Apple account only with that account’s session', async () => {
       const email = `code-tries-${randomUUID()}@example.test`;
       const created = await server.auth.admin.createUser({
