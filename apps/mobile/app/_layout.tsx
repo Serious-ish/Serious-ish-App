@@ -21,10 +21,12 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { LinkOffer } from '@/features/auth/LinkOffer';
 import { en } from '@/i18n/en';
+import { useAgeSignalRetry } from '@/lib/ageSignal';
 import { routeFor, useGate, type Group } from '@/lib/gate';
 import { queryClient } from '@/lib/queryClient';
 import { initAnalytics } from '@/lib/analytics';
 import { initSentry, reportCrash } from '@/lib/sentry';
+import { useSession } from '@/lib/session';
 import { ThemeProvider } from '@/theme/ThemeProvider';
 import { useTheme } from '@/theme/useTheme';
 
@@ -76,6 +78,9 @@ export default function RootLayout() {
 function GatedStack() {
   const { c, mode } = useTheme();
   const gate = useGate();
+  const { userId } = useSession();
+  // A store age signal that never reached the server at the date-of-birth step is sent now.
+  useAgeSignalRetry(gate.place, userId);
   // The gate is not ready before the first session check (the splash stays up) and again for a
   // moment after each sign-in, until the member is read. Once shown, the screens stay: taking
   // them away would unmount the navigator, which redirects and loops. Meanwhile the gate's

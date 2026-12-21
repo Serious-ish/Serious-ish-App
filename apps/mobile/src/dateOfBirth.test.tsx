@@ -7,6 +7,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { dateOfBirthProblem, isoDate } from '@/features/auth/signUpDetails';
 import { TheBasics } from '@/features/profile/TheBasics';
 import { en } from '@/i18n/en';
+import { checkAgeSignal } from '@/lib/ageSignal';
 import { ApiError, rpc } from '@/lib/api';
 import { queryClient } from '@/lib/queryClient';
 import { ThemeContext } from '@/theme/ThemeProvider';
@@ -19,6 +20,8 @@ jest.mock('@/lib/api', () => {
   const actual = jest.requireActual('@/lib/api');
   return { ...actual, rpc: jest.fn() };
 });
+jest.mock('@/lib/session', () => ({ useSession: () => ({ ready: true, userId: 'm1' }) }));
+jest.mock('@/lib/ageSignal', () => ({ checkAgeSignal: jest.fn(async () => 'adult') }));
 
 // FT-017: the date of birth at the top of P01 The basics (PRD A08). The server works out the age
 // and blocks under 18 (supabase/tests/safety/88_date_of_birth.test.sql); the block screen is in
@@ -123,6 +126,24 @@ describe('P01 The basics: date of birth', () => {
       expect(screen.toJSON()).toMatchSnapshot();
     },
   );
+
+  // FT-018: the phone's store age signal is asked only after an adult date (lib/ageSignal.test.ts).
+  it('asks for the store age signal after an adult date of birth', async () => {
+    await show(<TheBasics />);
+    await enter('4', '1', '1990');
+    expect(checkAgeSignal).toHaveBeenCalledWith('m1');
+  });
+
+  it('does not ask for the store age signal under 18', async () => {
+    jest
+      .mocked(rpc)
+      .mockImplementation(async (name: string) =>
+        name === 'my_sign_up_details' ? details : 'under_18',
+      );
+    await show(<TheBasics />);
+    await enter('4', '1', '2012');
+    expect(checkAgeSignal).not.toHaveBeenCalled();
+  });
 
   it('shows a server refusal of the date under the fields', async () => {
     jest.mocked(rpc).mockImplementation(async (name: string) => {

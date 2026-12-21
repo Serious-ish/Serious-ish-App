@@ -795,14 +795,14 @@ isOneToOne: false
                   ]
                 },"verifications": {
                   Row: {
-                    "assigned_staff_id": string | null,"created_at": string,"decided_at": string | null,"decision_note": string | null,"estimated_age": number | null,"expires_at": string | null,"id": string,"kind": Database["public"]['Enums']["verification_kind"],"member_id": string,"status": Database["public"]['Enums']["verification_status"],"updated_at": string,"vendor": string | null,"vendor_reference": string | null
+                    "age_lower_bound": number | null,"age_signal_source": string | null,"age_upper_bound": number | null,"assigned_staff_id": string | null,"created_at": string,"decided_at": string | null,"decision_note": string | null,"estimated_age": number | null,"expires_at": string | null,"id": string,"kind": Database["public"]['Enums']["verification_kind"],"member_id": string,"status": Database["public"]['Enums']["verification_status"],"updated_at": string,"vendor": string | null,"vendor_reference": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "assigned_staff_id"?: string | null,"created_at"?: string,"decided_at"?: string | null,"decision_note"?: string | null,"estimated_age"?: number | null,"expires_at"?: string | null,"id"?: string,"kind": Database["public"]['Enums']["verification_kind"],"member_id": string,"status"?: Database["public"]['Enums']["verification_status"],"updated_at"?: string,"vendor"?: string | null,"vendor_reference"?: string | null
+                    "age_lower_bound"?: number | null,"age_signal_source"?: string | null,"age_upper_bound"?: number | null,"assigned_staff_id"?: string | null,"created_at"?: string,"decided_at"?: string | null,"decision_note"?: string | null,"estimated_age"?: number | null,"expires_at"?: string | null,"id"?: string,"kind": Database["public"]['Enums']["verification_kind"],"member_id": string,"status"?: Database["public"]['Enums']["verification_status"],"updated_at"?: string,"vendor"?: string | null,"vendor_reference"?: string | null
                   }
                   Update: {
-                    "assigned_staff_id"?: string | null,"created_at"?: string,"decided_at"?: string | null,"decision_note"?: string | null,"estimated_age"?: number | null,"expires_at"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["verification_kind"],"member_id"?: string,"status"?: Database["public"]['Enums']["verification_status"],"updated_at"?: string,"vendor"?: string | null,"vendor_reference"?: string | null
+                    "age_lower_bound"?: number | null,"age_signal_source"?: string | null,"age_upper_bound"?: number | null,"assigned_staff_id"?: string | null,"created_at"?: string,"decided_at"?: string | null,"decision_note"?: string | null,"estimated_age"?: number | null,"expires_at"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["verification_kind"],"member_id"?: string,"status"?: Database["public"]['Enums']["verification_status"],"updated_at"?: string,"vendor"?: string | null,"vendor_reference"?: string | null
                   }
                   Relationships: [
                     {
@@ -949,6 +949,9 @@ isOneToOne: false
                            },
 "remove_photo":
 { Args: { "p_photo_id": string }; Returns: undefined
+                           },
+"report_store_age_signal":
+{ Args: { "p_lower_bound": number,"p_platform": string,"p_source": string,"p_upper_bound": number }; Returns: string
                            },
 "request_case_takeover":
 { Args: { "p_reason": string,"p_report": string }; Returns: string

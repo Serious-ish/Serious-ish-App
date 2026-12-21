@@ -17,8 +17,10 @@ import {
   signUpKeys,
 } from '@/features/auth/signUpDetails';
 import { en } from '@/i18n/en';
+import { checkAgeSignal } from '@/lib/ageSignal';
 import { ApiError } from '@/lib/api';
 import { describeError } from '@/lib/errorCatalog';
+import { useSession } from '@/lib/session';
 import { useTheme } from '@/theme/useTheme';
 
 import { BasicsForm } from './BasicsForm';
@@ -27,10 +29,12 @@ import { BasicsForm } from './BasicsForm';
 // height are FT-022). The date of birth is asked here once, as Month, Day and a four-digit Year
 // with no calendar (5.4), and locks once saved. From then on the step shows only the age, in a red
 // pill, above the rest of the step (BasicsForm). Under 18 the server blocks the member and the
-// status gate opens the block screen (A09).
+// status gate opens the block screen (A09). At 18 or over, the phone's app-store age signal is
+// asked once (FT-018); one showing under 18 blocks the same way.
 export function TheBasics() {
   const { c } = useTheme();
   const insets = useSafeAreaInsets();
+  const { userId } = useSession();
   const details = useQuery({ queryKey: signUpKeys.details, queryFn: readSignUpDetails });
   const [month, setMonth] = useState('');
   const [day, setDay] = useState('');
@@ -48,7 +52,11 @@ export function TheBasics() {
     if (problem) return;
     setSaving(true);
     try {
-      await saveDateOfBirth(month, day, year);
+      // 18 or over by the date: the phone's own age signal is asked next (FT-018). Under 18 by
+      // either, the gate opens the block screen.
+      if ((await saveDateOfBirth(month, day, year)) === 'adult' && userId) {
+        await checkAgeSignal(userId);
+      }
     } catch (thrown) {
       const view = describeError(thrown instanceof ApiError ? thrown : new ApiError('', null));
       if (view.id === 'V02') setInvalid(true);
