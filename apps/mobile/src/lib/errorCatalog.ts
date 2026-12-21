@@ -89,6 +89,12 @@ export const catalog = {
   INVALID_POSITION: { id: 'G02', show: 'banner' },
   // 30 photo slots a day (founder decision, 1 December 2026); only a loop reaches it.
   PHOTO_SLOT_LIMIT: { id: 'G03', show: 'banner' },
+
+  // Usage limits (FT-055): the plan's likes, rewinds or SuperLikes are used up for this period.
+  // The limit-reached screen (B05, FT-034) says when they refresh, from my_usage.
+  LIKE_LIMIT: { id: 'D03', show: 'dialog' },
+  REWIND_LIMIT: { id: 'D04', show: 'dialog' },
+  SUPERLIKE_LIMIT: { id: 'D05', show: 'dialog' },
 } as const satisfies Record<string, Entry | 'status'>;
 
 export type ErrorCode = keyof typeof catalog;
