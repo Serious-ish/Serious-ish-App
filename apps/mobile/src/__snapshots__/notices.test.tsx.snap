@@ -849,7 +849,7 @@ exports[`notices (7.2) under 18 draws from the theme in dark 1`] = `
           ]
         }
       >
-        If your date of birth was entered wrong, contact support and we’ll review it.
+        If you think this is a mistake, contact support and we’ll review it.
       </Text>
     </View>
     <View
@@ -1201,7 +1201,7 @@ exports[`notices (7.2) under 18 draws from the theme in light 1`] = `
           ]
         }
       >
-        If your date of birth was entered wrong, contact support and we’ll review it.
+        If you think this is a mistake, contact support and we’ll review it.
       </Text>
     </View>
     <View
