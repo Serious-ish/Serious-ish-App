@@ -137,7 +137,7 @@ set local role authenticated;
 select lives_ok($$ select public.save_my_profile_step(10, '{}') $$,
   'two approved photos finish the photos step');
 select lives_ok($$ select public.save_my_profile_step(11, '{}') $$,
-  'prompts move the step on until FT-025 builds them');
+  'the prompts step can be skipped (saving them is in 93_prompts_bio)');
 
 reset role;
 set local role postgres;

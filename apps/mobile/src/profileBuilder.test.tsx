@@ -56,17 +56,29 @@ const row = (over: object = {}) => ({
   drinking: null,
   smoking: null,
   other_habits: null,
+  bio: null,
   hidden_fields: [],
   onboarding_step: 1,
   ...over,
 });
 
+const prompts = [
+  'A perfect Sunday is',
+  'My simple pleasures',
+  'Together we could',
+  'I’m happiest when',
+].map((question, i) => ({ id: `00000000-0000-0000-0000-00000000010${i}`, question }));
+const answered = (n: number) =>
+  prompts.slice(0, n).map((p, i) => ({ prompt_id: p.id, answer: `Answer ${i}` }));
+
 let profile: object | null;
+let answers: object[];
 const place = (p: Place) => jest.mocked(useGate).mockReturnValue({ ready: true, place: p });
 beforeEach(() => {
   jest.clearAllMocks();
   queryClient.clear();
   profile = null;
+  answers = [];
   place({ to: 'profile-step', step: 11 });
   jest
     .mocked(rpc)
@@ -78,6 +90,8 @@ beforeEach(() => {
   jest.mocked(read).mockImplementation(async (table: string) => {
     if (table === 'profiles') return profile ? [profile] : [];
     if (table === 'interests') return interests;
+    if (table === 'prompts') return prompts;
+    if (table === 'prompt_answers') return answers;
     return [];
   });
 });
@@ -313,10 +327,126 @@ describe('the other steps', () => {
     });
   });
 
-  it('after step 11 the status gate decides what comes next', async () => {
+  it('a step whose saved answers fail to load can be tried again', async () => {
+    jest.mocked(read).mockRejectedValueOnce(new ApiError('OFFLINE', null));
+    await openStep(7);
+    expect(await screen.findByText(en.errors.G01!)).toBeTruthy();
+    await press(en.ui.tryAgain);
+    expect(await screen.findByText(en.profile.politics.intro)).toBeTruthy();
+  });
+});
+
+describe('P11 prompts and bio (FT-025)', () => {
+  const t = en.profile.prompts;
+  const sent = () =>
+    jest
+      .mocked(rpc)
+      .mock.calls.filter(([name]) => name === 'save_my_prompts')
+      .map(([, args]) => args);
+  const type = async (label: string, text: string) =>
+    act(async () => fireEvent.changeText(await screen.findByLabelText(label), text));
+  const bioLabel = `${t.bio} ${en.ui.optional}`;
+  beforeEach(() => {
     profile = row({ onboarding_step: 10 });
+  });
+
+  it('can be skipped, and the status gate decides what comes next', async () => {
     await openStep(11);
-    await press(en.auth.continue);
+    await press(en.profile.skip);
+    expect(sent()).toEqual([]);
+    expect(saved(11)?.p_answers).toEqual({});
     expect(router.replace).toHaveBeenCalledWith('/');
+  });
+
+  it('a chosen prompt is answered, saved at once and shown as a card', async () => {
+    await openStep(11);
+    await press(t.pick[0]!);
+    await press(prompts[2]!.question);
+    await type(prompts[2]!.question, '  Cook  something slow ');
+    await press(t.save);
+    expect(sent()).toEqual([
+      { p_answers: [{ prompt_id: prompts[2]!.id, answer: 'Cook something slow' }], p_bio: '' },
+    ]);
+    expect(await screen.findByText('Cook something slow')).toBeTruthy();
+    expect(screen.getByRole('button', { name: t.pick[1]! })).toBeTruthy();
+  });
+
+  it('with three answered there is no way to add a fourth', async () => {
+    answers = answered(3);
+    await openStep(11);
+    expect(await screen.findByText(t.full)).toBeTruthy();
+    expect(screen.queryByText(t.library)).toBeNull();
+    expect(screen.queryByText(prompts[3]!.question)).toBeNull();
+  });
+
+  it('an answer is edited in place, or removed', async () => {
+    answers = answered(2);
+    await openStep(11);
+    const edit = await screen.findAllByRole('button', { name: en.ui.edit });
+    await act(async () => fireEvent.press(edit[0]!));
+    await type(prompts[0]!.question, 'New words');
+    await press(t.save);
+    expect(sent()[0]).toMatchObject({
+      p_answers: [
+        { prompt_id: prompts[0]!.id, answer: 'New words' },
+        { prompt_id: prompts[1]!.id, answer: 'Answer 1' },
+      ],
+    });
+    await act(async () => fireEvent.press(screen.getAllByRole('button', { name: en.ui.edit })[1]!));
+    await press(t.remove);
+    expect(sent()[1]).toMatchObject({
+      p_answers: [{ prompt_id: prompts[0]!.id, answer: 'New words' }],
+    });
+  });
+
+  it('a refused answer shows the standard message under it and keeps the words', async () => {
+    jest.mocked(rpc).mockRejectedValueOnce(new ApiError('PROFILE_INVALID', 422));
+    await openStep(11);
+    await press(prompts[0]!.question);
+    await type(prompts[0]!.question, 'Call 416 555 0123');
+    await press(en.auth.continue);
+    expect(screen.getByText(en.errors.P03!)).toBeTruthy();
+    expect(screen.getByDisplayValue('Call 416 555 0123')).toBeTruthy();
+    expect(saved(11)).toBeUndefined();
+  });
+
+  it('Continue saves an open answer and the bio before moving on', async () => {
+    await openStep(11);
+    await press(prompts[0]!.question);
+    await type(prompts[0]!.question, 'Slow');
+    await type(bioLabel, 'Hello there');
+    await press(en.auth.continue);
+    expect(sent().at(-1)).toEqual({
+      p_answers: [{ prompt_id: prompts[0]!.id, answer: 'Slow' }],
+      p_bio: 'Hello there',
+    });
+    expect(router.replace).toHaveBeenCalledWith('/');
+  });
+
+  it('a refused bio shows under the bio', async () => {
+    jest.mocked(rpc).mockRejectedValueOnce(new ApiError('PROFILE_INVALID', 422));
+    await openStep(11);
+    await type(bioLabel, 'example.com');
+    await press(en.auth.continue);
+    expect(screen.getByText(en.errors.P03!)).toBeTruthy();
+    expect(saved(11)).toBeUndefined();
+  });
+
+  it('without the library the bio and Skip still work', async () => {
+    const usual = jest.mocked(read).getMockImplementation()!;
+    jest.mocked(read).mockImplementation(async (table, ...rest) => {
+      if (table === 'prompts') throw new ApiError('SERVER_ERROR', 500);
+      return usual(table, ...rest);
+    });
+    await openStep(11);
+    expect(await screen.findByText(t.loadFailed)).toBeTruthy();
+    expect(screen.getByLabelText(bioLabel)).toBeTruthy();
+  });
+
+  it.each(['light', 'dark'] as const)('matches its snapshot (%s)', async (mode) => {
+    answers = answered(2);
+    await openStep(11, mode);
+    await screen.findByText(t.pick[2]!);
+    expect(screen.toJSON()).toMatchSnapshot();
   });
 });

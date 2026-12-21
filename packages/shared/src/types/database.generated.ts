@@ -977,6 +977,9 @@ isOneToOne: false
 "save_my_profile_step":
 { Args: { "p_answers": Json,"p_step": number }; Returns: undefined
                            },
+"save_my_prompts":
+{ Args: { "p_answers": Json,"p_bio": string }; Returns: undefined
+                           },
 "server_time":
 { Args: Record<PropertyKey, never>; Returns: string
                            },

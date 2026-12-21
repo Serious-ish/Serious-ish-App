@@ -3,6 +3,8 @@ export const en = {
   ui: {
     loading: 'Loading',
     close: 'Close',
+    cancel: 'Cancel',
+    edit: 'Edit',
     optional: '(optional)',
     verified: 'Verified',
     plan: { spark: 'Spark', elite: 'Elite' },
@@ -223,8 +225,24 @@ export const en = {
       reviewAsked: 'We’ll take another look at this photo.',
       remove: 'Remove photo',
     },
-    // Until FT-025 builds this step.
-    prompts: { title: 'Answer three prompts', soon: 'Prompts are coming in the next update.' },
+    prompts: {
+      title: 'Answer three prompts',
+      // By how many are answered.
+      intro: [
+        'These give people something to open with. Answer up to three, or skip.',
+        'One done, two to go. These give people something to open with.',
+        'Two done, one to go. These give people something to open with.',
+        'All three done. These give people something to open with.',
+      ],
+      pick: ['Pick your first prompt', 'Pick your second prompt', 'Pick your third prompt'],
+      library: 'From the library',
+      full: 'You can answer up to three. Edit one to change it.',
+      save: 'Save answer',
+      remove: 'Remove prompt',
+      loadFailed: 'We couldn’t load the prompts. You can try again, or skip this step.',
+      bio: 'Short bio',
+      bioHelper: 'Leave out phone numbers, email addresses and links.',
+    },
     options: {
       woman: 'Woman',
       man: 'Man',

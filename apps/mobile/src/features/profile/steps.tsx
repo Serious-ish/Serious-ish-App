@@ -5,10 +5,13 @@ import { StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/ui/Button';
 import { Chip } from '@/components/ui/Chip';
+import { ErrorState } from '@/components/ui/ErrorState';
 import { Switch } from '@/components/ui/Switch';
 import { Text } from '@/components/ui/Text';
 import { TextField } from '@/components/ui/TextField';
 import { en } from '@/i18n/en';
+import { ApiError } from '@/lib/api';
+import { describeError } from '@/lib/errorCatalog';
 
 import { PhotosStep } from './PhotosStep';
 import {
@@ -20,6 +23,7 @@ import {
   TEXT_MAX,
   type ProfileDraft,
 } from './profileSteps';
+import { PromptsStep } from './PromptsStep';
 import { ChipGroup, StepFrame, useStepSave } from './StepFrame';
 
 // P02 to P11 (PRD 4.2; Frontend Specification 7.5). Each reads the member's saved answers, so
@@ -32,6 +36,15 @@ const t = en.profile;
 // now; without it, the route guard sends the member back there.
 export function ProfileStepScreen({ step }: { step: number }) {
   const draft = useQuery({ queryKey: profileKeys.draft, queryFn: readProfileDraft });
+  if (draft.isError && !draft.data) {
+    const error = draft.error instanceof ApiError ? draft.error : new ApiError('', null);
+    return (
+      <ErrorState
+        message={describeError(error).message ?? en.errors.G02!}
+        onRetry={() => void draft.refetch()}
+      />
+    );
+  }
   if (!draft.data) return null;
   const Step = STEPS[step];
   return Step ? <Step draft={draft.data} /> : null;
@@ -394,24 +407,6 @@ function Interests({ draft }: StepProps) {
   );
 }
 
-// P11 is built in FT-025; until then the member moves straight through.
-function comingSoon(step: number, copy: { title: string; soon: string }) {
-  return function ComingSoon() {
-    const { saving, error, save } = useStepSave(step);
-    return (
-      <StepFrame
-        step={step}
-        title={copy.title}
-        onContinue={() => void save({})}
-        saving={saving}
-        error={error?.message}
-      >
-        <Text color="muted">{copy.soon}</Text>
-      </StepFrame>
-    );
-  };
-}
-
 const STEPS: Record<number, (props: StepProps) => ReactNode> = {
   2: Identity,
   3: Preferences,
@@ -422,7 +417,7 @@ const STEPS: Record<number, (props: StepProps) => ReactNode> = {
   8: Lifestyle,
   9: Interests,
   10: PhotosStep,
-  11: comingSoon(11, t.prompts),
+  11: PromptsStep,
 };
 
 const styles = StyleSheet.create({

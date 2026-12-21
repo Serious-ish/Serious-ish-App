@@ -86,12 +86,15 @@ const profileRow = z.object({
   drinking: z.string().nullable(),
   smoking: z.string().nullable(),
   other_habits: z.object({ cannabis: z.string().optional() }).nullable(),
+  bio: z.string().nullable(),
   hidden_fields: z.array(z.string()),
   onboarding_step: z.number().int(),
 });
+const promptAnswer = z.object({ prompt_id: z.string(), answer: z.string() });
 export type ProfileDraft = z.infer<typeof profileRow> & {
   seeking: string[];
   interests: string[];
+  prompts: z.infer<typeof promptAnswer>[];
 };
 
 const interest = z.object({ id: z.string(), name: z.string(), category: z.string() });
@@ -101,7 +104,7 @@ export const profileKeys = { draft: ['profile-draft'], interests: ['interests'] 
 
 // null before The basics is first saved (there is no profile row yet).
 export async function readProfileDraft(): Promise<ProfileDraft | null> {
-  const [[profile], [preferences], interests] = await Promise.all([
+  const [[profile], [preferences], interests, prompts] = await Promise.all([
     read(
       'profiles',
       `select=${Object.keys(profileRow.shape).join(',')}`,
@@ -113,12 +116,14 @@ export async function readProfileDraft(): Promise<ProfileDraft | null> {
       z.array(z.object({ seeking_genders: z.array(z.string()) })).max(1),
     ),
     read('member_interests', 'select=interest_id', z.array(z.object({ interest_id: z.string() }))),
+    read('prompt_answers', 'select=prompt_id,answer&order=position', z.array(promptAnswer)),
   ]);
   if (!profile) return null;
   return {
     ...profile,
     seeking: preferences?.seeking_genders ?? [],
     interests: interests.map((row) => row.interest_id),
+    prompts,
   };
 }
 

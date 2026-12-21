@@ -2,6 +2,7 @@ import { palette, radius, space } from '@serious-ish/design-tokens';
 import { useState, type ReactElement, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { PromptCard } from '@/components/patterns/PromptCard';
 import { Banner, type BannerKind } from '@/components/ui/Banner';
 import { CountBadge, PlanBadge, StatusBadge, VerifiedBadge } from '@/components/ui/Badge';
 import { Button, IconButton } from '@/components/ui/Button';
@@ -355,6 +356,22 @@ export const catalog: Section[] = [
             <ListRow icon={BellIcon} label="Notifications" onPress={noop} divider />
             <ListRow icon={GearIcon} label="Appearance" value="System" onPress={noop} />
           </Card>
+        ),
+      },
+      {
+        name: 'Prompt',
+        render: () => (
+          <PromptCard question="My simple pleasures" answer="Coffee before anyone else is up." />
+        ),
+      },
+      {
+        name: 'Prompt, own',
+        render: () => (
+          <PromptCard
+            question="My simple pleasures"
+            answer="Coffee before anyone else is up."
+            onEdit={noop}
+          />
         ),
       },
     ],
