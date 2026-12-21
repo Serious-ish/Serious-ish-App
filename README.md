@@ -339,7 +339,9 @@ anyone can call its verify endpoint directly. So the member never gets Supabase'
 
 Supabase's test numbers never get a text, so they have no code of ours. `verify-phone-code`
 passes their code straight to Supabase only when they're in `PHONE_TEST_NUMBERS`, which is set
-locally and on staging and **never in production**.
+locally and on staging and **never in production**. A wrong test code counts against the network
+and app install like any other; a right one doesn't (`public.forgive_phone_code_miss`), so testers
+aren't stopped after a few sign-ins.
 
 A Google or Apple account adding its phone gets its code the same way, for the new number
 (`phone_change`), and must send its own session with the check.
