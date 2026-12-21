@@ -3,7 +3,7 @@ import { useState, type ReactElement, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Banner, type BannerKind } from '@/components/ui/Banner';
-import { CountBadge, PlanBadge, VerifiedBadge } from '@/components/ui/Badge';
+import { CountBadge, PlanBadge, StatusBadge, VerifiedBadge } from '@/components/ui/Badge';
 import { Button, IconButton } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Chip } from '@/components/ui/Chip';
@@ -310,6 +310,17 @@ export const catalog: Section[] = [
         render: () => (
           <Photo>
             <PlanBadge plan="elite" photoTag />
+          </Photo>
+        ),
+      },
+      {
+        name: 'Photo status',
+        render: () => (
+          <Photo>
+            <StatusBadge label="Main" />
+            <StatusBadge kind="success" label="Approved" />
+            <StatusBadge kind="warning" label="In review" />
+            <StatusBadge kind="error" label="Not approved" />
           </Photo>
         ),
       },

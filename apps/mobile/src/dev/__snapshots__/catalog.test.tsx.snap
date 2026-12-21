@@ -413,6 +413,448 @@ exports[`dark theme Badges › Elite, on a photo 1`] = `
 </View>
 `;
 
+exports[`dark theme Badges › Photo status 1`] = `
+<View
+  style={
+    {
+      "flex": 1,
+    }
+  }
+>
+  <RNCSafeAreaProvider
+    onInsetsChange={[Function]}
+    style={
+      [
+        {
+          "flex": 1,
+        },
+        undefined,
+      ]
+    }
+  >
+    <View
+      style={
+        [
+          {
+            "alignSelf": "flex-start",
+            "borderRadius": 12,
+            "padding": 16,
+          },
+          {
+            "backgroundColor": "#CA7372",
+          },
+        ]
+      }
+    >
+      <View
+        accessible={true}
+        style={
+          [
+            {
+              "alignItems": "center",
+              "alignSelf": "flex-start",
+              "borderRadius": 999,
+              "flexDirection": "row",
+              "gap": 4,
+              "height": 20,
+              "paddingHorizontal": 8,
+            },
+            {
+              "maxWidth": "100%",
+              "paddingHorizontal": 4,
+            },
+            {
+              "backgroundColor": "rgba(255,255,255,.9)",
+            },
+          ]
+        }
+      >
+        <Text
+          adjustsFontSizeToFit={true}
+          numberOfLines={1}
+          style={
+            [
+              {
+                "fontFamily": "Sora_600SemiBold",
+                "fontSize": 11,
+                "letterSpacing": 0,
+                "lineHeight": 14,
+                "textTransform": "none",
+              },
+              {
+                "flexShrink": 1,
+              },
+              {
+                "color": "#361616",
+              },
+            ]
+          }
+        >
+          Main
+        </Text>
+      </View>
+      <View
+        accessible={true}
+        style={
+          [
+            {
+              "alignItems": "center",
+              "alignSelf": "flex-start",
+              "borderRadius": 999,
+              "flexDirection": "row",
+              "gap": 4,
+              "height": 20,
+              "paddingHorizontal": 8,
+            },
+            {
+              "maxWidth": "100%",
+              "paddingHorizontal": 4,
+            },
+            {
+              "backgroundColor": "rgba(255,255,255,.9)",
+            },
+          ]
+        }
+      >
+        <RNSVGSvgView
+          align="xMidYMid"
+          bbHeight={16}
+          bbWidth={16}
+          className="check-circle-fill__svg-icon-phosphor"
+          color="#2F9E44"
+          fill="currentColor"
+          focusable={false}
+          height={16}
+          meetOrSlice={0}
+          minX={0}
+          minY={0}
+          style={
+            [
+              {
+                "backgroundColor": "transparent",
+                "borderWidth": 0,
+              },
+              [
+                undefined,
+                undefined,
+                {},
+              ],
+              {
+                "flex": 0,
+                "height": 16,
+                "width": 16,
+              },
+            ]
+          }
+          testID="phosphor-react-native-check-circle-fill"
+          vbHeight={256}
+          vbWidth={256}
+          width={16}
+        >
+          <RNSVGGroup
+            fill={
+              {
+                "type": 2,
+              }
+            }
+            propList={
+              [
+                "fill",
+              ]
+            }
+          >
+            <RNSVGGroup
+              fill={
+                {
+                  "payload": 4281310788,
+                  "type": 0,
+                }
+              }
+              propList={
+                [
+                  "fill",
+                ]
+              }
+            >
+              <RNSVGPath
+                d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m45.66 85.66-56 56a8 8 0 0 1-11.32 0l-24-24a8 8 0 0 1 11.32-11.32L112 148.69l50.34-50.35a8 8 0 0 1 11.32 11.32"
+                fill={
+                  {
+                    "payload": 4278190080,
+                    "type": 0,
+                  }
+                }
+              />
+            </RNSVGGroup>
+          </RNSVGGroup>
+        </RNSVGSvgView>
+        <Text
+          adjustsFontSizeToFit={true}
+          numberOfLines={1}
+          style={
+            [
+              {
+                "fontFamily": "Sora_600SemiBold",
+                "fontSize": 11,
+                "letterSpacing": 0,
+                "lineHeight": 14,
+                "textTransform": "none",
+              },
+              {
+                "flexShrink": 1,
+              },
+              {
+                "color": "#361616",
+              },
+            ]
+          }
+        >
+          Approved
+        </Text>
+      </View>
+      <View
+        accessible={true}
+        style={
+          [
+            {
+              "alignItems": "center",
+              "alignSelf": "flex-start",
+              "borderRadius": 999,
+              "flexDirection": "row",
+              "gap": 4,
+              "height": 20,
+              "paddingHorizontal": 8,
+            },
+            {
+              "maxWidth": "100%",
+              "paddingHorizontal": 4,
+            },
+            {
+              "backgroundColor": "rgba(255,255,255,.9)",
+            },
+          ]
+        }
+      >
+        <RNSVGSvgView
+          align="xMidYMid"
+          bbHeight={16}
+          bbWidth={16}
+          className="info-fill__svg-icon-phosphor"
+          color="#D9822B"
+          fill="currentColor"
+          focusable={false}
+          height={16}
+          meetOrSlice={0}
+          minX={0}
+          minY={0}
+          style={
+            [
+              {
+                "backgroundColor": "transparent",
+                "borderWidth": 0,
+              },
+              [
+                undefined,
+                undefined,
+                {},
+              ],
+              {
+                "flex": 0,
+                "height": 16,
+                "width": 16,
+              },
+            ]
+          }
+          testID="phosphor-react-native-info-fill"
+          vbHeight={256}
+          vbWidth={256}
+          width={16}
+        >
+          <RNSVGGroup
+            fill={
+              {
+                "type": 2,
+              }
+            }
+            propList={
+              [
+                "fill",
+              ]
+            }
+          >
+            <RNSVGGroup
+              fill={
+                {
+                  "payload": 4292444715,
+                  "type": 0,
+                }
+              }
+              propList={
+                [
+                  "fill",
+                ]
+              }
+            >
+              <RNSVGPath
+                d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m-4 48a12 12 0 1 1-12 12 12 12 0 0 1 12-12m12 112a16 16 0 0 1-16-16v-40a8 8 0 0 1 0-16 16 16 0 0 1 16 16v40a8 8 0 0 1 0 16"
+                fill={
+                  {
+                    "payload": 4278190080,
+                    "type": 0,
+                  }
+                }
+              />
+            </RNSVGGroup>
+          </RNSVGGroup>
+        </RNSVGSvgView>
+        <Text
+          adjustsFontSizeToFit={true}
+          numberOfLines={1}
+          style={
+            [
+              {
+                "fontFamily": "Sora_600SemiBold",
+                "fontSize": 11,
+                "letterSpacing": 0,
+                "lineHeight": 14,
+                "textTransform": "none",
+              },
+              {
+                "flexShrink": 1,
+              },
+              {
+                "color": "#361616",
+              },
+            ]
+          }
+        >
+          In review
+        </Text>
+      </View>
+      <View
+        accessible={true}
+        style={
+          [
+            {
+              "alignItems": "center",
+              "alignSelf": "flex-start",
+              "borderRadius": 999,
+              "flexDirection": "row",
+              "gap": 4,
+              "height": 20,
+              "paddingHorizontal": 8,
+            },
+            {
+              "maxWidth": "100%",
+              "paddingHorizontal": 4,
+            },
+            {
+              "backgroundColor": "rgba(255,255,255,.9)",
+            },
+          ]
+        }
+      >
+        <RNSVGSvgView
+          align="xMidYMid"
+          bbHeight={16}
+          bbWidth={16}
+          className="warning-circle-fill__svg-icon-phosphor"
+          color="#B3261E"
+          fill="currentColor"
+          focusable={false}
+          height={16}
+          meetOrSlice={0}
+          minX={0}
+          minY={0}
+          style={
+            [
+              {
+                "backgroundColor": "transparent",
+                "borderWidth": 0,
+              },
+              [
+                undefined,
+                undefined,
+                {},
+              ],
+              {
+                "flex": 0,
+                "height": 16,
+                "width": 16,
+              },
+            ]
+          }
+          testID="phosphor-react-native-warning-circle-fill"
+          vbHeight={256}
+          vbWidth={256}
+          width={16}
+        >
+          <RNSVGGroup
+            fill={
+              {
+                "type": 2,
+              }
+            }
+            propList={
+              [
+                "fill",
+              ]
+            }
+          >
+            <RNSVGGroup
+              fill={
+                {
+                  "payload": 4289930782,
+                  "type": 0,
+                }
+              }
+              propList={
+                [
+                  "fill",
+                ]
+              }
+            >
+              <RNSVGPath
+                d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m-8 56a8 8 0 0 1 16 0v56a8 8 0 0 1-16 0Zm8 104a12 12 0 1 1 12-12 12 12 0 0 1-12 12"
+                fill={
+                  {
+                    "payload": 4278190080,
+                    "type": 0,
+                  }
+                }
+              />
+            </RNSVGGroup>
+          </RNSVGGroup>
+        </RNSVGSvgView>
+        <Text
+          adjustsFontSizeToFit={true}
+          numberOfLines={1}
+          style={
+            [
+              {
+                "fontFamily": "Sora_600SemiBold",
+                "fontSize": 11,
+                "letterSpacing": 0,
+                "lineHeight": 14,
+                "textTransform": "none",
+              },
+              {
+                "flexShrink": 1,
+              },
+              {
+                "color": "#361616",
+              },
+            ]
+          }
+        >
+          Not approved
+        </Text>
+      </View>
+    </View>
+  </RNCSafeAreaProvider>
+</View>
+`;
+
 exports[`dark theme Badges › Spark 1`] = `
 <View
   style={
@@ -14598,6 +15040,448 @@ exports[`light theme Badges › Elite, on a photo 1`] = `
           }
         >
           Elite
+        </Text>
+      </View>
+    </View>
+  </RNCSafeAreaProvider>
+</View>
+`;
+
+exports[`light theme Badges › Photo status 1`] = `
+<View
+  style={
+    {
+      "flex": 1,
+    }
+  }
+>
+  <RNCSafeAreaProvider
+    onInsetsChange={[Function]}
+    style={
+      [
+        {
+          "flex": 1,
+        },
+        undefined,
+      ]
+    }
+  >
+    <View
+      style={
+        [
+          {
+            "alignSelf": "flex-start",
+            "borderRadius": 12,
+            "padding": 16,
+          },
+          {
+            "backgroundColor": "#C16867",
+          },
+        ]
+      }
+    >
+      <View
+        accessible={true}
+        style={
+          [
+            {
+              "alignItems": "center",
+              "alignSelf": "flex-start",
+              "borderRadius": 999,
+              "flexDirection": "row",
+              "gap": 4,
+              "height": 20,
+              "paddingHorizontal": 8,
+            },
+            {
+              "maxWidth": "100%",
+              "paddingHorizontal": 4,
+            },
+            {
+              "backgroundColor": "rgba(255,255,255,.9)",
+            },
+          ]
+        }
+      >
+        <Text
+          adjustsFontSizeToFit={true}
+          numberOfLines={1}
+          style={
+            [
+              {
+                "fontFamily": "Sora_600SemiBold",
+                "fontSize": 11,
+                "letterSpacing": 0,
+                "lineHeight": 14,
+                "textTransform": "none",
+              },
+              {
+                "flexShrink": 1,
+              },
+              {
+                "color": "#361616",
+              },
+            ]
+          }
+        >
+          Main
+        </Text>
+      </View>
+      <View
+        accessible={true}
+        style={
+          [
+            {
+              "alignItems": "center",
+              "alignSelf": "flex-start",
+              "borderRadius": 999,
+              "flexDirection": "row",
+              "gap": 4,
+              "height": 20,
+              "paddingHorizontal": 8,
+            },
+            {
+              "maxWidth": "100%",
+              "paddingHorizontal": 4,
+            },
+            {
+              "backgroundColor": "rgba(255,255,255,.9)",
+            },
+          ]
+        }
+      >
+        <RNSVGSvgView
+          align="xMidYMid"
+          bbHeight={16}
+          bbWidth={16}
+          className="check-circle-fill__svg-icon-phosphor"
+          color="#2F9E44"
+          fill="currentColor"
+          focusable={false}
+          height={16}
+          meetOrSlice={0}
+          minX={0}
+          minY={0}
+          style={
+            [
+              {
+                "backgroundColor": "transparent",
+                "borderWidth": 0,
+              },
+              [
+                undefined,
+                undefined,
+                {},
+              ],
+              {
+                "flex": 0,
+                "height": 16,
+                "width": 16,
+              },
+            ]
+          }
+          testID="phosphor-react-native-check-circle-fill"
+          vbHeight={256}
+          vbWidth={256}
+          width={16}
+        >
+          <RNSVGGroup
+            fill={
+              {
+                "type": 2,
+              }
+            }
+            propList={
+              [
+                "fill",
+              ]
+            }
+          >
+            <RNSVGGroup
+              fill={
+                {
+                  "payload": 4281310788,
+                  "type": 0,
+                }
+              }
+              propList={
+                [
+                  "fill",
+                ]
+              }
+            >
+              <RNSVGPath
+                d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m45.66 85.66-56 56a8 8 0 0 1-11.32 0l-24-24a8 8 0 0 1 11.32-11.32L112 148.69l50.34-50.35a8 8 0 0 1 11.32 11.32"
+                fill={
+                  {
+                    "payload": 4278190080,
+                    "type": 0,
+                  }
+                }
+              />
+            </RNSVGGroup>
+          </RNSVGGroup>
+        </RNSVGSvgView>
+        <Text
+          adjustsFontSizeToFit={true}
+          numberOfLines={1}
+          style={
+            [
+              {
+                "fontFamily": "Sora_600SemiBold",
+                "fontSize": 11,
+                "letterSpacing": 0,
+                "lineHeight": 14,
+                "textTransform": "none",
+              },
+              {
+                "flexShrink": 1,
+              },
+              {
+                "color": "#361616",
+              },
+            ]
+          }
+        >
+          Approved
+        </Text>
+      </View>
+      <View
+        accessible={true}
+        style={
+          [
+            {
+              "alignItems": "center",
+              "alignSelf": "flex-start",
+              "borderRadius": 999,
+              "flexDirection": "row",
+              "gap": 4,
+              "height": 20,
+              "paddingHorizontal": 8,
+            },
+            {
+              "maxWidth": "100%",
+              "paddingHorizontal": 4,
+            },
+            {
+              "backgroundColor": "rgba(255,255,255,.9)",
+            },
+          ]
+        }
+      >
+        <RNSVGSvgView
+          align="xMidYMid"
+          bbHeight={16}
+          bbWidth={16}
+          className="info-fill__svg-icon-phosphor"
+          color="#D9822B"
+          fill="currentColor"
+          focusable={false}
+          height={16}
+          meetOrSlice={0}
+          minX={0}
+          minY={0}
+          style={
+            [
+              {
+                "backgroundColor": "transparent",
+                "borderWidth": 0,
+              },
+              [
+                undefined,
+                undefined,
+                {},
+              ],
+              {
+                "flex": 0,
+                "height": 16,
+                "width": 16,
+              },
+            ]
+          }
+          testID="phosphor-react-native-info-fill"
+          vbHeight={256}
+          vbWidth={256}
+          width={16}
+        >
+          <RNSVGGroup
+            fill={
+              {
+                "type": 2,
+              }
+            }
+            propList={
+              [
+                "fill",
+              ]
+            }
+          >
+            <RNSVGGroup
+              fill={
+                {
+                  "payload": 4292444715,
+                  "type": 0,
+                }
+              }
+              propList={
+                [
+                  "fill",
+                ]
+              }
+            >
+              <RNSVGPath
+                d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m-4 48a12 12 0 1 1-12 12 12 12 0 0 1 12-12m12 112a16 16 0 0 1-16-16v-40a8 8 0 0 1 0-16 16 16 0 0 1 16 16v40a8 8 0 0 1 0 16"
+                fill={
+                  {
+                    "payload": 4278190080,
+                    "type": 0,
+                  }
+                }
+              />
+            </RNSVGGroup>
+          </RNSVGGroup>
+        </RNSVGSvgView>
+        <Text
+          adjustsFontSizeToFit={true}
+          numberOfLines={1}
+          style={
+            [
+              {
+                "fontFamily": "Sora_600SemiBold",
+                "fontSize": 11,
+                "letterSpacing": 0,
+                "lineHeight": 14,
+                "textTransform": "none",
+              },
+              {
+                "flexShrink": 1,
+              },
+              {
+                "color": "#361616",
+              },
+            ]
+          }
+        >
+          In review
+        </Text>
+      </View>
+      <View
+        accessible={true}
+        style={
+          [
+            {
+              "alignItems": "center",
+              "alignSelf": "flex-start",
+              "borderRadius": 999,
+              "flexDirection": "row",
+              "gap": 4,
+              "height": 20,
+              "paddingHorizontal": 8,
+            },
+            {
+              "maxWidth": "100%",
+              "paddingHorizontal": 4,
+            },
+            {
+              "backgroundColor": "rgba(255,255,255,.9)",
+            },
+          ]
+        }
+      >
+        <RNSVGSvgView
+          align="xMidYMid"
+          bbHeight={16}
+          bbWidth={16}
+          className="warning-circle-fill__svg-icon-phosphor"
+          color="#B3261E"
+          fill="currentColor"
+          focusable={false}
+          height={16}
+          meetOrSlice={0}
+          minX={0}
+          minY={0}
+          style={
+            [
+              {
+                "backgroundColor": "transparent",
+                "borderWidth": 0,
+              },
+              [
+                undefined,
+                undefined,
+                {},
+              ],
+              {
+                "flex": 0,
+                "height": 16,
+                "width": 16,
+              },
+            ]
+          }
+          testID="phosphor-react-native-warning-circle-fill"
+          vbHeight={256}
+          vbWidth={256}
+          width={16}
+        >
+          <RNSVGGroup
+            fill={
+              {
+                "type": 2,
+              }
+            }
+            propList={
+              [
+                "fill",
+              ]
+            }
+          >
+            <RNSVGGroup
+              fill={
+                {
+                  "payload": 4289930782,
+                  "type": 0,
+                }
+              }
+              propList={
+                [
+                  "fill",
+                ]
+              }
+            >
+              <RNSVGPath
+                d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m-8 56a8 8 0 0 1 16 0v56a8 8 0 0 1-16 0Zm8 104a12 12 0 1 1 12-12 12 12 0 0 1-12 12"
+                fill={
+                  {
+                    "payload": 4278190080,
+                    "type": 0,
+                  }
+                }
+              />
+            </RNSVGGroup>
+          </RNSVGGroup>
+        </RNSVGSvgView>
+        <Text
+          adjustsFontSizeToFit={true}
+          numberOfLines={1}
+          style={
+            [
+              {
+                "fontFamily": "Sora_600SemiBold",
+                "fontSize": 11,
+                "letterSpacing": 0,
+                "lineHeight": 14,
+                "textTransform": "none",
+              },
+              {
+                "flexShrink": 1,
+              },
+              {
+                "color": "#361616",
+              },
+            ]
+          }
+        >
+          Not approved
         </Text>
       </View>
     </View>

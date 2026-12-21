@@ -953,6 +953,9 @@ isOneToOne: false
 "remove_photo":
 { Args: { "p_photo_id": string }; Returns: undefined
                            },
+"reorder_photos":
+{ Args: { "p_photo_ids": (string)[] }; Returns: undefined
+                           },
 "report_store_age_signal":
 { Args: { "p_lower_bound": number,"p_platform": string,"p_source": string,"p_upper_bound": number }; Returns: string
                            },

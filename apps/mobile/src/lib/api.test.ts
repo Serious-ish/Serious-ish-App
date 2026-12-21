@@ -1,7 +1,8 @@
 import * as Sentry from '@sentry/react-native';
+import { File } from 'expo-file-system';
 import { z } from 'zod';
 
-import { ApiError, edge, newRequestId, rpc, setSession, syncServerClock } from './api';
+import { ApiError, edge, newRequestId, rpc, setSession, syncServerClock, uploadPhoto } from './api';
 import { describeError } from './errorCatalog';
 import { resetServerClock, serverNow } from './serverClock';
 
@@ -287,5 +288,57 @@ describe('server time and request IDs', () => {
     await settle(rpc('record_swipe', { target_id: 'x' }, { ...write, requestId: first }));
     const sent = fetchMock.mock.calls.map(([, init]) => JSON.parse(init.body).client_request_id);
     expect(sent).toEqual([first, first]);
+  });
+});
+
+describe('uploading a photo (9.5)', () => {
+  const upload = File.prototype.upload as jest.Mock;
+  const answer = (status: number, body: object = {}) => ({
+    status,
+    body: JSON.stringify(body),
+    headers: {},
+  });
+  const send = () => settle(uploadPhoto('me/1.jpg', new File('file:///1.jpg'), () => {}));
+  beforeEach(() => upload.mockReset());
+
+  it('goes to the reserved place as the member, and never overwrites', async () => {
+    setSession({ accessToken: () => 'token', refresh: async () => false });
+    upload.mockResolvedValue(answer(200));
+    await expect(send()).resolves.toBeUndefined();
+    const [url, options] = upload.mock.calls[0];
+    expect(url).toMatch(/\/storage\/v1\/object\/photos-intake\/me\/1\.jpg$/);
+    expect(options.headers).toMatchObject({
+      Authorization: 'Bearer token',
+      'Content-Type': 'image/jpeg',
+      'x-upsert': 'false',
+    });
+  });
+
+  it('tries again after a dropped connection, and stops at one that already arrived', async () => {
+    upload
+      .mockRejectedValueOnce(new Error('connection lost'))
+      .mockResolvedValueOnce(answer(400, { statusCode: '409', error: 'Duplicate' }));
+    await expect(send()).resolves.toBeUndefined();
+    expect(upload).toHaveBeenCalledTimes(2);
+  });
+
+  it('an expired session is refreshed once; a real refusal is not', async () => {
+    const refresh = jest.fn(async () => true);
+    setSession({ accessToken: () => 'token', refresh });
+    upload
+      .mockResolvedValueOnce(
+        answer(400, { statusCode: '403', message: '"exp" claim timestamp check failed' }),
+      )
+      .mockResolvedValueOnce(answer(200));
+    await expect(send()).resolves.toBeUndefined();
+    expect(refresh).toHaveBeenCalledTimes(1);
+    upload.mockResolvedValue(answer(400, { statusCode: '403', message: 'row-level security' }));
+    expect(await send()).toMatchObject({ code: '', status: 403 });
+    expect(refresh).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([['413'], ['415']])('a file storage refuses (%s) is P04', async (statusCode) => {
+    upload.mockResolvedValue(answer(400, { statusCode, message: 'refused' }));
+    expect(describeError((await send()) as ApiError)).toMatchObject({ id: 'P04' });
   });
 });

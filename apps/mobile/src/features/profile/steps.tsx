@@ -10,6 +10,7 @@ import { Text } from '@/components/ui/Text';
 import { TextField } from '@/components/ui/TextField';
 import { en } from '@/i18n/en';
 
+import { PhotosStep } from './PhotosStep';
 import {
   choices,
   INTERESTS_MAX,
@@ -393,7 +394,7 @@ function Interests({ draft }: StepProps) {
   );
 }
 
-// P10 and P11 are built in FT-024 and FT-025; until then the member moves straight through.
+// P11 is built in FT-025; until then the member moves straight through.
 function comingSoon(step: number, copy: { title: string; soon: string }) {
   return function ComingSoon() {
     const { saving, error, save } = useStepSave(step);
@@ -420,7 +421,7 @@ const STEPS: Record<number, (props: StepProps) => ReactNode> = {
   7: oneAnswerStep(7, 'politics', t.politics),
   8: Lifestyle,
   9: Interests,
-  10: comingSoon(10, t.photos),
+  10: PhotosStep,
   11: comingSoon(11, t.prompts),
 };
 

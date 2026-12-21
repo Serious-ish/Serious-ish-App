@@ -78,6 +78,8 @@ insert into public.profiles (member_id, display_name, gender, area_label, onboar
 values ('00000000-0000-0000-0000-0000000009a1', 'Maya', 'woman', 'Leslieville', 11);
 insert into public.discovery_preferences (member_id, seeking_genders, age_max)
 values ('00000000-0000-0000-0000-0000000009a1', '{everyone}', 99);
+insert into public.photos (member_id, storage_path, position, moderation_status)
+values ('00000000-0000-0000-0000-0000000009a1', '00000000-0000-0000-0000-0000000009a1/1.jpg', 1, 'approved'), ('00000000-0000-0000-0000-0000000009a1', '00000000-0000-0000-0000-0000000009a1/2.jpg', 2, 'approved');
 select throws_ok($$ update public.members set status = 'active'
                      where id = '00000000-0000-0000-0000-0000000009a1' $$,
   'PT409', 'EMAIL_NOT_VERIFIED', 'a member without an email cannot go live');

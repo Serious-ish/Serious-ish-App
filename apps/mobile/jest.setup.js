@@ -78,3 +78,47 @@ jest.mock('expo-location', () => ({
   requestForegroundPermissionsAsync: jest.fn(),
   getCurrentPositionAsync: jest.fn(),
 }));
+
+// expo-file-system, over a map of file contents by address. Tests set what an upload replies.
+jest.mock('expo-file-system', () => {
+  const files = new Map();
+  class Entry {
+    constructor(...parts) {
+      this.uri = parts.map((p) => p.uri ?? p).join('/');
+    }
+    get exists() {
+      return [...files.keys()].some((uri) => uri === this.uri || uri.startsWith(`${this.uri}/`));
+    }
+    delete() {
+      for (const uri of [...files.keys()]) {
+        if (uri === this.uri || uri.startsWith(`${this.uri}/`)) files.delete(uri);
+      }
+    }
+  }
+  class File extends Entry {
+    async bytes() {
+      if (!files.has(this.uri)) throw new Error('No such file');
+      return files.get(this.uri);
+    }
+    async write(bytes) {
+      files.set(this.uri, bytes);
+    }
+  }
+  File.prototype.upload = jest.fn();
+  class Directory extends Entry {
+    create() {}
+  }
+  return { File, Directory, Paths: { cache: { uri: 'file:///cache' } } };
+});
+
+// The phone's photo picker and image encoder: tests set what each returns.
+jest.mock('expo-image-picker', () => ({
+  getCameraPermissionsAsync: jest.fn(),
+  requestCameraPermissionsAsync: jest.fn(),
+  launchCameraAsync: jest.fn(),
+  launchImageLibraryAsync: jest.fn(),
+}));
+jest.mock('expo-image-manipulator', () => ({
+  SaveFormat: { JPEG: 'jpeg' },
+  ImageManipulator: { manipulate: jest.fn() },
+}));
