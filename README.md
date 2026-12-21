@@ -670,6 +670,50 @@ server code in Vercel's Montréal region, `yul1` (`apps/moderation/vercel.json`,
 Preview deployments have no fixed `SITE_URL`; the page will fall back to the deployment's own
 address when staff sign-in arrives (FT-011).
 
+### Staging data
+
+Two tools fill staging with a sample closed beta and reset test accounts (RL-001). They sign in
+with your Supabase CLI login (`pnpm exec supabase login`), so no database password is needed.
+
+```bash
+pnpm staging:seed --project zlxekbykyfkdnrmpsjvq
+pnpm staging:reset-account --project zlxekbykyfkdnrmpsjvq --phone 16475550150
+```
+
+Both also take `--local` instead of `--project`, to try them on the local stack.
+
+**The sample** (`scripts/staging/fixtures.mjs`) is 50 invented members, 25 women and 25 men:
+
+- **Plans:** 30 Free, 12 Spark and 8 Elite, including a Spark plan in the store's grace period and
+  a Free member whose Spark plan has ended.
+- **Matches:** live deadlines for each plan (24 hours, 48 hours, 7 days), chats that one side has
+  started, unlocked chats, expired matches, and likes waiting on the sign-in accounts.
+- **Cases:** new, in-review and resolved reports, one of them about a message, and two urgent
+  reports that hold the reported member.
+- **Photos:** placeholder cards with the member's initial, already approved.
+
+The first six members are test numbers with the code `123456`, one woman and one man on each plan.
+The seed prints them when it finishes and adds them to staging's test numbers (Authentication,
+SMS) alongside any already there.
+
+Running the seed again rebuilds the sample, so its deadlines start fresh. It finishes in seconds.
+
+**The reset** keeps the account and its phone sign-in, and wipes everything else, the email
+included, so the number can walk through sign-up again. It only accepts numbers from the fictional
+555-01xx block. On the phone, delete and reinstall the app too.
+
+**Production is refused three ways.** Its project ref is refused by name, only refs listed in
+`scripts/staging/target.mjs` are accepted, and every batch of changes starts by checking the
+database's own marker in the same transaction. Staging is marked once, by running this in its SQL
+Editor:
+
+```sql
+comment on database postgres is 'serious-ish:staging';
+```
+
+The local stack is marked by `supabase/seed.sql` on every `pnpm db:reset`. Production is never
+marked, so a batch that somehow reached it would stop before changing anything.
+
 ## Environment variables
 
 Every value the code reads from outside itself. `.env.example` files list the names with empty

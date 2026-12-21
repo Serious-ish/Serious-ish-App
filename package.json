@@ -21,8 +21,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check:public-env": "node scripts/check-public-env.mjs",
+    "staging:seed": "node scripts/staging/seed.mjs",
+    "staging:reset-account": "node scripts/staging/reset-account.mjs",
     "check:secret-scan": "bash scripts/test-secret-scan.sh",
-    "test:scripts": "node --test \"scripts/*.test.mjs\"",
+    "test:scripts": "node --test \"scripts/*.test.mjs\" \"scripts/staging/*.test.mjs\"",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm test:scripts && pnpm check:public-env"
   },
   "devDependencies": {
@@ -32,6 +34,7 @@
     "@supabase/supabase-js": "2.119.0",
     "eslint": "^9.0.0",
     "globals": "^16.0.0",
+    "jpeg-js": "0.4.4",
     "postgres": "3.4.9",
     "prettier": "^3.0.0",
     "supabase": "3.2.0",

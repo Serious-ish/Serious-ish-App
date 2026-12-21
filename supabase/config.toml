@@ -236,6 +236,13 @@ max_frequency = "60s"
 # 0109 and 0110: five tries per code, signing in and adding a phone (FT-016).
 14165550109 = "123456"
 14165550110 = "123456"
+# 647-555-0150 to 0155: the sign-in accounts of the sample closed beta (RL-001, pnpm staging:seed).
+16475550150 = "123456"
+16475550151 = "123456"
+16475550152 = "123456"
+16475550153 = "123456"
+16475550154 = "123456"
+16475550155 = "123456"
 
 # Configure logged in session timeouts.
 # [auth.sessions]
