@@ -272,8 +272,9 @@ export const en = {
     restrictedBlocked: 'You can’t use Discover, chats or events, or upgrade your plan.',
     deletedBody:
       'We’ve received your request to delete your account. To ask about it or about your data, contact support.',
-    // A09, under 18 (FT-017). Its headline is V01.
-    ageBlockedBody: 'If your date of birth was entered wrong, contact support and we’ll review it.',
+    // A09, under 18 (FT-017), by the date of birth or the phone's app-store age signal (FT-018).
+    // Its headline is V01. The body doesn't name the cause, so it fits both.
+    ageBlockedBody: 'If you think this is a mistake, contact support and we’ll review it.',
     appeal: 'Appeal',
     contactSupport: 'Contact support',
     signOut: 'Sign out',
