@@ -50,6 +50,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     bundleIdentifier: appId[appEnv],
     supportsTablet: false,
     usesAppleSignIn: true,
+    // The app-store age signal (FT-018, expo-age-range): Apple's Declared Age Range, iOS 26 and
+    // later. The capability must also be on for the bundle ID in the Apple Developer account.
+    entitlements: { 'com.apple.developer.declared-age-range': true },
   },
   android: {
     package: appId[appEnv],
