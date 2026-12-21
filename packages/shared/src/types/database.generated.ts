@@ -934,6 +934,9 @@ isOneToOne: false
 "my_sign_up_details":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"my_usage":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "photo_link_paths":
 { Args: { "p_photo_ids": (string)[] }; Returns: {
               "photo_id": string,"storage_path": string
