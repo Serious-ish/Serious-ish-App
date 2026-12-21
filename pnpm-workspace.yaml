@@ -6,3 +6,15 @@ packages:
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
+
+# Security fixes for packages that other packages pull in, whose own version ranges stop short of
+# the fixed release, so Dependabot can't update them (security_update_not_possible). Each line
+# lifts only the affected versions. Remove a line once its parent allows the fixed version.
+overrides:
+  cross-spawn@>=7.0.0 <7.1.1: ^7.1.1 # eslint; command injection (Windows)
+  node-forge@<1.4.4: ^1.4.4 # expo cli
+  terser@>=5.0.0 <5.51.3: ^5.51.3 # metro, via sentry
+  minimatch@>=7.0.0 <11.0.10: ^11.0.10 # jest, typescript-eslint
+  glob@>=9.0.0 <14.0.6: ^14.0.6 # jest
+  css-what@<8.1.0: ^8.1.0 # react-native-svg, via css-select
+  plist@<5.0.1: ^5.0.1 # expo config plugins, via xcode and simple-plist
