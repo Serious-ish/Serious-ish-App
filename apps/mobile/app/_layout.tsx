@@ -1,7 +1,9 @@
+import { Outfit_300Light } from '@expo-google-fonts/outfit/300Light';
 import { Outfit_400Regular } from '@expo-google-fonts/outfit/400Regular';
 import { Outfit_500Medium } from '@expo-google-fonts/outfit/500Medium';
 import { Outfit_600SemiBold } from '@expo-google-fonts/outfit/600SemiBold';
 import { Prata_400Regular } from '@expo-google-fonts/prata/400Regular';
+import { Sora_400Regular } from '@expo-google-fonts/sora/400Regular';
 import { Sora_500Medium } from '@expo-google-fonts/sora/500Medium';
 import { Sora_600SemiBold } from '@expo-google-fonts/sora/600SemiBold';
 import { useFonts } from 'expo-font';
@@ -51,8 +53,10 @@ export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
 export default function RootLayout() {
   const [loaded, error] = useFonts({
     Prata_400Regular,
+    Sora_400Regular,
     Sora_500Medium,
     Sora_600SemiBold,
+    Outfit_300Light,
     Outfit_400Regular,
     Outfit_500Medium,
     Outfit_600SemiBold,
@@ -135,6 +139,8 @@ function GatedStack() {
           <Stack.Screen name="(onboarding)/email" />
           <Stack.Screen name="(onboarding)/email-code" />
           <Stack.Screen name="(onboarding)/profile/[step]" />
+          <Stack.Screen name="(onboarding)/preview" />
+          <Stack.Screen name="(onboarding)/full-profile" />
           <Stack.Screen name="(onboarding)/age-check" />
           <Stack.Screen name="(onboarding)/review" />
           <Stack.Screen name="(onboarding)/go-live" />
@@ -142,6 +148,8 @@ function GatedStack() {
         {/* Detail screens (full profile, chat, event) join this group, so they push over the tabs. */}
         <Stack.Protected guard={open('tabs')}>
           <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="privacy" />
+          <Stack.Screen name="edit-profile" />
         </Stack.Protected>
         <Stack.Protected guard={open('hold')}>
           <Stack.Screen name="hold-notice" />
@@ -156,8 +164,15 @@ function GatedStack() {
         <Stack.Protected guard={open('hold') || open('restricted')}>
           <Stack.Screen name="appeal" />
         </Stack.Protected>
+        {/* From Edit profile too, for a wrong date of birth (FT-028). */}
         <Stack.Protected
-          guard={open('hold') || open('restricted') || open('deleted') || open('age-blocked')}
+          guard={
+            open('tabs') ||
+            open('hold') ||
+            open('restricted') ||
+            open('deleted') ||
+            open('age-blocked')
+          }
         >
           <Stack.Screen name="support" />
         </Stack.Protected>

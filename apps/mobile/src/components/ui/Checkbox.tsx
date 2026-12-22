@@ -1,4 +1,4 @@
-import { border, space } from '@serious-ish/design-tokens';
+import { border, deckSpace, space } from '@serious-ish/design-tokens';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useTheme } from '@/theme/useTheme';
@@ -14,9 +14,15 @@ const ROW = 44;
 const GAP = 11;
 const TICK = 14;
 
-type Props = { label: string; value: boolean; onValueChange: (value: boolean) => void };
+// card: a full-width row of a settings card, as on Edit profile.
+type Props = {
+  label: string;
+  value: boolean;
+  onValueChange: (value: boolean) => void;
+  card?: boolean;
+};
 
-export function Checkbox({ label, value, onValueChange }: Props) {
+export function Checkbox({ label, value, onValueChange, card = false }: Props) {
   const { c } = useTheme();
   const { focused, focusProps } = useFocusRing();
   return (
@@ -26,7 +32,7 @@ export function Checkbox({ label, value, onValueChange }: Props) {
       accessibilityState={{ checked: value }}
       onPress={() => onValueChange(!value)}
       hitSlop={{ top: 2, bottom: 2 }}
-      style={styles.row}
+      style={[styles.row, card && styles.card]}
       {...focusProps}
     >
       <View
@@ -39,7 +45,7 @@ export function Checkbox({ label, value, onValueChange }: Props) {
       >
         {value && <LineIcon name="check" size={TICK} color={c.onbrand} />}
       </View>
-      <Text variant="row" style={styles.label}>
+      <Text variant={card ? 'buttonText' : 'row'} style={styles.label}>
         {label}
       </Text>
       {focused && <FocusRing radius={CORNER} />}
@@ -55,6 +61,7 @@ const styles = StyleSheet.create({
     gap: GAP,
     marginTop: -space.xxs,
   },
+  card: { minHeight: 50, marginTop: 0, paddingHorizontal: deckSpace.pill },
   box: {
     width: BOX,
     height: BOX,

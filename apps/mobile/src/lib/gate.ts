@@ -42,7 +42,7 @@ export type Place =
   | { to: 'add-phone' }
   | { to: 'details' }
   | { to: 'profile-step'; step: number }
-  | { to: 'age-check' }
+  | { to: 'preview' }
   | { to: 'review' }
   | { to: 'go-live' }
   | { to: 'age-blocked' }
@@ -77,7 +77,7 @@ export function decide(config: RemoteConfig, member: Member | 'none' | null): Pl
 }
 
 // A pending member reopens on the first unfinished step: sign-up details, the 11 profile steps,
-// the age check, then Review pending or Go live (7.6). Under 18, from the date of birth (FT-017)
+// the card preview (P12) that leads to the age check, then Review pending or Go live (7.6). Under 18, from the date of birth (FT-017)
 // or the age check, the block comes first, whatever step they were on (A09).
 function pendingPlace({ onboardingStep, ageCheck }: Member): Place {
   if (ageCheck === 'blocked') return { to: 'age-blocked' };
@@ -85,7 +85,7 @@ function pendingPlace({ onboardingStep, ageCheck }: Member): Place {
   if (onboardingStep < PROFILE_STEPS) return { to: 'profile-step', step: onboardingStep + 1 };
   switch (ageCheck) {
     case 'not_started':
-      return { to: 'age-check' };
+      return { to: 'preview' };
     case 'pending':
     case 'review':
       return { to: 'review' };
@@ -120,7 +120,7 @@ export function routeFor(place: Place): { group: Group; href: string } {
     case 'add-phone':
       return { group: 'add-phone', href: '/phone?mode=add' };
     case 'details':
-    case 'age-check':
+    case 'preview':
     case 'review':
     case 'go-live':
       return { group: 'onboarding', href: `/${place.to}` };

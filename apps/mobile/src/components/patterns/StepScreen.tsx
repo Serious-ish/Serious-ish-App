@@ -15,7 +15,8 @@ const BAR = 56;
 // 32 to the bottom edge, home bar included; more where Android's buttons are taller than that.
 const BOTTOM = 32;
 const HOME_BAR = 34;
-export const bottomSpace = (inset: number) => (inset <= HOME_BAR ? BOTTOM : inset + space.xs);
+export const bottomSpace = (inset: number, bottom = BOTTOM) =>
+  inset <= HOME_BAR ? bottom : inset + space.xs;
 const COUNT = 30;
 const SKIP = 44;
 
@@ -27,6 +28,8 @@ type Props = {
   // of the red line on the profile steps.
   step?: { n: number; of: number; line?: boolean };
   onSkip?: () => void;
+  // The content takes the height that is left, as on the card preview.
+  fill?: boolean;
   // The main button and anything that explains it, pinned above the safe area and the keyboard.
   footer: ReactNode;
   children?: ReactNode;
@@ -35,7 +38,16 @@ type Props = {
 // Every sign-up and profile step (Frontend Specification 04 and 5.8, from the deck): the glow, the
 // back arrow and step counter in white pills, a large title with one line of help under it, the
 // fields, and one red button at the bottom.
-export function StepScreen({ title, intro, onBack, step, onSkip, footer, children }: Props) {
+export function StepScreen({
+  title,
+  intro,
+  onBack,
+  step,
+  onSkip,
+  fill = false,
+  footer,
+  children,
+}: Props) {
   const { c } = useTheme();
   const insets = useSafeAreaInsets();
   const count = step && en.ui.step(step.n, step.of);
@@ -75,7 +87,10 @@ export function StepScreen({ title, intro, onBack, step, onSkip, footer, childre
             </Pressable>
           )}
         </View>
-        <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
+        <ScrollView
+          contentContainerStyle={[styles.body, fill && styles.fill]}
+          keyboardShouldPersistTaps="handled"
+        >
           <View style={styles.heading}>
             <Text variant="h1" accessibilityRole="header">
               {title}
@@ -123,6 +138,7 @@ const styles = StyleSheet.create({
     paddingBottom: space.xl,
     gap: deckSpace.fields,
   },
+  fill: { flexGrow: 1, paddingBottom: 0 },
   // 16 under the heading, where fields are 15 apart.
   heading: { gap: deckSpace.footer.gap, marginBottom: space.md - deckSpace.fields },
   footer: {

@@ -85,6 +85,9 @@ export const catalog = {
   // unfinished profile.
   PROFILE_REQUIRED: { id: 'P02', show: 'inline' },
   PROFILE_INVALID: { id: 'P03', show: 'inline' },
+  // Edit profile saves everything at once, so the server says which words it refused (FT-028).
+  BIO_INVALID: { id: 'P03', show: 'inline' },
+  PROMPT_INVALID: { id: 'P03', show: 'inline' },
   LOCATION_OUTSIDE_AREA: { id: 'P03', show: 'banner' },
   PROFILE_INCOMPLETE: { id: 'G02', show: 'screen' },
 

@@ -84,7 +84,7 @@ export function StepFrame({
 // Chips for one question: one answer, or several. Tapping a chosen single answer
 // clears it, so an optional question can be left empty again. `extra` answers wait behind a last chip,
 // "More options"; `more` is a last chip that opens something else ("Add your own"); `helper` is the
-// grey line under the chips.
+// grey line under the chips; `small` is how Edit profile draws them.
 export function ChipGroup({
   label,
   options,
@@ -94,6 +94,7 @@ export function ChipGroup({
   more,
   helper,
   error,
+  small = false,
 }: {
   label: string;
   options: readonly string[];
@@ -103,6 +104,7 @@ export function ChipGroup({
   more?: { label: string; selected?: boolean; onPress: () => void };
   helper?: string;
   error?: string;
+  small?: boolean;
 }) {
   const multi = Array.isArray(value);
   const chosen = multi ? value : value ? [value] : [];
@@ -113,7 +115,7 @@ export function ChipGroup({
     onChange([...chosen, option]);
   };
   return (
-    <View style={styles.group} accessibilityRole="none">
+    <View style={[styles.group, small && styles.small]} accessibilityRole="none">
       <Text variant="fieldLabel" color="muted" accessibilityRole="header">
         {label}
       </Text>
@@ -123,13 +125,14 @@ export function ChipGroup({
             key={option}
             label={en.profile.options[option] ?? option}
             selected={chosen.includes(option)}
+            small={small}
             onPress={() => toggle(option)}
           />
         ))}
         {extra.length > 0 && !open && (
-          <Chip label={en.profile.moreOptions} onPress={() => setOpen(true)} />
+          <Chip small={small} label={en.profile.moreOptions} onPress={() => setOpen(true)} />
         )}
-        {more && <Chip {...more} />}
+        {more && <Chip small={small} {...more} />}
       </View>
       {helper && (
         <Text variant="hint" color="muted" style={styles.helper}>
@@ -166,9 +169,11 @@ export function useStepSave(step: number) {
 
 // The deck: 9 from a label to its chips, 8 from the chips to the grey line.
 export const GROUP_GAP = 9;
+const SMALL_GAP = 10.5;
 
 const styles = StyleSheet.create({
   group: { gap: GROUP_GAP },
+  small: { gap: SMALL_GAP },
   helper: { marginTop: space.xs - GROUP_GAP },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },
 });

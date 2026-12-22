@@ -25,12 +25,18 @@ import { LineIcon } from './LineIcon';
 import { Text, type Colour } from './Text';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'text' | 'destructive' | 'destructiveConfirm';
-export type ButtonSize = 'large' | 'medium' | 'small';
+export type ButtonSize = 'large' | 'medium' | 'small' | 'save';
 
 // 5.1: large 56, medium 48, small 40 (padded to a 48 touch area); text buttons are the deck's 46.
-const HEIGHT = { large: 56, medium: TOUCH, small: 40 } as const;
+// save: Edit profile's button, a large one with slightly smaller words.
+const HEIGHT = { large: 56, medium: TOUCH, small: 40, save: 56 } as const;
 const TEXT_HEIGHT = 46;
-const LABEL = { large: 'buttonL', medium: 'buttonM', small: 'buttonS' } as const;
+const LABEL = {
+  large: 'buttonL',
+  medium: 'buttonM',
+  small: 'buttonS',
+  save: 'buttonSave',
+} as const;
 
 type Look = { fill: string; label: Colour; outline?: string; shadow?: string };
 
@@ -41,7 +47,7 @@ function look(
   dark: boolean,
   pressed: boolean,
   off: boolean,
-  large: boolean,
+  size: ButtonSize,
 ) {
   const none = 'transparent';
   const d = depth(t);
@@ -51,7 +57,7 @@ function look(
       : {
           fill: pressed ? t.brandh : t.brand,
           label: pressed && dark ? 'bg' : 'onbrand',
-          shadow: large ? d.button : d.small,
+          shadow: size === 'save' ? d.save : size === 'large' ? d.button : d.small,
         },
     secondary: {
       fill: off ? t.elev : pressed ? t.surf : t.raise,
@@ -125,7 +131,7 @@ export function Button({
       {...focusProps}
     >
       {({ pressed }) => {
-        const l = look(variant, c, mode === 'dark', pressed, disabled, size === 'large');
+        const l = look(variant, c, mode === 'dark', pressed, disabled, size);
         return (
           <Animated.View
             style={[

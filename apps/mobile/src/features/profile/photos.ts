@@ -1,3 +1,4 @@
+import { useQuery } from '@tanstack/react-query';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import type { ImagePickerAsset } from 'expo-image-picker';
 import { File } from 'expo-file-system';
@@ -27,11 +28,14 @@ const photo = z.object({
   moderation_status: z.enum(['uploaded', 'scanning', 'approved', 'rejected']),
   rejection_reason: z.string().nullable(),
   created_at: z.string(),
+  // The approved photo this one takes the place of once it is approved itself (FT-028).
+  replaces: z.string().nullable(),
 });
 // lost: its place was reserved but the photo never arrived, such as when the app was closed during
 // the upload. The server starts checking within seconds of the file landing, so a minute without
 // that means it did not.
-export type Photo = z.infer<typeof photo> & { lost: boolean };
+// replacement: the new photo waiting to take this one's place. It has no place of its own.
+export type Photo = z.infer<typeof photo> & { lost: boolean; replacement?: Photo };
 const ARRIVAL_MS = 60_000;
 
 // A photo on its way up. Until the server gives it a place, its bytes wait here.
@@ -39,9 +43,15 @@ export type Upload = {
   key: string;
   bytes?: Uint8Array;
   photo?: { id: string; storage_path: string };
+  // The photo it is chosen to replace.
+  replaces?: string;
   progress: number;
   paused: boolean;
 };
+
+// Whether an upload belongs to this photo: it is the photo, or the one replacing it.
+export const isFor = (u: Upload, p: Photo) =>
+  u.replaces === p.id || (!!u.photo && [p.id, p.replacement?.id].includes(u.photo.id));
 
 export const photoKeys = {
   all: ['photos'],
@@ -56,17 +66,38 @@ export async function readPhotos(): Promise<Photo[]> {
     z.array(photo),
   );
   const since = serverNow() - ARRIVAL_MS;
-  return rows.map((p) => ({
+  const all: Photo[] = rows.map((p) => ({
     ...p,
     lost: p.moderation_status === 'uploaded' && Date.parse(p.created_at) < since,
   }));
+  return all
+    .filter((p) => !p.replaces)
+    .map((p) => {
+      const replacement = all.find((r) => r.replaces === p.id);
+      return replacement ? { ...p, replacement } : p;
+    });
 }
+const withReplacements = (photos: Photo[]) =>
+  photos.flatMap((p) => (p.replacement ? [p, p.replacement] : [p]));
 const refreshPhotos = () =>
   queryClient.fetchQuery({ queryKey: photoKeys.all, queryFn: readPhotos, staleTime: 0 });
 
-// Ten-minute links to the member's own approved photos.
-export const LINK_REFRESH_MS = 9 * 60_000;
-export async function readPhotoLinks(ids: string[]): Promise<Record<string, string>> {
+// A photo is normally checked within seconds: look every 3 seconds for the first minute, then
+// less often (9.5).
+const CHECK_MS = 3_000;
+const SLOW_CHECK_MS = 15_000;
+export const beingChecked = (p: Photo) =>
+  p.moderation_status === 'scanning' || (p.moderation_status === 'uploaded' && !p.lost);
+export const checkAgain = (photos: Photo[] | undefined) => {
+  const waiting = withReplacements(photos ?? []).filter(beingChecked);
+  if (waiting.length === 0) return false;
+  const newest = Math.max(...waiting.map((p) => Date.parse(p.created_at)));
+  return serverNow() - newest < 60_000 ? CHECK_MS : SLOW_CHECK_MS;
+};
+
+// Ten-minute links to approved photos the member may see.
+const LINK_REFRESH_MS = 9 * 60_000;
+async function readPhotoLinks(ids: string[]): Promise<Record<string, string>> {
   const { links } = await edge(
     'photo-links',
     { photo_ids: ids },
@@ -77,6 +108,16 @@ export async function readPhotoLinks(ids: string[]): Promise<Record<string, stri
   );
   return Object.fromEntries(links.map((l) => [l.photo_id, l.url]));
 }
+
+export const usePhotoLinks = (ids: string[]) =>
+  useQuery({
+    queryKey: photoKeys.links([...ids].sort()),
+    queryFn: () => readPhotoLinks(ids),
+    enabled: ids.length > 0,
+    staleTime: LINK_REFRESH_MS,
+    refetchInterval: LINK_REFRESH_MS,
+    placeholderData: (previous) => previous,
+  });
 
 // Making a photo ready --------------------------------------------------------------------------
 // Resized and re-encoded, then every metadata block is cut out, so its location never leaves the
@@ -112,14 +153,17 @@ const patch = (key: string, change: Partial<Upload>) =>
 const drop = (key: string) => setUploads((now) => now.filter((u) => u.key !== key));
 
 // Makes the photo ready and gives it a place, then uploads it in the background. Throws an
-// ApiError only when this photo cannot be added at all; an interruption leaves it paused. The photo
-// it replaces goes only once the new one is known to be usable.
+// ApiError only when this photo cannot be added at all; an interruption leaves it paused. An approved
+// photo it replaces stays on the profile until this one is approved (replace_photo).
 export async function addPhoto(asset: ImagePickerAsset, replaces?: string): Promise<void> {
   const key = newRequestId();
-  setUploads((now) => [...now, { key, progress: 0, paused: false }]);
+  // Choosing again takes over from an earlier try for the same photo.
+  setUploads((now) => [
+    ...now.filter((u) => !replaces || u.replaces !== replaces),
+    { key, replaces, progress: 0, paused: false },
+  ]);
   try {
     patch(key, { bytes: await preparePhoto(asset) });
-    if (replaces) await removePhoto(replaces);
   } catch (error) {
     drop(key);
     throw error;
@@ -142,6 +186,19 @@ export async function startUpload(key: string): Promise<void> {
   void send(key);
 }
 
+async function freePlace() {
+  const taken = new Set((await refreshPhotos()).map((p) => p.position));
+  const free = [1, 2, 3, 4, 5, 6].find((n) => !taken.has(n));
+  if (!free) throw new ApiError('TOO_MANY_PHOTOS', null);
+  return free;
+}
+async function reserveSlot(name: 'create_photo_slot' | 'replace_photo', args: object) {
+  const [slot] = await rpc(name, args, {
+    schema: z.array(z.object({ photo_id: z.string(), storage_path: z.string() })).length(1),
+    kind: 'write',
+  });
+  return slot;
+}
 // One at a time: the server replaces an unsent photo in the same position, so two photos must
 // never pick the same one.
 let lastReserve: Promise<unknown> = Promise.resolve();
@@ -149,17 +206,9 @@ function reserve(key: string): Promise<void> {
   const next = lastReserve.then(async () => {
     const upload = getUploads().find((u) => u.key === key);
     if (!upload?.bytes) return; // already has its place
-    const taken = new Set((await refreshPhotos()).map((p) => p.position));
-    const free = [1, 2, 3, 4, 5, 6].find((n) => !taken.has(n));
-    if (!free) throw new ApiError('TOO_MANY_PHOTOS', null);
-    const [slot] = await rpc(
-      'create_photo_slot',
-      { p_position: free },
-      {
-        schema: z.array(z.object({ photo_id: z.string(), storage_path: z.string() })).length(1),
-        kind: 'write',
-      },
-    );
+    const slot = upload.replaces
+      ? await reserveSlot('replace_photo', { p_photo_id: upload.replaces })
+      : await reserveSlot('create_photo_slot', { p_position: await freePlace() });
     if (!slot) return;
     await keepForUpload(slot.photo_id, upload.bytes);
     patch(key, {
@@ -184,7 +233,7 @@ async function send(key: string): Promise<void> {
   // Read back what the server has: a photo already being checked did arrive, and a removed one
   // needs no more work.
   const now = await refreshPhotos().catch(() => null);
-  const status = now?.find((p) => p.id === target.id)?.moderation_status;
+  const status = withReplacements(now ?? []).find((p) => p.id === target.id)?.moderation_status;
   if (!arrived && (!now || status === 'uploaded')) {
     patch(key, { paused: true });
     return;
@@ -215,7 +264,7 @@ const change = async (name: string, args: object) => {
 
 export async function removePhoto(id: string): Promise<void> {
   await change('remove_photo', { p_photo_id: id });
-  setUploads((now) => now.filter((u) => u.photo?.id !== id));
+  setUploads((now) => now.filter((u) => u.photo?.id !== id && u.replaces !== id));
   const file = waitingUpload(id);
   if (file.exists) file.delete();
 }

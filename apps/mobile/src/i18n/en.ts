@@ -180,6 +180,7 @@ export const en = {
       sexuality: 'Sexuality',
       ethnicity: 'Ethnicity',
       hidePronouns: 'Hide my pronouns',
+      hideSexuality: 'Hide my sexuality',
       hideEthnicity: 'Hide my ethnicity',
     },
     preferences: {
@@ -247,6 +248,7 @@ export const en = {
         rejected: 'Not approved',
       },
       paused: 'Upload paused',
+      lost: 'This photo didn’t finish uploading. Go back to add it again.',
       describe: (n: number, of: number, status: string) => `Photo ${n} of ${of}, ${status}`,
       reasons: {
         explicit_content: 'It shows something we don’t allow, such as nudity.',
@@ -267,6 +269,12 @@ export const en = {
       askReview: 'Ask for a review',
       reviewAsked: 'We’ll take another look at this photo.',
       remove: 'Remove photo',
+      // On Edit profile (FT-028), where the profile is live.
+      newPhoto: (status: string) => `new photo ${status.toLowerCase()}`,
+      replacing: 'This photo stays on your profile until the new one is approved.',
+      keep: 'Keep this photo instead',
+      removeTitle: 'Remove this photo?',
+      removeBody: 'It comes off your profile straight away.',
     },
     prompts: {
       title: 'Answer three prompts',
@@ -367,6 +375,71 @@ export const en = {
       never: 'Never',
       regularly: 'Regularly',
     } as Record<string, string>,
+  },
+
+  // The card preview and the full profile (FT-027). The deck's words.
+  card: {
+    title: 'This is your card',
+    note: 'This is exactly what people see once you go live.',
+    looksRight: 'Looks right',
+    goBack: 'Go back and edit',
+    openProfile: 'Opens your full profile',
+    about: 'About',
+    studying: (school: string) => `${school} · Currently studying`,
+  },
+
+  // Edit profile and the Profile tab (FT-028). The deck's words, less three photos (two was decided,
+  // FE-13). The date-of-birth note and the unsaved changes dialog, which it doesn't draw, are draft
+  // copy for the founder's review (FE-04).
+  edit: {
+    title: 'Edit profile',
+    row: 'Edit photos, bio, prompts',
+    yourProfile: 'Your profile',
+    member: (area: string, plan: string) => `${area} · ${plan} member`,
+    plan: { free: 'Free', spark: 'Spark', elite: 'Elite' },
+    saved: 'Saved',
+    save: 'Save changes',
+    of: (n: number, max: number) => `${n} of ${max}`,
+    photos: 'Photos',
+    photosNote: 'At least two photos. The first one is your main photo.',
+    about: 'About you',
+    bio: 'Bio',
+    prompts: 'Prompts',
+    change: 'Change',
+    answer: 'Write your answer, or leave it empty to remove this prompt',
+    firstName: 'First name',
+    age: (age: number) => `${age} years old`,
+    locked: 'Locked',
+    dateNote: 'It can’t be changed here.',
+    dateSupport: 'Ask support to correct it',
+    lookingFor: 'Looking for',
+    interests: 'Interests',
+    unsavedTitle: 'Unsaved changes',
+    unsavedBody: 'If you leave now, the changes you made on this screen are lost.',
+    keepEditing: 'Keep editing',
+    discard: 'Leave without saving',
+  },
+
+  // What a member shows on their profile (FT-026). The deck has the row that opens it and the
+  // section names, from Edit profile.
+  privacy: {
+    appSettings: 'App settings',
+    title: 'Account & privacy',
+    intro:
+      'Your first name, age and neighbourhood are always on your profile. Turn off any answer you want to keep to yourself. We never use a hidden answer for matching.',
+    empty: 'You haven’t added any answers you can hide yet.',
+    hint: 'Shows this answer on your profile',
+    groups: {
+      basics: 'Basics',
+      identity: 'Identity',
+      work: 'Work & education',
+      lifestyle: 'Lifestyle & family',
+    },
+    hometown: 'Hometown',
+    height: 'Height',
+    education: 'Education',
+    religion: 'Religion',
+    politics: 'Politics',
   },
 
   // The hold, restricted and deletion notices and their appeal and support path (FT-046). The

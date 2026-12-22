@@ -499,14 +499,14 @@ isOneToOne: true
                   ]
                 },"photos": {
                   Row: {
-                    "created_at": string,"height_px": number | null,"id": string,"member_id": string,"moderation_status": Database["public"]['Enums']["photo_status"],"position": number,"rejection_reason": string | null,"screening_labels": Json | null,"screening_provider": string | null,"storage_path": string,"updated_at": string,"width_px": number | null
+                    "created_at": string,"height_px": number | null,"id": string,"member_id": string,"moderation_status": Database["public"]['Enums']["photo_status"],"position": number,"rejection_reason": string | null,"replaces": string | null,"screening_labels": Json | null,"screening_provider": string | null,"storage_path": string,"updated_at": string,"width_px": number | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"height_px"?: number | null,"id"?: string,"member_id": string,"moderation_status"?: Database["public"]['Enums']["photo_status"],"position": number,"rejection_reason"?: string | null,"screening_labels"?: Json | null,"screening_provider"?: string | null,"storage_path": string,"updated_at"?: string,"width_px"?: number | null
+                    "created_at"?: string,"height_px"?: number | null,"id"?: string,"member_id": string,"moderation_status"?: Database["public"]['Enums']["photo_status"],"position": number,"rejection_reason"?: string | null,"replaces"?: string | null,"screening_labels"?: Json | null,"screening_provider"?: string | null,"storage_path": string,"updated_at"?: string,"width_px"?: number | null
                   }
                   Update: {
-                    "created_at"?: string,"height_px"?: number | null,"id"?: string,"member_id"?: string,"moderation_status"?: Database["public"]['Enums']["photo_status"],"position"?: number,"rejection_reason"?: string | null,"screening_labels"?: Json | null,"screening_provider"?: string | null,"storage_path"?: string,"updated_at"?: string,"width_px"?: number | null
+                    "created_at"?: string,"height_px"?: number | null,"id"?: string,"member_id"?: string,"moderation_status"?: Database["public"]['Enums']["photo_status"],"position"?: number,"rejection_reason"?: string | null,"replaces"?: string | null,"screening_labels"?: Json | null,"screening_provider"?: string | null,"storage_path"?: string,"updated_at"?: string,"width_px"?: number | null
                   }
                   Relationships: [
                     {
@@ -514,6 +514,12 @@ isOneToOne: true
       columns: ["member_id"]
 isOneToOne: false
       referencedRelation: "members"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "photos_replaces_fkey"
+      columns: ["replaces"]
+isOneToOne: false
+      referencedRelation: "photos"
       referencedColumns: ["id"]
     }
                   ]
@@ -942,6 +948,9 @@ isOneToOne: false
 "mark_phone_code_failed":
 { Args: { "p_user_id": string }; Returns: undefined
                            },
+"member_card":
+{ Args: { "p_member_id": string }; Returns: Json
+                           },
 "my_sign_up_details":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
@@ -970,6 +979,11 @@ isOneToOne: false
 "reorder_photos":
 { Args: { "p_photo_ids": (string)[] }; Returns: undefined
                            },
+"replace_photo":
+{ Args: { "p_photo_id": string }; Returns: {
+              "photo_id": string,"storage_path": string
+            }[]
+                           },
 "report_store_age_signal":
 { Args: { "p_lower_bound": number,"p_platform": string,"p_source": string,"p_upper_bound": number }; Returns: string
                            },
@@ -996,6 +1010,9 @@ isOneToOne: false
 "save_my_name":
 { Args: { "p_first_name": string,"p_last_name": string }; Returns: undefined
                            },
+"save_my_profile":
+{ Args: { "p_changes": Json }; Returns: undefined
+                           },
 "save_my_profile_step":
 { Args: { "p_answers": Json,"p_step": number }; Returns: undefined
                            },
@@ -1004,6 +1021,9 @@ isOneToOne: false
                            },
 "server_time":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"set_my_field_hidden":
+{ Args: { "p_field": string,"p_hidden": boolean }; Returns: undefined
                            },
 "start_break_glass":
 { Args: { "p_incident_id": string,"p_minutes"?: number,"p_reason": string,"p_report": string }; Returns: Json

@@ -289,12 +289,15 @@ exports[`P01 The basics: date of birth reads the date back in words with the age
       </View>
       <RCTScrollView
         contentContainerStyle={
-          {
-            "gap": 15,
-            "paddingBottom": 24,
-            "paddingHorizontal": 22,
-            "paddingTop": 4,
-          }
+          [
+            {
+              "gap": 15,
+              "paddingBottom": 24,
+              "paddingHorizontal": 22,
+              "paddingTop": 4,
+            },
+            false,
+          ]
         }
         keyboardShouldPersistTaps="handled"
       >
@@ -358,9 +361,12 @@ exports[`P01 The basics: date of birth reads the date back in words with the age
           </View>
           <View
             style={
-              {
-                "gap": 7,
-              }
+              [
+                {
+                  "gap": 7,
+                },
+                false,
+              ]
             }
           >
             <Text
@@ -428,6 +434,7 @@ exports[`P01 The basics: date of birth reads the date back in words with the age
                     "alignItems": "center",
                     "minHeight": 78,
                   },
+                  false,
                   {
                     "backgroundColor": "#2B2121",
                     "boxShadow": "inset 0 0 0 1px #3D3333",
@@ -553,9 +560,12 @@ exports[`P01 The basics: date of birth reads the date back in words with the age
           </View>
           <View
             style={
-              {
-                "gap": 7,
-              }
+              [
+                {
+                  "gap": 7,
+                },
+                false,
+              ]
             }
           >
             <Text
@@ -622,6 +632,7 @@ exports[`P01 The basics: date of birth reads the date back in words with the age
                     "alignItems": "center",
                     "minHeight": 78,
                   },
+                  false,
                   {
                     "backgroundColor": "#2B2121",
                     "boxShadow": "inset 0 0 0 1px #3D3333",
@@ -655,9 +666,12 @@ exports[`P01 The basics: date of birth reads the date back in words with the age
           </View>
           <View
             style={
-              {
-                "gap": 7,
-              }
+              [
+                {
+                  "gap": 7,
+                },
+                false,
+              ]
             }
           >
             <Text
@@ -704,6 +718,7 @@ exports[`P01 The basics: date of birth reads the date back in words with the age
                       "alignItems": "center",
                       "minHeight": 78,
                     },
+                    false,
                     {
                       "backgroundColor": "#2B2121",
                       "boxShadow": "inset 0 0 0 1px #3D3333",
@@ -738,6 +753,7 @@ exports[`P01 The basics: date of birth reads the date back in words with the age
                       {
                         "lineHeight": undefined,
                       },
+                      false,
                       {
                         "alignSelf": "stretch",
                         "flex": 1,
@@ -755,9 +771,12 @@ exports[`P01 The basics: date of birth reads the date back in words with the age
           </View>
           <View
             style={
-              {
-                "gap": 7,
-              }
+              [
+                {
+                  "gap": 7,
+                },
+                false,
+              ]
             }
           >
             <Text
@@ -804,6 +823,7 @@ exports[`P01 The basics: date of birth reads the date back in words with the age
                       "alignItems": "center",
                       "minHeight": 78,
                     },
+                    false,
                     {
                       "backgroundColor": "#2B2121",
                       "boxShadow": "inset 0 0 0 1px #3D3333",
@@ -838,6 +858,7 @@ exports[`P01 The basics: date of birth reads the date back in words with the age
                       {
                         "lineHeight": undefined,
                       },
+                      false,
                       {
                         "alignSelf": "stretch",
                         "flex": 1,
@@ -1260,12 +1281,15 @@ exports[`P01 The basics: date of birth reads the date back in words with the age
       </View>
       <RCTScrollView
         contentContainerStyle={
-          {
-            "gap": 15,
-            "paddingBottom": 24,
-            "paddingHorizontal": 22,
-            "paddingTop": 4,
-          }
+          [
+            {
+              "gap": 15,
+              "paddingBottom": 24,
+              "paddingHorizontal": 22,
+              "paddingTop": 4,
+            },
+            false,
+          ]
         }
         keyboardShouldPersistTaps="handled"
       >
@@ -1329,9 +1353,12 @@ exports[`P01 The basics: date of birth reads the date back in words with the age
           </View>
           <View
             style={
-              {
-                "gap": 7,
-              }
+              [
+                {
+                  "gap": 7,
+                },
+                false,
+              ]
             }
           >
             <Text
@@ -1399,6 +1426,7 @@ exports[`P01 The basics: date of birth reads the date back in words with the age
                     "alignItems": "center",
                     "minHeight": 78,
                   },
+                  false,
                   {
                     "backgroundColor": "#FFFFFF",
                     "boxShadow": "inset 0 0 0 1px #E9D2D2",
@@ -1524,9 +1552,12 @@ exports[`P01 The basics: date of birth reads the date back in words with the age
           </View>
           <View
             style={
-              {
-                "gap": 7,
-              }
+              [
+                {
+                  "gap": 7,
+                },
+                false,
+              ]
             }
           >
             <Text
@@ -1593,6 +1624,7 @@ exports[`P01 The basics: date of birth reads the date back in words with the age
                     "alignItems": "center",
                     "minHeight": 78,
                   },
+                  false,
                   {
                     "backgroundColor": "#FFFFFF",
                     "boxShadow": "inset 0 0 0 1px #E9D2D2",
@@ -1626,9 +1658,12 @@ exports[`P01 The basics: date of birth reads the date back in words with the age
           </View>
           <View
             style={
-              {
-                "gap": 7,
-              }
+              [
+                {
+                  "gap": 7,
+                },
+                false,
+              ]
             }
           >
             <Text
@@ -1675,6 +1710,7 @@ exports[`P01 The basics: date of birth reads the date back in words with the age
                       "alignItems": "center",
                       "minHeight": 78,
                     },
+                    false,
                     {
                       "backgroundColor": "#FFFFFF",
                       "boxShadow": "inset 0 0 0 1px #E9D2D2",
@@ -1709,6 +1745,7 @@ exports[`P01 The basics: date of birth reads the date back in words with the age
                       {
                         "lineHeight": undefined,
                       },
+                      false,
                       {
                         "alignSelf": "stretch",
                         "flex": 1,
@@ -1726,9 +1763,12 @@ exports[`P01 The basics: date of birth reads the date back in words with the age
           </View>
           <View
             style={
-              {
-                "gap": 7,
-              }
+              [
+                {
+                  "gap": 7,
+                },
+                false,
+              ]
             }
           >
             <Text
@@ -1775,6 +1815,7 @@ exports[`P01 The basics: date of birth reads the date back in words with the age
                       "alignItems": "center",
                       "minHeight": 78,
                     },
+                    false,
                     {
                       "backgroundColor": "#FFFFFF",
                       "boxShadow": "inset 0 0 0 1px #E9D2D2",
@@ -1809,6 +1850,7 @@ exports[`P01 The basics: date of birth reads the date back in words with the age
                       {
                         "lineHeight": undefined,
                       },
+                      false,
                       {
                         "alignSelf": "stretch",
                         "flex": 1,

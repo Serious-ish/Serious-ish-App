@@ -84,8 +84,58 @@ export const photo = {
   // 2.8 (FE-23): the solid tint over the photo shade where blur is off or slow.
   chipFallback: 'rgba(255,255,255,.24)',
   tag: 'rgba(255,255,255,.9)',
+  remove: 'rgba(255,255,255,.88)',
   shade: 'rgba(16,8,6,.28)',
   splashRed: '#A62625',
+} as const;
+
+// The deck's words on a photo card, and its shadows there: the same in both themes.
+export const onPhotoWhite = '#FFFFFF';
+export const photoDepth = {
+  card: '0 20px 44px rgba(16,8,6,.3)',
+  tag: 'inset 0 1px 0 rgba(255,255,255,.22)',
+  round: '0 6px 16px rgba(16,8,6,.18)',
+} as const;
+
+// The deck's frosted band over the bottom of a photo card, under the words. blur in points, height
+// as a part of the card; tint is [position, alpha] of a colour taken from the photo itself, and mask
+// is how the band fades in. dark is the colour until the photo is read.
+export const photoBand = {
+  height: 0.34,
+  mask: [
+    [0, 0],
+    [0.12, 0.35],
+    [0.34, 1],
+  ],
+  dark: [38, 20, 19],
+  card: {
+    blur: 22,
+    saturate: 1.5,
+    tint: [
+      [0, 0],
+      [0.34, 0.24],
+      [1, 0.58],
+    ],
+  },
+  profile: {
+    blur: 24,
+    saturate: 1.45,
+    tint: [
+      [0, 0],
+      [0.3, 0.52],
+      [1, 0.86],
+    ],
+  },
+  // Over a review tile, which has no photo to darken it.
+  tile: {
+    blur: 0,
+    saturate: 1,
+    tint: [
+      [0, 0],
+      [0.34, 0.5],
+      [1, 0.86],
+    ],
+  },
 } as const;
 
 // The deck's red glow under brand buttons, selected chips and plus badges, the same in both themes.
@@ -120,8 +170,15 @@ export const gradient = {
 } as const;
 
 // 2.5: the blush glow at the top of every screen. Pass the theme's --surf (or 'var(--surf)').
-export const screenGlow = (surf: string, clear = 'rgba(245,216,213,0)') =>
-  `radial-gradient(130% 42% at 50% -4%, ${surf} 0%, ${clear} 72%)`;
+export const screenGlow = (surf: string, clear = 'rgba(245,216,213,0)', height = 42) =>
+  `radial-gradient(130% ${height}% at 50% -4%, ${surf} 0%, ${clear} 72%)`;
+
+// On a full profile it lies behind the words instead.
+export const profileGlow = (surf: string, clear: string) =>
+  `radial-gradient(130% 40% at 50% 62%, ${surf} 0%, ${clear} 70%)`;
+
+// Behind Edit profile's Save button, over the answers as they scroll by.
+export const footerFade = (bg: string) => `linear-gradient(to top, ${bg} 55%, ${bg}00)`;
 
 // The soft light behind the illustration on Welcome (deck 01).
 export const screenHalo = (surf: string, clear: string) =>
@@ -147,14 +204,25 @@ export const depth = (t: Theme) => {
     pill: `${edge}${drop(1, 2, 0.06)}, ${drop(8, 20, 0.08)}`,
     glass: `${edge}${drop(1, 2, 0.05)}, ${drop(10, 28, 0.07)}`,
     photo: `${edge}${drop(1, 2, 0.06)}, ${drop(10, 24, 0.14)}`,
+    hero: `${edge}${drop(2, 4, 0.06)}, ${drop(20, 44, 0.16)}`,
+    picture: `${edge}${drop(2, 4, 0.05)}, ${drop(16, 36, 0.12)}`,
+    section: `${edge}${drop(1, 2, 0.05)}, ${drop(10, 28, 0.06)}`,
+    tag: `${edge}${drop(1, 2, 0.06)}, ${drop(4, 12, 0.06)}`,
     lifted: `${edge}${drop(18, 36, 0.28)}`,
     digit: `${drop(1, 2, 0.06)}, ${drop(8, 20, 0.1)}`,
     field: outline(1, t.line),
     country: `${outline(1, t.line)}, ${drop(4, 12, 0.05)}`,
     focus: `${outline(1.5, t.brand)}, ${drop(6, 16, 0.08)}`,
     error: outline(1.5, t.err),
+    // Edit profile and the Profile tab.
+    smallChip: `${drop(1, 2, 0.06)}, ${drop(4, 12, 0.06)}`,
+    tile: `${edge}${drop(1, 2, 0.05)}, ${drop(8, 20, 0.07)}`,
+    portrait: `${edge}${drop(14, 34, 0.16)}`,
+    edit: `0 10px 22px ${redGlow(0.28)}`,
+    save: `0 12px 26px ${redGlow(0.28)}`,
     button: `0 12px 26px ${redGlow(0.3)}`,
     small: `0 6px 14px ${redGlow(0.28)}`,
+    knob: '0 1px 3px rgba(0,0,0,.28)',
   };
 };
 
@@ -163,6 +231,8 @@ export const font = {
   display: 'Prata_400Regular',
   head: 'Sora_600SemiBold',
   headMedium: 'Sora_500Medium',
+  headRegular: 'Sora_400Regular',
+  bodyLight: 'Outfit_300Light',
   body: 'Outfit_400Regular',
   bodyMedium: 'Outfit_500Medium',
   bodyBold: 'Outfit_600SemiBold',
@@ -176,6 +246,7 @@ export const typography = {
   h1: { fontFamily: font.headMedium, fontSize: 30, lineHeight: 33, letterSpacing: -1.2 },
   h2: { fontFamily: font.head, fontSize: 20, lineHeight: 26 },
   h3: { fontFamily: font.headMedium, fontSize: 16, lineHeight: 19.2, letterSpacing: -0.24 },
+  title: { fontFamily: font.headMedium, fontSize: 22, lineHeight: 28, letterSpacing: -0.66 },
   intro: { fontFamily: font.body, fontSize: 14.5, lineHeight: 21.5 },
   // The deck sets field labels on a 12.5 line; the margins give that back without clipping.
   fieldLabel: { fontFamily: font.body, fontSize: 12.5, lineHeight: 16, marginVertical: -2 },
@@ -188,6 +259,8 @@ export const typography = {
   edit: { fontFamily: font.bodyMedium, fontSize: 12.5, lineHeight: 16.25 },
   legal: { fontFamily: font.body, fontSize: 11.5, lineHeight: 17.25 },
   row: { fontFamily: font.body, fontSize: 14.5, lineHeight: 19.575 },
+  setting: { fontFamily: font.body, fontSize: 15, lineHeight: 19.5 },
+  settingNote: { fontFamily: font.body, fontSize: 12.5, lineHeight: 16.875, marginTop: 2 },
   rowStrong: { fontFamily: font.bodyMedium, fontSize: 15, lineHeight: 19.5 },
   promptQuestion: { fontFamily: font.body, fontSize: 12.5, lineHeight: 16.25 },
   promptAnswer: {
@@ -196,6 +269,39 @@ export const typography = {
     lineHeight: 24.1,
     letterSpacing: -0.36,
   },
+  // The card preview and the full profile.
+  // On the deck's 27.54 line; the margins give the rest back, as for the age beside it, so both sit where the deck has them.
+  cardTitle: {
+    fontFamily: font.head,
+    fontSize: 27,
+    lineHeight: 34.02,
+    marginVertical: -3.24,
+    letterSpacing: -0.945,
+  },
+  cardAge: { fontFamily: font.bodyLight, fontSize: 24, lineHeight: 30.24, marginVertical: -2.88 },
+  cardLine: { fontFamily: font.body, fontSize: 13.5, lineHeight: 18.225 },
+  cardTag: { fontFamily: font.body, fontSize: 12, lineHeight: 16 },
+  heroName: { fontFamily: font.headMedium, fontSize: 34, lineHeight: 34.68, letterSpacing: -1.36 },
+  heroAge: { fontFamily: font.headRegular },
+  heroLine: { fontFamily: font.body, fontSize: 14, lineHeight: 19.6 },
+  sectionLabel: { fontFamily: font.body, fontSize: 12.5, lineHeight: 15 },
+  about: { fontFamily: font.body, fontSize: 15.5, lineHeight: 24.025 },
+  profileTag: { fontFamily: font.body, fontSize: 13, lineHeight: 17 },
+  profileAnswer: {
+    fontFamily: font.headMedium,
+    fontSize: 21,
+    lineHeight: 27.72,
+    letterSpacing: -0.525,
+  },
+  // Edit profile and the Profile tab.
+  promptField: {
+    fontFamily: font.headMedium,
+    fontSize: 19,
+    lineHeight: 25.65,
+    letterSpacing: -0.38,
+  },
+  memberName: { fontFamily: font.headMedium, fontSize: 28, lineHeight: 30.8, letterSpacing: -0.98 },
+  buttonSave: { fontFamily: font.bodyMedium, fontSize: 15.5, lineHeight: 20 },
   counter: { fontFamily: font.bodyMedium, fontSize: 12, lineHeight: 16 },
   photoTag: { fontFamily: font.bodyMedium, fontSize: 11, lineHeight: 14 },
   dragTag: { fontFamily: font.bodyBold, fontSize: 10, lineHeight: 13 },
@@ -239,6 +345,9 @@ export const deckSpace = {
   inline: 10,
   tight: 5,
   row: 14,
+  onCard: 7,
+  section: 9,
+  area: 13,
   card: 18,
   pill: 15,
 } as const;

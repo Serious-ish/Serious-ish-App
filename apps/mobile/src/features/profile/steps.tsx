@@ -15,6 +15,7 @@ import { describeError } from '@/lib/errorCatalog';
 
 import { PhotosStep } from './PhotosStep';
 import {
+  chooseSeeking,
   choices,
   INTERESTS_MAX,
   profileKeys,
@@ -70,6 +71,7 @@ function Identity({ draft }: StepProps) {
   const [sexuality, setSexuality] = useState(draft.sexual_orientation);
   const [ethnicity, setEthnicity] = useState(draft.ethnicity);
   const [hidePronouns, setHidePronouns] = useState(hidden(draft, 'pronouns'));
+  const [hideSexuality, setHideSexuality] = useState(hidden(draft, 'sexual_orientation'));
   const [hideEthnicity, setHideEthnicity] = useState(hidden(draft, 'ethnicity'));
   const [checked, setChecked] = useState(false);
 
@@ -81,7 +83,11 @@ function Identity({ draft }: StepProps) {
       pronouns: own.trim() || pronouns,
       sexuality,
       ethnicity,
-      hidden: hiddenList({ pronouns: hidePronouns, ethnicity: hideEthnicity }),
+      hidden: hiddenList({
+        pronouns: hidePronouns,
+        sexual_orientation: hideSexuality,
+        ethnicity: hideEthnicity,
+      }),
     });
   };
 
@@ -148,6 +154,11 @@ function Identity({ draft }: StepProps) {
       {/* Not in the deck, so after everything it draws. */}
       <Hide label={t.identity.hidePronouns} value={hidePronouns} onValueChange={setHidePronouns} />
       <Hide
+        label={t.identity.hideSexuality}
+        value={hideSexuality}
+        onValueChange={setHideSexuality}
+      />
+      <Hide
         label={t.identity.hideEthnicity}
         value={hideEthnicity}
         onValueChange={setHideEthnicity}
@@ -168,12 +179,6 @@ function Preferences({ draft }: StepProps) {
   );
   const [checked, setChecked] = useState(false);
 
-  // Everyone is on by default; choosing specific people turns it off, and the other way round.
-  const chooseSeeking = (next: string[]) => {
-    const added = next.find((v) => !seeking.includes(v));
-    if (added === 'everyone') return setSeeking(['everyone']);
-    setSeeking(next.filter((v) => v !== 'everyone'));
-  };
   const onContinue = () => {
     setChecked(true);
     if (seeking.length === 0) return;
@@ -192,7 +197,7 @@ function Preferences({ draft }: StepProps) {
         label={t.preferences.seeking}
         options={choices.seeking}
         value={seeking}
-        onChange={(v) => chooseSeeking(v as string[])}
+        onChange={(v) => setSeeking(chooseSeeking(seeking, v as string[]))}
         helper={t.preferences.seekingHelper}
         error={checked && seeking.length === 0 ? en.errors.P02! : undefined}
       />
@@ -354,12 +359,14 @@ function Lifestyle({ draft }: StepProps) {
   const [drinking, setDrinking] = useState(draft.drinking);
   const [smoking, setSmoking] = useState(draft.smoking);
   const [cannabis, setCannabis] = useState(draft.other_habits?.cannabis ?? null);
+  const fields = ['drinking', 'smoking', 'cannabis'];
+  const [hide, setHide] = useState(fields.some((field) => hidden(draft, field)));
   return (
     <StepFrame
       step={8}
       title={t.lifestyle.title}
       intro={t.lifestyle.intro}
-      onContinue={() => void save({ drinking, smoking, cannabis })}
+      onContinue={() => void save({ drinking, smoking, cannabis, hidden: hide ? fields : [] })}
       saving={saving}
       error={error?.message}
     >
@@ -381,6 +388,8 @@ function Lifestyle({ draft }: StepProps) {
         value={cannabis}
         onChange={(v) => setCannabis(v as string | null)}
       />
+      {/* Not in the deck, so after everything it draws. */}
+      <Hide label={t.hideFromProfile} value={hide} onValueChange={setHide} />
     </StepFrame>
   );
 }

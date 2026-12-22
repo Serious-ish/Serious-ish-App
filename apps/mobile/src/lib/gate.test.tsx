@@ -54,7 +54,7 @@ describe('decide', () => {
     [
       'pending, age check not started',
       member({ status: 'pending', ageCheck: 'not_started' }),
-      { to: 'age-check' },
+      { to: 'preview' },
     ],
     [
       'pending, age check running',
