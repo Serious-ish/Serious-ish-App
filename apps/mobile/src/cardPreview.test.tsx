@@ -35,6 +35,7 @@ const photo = (id: string, position: number, moderation_status = 'approved') => 
   position,
   moderation_status,
   rejection_reason: null,
+  replaces: null,
   created_at: new Date().toISOString(),
 });
 let photos: ReturnType<typeof photo>[];

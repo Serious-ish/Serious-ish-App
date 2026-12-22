@@ -15,6 +15,7 @@ import { describeError } from '@/lib/errorCatalog';
 
 import { PhotosStep } from './PhotosStep';
 import {
+  chooseSeeking,
   choices,
   INTERESTS_MAX,
   profileKeys,
@@ -178,12 +179,6 @@ function Preferences({ draft }: StepProps) {
   );
   const [checked, setChecked] = useState(false);
 
-  // Everyone is on by default; choosing specific people turns it off, and the other way round.
-  const chooseSeeking = (next: string[]) => {
-    const added = next.find((v) => !seeking.includes(v));
-    if (added === 'everyone') return setSeeking(['everyone']);
-    setSeeking(next.filter((v) => v !== 'everyone'));
-  };
   const onContinue = () => {
     setChecked(true);
     if (seeking.length === 0) return;
@@ -202,7 +197,7 @@ function Preferences({ draft }: StepProps) {
         label={t.preferences.seeking}
         options={choices.seeking}
         value={seeking}
-        onChange={(v) => chooseSeeking(v as string[])}
+        onChange={(v) => setSeeking(chooseSeeking(seeking, v as string[]))}
         helper={t.preferences.seekingHelper}
         error={checked && seeking.length === 0 ? en.errors.P02! : undefined}
       />

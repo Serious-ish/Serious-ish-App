@@ -84,6 +84,7 @@ export const photo = {
   // 2.8 (FE-23): the solid tint over the photo shade where blur is off or slow.
   chipFallback: 'rgba(255,255,255,.24)',
   tag: 'rgba(255,255,255,.9)',
+  remove: 'rgba(255,255,255,.88)',
   shade: 'rgba(16,8,6,.28)',
   splashRed: '#A62625',
 } as const;
@@ -169,12 +170,15 @@ export const gradient = {
 } as const;
 
 // 2.5: the blush glow at the top of every screen. Pass the theme's --surf (or 'var(--surf)').
-export const screenGlow = (surf: string, clear = 'rgba(245,216,213,0)') =>
-  `radial-gradient(130% 42% at 50% -4%, ${surf} 0%, ${clear} 72%)`;
+export const screenGlow = (surf: string, clear = 'rgba(245,216,213,0)', height = 42) =>
+  `radial-gradient(130% ${height}% at 50% -4%, ${surf} 0%, ${clear} 72%)`;
 
 // On a full profile it lies behind the words instead.
 export const profileGlow = (surf: string, clear: string) =>
   `radial-gradient(130% 40% at 50% 62%, ${surf} 0%, ${clear} 70%)`;
+
+// Behind Edit profile's Save button, over the answers as they scroll by.
+export const footerFade = (bg: string) => `linear-gradient(to top, ${bg} 55%, ${bg}00)`;
 
 // The soft light behind the illustration on Welcome (deck 01).
 export const screenHalo = (surf: string, clear: string) =>
@@ -210,6 +214,12 @@ export const depth = (t: Theme) => {
     country: `${outline(1, t.line)}, ${drop(4, 12, 0.05)}`,
     focus: `${outline(1.5, t.brand)}, ${drop(6, 16, 0.08)}`,
     error: outline(1.5, t.err),
+    // Edit profile and the Profile tab.
+    smallChip: `${drop(1, 2, 0.06)}, ${drop(4, 12, 0.06)}`,
+    tile: `${edge}${drop(1, 2, 0.05)}, ${drop(8, 20, 0.07)}`,
+    portrait: `${edge}${drop(14, 34, 0.16)}`,
+    edit: `0 10px 22px ${redGlow(0.28)}`,
+    save: `0 12px 26px ${redGlow(0.28)}`,
     button: `0 12px 26px ${redGlow(0.3)}`,
     small: `0 6px 14px ${redGlow(0.28)}`,
     knob: '0 1px 3px rgba(0,0,0,.28)',
@@ -283,6 +293,15 @@ export const typography = {
     lineHeight: 27.72,
     letterSpacing: -0.525,
   },
+  // Edit profile and the Profile tab.
+  promptField: {
+    fontFamily: font.headMedium,
+    fontSize: 19,
+    lineHeight: 25.65,
+    letterSpacing: -0.38,
+  },
+  memberName: { fontFamily: font.headMedium, fontSize: 28, lineHeight: 30.8, letterSpacing: -0.98 },
+  buttonSave: { fontFamily: font.bodyMedium, fontSize: 15.5, lineHeight: 20 },
   counter: { fontFamily: font.bodyMedium, fontSize: 12, lineHeight: 16 },
   photoTag: { fontFamily: font.bodyMedium, fontSize: 11, lineHeight: 14 },
   dragTag: { fontFamily: font.bodyBold, fontSize: 10, lineHeight: 13 },

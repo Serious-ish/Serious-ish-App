@@ -11,6 +11,7 @@ export const motion = {
   fade: 200, // dialogs, scrim, banners and toasts
   dialogScaleFrom: 0.95,
   sheetSpring: { damping: 20, stiffness: 220 },
+  pop: 250, // the Saved tag
   shimmer: 1200,
   shimmerStop: 10_000,
   bannerHide: 4000,

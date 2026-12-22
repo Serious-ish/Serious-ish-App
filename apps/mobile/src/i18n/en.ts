@@ -269,6 +269,12 @@ export const en = {
       askReview: 'Ask for a review',
       reviewAsked: 'We’ll take another look at this photo.',
       remove: 'Remove photo',
+      // On Edit profile (FT-028), where the profile is live.
+      newPhoto: (status: string) => `new photo ${status.toLowerCase()}`,
+      replacing: 'This photo stays on your profile until the new one is approved.',
+      keep: 'Keep this photo instead',
+      removeTitle: 'Remove this photo?',
+      removeBody: 'It comes off your profile straight away.',
     },
     prompts: {
       title: 'Answer three prompts',
@@ -380,6 +386,38 @@ export const en = {
     openProfile: 'Opens your full profile',
     about: 'About',
     studying: (school: string) => `${school} · Currently studying`,
+  },
+
+  // Edit profile and the Profile tab (FT-028). The deck's words, less three photos (two was decided,
+  // FE-13). The date-of-birth note and the unsaved changes dialog, which it doesn't draw, are draft
+  // copy for the founder's review (FE-04).
+  edit: {
+    title: 'Edit profile',
+    row: 'Edit photos, bio, prompts',
+    yourProfile: 'Your profile',
+    member: (area: string, plan: string) => `${area} · ${plan} member`,
+    plan: { free: 'Free', spark: 'Spark', elite: 'Elite' },
+    saved: 'Saved',
+    save: 'Save changes',
+    of: (n: number, max: number) => `${n} of ${max}`,
+    photos: 'Photos',
+    photosNote: 'At least two photos. The first one is your main photo.',
+    about: 'About you',
+    bio: 'Bio',
+    prompts: 'Prompts',
+    change: 'Change',
+    answer: 'Write your answer, or leave it empty to remove this prompt',
+    firstName: 'First name',
+    age: (age: number) => `${age} years old`,
+    locked: 'Locked',
+    dateNote: 'It can’t be changed here.',
+    dateSupport: 'Ask support to correct it',
+    lookingFor: 'Looking for',
+    interests: 'Interests',
+    unsavedTitle: 'Unsaved changes',
+    unsavedBody: 'If you leave now, the changes you made on this screen are lost.',
+    keepEditing: 'Keep editing',
+    discard: 'Leave without saving',
   },
 
   // What a member shows on their profile (FT-026). The deck has the row that opens it and the

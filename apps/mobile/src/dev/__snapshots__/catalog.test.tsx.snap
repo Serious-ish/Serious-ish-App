@@ -5062,6 +5062,7 @@ exports[`dark theme Chips › Off 1`] = `
             "minWidth": 48,
             "paddingHorizontal": 16,
           },
+          false,
           {
             "backgroundColor": "#2B2121",
             "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 4px 12px rgba(0,0,0,0.385)",
@@ -5162,6 +5163,7 @@ exports[`dark theme Chips › On 1`] = `
             "minWidth": 48,
             "paddingHorizontal": 16,
           },
+          false,
           {
             "backgroundColor": "#CE4746",
             "boxShadow": "0 6px 14px rgba(166,38,37,0.28)",
@@ -13922,9 +13924,12 @@ exports[`dark theme Text fields › Disabled 1`] = `
   >
     <View
       style={
-        {
-          "gap": 7,
-        }
+        [
+          {
+            "gap": 7,
+          },
+          false,
+        ]
       }
     >
       <Text
@@ -13971,6 +13976,7 @@ exports[`dark theme Text fields › Disabled 1`] = `
                 "alignItems": "center",
                 "minHeight": 78,
               },
+              false,
               {
                 "backgroundColor": "#211C1C",
                 "boxShadow": "inset 0 0 0 1px #3D3333",
@@ -14005,6 +14011,7 @@ exports[`dark theme Text fields › Disabled 1`] = `
                 {
                   "lineHeight": undefined,
                 },
+                false,
                 {
                   "alignSelf": "stretch",
                   "flex": 1,
@@ -14079,9 +14086,12 @@ exports[`dark theme Text fields › Email 1`] = `
   >
     <View
       style={
-        {
-          "gap": 7,
-        }
+        [
+          {
+            "gap": 7,
+          },
+          false,
+        ]
       }
     >
       <Text
@@ -14128,6 +14138,7 @@ exports[`dark theme Text fields › Email 1`] = `
                 "alignItems": "center",
                 "minHeight": 78,
               },
+              false,
               {
                 "backgroundColor": "#2B2121",
                 "boxShadow": "inset 0 0 0 1px #3D3333",
@@ -14165,6 +14176,7 @@ exports[`dark theme Text fields › Email 1`] = `
                 {
                   "lineHeight": undefined,
                 },
+                false,
                 {
                   "alignSelf": "stretch",
                   "flex": 1,
@@ -14206,9 +14218,12 @@ exports[`dark theme Text fields › Empty 1`] = `
   >
     <View
       style={
-        {
-          "gap": 7,
-        }
+        [
+          {
+            "gap": 7,
+          },
+          false,
+        ]
       }
     >
       <Text
@@ -14255,6 +14270,7 @@ exports[`dark theme Text fields › Empty 1`] = `
                 "alignItems": "center",
                 "minHeight": 78,
               },
+              false,
               {
                 "backgroundColor": "#2B2121",
                 "boxShadow": "inset 0 0 0 1px #3D3333",
@@ -14288,6 +14304,7 @@ exports[`dark theme Text fields › Empty 1`] = `
                 {
                   "lineHeight": undefined,
                 },
+                false,
                 {
                   "alignSelf": "stretch",
                   "flex": 1,
@@ -14328,9 +14345,12 @@ exports[`dark theme Text fields › Error 1`] = `
   >
     <View
       style={
-        {
-          "gap": 7,
-        }
+        [
+          {
+            "gap": 7,
+          },
+          false,
+        ]
       }
     >
       <Text
@@ -14377,6 +14397,7 @@ exports[`dark theme Text fields › Error 1`] = `
                 "alignItems": "center",
                 "minHeight": 78,
               },
+              false,
               {
                 "backgroundColor": "#2B2121",
                 "boxShadow": "inset 0 0 0 1.5px #E0453A",
@@ -14415,6 +14436,7 @@ exports[`dark theme Text fields › Error 1`] = `
                 {
                   "lineHeight": undefined,
                 },
+                false,
                 {
                   "alignSelf": "stretch",
                   "flex": 1,
@@ -14572,9 +14594,12 @@ exports[`dark theme Text fields › Filled, with helper 1`] = `
   >
     <View
       style={
-        {
-          "gap": 7,
-        }
+        [
+          {
+            "gap": 7,
+          },
+          false,
+        ]
       }
     >
       <Text
@@ -14621,6 +14646,7 @@ exports[`dark theme Text fields › Filled, with helper 1`] = `
                 "alignItems": "center",
                 "minHeight": 78,
               },
+              false,
               {
                 "backgroundColor": "#2B2121",
                 "boxShadow": "inset 0 0 0 1px #3D3333",
@@ -14655,6 +14681,7 @@ exports[`dark theme Text fields › Filled, with helper 1`] = `
                 {
                   "lineHeight": undefined,
                 },
+                false,
                 {
                   "alignSelf": "stretch",
                   "flex": 1,
@@ -14727,9 +14754,12 @@ exports[`dark theme Text fields › Optional 1`] = `
   >
     <View
       style={
-        {
-          "gap": 7,
-        }
+        [
+          {
+            "gap": 7,
+          },
+          false,
+        ]
       }
     >
       <Text
@@ -14776,6 +14806,7 @@ exports[`dark theme Text fields › Optional 1`] = `
                 "alignItems": "center",
                 "minHeight": 78,
               },
+              false,
               {
                 "backgroundColor": "#2B2121",
                 "boxShadow": "inset 0 0 0 1px #3D3333",
@@ -14808,6 +14839,7 @@ exports[`dark theme Text fields › Optional 1`] = `
                 {
                   "lineHeight": undefined,
                 },
+                false,
                 {
                   "alignSelf": "stretch",
                   "flex": 1,
@@ -14848,9 +14880,12 @@ exports[`dark theme Text fields › Phone 1`] = `
   >
     <View
       style={
-        {
-          "gap": 7,
-        }
+        [
+          {
+            "gap": 7,
+          },
+          false,
+        ]
       }
     >
       <Text
@@ -15059,6 +15094,7 @@ exports[`dark theme Text fields › Phone 1`] = `
                 "alignItems": "center",
                 "minHeight": 52,
               },
+              false,
               {
                 "backgroundColor": "#2B2121",
                 "boxShadow": "inset 0 0 0 1.5px #CE4746, 0 6px 16px rgba(0,0,0,0.44)",
@@ -15094,6 +15130,7 @@ exports[`dark theme Text fields › Phone 1`] = `
                 {
                   "lineHeight": undefined,
                 },
+                false,
                 {
                   "alignSelf": "stretch",
                   "flex": 1,
@@ -15135,9 +15172,12 @@ exports[`dark theme Text fields › Text area with counter 1`] = `
   >
     <View
       style={
-        {
-          "gap": 7,
-        }
+        [
+          {
+            "gap": 7,
+          },
+          false,
+        ]
       }
     >
       <Text
@@ -15185,6 +15225,7 @@ exports[`dark theme Text fields › Text area with counter 1`] = `
                 "minHeight": 112,
                 "paddingVertical": 12,
               },
+              false,
               {
                 "backgroundColor": "#2B2121",
                 "boxShadow": "inset 0 0 0 1px #3D3333",
@@ -15217,6 +15258,7 @@ exports[`dark theme Text fields › Text area with counter 1`] = `
                   "fontSize": 15,
                   "lineHeight": 20.25,
                 },
+                false,
                 false,
                 {
                   "alignSelf": "stretch",
@@ -20396,6 +20438,7 @@ exports[`light theme Chips › Off 1`] = `
             "minWidth": 48,
             "paddingHorizontal": 16,
           },
+          false,
           {
             "backgroundColor": "#FFFFFF",
             "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 4px 12px rgba(54,22,22,0.07)",
@@ -20496,6 +20539,7 @@ exports[`light theme Chips › On 1`] = `
             "minWidth": 48,
             "paddingHorizontal": 16,
           },
+          false,
           {
             "backgroundColor": "#A62625",
             "boxShadow": "0 6px 14px rgba(166,38,37,0.28)",
@@ -29256,9 +29300,12 @@ exports[`light theme Text fields › Disabled 1`] = `
   >
     <View
       style={
-        {
-          "gap": 7,
-        }
+        [
+          {
+            "gap": 7,
+          },
+          false,
+        ]
       }
     >
       <Text
@@ -29305,6 +29352,7 @@ exports[`light theme Text fields › Disabled 1`] = `
                 "alignItems": "center",
                 "minHeight": 78,
               },
+              false,
               {
                 "backgroundColor": "#FBF4F4",
                 "boxShadow": "inset 0 0 0 1px #E9D2D2",
@@ -29339,6 +29387,7 @@ exports[`light theme Text fields › Disabled 1`] = `
                 {
                   "lineHeight": undefined,
                 },
+                false,
                 {
                   "alignSelf": "stretch",
                   "flex": 1,
@@ -29413,9 +29462,12 @@ exports[`light theme Text fields › Email 1`] = `
   >
     <View
       style={
-        {
-          "gap": 7,
-        }
+        [
+          {
+            "gap": 7,
+          },
+          false,
+        ]
       }
     >
       <Text
@@ -29462,6 +29514,7 @@ exports[`light theme Text fields › Email 1`] = `
                 "alignItems": "center",
                 "minHeight": 78,
               },
+              false,
               {
                 "backgroundColor": "#FFFFFF",
                 "boxShadow": "inset 0 0 0 1px #E9D2D2",
@@ -29499,6 +29552,7 @@ exports[`light theme Text fields › Email 1`] = `
                 {
                   "lineHeight": undefined,
                 },
+                false,
                 {
                   "alignSelf": "stretch",
                   "flex": 1,
@@ -29540,9 +29594,12 @@ exports[`light theme Text fields › Empty 1`] = `
   >
     <View
       style={
-        {
-          "gap": 7,
-        }
+        [
+          {
+            "gap": 7,
+          },
+          false,
+        ]
       }
     >
       <Text
@@ -29589,6 +29646,7 @@ exports[`light theme Text fields › Empty 1`] = `
                 "alignItems": "center",
                 "minHeight": 78,
               },
+              false,
               {
                 "backgroundColor": "#FFFFFF",
                 "boxShadow": "inset 0 0 0 1px #E9D2D2",
@@ -29622,6 +29680,7 @@ exports[`light theme Text fields › Empty 1`] = `
                 {
                   "lineHeight": undefined,
                 },
+                false,
                 {
                   "alignSelf": "stretch",
                   "flex": 1,
@@ -29662,9 +29721,12 @@ exports[`light theme Text fields › Error 1`] = `
   >
     <View
       style={
-        {
-          "gap": 7,
-        }
+        [
+          {
+            "gap": 7,
+          },
+          false,
+        ]
       }
     >
       <Text
@@ -29711,6 +29773,7 @@ exports[`light theme Text fields › Error 1`] = `
                 "alignItems": "center",
                 "minHeight": 78,
               },
+              false,
               {
                 "backgroundColor": "#FFFFFF",
                 "boxShadow": "inset 0 0 0 1.5px #B3261E",
@@ -29749,6 +29812,7 @@ exports[`light theme Text fields › Error 1`] = `
                 {
                   "lineHeight": undefined,
                 },
+                false,
                 {
                   "alignSelf": "stretch",
                   "flex": 1,
@@ -29906,9 +29970,12 @@ exports[`light theme Text fields › Filled, with helper 1`] = `
   >
     <View
       style={
-        {
-          "gap": 7,
-        }
+        [
+          {
+            "gap": 7,
+          },
+          false,
+        ]
       }
     >
       <Text
@@ -29955,6 +30022,7 @@ exports[`light theme Text fields › Filled, with helper 1`] = `
                 "alignItems": "center",
                 "minHeight": 78,
               },
+              false,
               {
                 "backgroundColor": "#FFFFFF",
                 "boxShadow": "inset 0 0 0 1px #E9D2D2",
@@ -29989,6 +30057,7 @@ exports[`light theme Text fields › Filled, with helper 1`] = `
                 {
                   "lineHeight": undefined,
                 },
+                false,
                 {
                   "alignSelf": "stretch",
                   "flex": 1,
@@ -30061,9 +30130,12 @@ exports[`light theme Text fields › Optional 1`] = `
   >
     <View
       style={
-        {
-          "gap": 7,
-        }
+        [
+          {
+            "gap": 7,
+          },
+          false,
+        ]
       }
     >
       <Text
@@ -30110,6 +30182,7 @@ exports[`light theme Text fields › Optional 1`] = `
                 "alignItems": "center",
                 "minHeight": 78,
               },
+              false,
               {
                 "backgroundColor": "#FFFFFF",
                 "boxShadow": "inset 0 0 0 1px #E9D2D2",
@@ -30142,6 +30215,7 @@ exports[`light theme Text fields › Optional 1`] = `
                 {
                   "lineHeight": undefined,
                 },
+                false,
                 {
                   "alignSelf": "stretch",
                   "flex": 1,
@@ -30182,9 +30256,12 @@ exports[`light theme Text fields › Phone 1`] = `
   >
     <View
       style={
-        {
-          "gap": 7,
-        }
+        [
+          {
+            "gap": 7,
+          },
+          false,
+        ]
       }
     >
       <Text
@@ -30393,6 +30470,7 @@ exports[`light theme Text fields › Phone 1`] = `
                 "alignItems": "center",
                 "minHeight": 52,
               },
+              false,
               {
                 "backgroundColor": "#FFFFFF",
                 "boxShadow": "inset 0 0 0 1.5px #A62625, 0 6px 16px rgba(54,22,22,0.08)",
@@ -30428,6 +30506,7 @@ exports[`light theme Text fields › Phone 1`] = `
                 {
                   "lineHeight": undefined,
                 },
+                false,
                 {
                   "alignSelf": "stretch",
                   "flex": 1,
@@ -30469,9 +30548,12 @@ exports[`light theme Text fields › Text area with counter 1`] = `
   >
     <View
       style={
-        {
-          "gap": 7,
-        }
+        [
+          {
+            "gap": 7,
+          },
+          false,
+        ]
       }
     >
       <Text
@@ -30519,6 +30601,7 @@ exports[`light theme Text fields › Text area with counter 1`] = `
                 "minHeight": 112,
                 "paddingVertical": 12,
               },
+              false,
               {
                 "backgroundColor": "#FFFFFF",
                 "boxShadow": "inset 0 0 0 1px #E9D2D2",
@@ -30551,6 +30634,7 @@ exports[`light theme Text fields › Text area with counter 1`] = `
                   "fontSize": 15,
                   "lineHeight": 20.25,
                 },
+                false,
                 false,
                 {
                   "alignSelf": "stretch",

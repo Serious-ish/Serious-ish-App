@@ -20,6 +20,15 @@ const icons = {
     d: 'M7.2 10.6h9.6a2.6 2.6 0 0 1 2.6 2.6v4.6a2.6 2.6 0 0 1-2.6 2.6H7.2a2.6 2.6 0 0 1-2.6-2.6v-4.6a2.6 2.6 0 0 1 2.6-2.6ZM8.4 10.6V8a3.6 3.6 0 0 1 7.2 0v2.6',
     width: 1.6,
   },
+  // Heavier or drawn only on Edit profile and the Profile tab.
+  plusBold: { d: 'M12 5v14M5 12h14', width: 2.6 },
+  remove: { d: 'M6 6l12 12M18 6 6 18', width: 2.6 },
+  lockBold: {
+    d: 'M7.2 10.6h9.6a2.6 2.6 0 0 1 2.6 2.6v4.6a2.6 2.6 0 0 1-2.6 2.6H7.2a2.6 2.6 0 0 1-2.6-2.6v-4.6a2.6 2.6 0 0 1 2.6-2.6ZM8.4 10.6V8a3.6 3.6 0 0 1 7.2 0v2.6',
+    width: 2.1,
+  },
+  edit: { d: 'M4.5 19.5h15M6 15.8l9.3-9.3a2 2 0 0 1 2.8 2.8L8.8 18.6l-3.6.7Z', width: 1.6 },
+  editBold: { d: 'M4.5 19.5h15M6 15.8l9.3-9.3a2 2 0 0 1 2.8 2.8L8.8 18.6l-3.6.7Z', width: 2 },
   check: { d: 'm5.5 12.5 4.2 4.2L18.5 8', width: 3 },
 } as const;
 

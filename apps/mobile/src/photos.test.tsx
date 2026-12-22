@@ -57,6 +57,7 @@ const photo = (id: string, position: number, over: Partial<Row> = {}): Row => ({
   storage_path: `me/${id}.jpg`,
   moderation_status: 'approved',
   rejection_reason: null,
+  replaces: null,
   created_at: new Date().toISOString(),
   ...over,
 });
@@ -101,6 +102,11 @@ beforeEach(() => {
       const id = `new-${p_position}`;
       rows.push(photo(id, p_position, { moderation_status: 'uploaded' }));
       return [{ photo_id: id, storage_path: `me/${id}.jpg` }];
+    }
+    if (name === 'replace_photo') {
+      const old = rows.find((r) => r.id === (args as { p_photo_id: string }).p_photo_id)!;
+      rows.push(photo('next', old.position, { moderation_status: 'uploaded', replaces: old.id }));
+      return [{ photo_id: 'next', storage_path: 'me/next.jpg' }];
     }
     return null;
   });
@@ -350,6 +356,24 @@ describe('changing', () => {
     await press(t.library);
     expect(await screen.findByText(en.errors.P04)).toBeTruthy();
     expect(calls('remove_photo')).toEqual([]);
+  });
+
+  // FT-028: the approved photo stays until its replacement is approved.
+  it('replacing an approved photo keeps it in its place while the new one is checked', async () => {
+    picked({});
+    await show();
+    await press(/Photo 2 of 3/);
+    await press(t.replace);
+    await press(t.library);
+    await waitFor(() => expect(upload).toHaveBeenCalledTimes(1));
+    expect(calls('replace_photo')).toEqual([{ p_photo_id: 'b' }]);
+    expect(calls('remove_photo')).toEqual([]);
+    expect(calls('create_photo_slot')).toEqual([]);
+    await waitFor(() => expect(getUploads()).toEqual([]));
+    await press(/Photo 2 of 3/);
+    expect(await screen.findByText(t.replacing)).toBeTruthy();
+    await press(t.keep);
+    expect(calls('remove_photo')).toEqual([{ p_photo_id: 'next' }]);
   });
 
   it.each([

@@ -15,7 +15,8 @@ const BAR = 56;
 // 32 to the bottom edge, home bar included; more where Android's buttons are taller than that.
 const BOTTOM = 32;
 const HOME_BAR = 34;
-export const bottomSpace = (inset: number) => (inset <= HOME_BAR ? BOTTOM : inset + space.xs);
+export const bottomSpace = (inset: number, bottom = BOTTOM) =>
+  inset <= HOME_BAR ? bottom : inset + space.xs;
 const COUNT = 30;
 const SKIP = 44;
 

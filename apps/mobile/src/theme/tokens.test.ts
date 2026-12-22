@@ -64,6 +64,7 @@ describe('design tokens match Frontend Specification v1.5 section 02', () => {
       chipEdge: 'rgba(255,255,255,.26)',
       chipFallback: 'rgba(255,255,255,.24)',
       tag: 'rgba(255,255,255,.9)',
+      remove: 'rgba(255,255,255,.88)',
       shade: 'rgba(16,8,6,.28)',
       splashRed: '#A62625',
     });

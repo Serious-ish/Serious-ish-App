@@ -14,19 +14,24 @@ import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { runOnJS, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 
 import { StatusBadge } from '@/components/ui/Badge';
+import { TOUCH } from '@/components/ui/constants';
 import { Frost } from '@/components/ui/Frost';
+import { LineIcon } from '@/components/ui/LineIcon';
 import { PlusBadge } from '@/components/ui/PlusBadge';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { Text } from '@/components/ui/Text';
 import { en } from '@/i18n/en';
 import { useTheme } from '@/theme/useTheme';
 
-import { PHOTOS_MAX, type Photo, type Upload } from './photos';
+import { isFor, PHOTOS_MAX, type Photo, type Upload } from './photos';
 
 // The photo grid, as the deck draws it: 3 columns, 10 apart, 3:4 tiles with corners of 20. Hold a photo to
 // lift it and drop it on another place; tapping it offers the same moves as buttons.
 const COLUMNS = 3;
 const GAP = deckSpace.inline;
+// Edit profile (edit) draws them 8 apart and 16 from the sides, with a remove button on each photo.
+const EDIT_GAP = 8;
+const REMOVE = 28;
 const CORNER = 20;
 const TAG = 7; // from the tile's edges to a tag on it
 const LIFT_MS = 250;
@@ -42,9 +47,15 @@ const kinds = {
 type Size = { width: number; height: number };
 
 // The place (1 to 6) a photo lands on when dropped this far from where it was, or null outside.
-export function placeAt(from: number, dx: number, dy: number, { width, height }: Size) {
-  const column = ((from - 1) % COLUMNS) + Math.round(dx / (width + GAP));
-  const line = Math.floor((from - 1) / COLUMNS) + Math.round(dy / (height + GAP));
+export function placeAt(
+  from: number,
+  dx: number,
+  dy: number,
+  { width, height }: Size,
+  gap: number = GAP,
+) {
+  const column = ((from - 1) % COLUMNS) + Math.round(dx / (width + gap));
+  const line = Math.floor((from - 1) / COLUMNS) + Math.round(dy / (height + gap));
   const place = line * COLUMNS + column + 1;
   return column < 0 || column >= COLUMNS || place < 1 || place > PHOTOS_MAX ? null : place;
 }
@@ -57,6 +68,8 @@ export function PhotoGrid({
   onOpen,
   onRetry,
   onDrop,
+  onRemove,
+  edit = false,
 }: {
   photos: Photo[];
   uploads: Upload[];
@@ -65,15 +78,19 @@ export function PhotoGrid({
   onOpen: (photo: Photo) => void;
   onRetry: (upload: Upload) => void;
   onDrop: (photo: Photo, place: number) => void;
+  onRemove: (photo: Photo) => void;
+  edit?: boolean;
 }) {
   const { width: screen } = useWindowDimensions();
   // Rounded down a hair, so three always fit on a line.
-  const width = Math.floor(((screen - 2 * gutter - (COLUMNS - 1) * GAP) / COLUMNS) * 100) / 100;
+  const gap = edit ? EDIT_GAP : GAP;
+  const side = edit ? space.md : gutter;
+  const width = Math.floor(((screen - 2 * side - (COLUMNS - 1) * gap) / COLUMNS) * 100) / 100;
   const size = { width, height: (width * 4) / 3 };
   // Uploads that have no place yet take the free ones, in the order they were chosen.
-  const unplaced = uploads.filter((u) => !photos.some((p) => p.id === u.photo?.id));
+  const unplaced = uploads.filter((u) => !photos.some((p) => isFor(u, p)));
   return (
-    <View style={styles.grid}>
+    <View style={[styles.grid, { gap }]}>
       {Array.from({ length: PHOTOS_MAX }, (_, i) => {
         const photo = photos.find((p) => p.position === i + 1);
         if (photo) {
@@ -82,11 +99,13 @@ export function PhotoGrid({
               key={photo.id}
               photo={photo}
               count={photos.length}
-              upload={uploads.find((u) => u.photo?.id === photo.id)}
+              upload={uploads.find((u) => isFor(u, photo))}
               link={links[photo.id]}
               size={size}
               onOpen={onOpen}
               onDrop={onDrop}
+              onRemove={edit ? onRemove : undefined}
+              gap={gap}
             />
           );
         }
@@ -96,6 +115,7 @@ export function PhotoGrid({
             <Tile
               key={upload.key}
               size={size}
+              edit={edit}
               label={upload.paused ? en.errors.P05 : t.uploading}
               onPress={upload.paused ? () => onRetry(upload) : undefined}
             >
@@ -103,7 +123,7 @@ export function PhotoGrid({
             </Tile>
           );
         }
-        return <AddTile key={`empty-${i}`} size={size} onPress={onAdd} />;
+        return <AddTile key={`empty-${i}`} size={size} edit={edit} onPress={onAdd} />;
       })}
     </View>
   );
@@ -117,6 +137,8 @@ function PhotoTile({
   size,
   onOpen,
   onDrop,
+  onRemove,
+  gap,
 }: {
   photo: Photo;
   count: number;
@@ -125,13 +147,16 @@ function PhotoTile({
   size: Size;
   onOpen: (photo: Photo) => void;
   onDrop: (photo: Photo, place: number) => void;
+  onRemove?: (photo: Photo) => void;
+  gap: number;
 }) {
+  const edit = onRemove !== undefined;
   const x = useSharedValue(0);
   const y = useSharedValue(0);
   const lifted = useSharedValue(false);
   const [dragging, setDragging] = useState(false);
   const drop = (dx: number, dy: number) => {
-    const place = placeAt(photo.position, dx, dy, size);
+    const place = placeAt(photo.position, dx, dy, size, gap);
     if (place !== null && place !== photo.position) onDrop(photo, place);
   };
   const pan = usePanGesture({
@@ -171,14 +196,18 @@ function PhotoTile({
     ],
   }));
 
-  const paused = upload ? upload.paused : photo.lost;
-  const status = paused ? t.paused : upload ? t.uploading : t.status[photo.moderation_status];
+  // An approved photo stays on show while the one replacing it uploads and is checked.
+  const latest = photo.replacement ?? photo;
+  const paused = upload ? upload.paused : latest.lost;
+  const words = paused ? t.paused : upload ? t.uploading : t.status[latest.moderation_status];
+  const status = latest === photo && !upload?.replaces ? words : t.newPhoto(words);
   const isCard = photo.position === 1;
   return (
     <GestureDetector gesture={pan}>
       <Animated.View style={lift}>
         <Tile
           size={size}
+          edit={edit}
           lifted={dragging}
           label={t.describe(photo.position, count, isCard ? `${t.card}, ${status}` : status)}
           onPress={() => onOpen(photo)}
@@ -193,7 +222,13 @@ function PhotoTile({
             />
           )}
           {isCard && (
-            <View style={[styles.main, { backgroundColor: onPhoto.tag }]}>
+            <View
+              style={[
+                styles.main,
+                edit ? styles.mainBelow : styles.mainAbove,
+                { backgroundColor: onPhoto.tag },
+              ]}
+            >
               {/* Tags on a photo look the same in both themes. */}
               <Text variant="photoTag" control style={{ color: palette.light.ink }}>
                 {t.card}
@@ -201,12 +236,26 @@ function PhotoTile({
             </View>
           )}
           {/* An approved photo speaks for itself, as in the deck. */}
-          {paused || upload ? (
+          {photo.moderation_status === 'approved' && (paused || upload) ? (
+            <StatusBadge kind="warning" label={words} />
+          ) : paused || upload ? (
             <Progress upload={upload ?? { progress: 0, paused: true }} />
           ) : (
-            photo.moderation_status !== 'approved' && (
-              <StatusBadge kind={kinds[photo.moderation_status]} label={status} />
+            latest.moderation_status !== 'approved' && (
+              <StatusBadge kind={kinds[latest.moderation_status]} label={words} />
             )
+          )}
+          {onRemove && !dragging && (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={t.remove}
+              accessibilityHint={t.describe(photo.position, count, status)}
+              onPress={() => onRemove(photo)}
+              hitSlop={(TOUCH - REMOVE) / 2}
+              style={[styles.remove, { backgroundColor: onPhoto.remove }]}
+            >
+              <LineIcon name="remove" size={13} color={palette.light.ink} />
+            </Pressable>
           )}
           {dragging && (
             <View style={styles.dragging}>
@@ -235,12 +284,14 @@ function Progress({ upload }: { upload: Pick<Upload, 'progress' | 'paused'> }) {
 
 function Tile({
   size,
+  edit,
   lifted = false,
   label,
   onPress,
   children,
 }: {
   size: Size;
+  edit: boolean;
   lifted?: boolean;
   label: string;
   onPress?: () => void;
@@ -255,7 +306,10 @@ function Tile({
       style={[
         styles.tile,
         size,
-        { backgroundColor: c.surf, boxShadow: lifted ? depth(c).lifted : depth(c).photo },
+        {
+          backgroundColor: c.surf,
+          boxShadow: depth(c)[lifted ? 'lifted' : edit ? 'tile' : 'photo'],
+        },
       ]}
     >
       {children}
@@ -263,7 +317,7 @@ function Tile({
   );
 }
 
-function AddTile({ size, onPress }: { size: Size; onPress: () => void }) {
+function AddTile({ size, edit, onPress }: { size: Size; edit: boolean; onPress: () => void }) {
   const { c } = useTheme();
   return (
     <Pressable
@@ -274,30 +328,40 @@ function AddTile({ size, onPress }: { size: Size; onPress: () => void }) {
         styles.tile,
         styles.empty,
         size,
-        { backgroundColor: c.glass, boxShadow: depth(c).glass },
+        { backgroundColor: c.glass, boxShadow: depth(c)[edit ? 'tile' : 'glass'] },
       ]}
     >
-      <PlusBadge />
+      <PlusBadge bold={edit} />
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP },
+  grid: { flexDirection: 'row', flexWrap: 'wrap' },
   tile: {
     borderRadius: CORNER,
     overflow: 'hidden',
     justifyContent: 'flex-end',
+    gap: space.xxs,
     padding: TAG,
   },
   empty: { alignItems: 'center', justifyContent: 'center' },
   main: {
-    position: 'absolute',
-    top: TAG,
-    left: TAG,
     height: 24,
     justifyContent: 'center',
     paddingHorizontal: deckSpace.inline,
+    borderRadius: radius.pill,
+  },
+  mainAbove: { position: 'absolute', top: TAG, left: TAG },
+  mainBelow: { alignSelf: 'flex-start' },
+  remove: {
+    position: 'absolute',
+    top: 6,
+    right: 6,
+    width: REMOVE,
+    height: REMOVE,
+    alignItems: 'center',
+    justifyContent: 'center',
     borderRadius: radius.pill,
   },
   dragging: { height: 22, alignItems: 'center', justifyContent: 'center' },

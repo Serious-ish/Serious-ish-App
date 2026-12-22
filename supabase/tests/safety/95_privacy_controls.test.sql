@@ -146,7 +146,7 @@ select is(
      from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname in ('public', 'private')
       and p.prosrc ~ '(^|[^''a-z_])(height_cm|sexual_orientation|ethnicity|education_level|has_children|wants_children|religion|politics|drinking|smoking|other_habits)\M'),
-  array['public.save_my_profile_step', 'private.shown_answers'],
+  array['private.apply_profile_step', 'private.shown_answers'],
   'only saving and private.shown_answers read the hideable answers');
 select ok((select prosrc ~ 'p\.hidden_fields' from pg_proc where oid = 'private.shown_answers(public.profiles)'::regprocedure),
   'and shown_answers takes the hidden ones out');
