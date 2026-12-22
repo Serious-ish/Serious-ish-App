@@ -39,11 +39,14 @@ insert into public.reports (id, reporter_id, reported_member_id, reason, urgency
   ('00000000-0000-0000-0000-0000000007c4', '00000000-0000-0000-0000-0000000007b1',
    '00000000-0000-0000-0000-0000000007b2', 'fake', 'normal', 'in_review',
    '00000000-0000-0000-0000-0000000007a1', now() + interval '22 hours');
-insert into public.report_evidence (report_id, evidence_kind, payload, key_version, expires_at) values
-  ('00000000-0000-0000-0000-0000000007c1', 'profile_snapshot', '\x01', 'v1', now() + interval '90 days'),
-  ('00000000-0000-0000-0000-0000000007c1', 'message_context', '\x02', 'v1', now() - interval '1 day'),
-  ('00000000-0000-0000-0000-0000000007c3', 'message_context', '\x03', 'v1', now() + interval '90 days'),
-  ('00000000-0000-0000-0000-0000000007c3', 'profile_snapshot', '\x04', 'v1', now() - interval '1 day');
+-- Sealed the way the reporting functions seal it (FT-047); one item per case has already expired.
+select private.capture_evidence('00000000-0000-0000-0000-0000000007c1', 'profile_snapshot', '{"n": 1}');
+select private.capture_evidence('00000000-0000-0000-0000-0000000007c1', 'message_context', '{"n": 2}', 1);
+select private.capture_evidence('00000000-0000-0000-0000-0000000007c3', 'message_context', '{"n": 3}', 1);
+select private.capture_evidence('00000000-0000-0000-0000-0000000007c3', 'profile_snapshot', '{"n": 4}');
+update public.report_evidence set expires_at = now() - interval '1 day'
+where (report_id = '00000000-0000-0000-0000-0000000007c1' and evidence_kind = 'message_context')
+   or (report_id = '00000000-0000-0000-0000-0000000007c3' and evidence_kind = 'profile_snapshot');
 
 -- Signs in as p_id. p_step_minutes_ago: when the authenticator step was passed (null: never).
 create function pg_temp.as_user(p_id text, p_aal text default 'aal2', p_step_minutes_ago int default 1)
@@ -120,18 +123,19 @@ select is(
   '00000000-0000-0000-0000-0000000007a1', 'opening a case is audited, with the moderator as the actor');
 select is(pg_temp.views('c1'), 1, 'refused attempts leave no view entry');
 
--- Assignment -------------------------------------------------------------------------------------
+-- Assignment (only this file's cases: a local stack may hold seeded staging cases too) -------------------------------------------------------------------------------------
 select throws_ok($$ select public.case_for_review('00000000-0000-0000-0000-0000000007c3') $$,
   'PT403', 'CASE_ASSIGNED_ELSEWHERE', 'a case assigned to another reviewer is refused (R07)');
 select throws_ok($$ select public.case_for_review('00000000-0000-0000-0000-0000000007c2') $$,
   'PT403', 'CASE_ASSIGNED_ELSEWHERE', 'an unassigned case cannot be opened before it is claimed');
 select is(
-  (select array_agg(id::text order by id) from public.case_queue()),
+  (select array_agg(id::text order by id) from public.case_queue() where id::text like '00000000-0000-0000-0000-0000000007%'),
   array['00000000-0000-0000-0000-0000000007c1', '00000000-0000-0000-0000-0000000007c2',
         '00000000-0000-0000-0000-0000000007c4'],
   'the queue holds unassigned cases and the moderator''s own, not another reviewer''s'
 );
-select is((select id::text from public.case_queue() limit 1), '00000000-0000-0000-0000-0000000007c2',
+select is((select id::text from public.case_queue() where id::text like '00000000-0000-0000-0000-0000000007%' limit 1),
+  '00000000-0000-0000-0000-0000000007c2',
   'urgent cases come first');
 select lives_ok($$ select public.claim_case('00000000-0000-0000-0000-0000000007c2') $$,
   'a moderator claims an unassigned case');

@@ -287,6 +287,53 @@ To deploy, in this order:
 The moderation build fails if a Supabase secret key could reach it
 (`scripts/check-moderation-build.mjs`, run at the end of `next build`, so on Vercel too).
 
+### Report evidence
+
+Report evidence (FT-047, migration `20261225000100_report_evidence_protection.sql`) is a
+minimal snapshot saved with the report: a profile, an event, or the reported message with at
+most ten around it. Nobody reads `report_evidence` directly. `private.capture_evidence` seals
+each snapshot as soon as it is saved, and only `case_for_review` opens it, for the assigned
+moderator, after the role, authenticator and audit checks above. A missing key or tampered row
+fails the whole view with `EVIDENCE_KEY_UNAVAILABLE`, and no audit entry is left claiming
+anything was shown.
+
+How the key is handled (for the founder's sign-off, FD-004):
+
+- **Custody.** Each environment has its own random 256-bit key, `evidence_key_v1`, which the
+  migration creates inside Supabase Vault. Nobody types, sees or copies it, and it is not in
+  the repository or in any secret store outside the project. Rows are sealed with AES-256
+  (pgcrypto), with no compression. `report_evidence.key_version` records which key sealed each
+  row. What this protects against: a database dump, a backup or a table read shows only sealed
+  bytes. What it does not: anyone holding the project's owner login can open Vault, so that
+  login stays with the founder and the two developers only (Security & Access 8.2).
+- **Rotation.** As the database owner, in the SQL editor, run
+  `select private.rotate_evidence_key();`. It creates the next key in Vault, re-seals every row
+  and makes the new key current, all in one transaction. Keep the old key until the backups
+  that used it have rolled off (about 35 days), then delete it from Vault. Rotate straight away
+  if the owner login is ever exposed.
+- **Recovery.** Restoring a backup into the same project restores the keys with it. Evidence
+  cannot be moved to another project or opened without that project's Vault. If it is lost, the
+  evidence is gone by design.
+- **Wording.** Until the founder signs FD-004, nothing member-facing calls report evidence
+  "encrypted" (FD-006).
+
+How long it is kept, with the approved starting values in `app_config.evidence_retention_days`
+(Security & Access 8.1):
+
+- While a case is open or appealed, the evidence is never purged.
+- After the latest decision, the strictest tier applies, and a later, milder decision never
+  shortens it:
+  - **90 days** for a dismissal.
+  - **12 months** for a warning, removed content, a reinstatement, or any case that placed a
+    hold.
+  - **24 months** for a suspension, a ban, or any urgent case.
+- An admin can keep a case's evidence past its date with `place_evidence_legal_hold` (incident
+  ID and a written reason) and release it with `lift_evidence_legal_hold`. Both are audited.
+- `purge-expired-evidence` runs daily at 04:17 UTC. It deletes evidence that has run out on a
+  closed case with no legal hold. Each run is recorded in `private.evidence_purge_runs` with a
+  count, or with a short code if it failed; a failed run deletes nothing and is retried the
+  next day.
+
 Rules for database changes (TRD 3.2, Security 4):
 
 - Never edit a migration that has been applied; add a new dated file.
