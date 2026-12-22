@@ -976,6 +976,9 @@ isOneToOne: false
               "decision": Database["public"]['Enums']["photo_status"],"reason": string
             }[]
                            },
+"record_swipe":
+{ Args: { "action": string,"client_request_id": string,"target_id": string }; Returns: Json
+                           },
 "remove_photo":
 { Args: { "p_photo_id": string }; Returns: undefined
                            },
