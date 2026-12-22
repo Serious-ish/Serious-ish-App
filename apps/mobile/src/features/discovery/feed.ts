@@ -84,6 +84,8 @@ export function useMember(id: string) {
 // A choice made on a full profile goes to the card under it, which then leaves as if it had been
 // swiped. 'gone' is a member who can no longer be seen. Nothing is kept: with no card to take it, a
 // choice must not wait and act on one that comes later.
+// It only moves the card. Saving the swipe belongs to the screen the choice is made on: a profile can
+// be open with no card under it.
 export type Decision = SwipeAction | 'gone';
 const cards = new Map<string, (decision: Decision) => void>();
 export const decide = (id: string, decision: Decision) => cards.get(id)?.(decision);

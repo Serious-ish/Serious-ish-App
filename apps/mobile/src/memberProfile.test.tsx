@@ -176,6 +176,21 @@ describe('Another member’s full profile (B02)', () => {
     await waitFor(() => expect(onStack(/^Alessia, 31/)).toBeTruthy(), { timeout: 3000 });
   });
 
+  it('does not go on showing the stack’s copy once the reload has failed', async () => {
+    let fail = () => {};
+    member = () =>
+      new Promise((_, reject) => {
+        fail = () => reject(new ApiError('NOT_ALLOWED', 403));
+      });
+    await show('stack');
+    await screen.findByRole('button', { name: /^Simone, 31/ });
+    await show('profile');
+    await screen.findByText('Under 5 km away from you');
+    await act(async () => fail());
+    expect(await screen.findByRole('button', { name: en.ui.tryAgain })).toBeTruthy();
+    expect(screen.queryByText('Under 5 km away from you')).toBeNull();
+  });
+
   it('says so when it can’t load, and tries again', async () => {
     const works = member;
     member = () => {
