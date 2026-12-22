@@ -339,28 +339,33 @@ How long it is kept, with the approved starting values in `app_config.evidence_r
 The retention worker (FT-067, migration `20261228000100_retention_worker.sql`) erases data on
 the approved schedule in Security & Access 8.1. The values live in `app_config.retention_days`:
 
-| Data                      | Kept for                                                      |
-| ------------------------- | ------------------------------------------------------------- |
-| A deleted account         | Hidden at once, erased 30 days later                          |
-| Rejected or removed photo | 30 days, unless a person is still reviewing it                |
-| Chat after an unmatch     | 30 days, unless an open case points at one of its messages    |
-| Private export file       | 7 days after it is provided; then the link stops working      |
-| Report evidence           | Its own schedule and legal holds (above)                      |
-| Backups                   | Roll off about 35 days after that, as the privacy notice says |
+| Data                      | Kept for                                                         |
+| ------------------------- | ---------------------------------------------------------------- |
+| A deleted account         | Hidden at once, erased within 30 days                            |
+| Rejected or removed photo | 30 days from the decision, unless a person is still reviewing it |
+| Chat after an unmatch     | 30 days, unless an open case points at one of its messages       |
+| Private export file       | 7 days after it is provided; then the link stops working         |
+| Report evidence           | Its own schedule and legal holds (above)                         |
+| Backups                   | Roll off about 35 days after that, as the privacy notice says    |
 
 How an account goes:
 
 1. **Hidden at once.** `private.begin_account_deletion(member)` sets the account to `deleted`,
    signs it out everywhere, drops its push tokens, ends live matches and opens a
-   `deletion_requests` row due in 30 days. Delete account (FT-070) calls it after fresh proof.
-2. **Erased when due.** `run-retention-purge` runs daily at 04:37 UTC. It erases the profile,
+   `deletion_requests` row whose `purge_after` deadline is 30 days away. Delete account (FT-070)
+   calls it after fresh proof.
+2. **Erased when due.** `run-retention-purge` runs daily at 04:37 UTC and starts on a request two
+   days before its deadline, so the files have time to go too. It erases the profile,
    photos, prompts, identity, location, likes, matches, chats, blocks, consents, age-check
    results, support requests, appeals and exports, and strips the sign-in record of its phone,
    email, password, name and every way to sign in. What stays is the bare account ID, so case
    and billing records still join; billing records are kept 6 years.
-3. **Open cases wait.** If the member is reported in a case that is not resolved, the request
-   waits as `pending_hold` with the reason `open_case`, and goes on the first run after the case
-   is resolved.
+3. **Open cases wait.** If the member is reported in a case that is not resolved (by name, or
+   through a message they sent), the request waits as `pending_hold` with the reason
+   `open_case`, and goes on the first run after the case is resolved. A chat that an open case
+   points at is kept, whoever is deleting. A message a report points at keeps its row, because
+   the report needs it, with the text replaced by "Message erased"; the case's own copy is the
+   sealed evidence.
 4. **Files last.** Supabase blocks deleting a file from SQL, so photo and export files are
    queued and the `purge-files` function deletes them through the Storage API. The request says
    `purging` until the last file is gone, and only then `completed` with `purged_at`. It never
@@ -368,7 +373,10 @@ How an account goes:
 
 When something fails, the step is rolled back and retried (accounts on the next daily run,
 files with growing gaps, up to 8 tries). The first failure opens a staff task in
-`private.retention_failures` and emails the owner once (`retention_failed`). An admin lists
+`private.retention_failures` and emails the owner once (`retention_failed`). All failing files
+share one task, so a storage outage sends one email. The daily run also opens that task when a
+file has used its 8 tries or has waited over a day (a crashed function or a missing secret),
+so an account never sits in `purging` unnoticed. An admin lists
 open tasks with `select * from retention_failures();` and retries one with
 `select retry_retention_failure('<task id>');`, which is audited. Tasks, runs
 (`private.retention_purge_runs`) and alerts hold IDs, counts and short codes only.

@@ -9,7 +9,7 @@ select set_config('search_path', concat_ws(', ', 'public', 'extensions',
   (select n.nspname from pg_extension e join pg_namespace n on n.oid = e.extnamespace
     where e.extname = 'pgtap')), true);
 
-select plan(45);
+select plan(53);
 
 -- Fixtures -------------------------------------------------------------------------------------
 -- a1 admin. b1 deletes their account; b2 is b1's match and stays; b3 deletes while reported in an
@@ -70,27 +70,39 @@ values
   (pg_temp.id('d1'), pg_temp.id('b1'), pg_temp.id('b2'), 48, now() + interval '1 day', 'active'),
   (pg_temp.id('d2'), pg_temp.id('b2'), pg_temp.id('b4'), 48, now(), 'unmatched'),
   (pg_temp.id('d3'), pg_temp.id('b2'), pg_temp.id('b4'), 48, now(), 'unmatched'),
-  (pg_temp.id('d4'), pg_temp.id('b2'), pg_temp.id('b4'), 48, now(), 'unmatched');
+  (pg_temp.id('d4'), pg_temp.id('b2'), pg_temp.id('b4'), 48, now(), 'unmatched'),
+  (pg_temp.id('d5'), pg_temp.id('b2'), pg_temp.id('b4'), 48, now(), 'unmatched'),
+  (pg_temp.id('d6'), pg_temp.id('b2'), pg_temp.id('b3'), 48, now() + interval '1 day', 'active'),
+  (pg_temp.id('d7'), pg_temp.id('b1'), pg_temp.id('b2'), 48, now(), 'unmatched');
 insert into public.messages (id, match_id, sender_id, body, client_request_id)
 values
   (pg_temp.id('e1'), pg_temp.id('d1'), pg_temp.id('b1'), 'hello from b1', gen_random_uuid()),
   (pg_temp.id('e2'), pg_temp.id('d2'), pg_temp.id('b4'), 'old chat', gen_random_uuid()),
   (pg_temp.id('e3'), pg_temp.id('d3'), pg_temp.id('b4'), 'reported chat', gen_random_uuid()),
-  (pg_temp.id('e4'), pg_temp.id('d4'), pg_temp.id('b4'), 'recent chat', gen_random_uuid());
+  (pg_temp.id('e4'), pg_temp.id('d4'), pg_temp.id('b4'), 'recent chat', gen_random_uuid()),
+  (pg_temp.id('e5'), pg_temp.id('d5'), pg_temp.id('b4'), 'reported, case closed', gen_random_uuid()),
+  (pg_temp.id('e6'), pg_temp.id('d5'), pg_temp.id('b2'), 'reply in that chat', gen_random_uuid()),
+  (pg_temp.id('e8'), pg_temp.id('d6'), pg_temp.id('b3'), 'b3 reported line', gen_random_uuid()),
+  (pg_temp.id('e9'), pg_temp.id('d7'), pg_temp.id('b2'), 'b1 reported this', gen_random_uuid());
 insert into public.reports (id, reporter_id, reported_member_id, reported_message_id, reason, status, sla_due_at)
 values
-  (pg_temp.id('c1'), pg_temp.id('b2'), pg_temp.id('b3'), null, 'harassment', 'in_review', now() + interval '1 day'),
-  (pg_temp.id('c2'), pg_temp.id('b3'), pg_temp.id('b4'), pg_temp.id('e3'), 'harassment', 'new', now() + interval '1 day');
+  -- c1 names only b3's message; c3 is closed and names only a message; c5 is b1's open report.
+  (pg_temp.id('c1'), pg_temp.id('b2'), null, pg_temp.id('e8'), 'harassment', 'in_review', now() + interval '1 day'),
+  (pg_temp.id('c2'), pg_temp.id('b3'), pg_temp.id('b4'), pg_temp.id('e3'), 'harassment', 'new', now() + interval '1 day'),
+  (pg_temp.id('c3'), pg_temp.id('b2'), null, pg_temp.id('e5'), 'spam', 'resolved', now() + interval '1 day'),
+  (pg_temp.id('c5'), pg_temp.id('b1'), null, pg_temp.id('e9'), 'harassment', 'new', now() + interval '1 day');
 insert into public.data_exports (id, member_id, status, storage_path, ready_at, expires_at)
 values
   (pg_temp.id('f1'), pg_temp.id('b2'), 'ready', pg_temp.id('b2') || '/export.zip', now() - interval '8 days', now() - interval '1 hour'),
   (pg_temp.id('f2'), pg_temp.id('b4'), 'ready', pg_temp.id('b4') || '/export.zip', now(), now() + interval '7 days');
 
 select pg_temp.backdate($$
-  update public.photos set updated_at = now() - interval '31 days'
+  -- Rejected 31 days ago but moved yesterday: the move does not restart the 30 days.
+  update public.photos set moderation_changed_at = now() - interval '31 days', updated_at = now() - interval '1 day'
    where storage_path like '%/old-rejected.jpg' or storage_path like '%/in-review.jpg';
-  update public.photos set updated_at = now() - interval '10 days' where storage_path like '%/new-rejected.jpg';
-  update public.matches set updated_at = now() - interval '31 days' where id in (pg_temp.id('d2'), pg_temp.id('d3'));
+  update public.photos set moderation_changed_at = now() - interval '10 days' where storage_path like '%/new-rejected.jpg';
+  update public.matches set updated_at = now() - interval '31 days'
+   where id in (pg_temp.id('d2'), pg_temp.id('d3'), pg_temp.id('d5'));
   update public.matches set updated_at = now() - interval '5 days' where id = pg_temp.id('d4');
 $$);
 
@@ -164,7 +176,12 @@ select throws_ok($$ select private.begin_account_deletion(pg_temp.id('ff')) $$,
 
 -- Erased when due ----------------------------------------------------------------------------------
 select private.begin_account_deletion(pg_temp.id(x)) from unnest(array['b3', 'b5']) x;
-update public.deletion_requests set purge_after = now() - interval '1 minute'
+update public.deletion_requests set purge_after = now() + interval '3 days' where member_id = pg_temp.id('b1');
+select is(
+  private.purge_account((select id from public.deletion_requests where member_id = pg_temp.id('b1'))),
+  'requested', 'three days before the deadline it is not started yet');
+-- The purge starts two days early, so the account is erased within the 30 days.
+update public.deletion_requests set purge_after = now() + interval '1 day'
  where member_id in (pg_temp.id('b1'), pg_temp.id('b3'));
 
 create function pg_temp.fail_b5() returns trigger language plpgsql as $$
@@ -192,6 +209,10 @@ select ok(
 select ok(exists (select 1 from public.profiles where member_id = pg_temp.id('b2')),
   'the other member''s profile is untouched');
 select ok(
+  exists (select 1 from public.matches where id = pg_temp.id('d7'))
+    and exists (select 1 from public.messages where id = pg_temp.id('e9') and body = 'b1 reported this'),
+  'a chat the member reported in a still-open case is kept');
+select ok(
   (select u.phone is null and u.email is null and u.encrypted_password is null
           and u.raw_user_meta_data = '{}'::jsonb and u.banned_until = 'infinity'
      from auth.users u where u.id = pg_temp.id('b1'))
@@ -211,7 +232,7 @@ select is(
 -- An open case keeps the account until it is resolved -------------------------------------------------
 select is(
   (select status || ':' || exception_reason from public.deletion_requests where member_id = pg_temp.id('b3')),
-  'pending_hold:open_case', 'a member reported in an open case waits, with the reason recorded');
+  'pending_hold:open_case', 'a member whose message is reported in an open case waits, with the reason recorded');
 select ok(exists (select 1 from public.profiles where member_id = pg_temp.id('b3')),
   'nothing is erased while the case is open');
 update public.reports set status = 'resolved', resolved_at = now() where id = pg_temp.id('c1');
@@ -220,6 +241,9 @@ select ok(
   not exists (select 1 from public.profiles where member_id = pg_temp.id('b3'))
     and (select status from public.deletion_requests where member_id = pg_temp.id('b3')) = 'completed',
   'once resolved it is erased on the next run (no files, so it completes)');
+select is(
+  (select body from public.messages where id = pg_temp.id('e8')),
+  'Message erased', 'the reported message keeps its row for the report, with its text erased');
 
 -- A failed purge becomes a staff task -----------------------------------------------------------------
 select is(
@@ -280,21 +304,23 @@ select ok(
   'a handed-out file is not handed out again straight away');
 
 select public.complete_retention_file((select id from claimed where path like '%b1/one.jpg' and bucket = 'photos'), 'storage_500');
-select public.complete_retention_file((select id from claimed where path like '%b1/one.jpg' and bucket = 'photos'), 'Storage said: no');
+select public.complete_retention_file((select id from claimed where path like '%b1/two.jpg' and bucket = 'photos'), 'Storage said: no');
 select is(
   (select f.attempts || ':' || f.last_error from private.retention_failures f
-    where f.step = 'file' and f.subject_id = (select id from claimed where path like '%b1/one.jpg' and bucket = 'photos')),
-  '2:invalid_code', 'a failed file opens one task; storage''s own text is never kept');
+    where f.step = 'file' and f.subject_id is null and f.resolved_at is null),
+  '2:invalid_code', 'failing files share one task; storage''s own text is never kept');
+select is(
+  (select count(*)::int from private.ops_alerts a
+    where a.kind = 'retention_failed' and a.payload ->> 'step' = 'file'),
+  1, 'an outage sends one email, not one per file');
 
 select public.complete_retention_file(c.id) from claimed c where c.path like '00000000-0000-0000-0000-0000000095b1%';
 select is(
   (select status || ':' || (purged_at is not null)::text from public.deletion_requests where member_id = pg_temp.id('b1')),
   'completed:true', 'the request completes only once its last file is gone');
 select ok(
-  not exists (select 1 from private.retention_failures f
-               where f.step = 'file' and f.resolved_at is null
-                 and f.subject_id in (select id from claimed)),
-  'the file task is resolved once the file is gone');
+  not exists (select 1 from private.retention_failures f where f.step = 'file' and f.resolved_at is null),
+  'the file task is resolved once no file is failing');
 
 -- The daily sweeps ----------------------------------------------------------------------------------
 select is(
@@ -307,6 +333,10 @@ select is(
   array[pg_temp.id('e3'), pg_temp.id('e4')],
   'a chat 30 days after an unmatch goes, unless an open case points at it; a recent one stays');
 select is(
+  (select array_agg(id || ':' || body order by id) from public.messages where id in (pg_temp.id('e5'), pg_temp.id('e6'))),
+  array[pg_temp.id('e5') || ':Message erased'],
+  'a message a closed report points at keeps its row with the text erased, and the sweep still runs');
+select is(
   (select array_agg(id || ':' || status || ':' || (storage_path is null)::text order by id)
      from public.data_exports where id in (pg_temp.id('f1'), pg_temp.id('f2'))),
   array[pg_temp.id('f1') || ':expired:true', pg_temp.id('f2') || ':ready:false'],
@@ -315,6 +345,25 @@ select ok(
   not exists (select 1 from private.retention_purge_runs r
                where r.started_at >= now() - interval '1 minute' and r.finished_at is null),
   'every run records when it finished, with counts only');
+
+-- Files that stop moving ------------------------------------------------------------------------------
+update private.retention_file_deletions set attempts = 8
+ where path = pg_temp.id('b4') || '/old-rejected.jpg' and bucket = 'photos';
+select private.run_retention_purge();
+select is(
+  (select f.last_error from private.retention_failures f
+    where f.step = 'file' and f.subject_id is null and f.resolved_at is null),
+  'files_gave_up', 'a file that used up its tries (a crashed or unset function) opens the file task');
+select pg_temp.as_user('a1');
+select ok(
+  not public.retry_retention_failure((select f.id from private.retention_failures f
+    where f.step = 'file' and f.resolved_at is null)),
+  'retrying it puts the files back in the queue; the task stays open until they are gone');
+select set_config('request.jwt.claims', '', true);
+select is(
+  (select attempts from private.retention_file_deletions
+    where path = pg_temp.id('b4') || '/old-rejected.jpg' and bucket = 'photos'),
+  0, 'the file is handed out again');
 
 select * from finish();
 rollback;

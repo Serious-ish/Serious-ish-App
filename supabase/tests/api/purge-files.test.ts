@@ -50,6 +50,7 @@ const server = createClient(API_URL, SECRET_KEY, {
 
 const folder = randomUUID();
 const queued: string[] = [];
+const failures: string[] = [];
 
 async function queue(bucket: string, path: string): Promise<string> {
   const [row] = await db<{ id: string }[]>`
@@ -72,10 +73,8 @@ function fakeQueue(files: QueuedFile[]) {
 
 after(async () => {
   await db`delete from private.ops_alerts
-           where kind = 'retention_failed'
-             and payload ->> 'failure_id' in (select f.id::text from private.retention_failures f
-                                              where f.subject_id = any(${queued}::uuid[]))`;
-  await db`delete from private.retention_failures where subject_id = any(${queued}::uuid[])`;
+           where kind = 'retention_failed' and payload ->> 'failure_id' = any(${failures}::text[])`;
+  await db`delete from private.retention_failures where id = any(${failures}::uuid[])`;
   await db`delete from private.retention_file_deletions where id = any(${queued}::uuid[])`;
   await server.storage.from('photos').remove([`${folder}/kept.jpg`]);
   await db.end();
@@ -178,26 +177,31 @@ describe('deleting queued files', () => {
       assert.equal(left.length, 0);
     });
 
-    it('a failed file stays queued, opens one staff task and emails the owner once', async () => {
-      const id = await queue('photos', `${folder}/will-fail.jpg`);
+    it('failing files stay queued and share one staff task and one email', async () => {
+      const first = await queue('photos', `${folder}/will-fail-1.jpg`);
+      const second = await queue('photos', `${folder}/will-fail-2.jpg`);
       const failing = {
         queue: databaseFileQueue(server, 200),
         remove: async () => ({ ok: false as const, code: 'storage_503' }),
       };
       await purgeQueuedFiles(failing, () => {});
-      await db`update private.retention_file_deletions set next_attempt_at = now() where id = ${id}`;
-      await purgeQueuedFiles(failing, () => {});
 
-      const [row] =
-        await db`select attempts, last_error from private.retention_file_deletions where id = ${id}`;
-      assert.deepEqual({ ...row }, { attempts: 2, last_error: 'storage_503' });
-      const tasks = await db`select id, attempts, last_error from private.retention_failures
-                             where step = 'file' and subject_id = ${id} and resolved_at is null`;
+      const rows = await db`select attempts, last_error from private.retention_file_deletions
+                            where id in (${first}, ${second})`;
+      assert.deepEqual(
+        rows.map((r) => ({ ...r })),
+        [
+          { attempts: 1, last_error: 'storage_503' },
+          { attempts: 1, last_error: 'storage_503' },
+        ],
+      );
+      const tasks = await db<{ id: string }[]>`select id from private.retention_failures
+                             where step = 'file' and subject_id is null and resolved_at is null`;
       assert.equal(tasks.length, 1);
-      assert.equal(tasks[0]!.attempts, 2);
+      failures.push(tasks[0]!.id);
       const alerts = await db`select payload from private.ops_alerts
                               where kind = 'retention_failed' and payload ->> 'failure_id' = ${tasks[0]!.id}`;
-      assert.equal(alerts.length, 1);
+      assert.equal(alerts.length, 1, 'an outage sends one email, not one per file');
     });
   });
 

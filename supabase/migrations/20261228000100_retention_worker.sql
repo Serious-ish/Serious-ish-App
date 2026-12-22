@@ -3,9 +3,11 @@
 --
 -- Starting values from Security & Access 8.1 (approved 2 November 2026), kept in app_config so
 -- they can change without a release:
---   deleted account     hidden at once, erased 30 days later; backups roll off about 35 days after
---   rejected photos     30 days
---   chat after unmatch  30 days, unless an open case points at one of its messages
+--   deleted account     hidden at once, erased within 30 days (the purge starts 2 days before the
+--                       deadline, so files have time to go); backups roll off about 35 days after
+--   rejected photos     30 days from when it was rejected or removed
+--   chat after unmatch  30 days, unless an open case points at one of its messages; a message a
+--                       report points at keeps its row (reports need it) with the text erased
 --   private export file 7 days after it is provided
 -- Report evidence keeps its own schedule and legal holds (FT-047); text-code logs, sign-up
 -- networks and usage charges already have their own prune jobs.
@@ -14,7 +16,7 @@
 --   1. private.begin_account_deletion hides it at once: status 'deleted', sessions and push
 --      tokens gone, live matches ended, and a deletion request due in 30 days.
 --   2. The daily purge erases it once it is due. If the member is reported in a case that is not
---      resolved yet, the request waits ('pending_hold', reason 'open_case') and goes as soon as
+--      resolved yet (by name or through a message they sent), the request waits ('pending_hold', reason 'open_case') and goes as soon as
 --      the case is resolved. Erasing removes the profile, photos, chats, likes, identity and
 --      contact details; what stays is the bare account ID (so case and billing records still
 --      join), the deletion request, case records under FT-047's schedule and billing records.
@@ -24,6 +26,9 @@
 --      claims the account is erased early.
 --   4. A step that fails is retried (accounts daily, files with growing gaps) and opens a
 --      retention failure: a staff task an admin can list and retry, with one email to the owner.
+--      File failures share one task, so an outage sends one email, not one per file. A daily
+--      check also opens that task when a file gives up or waits more than a day (a crashed
+--      function or a missing secret), so an account never sits in 'purging' unnoticed.
 --      Failures and run records hold IDs, counts and short codes only, never content.
 
 -- Values ----------------------------------------------------------------------------------------------
@@ -48,6 +53,29 @@ revoke all on function private.retention_days(text) from public, anon, authentic
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('data-exports', 'data-exports', false, 52428800, array['application/zip', 'application/json'])
 on conflict (id) do update set public = false;
+
+-- When a photo was last rejected, removed or approved. Moving a photo does not reset it, so the
+-- 30 days for a rejected photo count from the decision.
+alter table public.photos add column moderation_changed_at timestamptz;
+update public.photos set moderation_changed_at = updated_at;
+alter table public.photos alter column moderation_changed_at set default now(),
+  alter column moderation_changed_at set not null;
+
+create function private.stamp_photo_moderation()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if new.moderation_status is distinct from old.moderation_status then
+    new.moderation_changed_at := now();
+  end if;
+  return new;
+end;
+$$;
+revoke all on function private.stamp_photo_moderation() from public, anon, authenticated, service_role;
+create trigger photos_stamp_moderation before update of moderation_status on public.photos
+  for each row execute function private.stamp_photo_moderation();
 
 -- Queues and records --------------------------------------------------------------------------------
 -- Files waiting to be deleted through the Storage API. A row is removed once its file is gone.
@@ -179,6 +207,37 @@ end;
 $$;
 revoke all on function private.begin_account_deletion(uuid) from public, anon, authenticated, service_role;
 
+-- Erases one match's chat. A message a report points at keeps its row, because the report needs
+-- it, but its text is erased (the case's sealed evidence is kept separately, FT-047). If an open
+-- case points at a message in the chat, nothing is touched and -1 is returned; otherwise the
+-- number of messages deleted.
+create function private.erase_match_chat(p_match uuid)
+returns int
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_n int;
+begin
+  if exists (select 1 from public.reports r
+             join public.messages x on x.id = r.reported_message_id
+             where x.match_id = p_match and r.status <> 'resolved') then
+    return -1;
+  end if;
+  update public.messages x
+     set body = 'Message erased', deleted_at = coalesce(x.deleted_at, now())
+   where x.match_id = p_match and x.body <> 'Message erased'
+     and exists (select 1 from public.reports r where r.reported_message_id = x.id);
+  delete from public.messages x
+   where x.match_id = p_match
+     and not exists (select 1 from public.reports r where r.reported_message_id = x.id);
+  get diagnostics v_n = row_count;
+  return v_n;
+end;
+$$;
+revoke all on function private.erase_match_chat(uuid) from public, anon, authenticated, service_role;
+
 -- 2. Erasing a due account ----------------------------------------------------------------------------
 -- A member's phone and email sign-in methods can't be removed (FT-015), except by the purge
 -- erasing that member, which says so for its own transaction only.
@@ -215,14 +274,17 @@ begin
   if not found then
     raise exception 'NOT_AVAILABLE' using errcode = 'PT404';
   end if;
-  if v_request.status in ('purging', 'completed') or v_request.purge_after > now() then
+  if v_request.status in ('purging', 'completed')
+     or v_request.purge_after - interval '2 days' > now() then
     return v_request.status;
   end if;
   v_member := v_request.member_id;
 
   -- A case about this member that is still open keeps the account until it is resolved.
   if exists (select 1 from public.reports r
-             where r.reported_member_id = v_member and r.status <> 'resolved') then
+             left join public.messages x on x.id = r.reported_message_id
+             where r.status <> 'resolved'
+               and (r.reported_member_id = v_member or x.sender_id = v_member)) then
     update public.deletion_requests
        set status = 'pending_hold', exception_reason = 'open_case'
      where id = p_request;
@@ -251,8 +313,14 @@ begin
   delete from public.notification_preferences where member_id = v_member;
   delete from public.push_tokens where member_id = v_member;
   delete from public.swipes where swiper_id = v_member or target_id = v_member;
-  delete from public.matches where member_low_id = v_member or member_high_id = v_member;
-  delete from public.messages where sender_id = v_member;
+  -- Chats: an open case keeps its chat (the daily sweep erases it later); otherwise the chat is
+  -- erased and the match goes once no reported message is left in it.
+  perform private.erase_match_chat(m.id)
+     from public.matches m
+    where m.member_low_id = v_member or m.member_high_id = v_member;
+  delete from public.matches m
+   where (m.member_low_id = v_member or m.member_high_id = v_member)
+     and not exists (select 1 from public.messages x where x.match_id = m.id);
   delete from public.blocks where blocker_id = v_member or blocked_id = v_member;
   delete from public.entitlements where member_id = v_member;
   delete from public.usage_counters where member_id = v_member;
@@ -336,7 +404,7 @@ begin
   -- Accounts that are due.
   for v_request in
     select d.id from public.deletion_requests d
-     where d.status in ('requested', 'pending_hold') and d.purge_after <= now()
+     where d.status in ('requested', 'pending_hold') and d.purge_after - interval '2 days' <= now()
      order by d.purge_after
   loop
     begin
@@ -358,7 +426,7 @@ begin
     with gone as (
       delete from public.photos p
        where p.moderation_status in ('rejected', 'removed')
-         and p.updated_at <= now() - make_interval(days => private.retention_days('rejected_photos'))
+         and p.moderation_changed_at <= now() - make_interval(days => private.retention_days('rejected_photos'))
          and not exists (select 1 from private.photo_reviews r
                           where r.photo_id = p.id and r.decided_at is null)
       returning p.storage_path
@@ -377,15 +445,11 @@ begin
 
   -- Chats 30 days after an unmatch or block, unless an open case points at one of their messages.
   begin
-    delete from public.messages msg
-     using public.matches m
-     where msg.match_id = m.id
-       and m.status in ('unmatched', 'blocked')
+    select coalesce(sum(greatest(private.erase_match_chat(m.id), 0)), 0)::int into v_n
+      from public.matches m
+     where m.status in ('unmatched', 'blocked')
        and m.updated_at <= now() - make_interval(days => private.retention_days('unmatched_chat'))
-       and not exists (select 1 from public.reports r
-                        join public.messages x on x.id = r.reported_message_id
-                       where x.match_id = m.id and r.status <> 'resolved');
-    get diagnostics v_n = row_count;
+       and exists (select 1 from public.messages x where x.match_id = m.id);
     v_counts := v_counts || jsonb_build_object('chat_messages', v_n);
     perform private.resolve_retention_failure('unmatched_chats', null);
   exception when others then
@@ -413,6 +477,14 @@ begin
     perform private.record_retention_failure('export_links', null, 'sqlstate_' || sqlstate);
   end;
 
+  -- Files that gave up or have waited over a day (a crashed function, a missing secret): one task.
+  if exists (select 1 from private.retention_file_deletions f where f.attempts >= 8) then
+    perform private.record_retention_failure('file', null, 'files_gave_up');
+  elsif exists (select 1 from private.retention_file_deletions f
+                 where f.created_at <= now() - interval '1 day') then
+    perform private.record_retention_failure('file', null, 'files_stuck');
+  end if;
+
   v_counts := v_counts || jsonb_build_object('accounts_completed', private.finish_account_purges());
   update private.retention_purge_runs set finished_at = now(), counts = v_counts where id = v_run;
   return v_counts;
@@ -422,7 +494,8 @@ revoke all on function private.run_retention_purge() from public, anon, authenti
 
 -- 4. The file queue (purge-files Edge Function) ---------------------------------------------------------
 -- Hands out due files and pushes each one's next try back, so a crashed pass is retried later.
--- A file is handed out at most 8 times; after that it waits for an admin's retry.
+-- A file is handed out at most 8 times; after that the daily check opens the file task and it
+-- waits for an admin's retry.
 create function public.claim_retention_files(p_limit int default 50)
 returns table (id uuid, bucket text, path text, attempts int)
 language plpgsql
@@ -458,10 +531,15 @@ begin
     delete from private.retention_file_deletions f where f.id = p_id
     returning f.deletion_request_id into v_request;
     if found then
-      perform private.resolve_retention_failure('file', p_id);
       if v_request is not null then
         perform private.finish_account_purges();
       end if;
+    end if;
+    -- The shared file task closes once no file is failing or stuck.
+    if not exists (select 1 from private.retention_file_deletions f
+                    where f.last_error is not null or f.attempts >= 8
+                       or f.created_at <= now() - interval '1 day') then
+      perform private.resolve_retention_failure('file', null);
     end if;
     return;
   end if;
@@ -470,7 +548,7 @@ begin
   end if;
   update private.retention_file_deletions f set last_error = p_error where f.id = p_id;
   if found then
-    perform private.record_retention_failure('file', p_id, p_error);
+    perform private.record_retention_failure('file', null, p_error);
   end if;
 end;
 $$;
@@ -531,8 +609,8 @@ begin
 end;
 $$;
 
--- Retrying a file puts it back in the queue now; an account is purged now; a sweep runs the
--- whole daily purge. Audited first. Returns whether the failure is resolved afterwards.
+-- Retrying the file task puts every failing or stuck file back in the queue now; an account is
+-- purged now; a sweep runs the whole daily purge. Audited first. Returns whether the failure is resolved afterwards.
 create function public.retry_retention_failure(p_failure uuid)
 returns boolean
 language plpgsql
@@ -552,11 +630,13 @@ begin
     jsonb_build_object('step', v_failure.step));
 
   if v_failure.step = 'file' then
+    -- Every failing or stuck file goes back in the queue now; the task closes once they are gone.
     update private.retention_file_deletions f
        set attempts = 0, next_attempt_at = now()
-     where f.id = v_failure.subject_id;
+     where f.last_error is not null or f.attempts >= 8
+        or f.created_at <= now() - interval '1 day';
     if not found then
-      perform private.resolve_retention_failure('file', v_failure.subject_id);
+      perform private.resolve_retention_failure('file', null);
     end if;
   elsif v_failure.step = 'account' then
     begin

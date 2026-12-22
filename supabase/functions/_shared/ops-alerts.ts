@@ -84,7 +84,7 @@ export function renderAlert(alert: OpsAlert, moderationUrl: string): Email | nul
 // operations of SMS-cost spikes"). Counts only: never a number.
 const RETENTION_STEPS: Record<string, string> = {
   account: 'Erasing a deleted account',
-  file: 'Deleting a stored file',
+  file: 'Deleting stored files',
   rejected_photos: 'Removing old rejected photos',
   unmatched_chats: 'Removing old chats after an unmatch',
   export_links: 'Expiring data export links',
