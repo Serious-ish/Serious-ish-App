@@ -1,12 +1,25 @@
-import { deckSpace, gradient, onCard, photoDepth, radius, space } from '@serious-ish/design-tokens';
+import {
+  border,
+  deckSpace,
+  depth,
+  gradient,
+  onCard,
+  photoDepth,
+  profileBar,
+  radius,
+  space,
+} from '@serious-ish/design-tokens';
 import { Image } from 'expo-image';
 import type { ReactNode } from 'react';
-import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
 import Svg, { Defs, Ellipse, LinearGradient, Path, Stop } from 'react-native-svg';
 
 import { FocusRing, useFocusRing } from '@/components/ui/focus';
+import { Frost } from '@/components/ui/Frost';
+import { LineIcon } from '@/components/ui/LineIcon';
 import { en } from '@/i18n/en';
 import type { Allowance } from '@/lib/usage';
+import { useTheme } from '@/theme/useTheme';
 
 import { AllowanceBadge, withAllowance } from './AllowanceBadge';
 
@@ -15,6 +28,8 @@ export type SwipeAction = 'pass' | 'like' | 'superlike';
 
 const SMALL = 56;
 const BIG = 68;
+const BAR_BIG = 66;
+const BAR_CORNER = 44;
 const t = en.discover;
 
 type Props = { superlike: Allowance | undefined; onPress: (action: SwipeAction) => void };
@@ -22,7 +37,7 @@ type Props = { superlike: Allowance | undefined; onPress: (action: SwipeAction) 
 export function SwipeButtons({ superlike, onPress }: Props) {
   return (
     <View style={styles.row}>
-      <Round label={t.pass} size={SMALL} onPress={() => onPress('pass')}>
+      <Round label={t.pass} size={SMALL} look={frosted} onPress={() => onPress('pass')}>
         <Cast colour={onCard.passShadow}>
           <Cross />
         </Cast>
@@ -30,6 +45,7 @@ export function SwipeButtons({ superlike, onPress }: Props) {
       <Round
         label={withAllowance(t.superLike, superlike)}
         size={BIG}
+        look={{ boxShadow: photoDepth.superLike }}
         onPress={() => onPress('superlike')}
       >
         <Image
@@ -39,9 +55,42 @@ export function SwipeButtons({ superlike, onPress }: Props) {
         />
         <AllowanceBadge allowance={superlike} />
       </Round>
-      <Round label={t.like} size={SMALL} onPress={() => onPress('like')}>
+      <Round label={t.like} size={SMALL} look={frosted} onPress={() => onPress('like')}>
         <Cast colour={onCard.likeShadow}>
-          <Heart />
+          <Heart size={34} fill={gradient.likeHeart} shine={0.7} />
+        </Cast>
+      </Round>
+    </View>
+  );
+}
+
+// The same three on a full profile, in the deck's floating bar.
+export function ProfileButtons({ superlike, onPress }: Props) {
+  const { c } = useTheme();
+  const plain = { backgroundColor: c.raise, boxShadow: depth(c).action };
+  return (
+    <View style={[styles.bar, { boxShadow: profileBar.shadow }]}>
+      <Frost kind="glass" style={styles.barShape} />
+      <Round label={t.pass} size={SMALL} look={plain} onPress={() => onPress('pass')}>
+        <Cast colour={profileBar.passShadow} y={2} blur={2}>
+          <LineIcon name="remove" size={22} color={c.ink} />
+        </Cast>
+      </Round>
+      <Round
+        label={withAllowance(t.superLike, superlike)}
+        size={BAR_BIG}
+        look={{ boxShadow: profileBar.superLike }}
+        onPress={() => onPress('superlike')}
+      >
+        <Image
+          source={require('../../../assets/images/super-like.png')}
+          style={[styles.barLogo, styles.round]}
+          accessible={false}
+        />
+      </Round>
+      <Round label={t.like} size={SMALL} look={plain} onPress={() => onPress('like')}>
+        <Cast colour={profileBar.likeShadow}>
+          <Heart size={26} fill={gradient.profileHeart} shine={0.6} />
         </Cast>
       </Round>
     </View>
@@ -51,11 +100,13 @@ export function SwipeButtons({ superlike, onPress }: Props) {
 function Round({
   label,
   size,
+  look,
   onPress,
   children,
 }: {
   label: string;
   size: number;
+  look: ViewStyle;
   onPress: () => void;
   children: ReactNode;
 }) {
@@ -65,18 +116,7 @@ function Round({
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={onPress}
-      style={[
-        styles.button,
-        size === SMALL && styles.frosted,
-        {
-          width: size,
-          height: size,
-          boxShadow:
-            size === BIG
-              ? photoDepth.superLike
-              : `inset 0 0 0 1px ${onCard.buttonEdge}, ${photoDepth.action}`,
-        },
-      ]}
+      style={[styles.button, { width: size, height: size }, look]}
       {...focusProps}
     >
       {children}
@@ -86,7 +126,17 @@ function Round({
 }
 
 // The shadow of the drawing itself, not of its square: each phone has its own way.
-function Cast({ colour, children }: { colour: string; children: ReactNode }) {
+function Cast({
+  colour,
+  y = 3,
+  blur = 4,
+  children,
+}: {
+  colour: string;
+  y?: number;
+  blur?: number;
+  children: ReactNode;
+}) {
   return (
     // Kept as a picture on iPhone, or it is worked out again for every frame of a swipe.
     <View
@@ -95,11 +145,13 @@ function Cast({ colour, children }: { colour: string; children: ReactNode }) {
         ios: {
           shadowColor: colour,
           shadowOpacity: 1,
-          shadowRadius: 4,
-          shadowOffset: { width: 0, height: 3 },
+          shadowRadius: blur,
+          shadowOffset: { width: 0, height: y },
         },
         default: {
-          filter: [{ dropShadow: { offsetX: 0, offsetY: 3, standardDeviation: 4, color: colour } }],
+          filter: [
+            { dropShadow: { offsetX: 0, offsetY: y, standardDeviation: blur, color: colour } },
+          ],
         },
       })}
     >
@@ -130,12 +182,21 @@ function Cross() {
   );
 }
 
-function Heart() {
-  const { colors, locations } = gradient.likeHeart;
+function Heart({
+  size,
+  fill: { colors, locations },
+  shine,
+}: {
+  size: number;
+  fill: { colors: readonly string[]; locations: readonly number[] };
+  shine: number;
+}) {
+  // Two hearts can be on screen at once, while a profile opens.
+  const id = `heart${size}`;
   return (
-    <Svg width={34} height={34} viewBox="0 0 24 24" accessible={false}>
+    <Svg width={size} height={size} viewBox="0 0 24 24" accessible={false}>
       <Defs>
-        <LinearGradient id="heart" x1="0" y1="0" x2="0" y2="1">
+        <LinearGradient id={id} x1="0" y1="0" x2="0" y2="1">
           {colors.map((colour, i) => (
             <Stop key={colour} offset={locations[i]} stopColor={colour} />
           ))}
@@ -143,7 +204,7 @@ function Heart() {
       </Defs>
       <Path
         d="M12 20.6s-7.6-4.8-7.6-10.2A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 7.6 3c0 5.4-7.6 10.2-7.6 10.2Z"
-        fill="url(#heart)"
+        fill={`url(#${id})`}
       />
       <Ellipse
         cx={8.6}
@@ -154,11 +215,17 @@ function Heart() {
         originX={8.6}
         originY={10.4}
         fill={onCard.shine}
-        opacity={0.7}
+        opacity={shine}
       />
     </Svg>
   );
 }
+
+// The band under it is already blurred, so no blur of its own.
+const frosted = {
+  backgroundColor: onCard.button,
+  boxShadow: `inset 0 0 0 1px ${onCard.buttonEdge}, ${photoDepth.action}`,
+};
 
 const styles = StyleSheet.create({
   row: {
@@ -170,10 +237,16 @@ const styles = StyleSheet.create({
     paddingBottom: space.sm,
   },
   button: { alignItems: 'center', justifyContent: 'center', borderRadius: radius.pill },
-  // The band under it is already blurred, so no blur of its own.
-  frosted: {
-    backgroundColor: onCard.button,
-  },
   round: { borderRadius: radius.pill },
   logo: { width: BIG, height: BIG },
+  bar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+    paddingVertical: space.xs + border.divider,
+    paddingHorizontal: deckSpace.inline + border.divider,
+    borderRadius: BAR_CORNER,
+  },
+  barShape: { borderRadius: BAR_CORNER },
+  barLogo: { width: BAR_BIG, height: BAR_BIG },
 });

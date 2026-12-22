@@ -850,6 +850,47 @@ exports[`Discover (B01) looks like the deck in dark 1`] = `
                   />
                 </View>
                 <View
+                  accessibilityState={
+                    {
+                      "busy": undefined,
+                      "checked": undefined,
+                      "disabled": undefined,
+                      "expanded": undefined,
+                      "selected": undefined,
+                    }
+                  }
+                  accessibilityValue={
+                    {
+                      "max": undefined,
+                      "min": undefined,
+                      "now": undefined,
+                      "text": undefined,
+                    }
+                  }
+                  accessible={false}
+                  collapsable={false}
+                  focusable={true}
+                  importantForAccessibility="no"
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onResponderGrant={[Function]}
+                  onResponderMove={[Function]}
+                  onResponderRelease={[Function]}
+                  onResponderTerminate={[Function]}
+                  onResponderTerminationRequest={[Function]}
+                  onStartShouldSetResponder={[Function]}
+                  style={
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    }
+                  }
+                />
+                <View
                   accessibilityLabel="Photo 1 of 2 of Simone"
                   accessibilityLiveRegion="polite"
                   accessibilityRole="image"
@@ -1024,6 +1065,119 @@ exports[`Discover (B01) looks like the deck in dark 1`] = `
                   >
                     New here
                   </Text>
+                </View>
+                <View
+                  accessibilityLabel="Full profile"
+                  accessibilityRole="button"
+                  accessibilityState={
+                    {
+                      "busy": undefined,
+                      "checked": undefined,
+                      "disabled": undefined,
+                      "expanded": undefined,
+                      "selected": undefined,
+                    }
+                  }
+                  accessibilityValue={
+                    {
+                      "max": undefined,
+                      "min": undefined,
+                      "now": undefined,
+                      "text": undefined,
+                    }
+                  }
+                  accessible={true}
+                  collapsable={false}
+                  focusable={true}
+                  hitSlop={8}
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onResponderGrant={[Function]}
+                  onResponderMove={[Function]}
+                  onResponderRelease={[Function]}
+                  onResponderTerminate={[Function]}
+                  onResponderTerminationRequest={[Function]}
+                  onStartShouldSetResponder={[Function]}
+                  style={
+                    {
+                      "alignItems": "center",
+                      "backgroundColor": "rgba(16,8,6,.28)",
+                      "borderRadius": 999,
+                      "boxShadow": "inset 0 0 0 1px rgba(255,255,255,.26)",
+                      "height": 28,
+                      "justifyContent": "center",
+                      "position": "absolute",
+                      "right": 18,
+                      "top": 18,
+                      "width": 28,
+                    }
+                  }
+                >
+                  <RNSVGSvgView
+                    accessible={false}
+                    align="xMidYMid"
+                    bbHeight={16}
+                    bbWidth={16}
+                    fill="none"
+                    focusable={false}
+                    height={16}
+                    meetOrSlice={0}
+                    minX={0}
+                    minY={0}
+                    style={
+                      [
+                        {
+                          "backgroundColor": "transparent",
+                          "borderWidth": 0,
+                        },
+                        {
+                          "flex": 0,
+                          "height": 16,
+                          "width": 16,
+                        },
+                      ]
+                    }
+                    vbHeight={24}
+                    vbWidth={24}
+                    width={16}
+                  >
+                    <RNSVGGroup
+                      fill={null}
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                    >
+                      <RNSVGPath
+                        d="M20.6 12a8.6 8.6 0 1 1-17.2 0 8.6 8.6 0 1 1 17.2 0ZM12 11v5.4M12 7.6h.01"
+                        fill={
+                          {
+                            "payload": 4278190080,
+                            "type": 0,
+                          }
+                        }
+                        propList={
+                          [
+                            "stroke",
+                            "strokeWidth",
+                            "strokeLinecap",
+                            "strokeLinejoin",
+                          ]
+                        }
+                        stroke={
+                          {
+                            "payload": 4294967295,
+                            "type": 0,
+                          }
+                        }
+                        strokeLinecap={1}
+                        strokeLinejoin={1}
+                        strokeWidth={1.8}
+                      />
+                    </RNSVGGroup>
+                  </RNSVGSvgView>
                 </View>
                 <View
                   accessibilityElementsHidden={true}
@@ -1238,9 +1392,38 @@ exports[`Discover (B01) looks like the deck in dark 1`] = `
                   }
                 >
                   <View
+                    accessibilityHint="Opens the full profile"
                     accessibilityLabel="Simone, 31. New here. Under 5 km away. Policy analyst. Trail running. Live jazz. Museums. Serious"
+                    accessibilityRole="button"
+                    accessibilityState={
+                      {
+                        "busy": undefined,
+                        "checked": undefined,
+                        "disabled": undefined,
+                        "expanded": undefined,
+                        "selected": undefined,
+                      }
+                    }
+                    accessibilityValue={
+                      {
+                        "max": undefined,
+                        "min": undefined,
+                        "now": undefined,
+                        "text": undefined,
+                      }
+                    }
                     accessible={true}
-                    pointerEvents="none"
+                    collapsable={false}
+                    focusable={true}
+                    onBlur={[Function]}
+                    onClick={[Function]}
+                    onFocus={[Function]}
+                    onResponderGrant={[Function]}
+                    onResponderMove={[Function]}
+                    onResponderRelease={[Function]}
+                    onResponderTerminate={[Function]}
+                    onResponderTerminationRequest={[Function]}
+                    onStartShouldSetResponder={[Function]}
                   >
                     <View
                       style={
@@ -1687,12 +1870,12 @@ exports[`Discover (B01) looks like the deck in dark 1`] = `
                             "justifyContent": "center",
                           },
                           {
-                            "backgroundColor": "rgba(255,255,255,.18)",
-                          },
-                          {
-                            "boxShadow": "inset 0 0 0 1px rgba(255,255,255,.3), inset 0 1px 0 rgba(255,255,255,.28), 0 10px 24px rgba(16,8,6,.18)",
                             "height": 56,
                             "width": 56,
+                          },
+                          {
+                            "backgroundColor": "rgba(255,255,255,.18)",
+                            "boxShadow": "inset 0 0 0 1px rgba(255,255,255,.3), inset 0 1px 0 rgba(255,255,255,.28), 0 10px 24px rgba(16,8,6,.18)",
                           },
                         ]
                       }
@@ -1858,11 +2041,12 @@ exports[`Discover (B01) looks like the deck in dark 1`] = `
                             "borderRadius": 999,
                             "justifyContent": "center",
                           },
-                          false,
                           {
-                            "boxShadow": "0 12px 28px rgba(16,8,6,.3)",
                             "height": 68,
                             "width": 68,
+                          },
+                          {
+                            "boxShadow": "0 12px 28px rgba(16,8,6,.3)",
                           },
                         ]
                       }
@@ -1991,12 +2175,12 @@ exports[`Discover (B01) looks like the deck in dark 1`] = `
                             "justifyContent": "center",
                           },
                           {
-                            "backgroundColor": "rgba(255,255,255,.18)",
-                          },
-                          {
-                            "boxShadow": "inset 0 0 0 1px rgba(255,255,255,.3), inset 0 1px 0 rgba(255,255,255,.28), 0 10px 24px rgba(16,8,6,.18)",
                             "height": 56,
                             "width": 56,
+                          },
+                          {
+                            "backgroundColor": "rgba(255,255,255,.18)",
+                            "boxShadow": "inset 0 0 0 1px rgba(255,255,255,.3), inset 0 1px 0 rgba(255,255,255,.28), 0 10px 24px rgba(16,8,6,.18)",
                           },
                         ]
                       }
@@ -2064,7 +2248,7 @@ exports[`Discover (B01) looks like the deck in dark 1`] = `
                                 }
                                 gradientTransform={null}
                                 gradientUnits={0}
-                                name="heart"
+                                name="heart34"
                                 x1="0"
                                 x2="0"
                                 y1="0"
@@ -2075,7 +2259,7 @@ exports[`Discover (B01) looks like the deck in dark 1`] = `
                               d="M12 20.6s-7.6-4.8-7.6-10.2A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 7.6 3c0 5.4-7.6 10.2-7.6 10.2Z"
                               fill={
                                 {
-                                  "brushRef": "heart",
+                                  "brushRef": "heart34",
                                   "type": 1,
                                 }
                               }
@@ -3026,6 +3210,47 @@ exports[`Discover (B01) looks like the deck in light 1`] = `
                   />
                 </View>
                 <View
+                  accessibilityState={
+                    {
+                      "busy": undefined,
+                      "checked": undefined,
+                      "disabled": undefined,
+                      "expanded": undefined,
+                      "selected": undefined,
+                    }
+                  }
+                  accessibilityValue={
+                    {
+                      "max": undefined,
+                      "min": undefined,
+                      "now": undefined,
+                      "text": undefined,
+                    }
+                  }
+                  accessible={false}
+                  collapsable={false}
+                  focusable={true}
+                  importantForAccessibility="no"
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onResponderGrant={[Function]}
+                  onResponderMove={[Function]}
+                  onResponderRelease={[Function]}
+                  onResponderTerminate={[Function]}
+                  onResponderTerminationRequest={[Function]}
+                  onStartShouldSetResponder={[Function]}
+                  style={
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    }
+                  }
+                />
+                <View
                   accessibilityLabel="Photo 1 of 2 of Simone"
                   accessibilityLiveRegion="polite"
                   accessibilityRole="image"
@@ -3200,6 +3425,119 @@ exports[`Discover (B01) looks like the deck in light 1`] = `
                   >
                     New here
                   </Text>
+                </View>
+                <View
+                  accessibilityLabel="Full profile"
+                  accessibilityRole="button"
+                  accessibilityState={
+                    {
+                      "busy": undefined,
+                      "checked": undefined,
+                      "disabled": undefined,
+                      "expanded": undefined,
+                      "selected": undefined,
+                    }
+                  }
+                  accessibilityValue={
+                    {
+                      "max": undefined,
+                      "min": undefined,
+                      "now": undefined,
+                      "text": undefined,
+                    }
+                  }
+                  accessible={true}
+                  collapsable={false}
+                  focusable={true}
+                  hitSlop={8}
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onResponderGrant={[Function]}
+                  onResponderMove={[Function]}
+                  onResponderRelease={[Function]}
+                  onResponderTerminate={[Function]}
+                  onResponderTerminationRequest={[Function]}
+                  onStartShouldSetResponder={[Function]}
+                  style={
+                    {
+                      "alignItems": "center",
+                      "backgroundColor": "rgba(16,8,6,.28)",
+                      "borderRadius": 999,
+                      "boxShadow": "inset 0 0 0 1px rgba(255,255,255,.26)",
+                      "height": 28,
+                      "justifyContent": "center",
+                      "position": "absolute",
+                      "right": 18,
+                      "top": 18,
+                      "width": 28,
+                    }
+                  }
+                >
+                  <RNSVGSvgView
+                    accessible={false}
+                    align="xMidYMid"
+                    bbHeight={16}
+                    bbWidth={16}
+                    fill="none"
+                    focusable={false}
+                    height={16}
+                    meetOrSlice={0}
+                    minX={0}
+                    minY={0}
+                    style={
+                      [
+                        {
+                          "backgroundColor": "transparent",
+                          "borderWidth": 0,
+                        },
+                        {
+                          "flex": 0,
+                          "height": 16,
+                          "width": 16,
+                        },
+                      ]
+                    }
+                    vbHeight={24}
+                    vbWidth={24}
+                    width={16}
+                  >
+                    <RNSVGGroup
+                      fill={null}
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                    >
+                      <RNSVGPath
+                        d="M20.6 12a8.6 8.6 0 1 1-17.2 0 8.6 8.6 0 1 1 17.2 0ZM12 11v5.4M12 7.6h.01"
+                        fill={
+                          {
+                            "payload": 4278190080,
+                            "type": 0,
+                          }
+                        }
+                        propList={
+                          [
+                            "stroke",
+                            "strokeWidth",
+                            "strokeLinecap",
+                            "strokeLinejoin",
+                          ]
+                        }
+                        stroke={
+                          {
+                            "payload": 4294967295,
+                            "type": 0,
+                          }
+                        }
+                        strokeLinecap={1}
+                        strokeLinejoin={1}
+                        strokeWidth={1.8}
+                      />
+                    </RNSVGGroup>
+                  </RNSVGSvgView>
                 </View>
                 <View
                   accessibilityElementsHidden={true}
@@ -3414,9 +3752,38 @@ exports[`Discover (B01) looks like the deck in light 1`] = `
                   }
                 >
                   <View
+                    accessibilityHint="Opens the full profile"
                     accessibilityLabel="Simone, 31. New here. Under 5 km away. Policy analyst. Trail running. Live jazz. Museums. Serious"
+                    accessibilityRole="button"
+                    accessibilityState={
+                      {
+                        "busy": undefined,
+                        "checked": undefined,
+                        "disabled": undefined,
+                        "expanded": undefined,
+                        "selected": undefined,
+                      }
+                    }
+                    accessibilityValue={
+                      {
+                        "max": undefined,
+                        "min": undefined,
+                        "now": undefined,
+                        "text": undefined,
+                      }
+                    }
                     accessible={true}
-                    pointerEvents="none"
+                    collapsable={false}
+                    focusable={true}
+                    onBlur={[Function]}
+                    onClick={[Function]}
+                    onFocus={[Function]}
+                    onResponderGrant={[Function]}
+                    onResponderMove={[Function]}
+                    onResponderRelease={[Function]}
+                    onResponderTerminate={[Function]}
+                    onResponderTerminationRequest={[Function]}
+                    onStartShouldSetResponder={[Function]}
                   >
                     <View
                       style={
@@ -3863,12 +4230,12 @@ exports[`Discover (B01) looks like the deck in light 1`] = `
                             "justifyContent": "center",
                           },
                           {
-                            "backgroundColor": "rgba(255,255,255,.18)",
-                          },
-                          {
-                            "boxShadow": "inset 0 0 0 1px rgba(255,255,255,.3), inset 0 1px 0 rgba(255,255,255,.28), 0 10px 24px rgba(16,8,6,.18)",
                             "height": 56,
                             "width": 56,
+                          },
+                          {
+                            "backgroundColor": "rgba(255,255,255,.18)",
+                            "boxShadow": "inset 0 0 0 1px rgba(255,255,255,.3), inset 0 1px 0 rgba(255,255,255,.28), 0 10px 24px rgba(16,8,6,.18)",
                           },
                         ]
                       }
@@ -4034,11 +4401,12 @@ exports[`Discover (B01) looks like the deck in light 1`] = `
                             "borderRadius": 999,
                             "justifyContent": "center",
                           },
-                          false,
                           {
-                            "boxShadow": "0 12px 28px rgba(16,8,6,.3)",
                             "height": 68,
                             "width": 68,
+                          },
+                          {
+                            "boxShadow": "0 12px 28px rgba(16,8,6,.3)",
                           },
                         ]
                       }
@@ -4167,12 +4535,12 @@ exports[`Discover (B01) looks like the deck in light 1`] = `
                             "justifyContent": "center",
                           },
                           {
-                            "backgroundColor": "rgba(255,255,255,.18)",
-                          },
-                          {
-                            "boxShadow": "inset 0 0 0 1px rgba(255,255,255,.3), inset 0 1px 0 rgba(255,255,255,.28), 0 10px 24px rgba(16,8,6,.18)",
                             "height": 56,
                             "width": 56,
+                          },
+                          {
+                            "backgroundColor": "rgba(255,255,255,.18)",
+                            "boxShadow": "inset 0 0 0 1px rgba(255,255,255,.3), inset 0 1px 0 rgba(255,255,255,.28), 0 10px 24px rgba(16,8,6,.18)",
                           },
                         ]
                       }
@@ -4240,7 +4608,7 @@ exports[`Discover (B01) looks like the deck in light 1`] = `
                                 }
                                 gradientTransform={null}
                                 gradientUnits={0}
-                                name="heart"
+                                name="heart34"
                                 x1="0"
                                 x2="0"
                                 y1="0"
@@ -4251,7 +4619,7 @@ exports[`Discover (B01) looks like the deck in light 1`] = `
                               d="M12 20.6s-7.6-4.8-7.6-10.2A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 7.6 3c0 5.4-7.6 10.2-7.6 10.2Z"
                               fill={
                                 {
-                                  "brushRef": "heart",
+                                  "brushRef": "heart34",
                                   "type": 1,
                                 }
                               }

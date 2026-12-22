@@ -65,7 +65,7 @@ export default function Page() {
                 card={card}
                 place={i}
                 superlike={usage?.superlike}
-                onSwiped={(swiped) => stack.remove(swiped.member_id)}
+                onGone={(swiped) => stack.remove(swiped.member_id)}
               />
             ))
             .reverse()
