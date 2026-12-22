@@ -3,7 +3,7 @@ import { queryClient } from './queryClient';
 import { recordSwipe } from './swipes';
 import { usageKeys } from './usage';
 
-// FT-030: the server's rules are tested in supabase/tests/safety/98_record_swipe.test.sql and
+// FT-030: the server's rules are tested in supabase/tests/safety/99_record_swipe.test.sql and
 // supabase/tests/api/record-swipe.test.ts; these check what the app sends and what it does next.
 
 jest.mock('@sentry/react-native', () => ({ captureMessage: jest.fn(), init: jest.fn() }));

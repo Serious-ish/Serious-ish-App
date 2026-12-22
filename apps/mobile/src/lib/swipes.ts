@@ -7,7 +7,7 @@ import { allowance, usageKeys, type Usage } from './usage';
 // Pass, Like and SuperLike (FT-030; PRD C2, C8; TRD 5 record_swipe). The server does the work in
 // one step: it acts once per request ID, keeps the first decision about a person, charges the plan
 // limit for a like or SuperLike, and makes the match when the like is mutual
-// (supabase/migrations/20261229000100_record_swipe.sql). This file is what the card stack calls;
+// (supabase/migrations/20261230000100_record_swipe.sql). This file is what the card stack calls;
 // the stack keeps the card until the outcome says it can go.
 
 export type SwipeAction = 'pass' | 'like' | 'superlike';

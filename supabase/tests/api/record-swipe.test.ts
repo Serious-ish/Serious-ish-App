@@ -1,6 +1,6 @@
 // record_swipe under real concurrency (FT-030; Security & Access N01, N02, N03). Swipes that reach
 // the database at the same moment need separate connections, so they are tested here
-// (supabase/tests/safety/98_record_swipe.test.sql covers the single-connection cases).
+// (supabase/tests/safety/99_record_swipe.test.sql covers the single-connection cases).
 //
 // Each call runs the way the app's does: as the signed-in member, through public.record_swipe.
 //
