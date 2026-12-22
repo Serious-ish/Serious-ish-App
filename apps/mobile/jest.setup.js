@@ -123,3 +123,25 @@ jest.mock('expo-image-manipulator', () => ({
   SaveFormat: { JPEG: 'jpeg' },
   ImageManipulator: { manipulate: jest.fn() },
 }));
+
+// react-native-purchases (RevenueCat) is native only. Tests set what each call returns; the error
+// codes are RevenueCat's own.
+jest.mock('react-native-purchases', () => ({
+  __esModule: true,
+  default: {
+    configure: jest.fn(),
+    isConfigured: jest.fn(async () => false),
+    isAnonymous: jest.fn(async () => false),
+    logIn: jest.fn(async () => ({ created: false })),
+    logOut: jest.fn(async () => ({})),
+    getOfferings: jest.fn(async () => ({ current: null, all: {} })),
+    purchasePackage: jest.fn(),
+    restorePurchases: jest.fn(async () => ({})),
+    getCustomerInfo: jest.fn(async () => ({ entitlements: { active: {} } })),
+  },
+  PURCHASES_ERROR_CODE: {
+    PURCHASE_CANCELLED_ERROR: '1',
+    STORE_PROBLEM_ERROR: '2',
+    PAYMENT_PENDING_ERROR: '20',
+  },
+}));

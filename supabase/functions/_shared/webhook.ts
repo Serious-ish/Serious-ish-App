@@ -10,6 +10,9 @@
 //   3. Read the event's ID, type, subject (member or session) and time.
 //   4. Hand it to the database (public.receive_webhook_event), which records it once, refuses
 //      old and out-of-order events and applies the rest in one transaction.
+//   5. Optionally act on it once recorded (afterRecord): revenuecat-webhook fetches the member's
+//      current plan from RevenueCat and saves it (FT-056). If that fails the provider gets 500
+//      and retries; the retry is a duplicate to the database, and the plan is fetched again.
 //
 // The body is never logged or stored; the database keeps a SHA-256 fingerprint of it. A log line
 // holds the provider, an outcome category and a short fingerprint of the event ID only.
@@ -82,6 +85,8 @@ export function databaseRecorder(client: RpcClient) {
 
 export type Deps = {
   record: (event: Recorded) => Promise<Outcome>;
+  // Runs after every recorded outcome, duplicates included, so a retry finishes the job.
+  afterRecord?: (event: Recorded, outcome: Outcome) => Promise<void>;
   log?: (entry: LogEntry) => void;
   now?: () => number;
 };
@@ -123,8 +128,18 @@ export function createWebhookHandler(settings: ProviderSettings, deps: Deps) {
 
     const ref = (await sha256Hex(new TextEncoder().encode(event.id))).slice(0, 12);
     try {
-      const outcome = await deps.record({ ...event, provider, payloadHash: await sha256Hex(body) });
+      const recorded = { ...event, provider, payloadHash: await sha256Hex(body) };
+      const outcome = await deps.record(recorded);
       log({ provider, outcome, ref });
+      if (deps.afterRecord) {
+        try {
+          await deps.afterRecord(recorded, outcome);
+        } catch {
+          // Recorded, but not finished: a non-200 makes the provider deliver it again.
+          log({ provider, outcome: 'error', ref });
+          return reply(500, { code: 'SERVER_ERROR' });
+        }
+      }
       // Every recorded outcome is a 200, so the provider stops retrying: a repeat, an old event,
       // an out-of-order one and one that could not be applied are all handled, by doing nothing
       // or by queuing a check of the current state. 'failed' is logged so it can be alerted on.

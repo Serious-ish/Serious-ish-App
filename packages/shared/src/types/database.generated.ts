@@ -868,6 +868,9 @@ isOneToOne: false
             "allow_sign_in_link":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
+"apply_store_state":
+{ Args: { "p_event"?: string,"p_member": string,"p_state": Json }; Returns: string
+                           },
 "case_for_review":
 { Args: { "p_report": string }; Returns: Json
                            },
@@ -998,6 +1001,9 @@ isOneToOne: false
                            },
 "request_photo_review":
 { Args: { "p_photo_id": string }; Returns: undefined
+                           },
+"request_store_check":
+{ Args: { "p_members": (string)[] }; Returns: undefined
                            },
 "request_support":
 { Args: { "p_details": string,"p_type": string }; Returns: string
