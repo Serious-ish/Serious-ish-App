@@ -8,7 +8,7 @@ import { rpc } from './api';
 // daily number is never shown (TRD 4.8), only whether a like is available. Periods follow the
 // server's clock and Toronto's calendar, so the phone's clock and time zone don't matter.
 
-const allowance = z.object({
+export const allowance = z.object({
   available: z.boolean(),
   unlimited: z.boolean(),
   left: z.number().int().nonnegative().nullable(),
