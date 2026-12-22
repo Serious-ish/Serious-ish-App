@@ -10,7 +10,7 @@ import { timingSafeEqual } from './webhook.ts';
 
 export type OpsAlert = {
   id: string;
-  kind: 'break_glass' | 'sms_spike';
+  kind: 'break_glass' | 'sms_spike' | 'retention_failed';
   payload: Record<string, unknown>;
   attempts: number;
 };
@@ -40,6 +40,7 @@ const INCIDENT = /^[A-Za-z0-9][A-Za-z0-9._-]{2,63}$/;
 // Composes the email for one alert, or null if the payload is not what the database writes.
 export function renderAlert(alert: OpsAlert, moderationUrl: string): Email | null {
   if (alert.kind === 'sms_spike') return renderSmsSpike(alert);
+  if (alert.kind === 'retention_failed') return renderRetentionFailed(alert);
   if (alert.kind !== 'break_glass') return null;
   const { report_id, staff_id, incident_id, expires_at } = alert.payload;
   if (
@@ -81,6 +82,52 @@ export function renderAlert(alert: OpsAlert, moderationUrl: string): Email | nul
 
 // Texted sign-in codes reached the hourly threshold (FT-016; Security & Access 2.4 "warn
 // operations of SMS-cost spikes"). Counts only: never a number.
+const RETENTION_STEPS: Record<string, string> = {
+  account: 'Erasing a deleted account',
+  file: 'Deleting a stored file',
+  rejected_photos: 'Removing old rejected photos',
+  unmatched_chats: 'Removing old chats after an unmatch',
+  export_links: 'Expiring data export links',
+};
+
+// A retention step failed (FT-067). IDs, the step and a short code only: never a member's details.
+function renderRetentionFailed(alert: OpsAlert): Email | null {
+  const { failure_id, step, code, at } = alert.payload;
+  if (
+    typeof failure_id !== 'string' ||
+    !UUID.test(failure_id) ||
+    typeof step !== 'string' ||
+    !(step in RETENTION_STEPS) ||
+    typeof code !== 'string' ||
+    !/^[a-z0-9_]{1,40}$/.test(code) ||
+    typeof at !== 'string' ||
+    Number.isNaN(Date.parse(at))
+  ) {
+    return null;
+  }
+  const when = new Date(at).toLocaleString('en-CA', {
+    timeZone: 'America/Toronto',
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  });
+  return {
+    subject: `Retention purge failed: ${RETENTION_STEPS[step]!.toLowerCase()}`,
+    text: [
+      `A step of the daily retention purge failed and will be tried again.`,
+      ``,
+      `Step: ${RETENTION_STEPS[step]}`,
+      `Code: ${code}`,
+      `Task: ${failure_id}`,
+      `At: ${when} (Toronto)`,
+      ``,
+      `Nothing is reported as erased until it is. An account stays hidden while it waits.`,
+      `An admin can list open tasks with retention_failures() and retry one with`,
+      `retry_retention_failure('${failure_id}'). You'll get one email per task.`,
+    ].join('\n'),
+    idempotencyKey: `ops-alert-${alert.id}`,
+  };
+}
+
 function renderSmsSpike(alert: OpsAlert): Email | null {
   const { sent_last_hour, threshold, at } = alert.payload;
   if (

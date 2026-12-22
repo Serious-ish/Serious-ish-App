@@ -386,6 +386,11 @@ verify_jwt = false
 [functions.screen-photo]
 verify_jwt = false
 
+# Retention file deletion (FT-067). Called by the database's scheduled job, which has no member
+# token; the function proves the caller with RETENTION_PURGE_SECRET instead.
+[functions.purge-files]
+verify_jwt = false
+
 [analytics]
 enabled = true
 port = 54327
