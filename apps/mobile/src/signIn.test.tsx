@@ -1,4 +1,4 @@
-import { googleButton, palette } from '@serious-ish/design-tokens';
+import { palette } from '@serious-ish/design-tokens';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import * as AppleAuthentication from 'expo-apple-authentication';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -70,31 +70,11 @@ jest.mock('expo-crypto', () => ({
   getRandomBytes: (n: number) => new Uint8Array(n).fill(171),
   digestStringAsync: jest.fn(async (_algorithm: string, value: string) => `sha256:${value}`),
 }));
-// Apple's native button, as a plain button that says which style it was given.
-jest.mock('expo-apple-authentication', () => {
-  const { createElement } = jest.requireActual('react');
-  const { Pressable } = jest.requireActual('react-native');
-  return {
-    isAvailableAsync: jest.fn(async () => false),
-    signInAsync: jest.fn(),
-    AppleAuthenticationScope: { FULL_NAME: 0, EMAIL: 1 },
-    AppleAuthenticationButtonType: { SIGN_IN: 0, CONTINUE: 1 },
-    AppleAuthenticationButtonStyle: { WHITE: 'white', WHITE_OUTLINE: 'outline', BLACK: 'black' },
-    AppleAuthenticationButton: ({
-      onPress,
-      buttonStyle,
-    }: {
-      onPress: () => void;
-      buttonStyle: string;
-    }) =>
-      createElement(Pressable, {
-        accessibilityRole: 'button',
-        accessibilityLabel: 'Continue with Apple',
-        accessibilityHint: buttonStyle,
-        onPress,
-      }),
-  };
-});
+jest.mock('expo-apple-authentication', () => ({
+  isAvailableAsync: jest.fn(async () => false),
+  signInAsync: jest.fn(),
+  AppleAuthenticationScope: { FULL_NAME: 0, EMAIL: 1 },
+}));
 jest.mock('@react-native-google-signin/google-signin', () => ({
   GoogleSignin: {
     configure: jest.fn(),
@@ -226,14 +206,22 @@ describe('what each reply shows', () => {
 describe('Welcome (A02)', () => {
   it.each(['light', 'dark'] as const)('goes to the phone number in %s', async (mode) => {
     await show(<Welcome />, mode);
-    expect(screen.getByText(en.auth.wordmark)).toBeTruthy();
-    fireEvent.press(button(en.auth.continueWithPhone));
+    expect(screen.getByRole('header', { name: /Where trust/ })).toBeTruthy();
+    fireEvent.press(button(en.auth.createAccount));
     expect(router.push).toHaveBeenCalledWith('/phone');
   });
 
+  it('“I already have an account” opens the number screen as Welcome back', async () => {
+    await show(<Welcome />);
+    fireEvent.press(button(en.auth.haveAccount));
+    expect(router.push).toHaveBeenCalledWith({ pathname: '/phone', params: { returning: '1' } });
+  });
+});
+
+describe('Phone number (A03)', () => {
   it('opens the Terms and the Privacy Policy as links', async () => {
     const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
-    await show(<Welcome />);
+    await show(<Phone />);
     await act(async () => {
       fireEvent.press(screen.getByRole('link', { name: en.auth.terms }));
     });
@@ -243,13 +231,21 @@ describe('Welcome (A02)', () => {
     expect(open.mock.calls).toEqual([[legalUrls.terms], [legalUrls.privacy]]);
     open.mockRestore();
   });
-});
 
-describe('Phone number (A03)', () => {
+  it('counts the sign-up steps, but not for a returning member', async () => {
+    await show(<Phone />);
+    expect(screen.getByRole('header', { name: en.screens.phone })).toBeTruthy();
+    expect(screen.getByText(en.ui.step(1, 5))).toBeTruthy();
+    jest.mocked(useLocalSearchParams).mockReturnValue({ returning: '1' });
+    await show(<Phone />);
+    expect(screen.getByRole('header', { name: en.screens.returning })).toBeTruthy();
+    expect(screen.queryByText(en.ui.step(1, 5))).toBeNull();
+  });
+
   it('cleans a pasted number and sends the code to +1', async () => {
     await show(<Phone />);
     await typeNumber('+1 (416) 555-0123');
-    expect(screen.getByDisplayValue('(416) 555-0123')).toBeTruthy();
+    expect(screen.getByDisplayValue('416 555 0123')).toBeTruthy();
     await act(async () => fireEvent.press(button(en.auth.sendCode)));
     expect(auth.signInWithOtp).toHaveBeenCalledWith({ phone: '+14165550123' });
     expect(router.push).toHaveBeenCalledWith({
@@ -264,7 +260,7 @@ describe('Phone number (A03)', () => {
     await act(async () => fireEvent.press(button(en.auth.sendCode)));
     expect(screen.getByText(en.errors.A01!)).toBeTruthy();
     expect(auth.signInWithOtp).not.toHaveBeenCalled();
-    expect(screen.getByDisplayValue('(016) 555-0123')).toBeTruthy();
+    expect(screen.getByDisplayValue('016 555 0123')).toBeTruthy();
   });
 
   it('shows the server’s refusal under the field and keeps the number (A02, A06)', async () => {
@@ -273,7 +269,7 @@ describe('Phone number (A03)', () => {
     await typeNumber('4165550123');
     await act(async () => fireEvent.press(button(en.auth.sendCode)));
     expect(screen.getByText(en.errors.A06!)).toBeTruthy();
-    expect(screen.getByDisplayValue('(416) 555-0123')).toBeTruthy();
+    expect(screen.getByDisplayValue('416 555 0123')).toBeTruthy();
     expect(router.push).not.toHaveBeenCalled();
   });
 
@@ -315,7 +311,7 @@ describe('SMS code (A04)', () => {
 
   it('checks a pasted or suggested code as soon as all six are in, once', async () => {
     await show(<SmsCode />);
-    expect(screen.getByText(en.auth.codeSentTo('(416) 555-0123'))).toBeTruthy();
+    expect(screen.getByText(en.auth.codeSentTo('416 555 0123'))).toBeTruthy();
     await typeCode('123 456');
     await typeCode('123456');
     // The server checks it (five tries per code, FT-016) and passes back Supabase's session.
@@ -337,7 +333,7 @@ describe('SMS code (A04)', () => {
     await show(<SmsCode />, 'dark');
     await typeCode('000000');
     expect(screen.getByText(en.errors.A03!)).toBeTruthy();
-    expect(screen.getByText(en.auth.codeSentTo('(416) 555-0123'))).toBeTruthy();
+    expect(screen.getByText(en.auth.codeSentTo('416 555 0123'))).toBeTruthy();
   });
 
   it('calls a code expired after 5 minutes (A04)', async () => {
@@ -405,42 +401,37 @@ describe('SMS code (A04)', () => {
 
   it('“Wrong number?” goes back to the number, which is kept there', async () => {
     await show(<SmsCode />);
-    fireEvent.press(button(en.auth.wrongNumber));
+    fireEvent.press(button(en.auth.changeNumber));
     expect(router.back).toHaveBeenCalled();
   });
 });
 
-describe('Google and Apple on Welcome (FT-015)', () => {
+describe('Google and Apple under the phone number (FT-015)', () => {
   const withSheets = () => {
     googleModule = {};
     apple.isAvailableAsync.mockResolvedValue(true);
   };
 
   it.each(['light', 'dark'] as const)(
-    'shows Apple and Google in %s, each in its own brand colours',
+    'shows Apple and Google in %s, as the deck’s two pills',
     async (mode) => {
       withSheets();
-      await show(<Welcome />, mode);
-      expect(button('Continue with Apple').props.accessibilityHint).toBe(
-        mode === 'dark' ? 'white' : 'black',
-      );
-      expect(button(en.auth.continueWithGoogle)).toHaveStyle({
-        backgroundColor: googleButton[mode].fill,
-        borderColor: googleButton[mode].outline,
-        height: 52,
-      });
+      await show(<Phone />, mode);
+      for (const name of [en.auth.continueWithGoogle, en.auth.continueWithApple]) {
+        expect(button(name)).toHaveStyle({ backgroundColor: palette[mode].raise, height: 52 });
+      }
     },
   );
 
   it('shows neither where the sheets are missing (Android has no Apple; Expo Go no Google)', async () => {
-    await show(<Welcome />);
-    expect(screen.queryByRole('button', { name: 'Continue with Apple' })).toBeNull();
+    await show(<Phone />);
+    expect(screen.queryByRole('button', { name: en.auth.continueWithApple })).toBeNull();
     expect(screen.queryByRole('button', { name: en.auth.continueWithGoogle })).toBeNull();
   });
 
   it('signs in with Google’s token; the gate takes it from there', async () => {
     withSheets();
-    await show(<Welcome />);
+    await show(<Phone />);
     await act(async () => fireEvent.press(button(en.auth.continueWithGoogle)));
     expect(google.configure).toHaveBeenCalledWith(
       expect.objectContaining({ webClientId: 'web.apps.example' }),
@@ -455,8 +446,8 @@ describe('Google and Apple on Welcome (FT-015)', () => {
   it('asks Apple for the name only, with a hashed nonce that Supabase gets unhashed (edge case A03)', async () => {
     withSheets();
     apple.signInAsync.mockResolvedValue({ identityToken: 'apple-token' });
-    await show(<Welcome />);
-    await act(async () => fireEvent.press(button('Continue with Apple')));
+    await show(<Phone />);
+    await act(async () => fireEvent.press(button(en.auth.continueWithApple)));
     const nonce = 'ab'.repeat(16);
     expect(apple.signInAsync).toHaveBeenCalledWith({
       requestedScopes: [AppleAuthentication.AppleAuthenticationScope.FULL_NAME],
@@ -469,15 +460,15 @@ describe('Google and Apple on Welcome (FT-015)', () => {
     });
   });
 
-  it('closing either sheet shows nothing and stays on Welcome (A12)', async () => {
+  it('closing either sheet shows nothing and stays there (A12)', async () => {
     withSheets();
     google.signIn.mockResolvedValue({ type: 'cancelled', data: null });
     apple.signInAsync.mockRejectedValue(
       Object.assign(new Error(), { code: 'ERR_REQUEST_CANCELED' }),
     );
-    await show(<Welcome />);
+    await show(<Phone />);
     await act(async () => fireEvent.press(button(en.auth.continueWithGoogle)));
-    await act(async () => fireEvent.press(button('Continue with Apple')));
+    await act(async () => fireEvent.press(button(en.auth.continueWithApple)));
     expect(auth.signInWithIdToken).not.toHaveBeenCalled();
     expect(screen.queryByText(en.errors.A13!)).toBeNull();
   });
@@ -485,19 +476,19 @@ describe('Google and Apple on Welcome (FT-015)', () => {
   it('a sheet that fails shows A13', async () => {
     withSheets();
     apple.signInAsync.mockRejectedValue(new Error('The operation couldn’t be completed.'));
-    await show(<Welcome />);
-    await act(async () => fireEvent.press(button('Continue with Apple')));
+    await show(<Phone />);
+    await act(async () => fireEvent.press(button(en.auth.continueWithApple)));
     expect(screen.getByText(en.errors.A13!)).toBeTruthy();
   });
 
   it('a refused sign-in (an email that belongs to an account) shows A13 without saying so, and offers the link after a phone code', async () => {
     withSheets();
     auth.signInWithIdToken.mockResolvedValue(authError(500, 'Database error saving new user'));
-    await show(<Welcome />);
+    await show(<Phone />);
     await act(async () => fireEvent.press(button(en.auth.continueWithGoogle)));
     expect(screen.getByText(en.errors.A13!)).toBeTruthy();
 
-    // Not on Welcome: only once the person is signed in with their phone.
+    // Not here: only once the person is signed in with their phone.
     await show(<LinkOffer signedIn={false} />);
     expect(screen.queryByText(en.auth.linkTitle('Google'))).toBeNull();
     await show(<LinkOffer signedIn />);
@@ -507,7 +498,7 @@ describe('Google and Apple on Welcome (FT-015)', () => {
   it('offline, it says so (G01)', async () => {
     withSheets();
     auth.signInWithIdToken.mockResolvedValue(authError(0, 'Network request failed'));
-    await show(<Welcome />);
+    await show(<Phone />);
     await act(async () => fireEvent.press(button(en.auth.continueWithGoogle)));
     expect(screen.getByText(en.errors.G01!)).toBeTruthy();
   });

@@ -2,15 +2,14 @@ import { border, space } from '@serious-ish/design-tokens';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { en } from '@/i18n/en';
 import { useTheme } from '@/theme/useTheme';
 
-import { IconButton } from './Button';
-import { CaretLeftIcon } from './icons';
+import { BackButton } from './Button';
 import { Text } from './Text';
 
-// 5.7 Header: 56 high on --bg. Top-level screens have a large title (Heading 1); detail screens
-// have a back arrow and a centred Heading 3. A --line divider appears once content scrolls under.
+// 5.7 Header: 56 high. Top-level screens have a large title (Heading 1); detail screens have a back
+// arrow and a centred Heading 3. Clear, so the screen's glow shows through; once content scrolls
+// under it, it fills with --bg and gains a --line divider. Sign-up and profile steps use StepScreen.
 const HEIGHT = 56;
 
 type Props = { title: string; onBack?: () => void; divider?: boolean };
@@ -22,14 +21,18 @@ export function Header({ title, onBack, divider = false }: Props) {
     <View
       style={[
         styles.header,
-        { paddingTop: insets.top, backgroundColor: c.bg },
-        divider && { borderBottomWidth: border.divider, borderBottomColor: c.line },
+        { paddingTop: insets.top },
+        divider && {
+          backgroundColor: c.bg,
+          borderBottomWidth: border.divider,
+          borderBottomColor: c.line,
+        },
       ]}
     >
       <View style={styles.row}>
         {onBack ? (
           <>
-            <IconButton icon={CaretLeftIcon} label={en.nav.back} onPress={onBack} bare />
+            <BackButton onPress={onBack} />
             <Text variant="h3" accessibilityRole="header" numberOfLines={1} style={styles.centred}>
               {title}
             </Text>

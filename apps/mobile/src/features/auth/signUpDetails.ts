@@ -75,6 +75,14 @@ export function dateOfBirthProblem(
   return iso <= '1900-01-01' || iso > local ? 'V02' : null;
 }
 
+// The age on a day, for the pill beside the date as it is typed. The server's own answer decides.
+export const ageOn = (iso: string, today = new Date()) => {
+  const [year, month, day] = iso.split('-').map(Number) as [number, number, number];
+  const had =
+    today.getMonth() + 1 > month || (today.getMonth() + 1 === month && today.getDate() >= day);
+  return today.getFullYear() - year - (had ? 0 : 1);
+};
+
 // 'under_18' locks the date and blocks the member: the gate then opens the block screen (A09).
 export async function saveDateOfBirth(month: string, day: string, year: string) {
   const result = await rpc(

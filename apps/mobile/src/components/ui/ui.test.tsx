@@ -1,4 +1,4 @@
-import { palette, photo } from '@serious-ish/design-tokens';
+import { depth, palette, photo } from '@serious-ish/design-tokens';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import type { ReactElement } from 'react';
 import { AccessibilityInfo, StyleSheet } from 'react-native';
@@ -108,10 +108,10 @@ describe('phone numbers (5.4)', () => {
     expect(phoneDigits('416.555.0123 ext 9')).toBe('4165550123');
   });
 
-  it('formats as (416) 555-0123 while typing', () => {
+  it('formats as 416 555 0123 while typing, as the deck writes it', () => {
     expect(formatPhone('416')).toBe('416');
-    expect(formatPhone('4165')).toBe('(416) 5');
-    expect(formatPhone('4165550123')).toBe('(416) 555-0123');
+    expect(formatPhone('4165')).toBe('416 5');
+    expect(formatPhone('4165550123')).toBe('416 555 0123');
   });
 });
 
@@ -125,11 +125,11 @@ describe('TextField (5.3)', () => {
     expect(onChangeText).toHaveBeenCalledWith('4165550123');
   });
 
-  it('outlines the focused field in --brand, 2 points', async () => {
+  it('outlines the focused field in --brand', async () => {
     await show(<TextField label="First name" value="" onChangeText={() => {}} />);
     const input = screen.getByLabelText('First name');
     await fireEvent(input, 'focus');
-    expect(flat(input.parent?.props.style)).toMatchObject({ borderColor: c.brand, borderWidth: 2 });
+    expect(flat(input.parent?.props.style)).toMatchObject({ boxShadow: depth(c).focus });
   });
 
   it('announces an error and shows it under the field', async () => {
@@ -146,9 +146,9 @@ describe('TextField (5.3)', () => {
     expect(announce).toHaveBeenCalledWith('Enter a full email address.');
   });
 
-  it('says "(optional)" on optional fields', async () => {
+  it('says "· optional" on optional fields', async () => {
     await show(<TextField label="Job title" optional value="" onChangeText={() => {}} />);
-    expect(screen.getByLabelText('Job title (optional)')).toBeTruthy();
+    expect(screen.getByLabelText('Job title · optional')).toBeTruthy();
   });
 });
 

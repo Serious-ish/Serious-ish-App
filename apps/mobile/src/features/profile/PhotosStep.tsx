@@ -4,14 +4,17 @@ import * as ImagePicker from 'expo-image-picker';
 import { useState } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
 
+import { HintCard } from '@/components/patterns/HintCard';
 import { Banner, type BannerKind } from '@/components/ui/Banner';
 import { Button } from '@/components/ui/Button';
 import { ErrorState } from '@/components/ui/ErrorState';
+import { LineIcon } from '@/components/ui/LineIcon';
 import { Sheet } from '@/components/ui/Sheet';
 import { Text } from '@/components/ui/Text';
 import { en } from '@/i18n/en';
 import { ApiError } from '@/lib/api';
 import { describeError } from '@/lib/errorCatalog';
+import { useTheme } from '@/theme/useTheme';
 import { serverNow } from '@/lib/serverClock';
 
 import { PhotoGrid } from './PhotoGrid';
@@ -76,6 +79,7 @@ export function photosBlocked(photos: Photo[], uploads: Upload[]): string | null
 }
 
 export function PhotosStep() {
+  const { c } = useTheme();
   const { saving, error, save } = useStepSave(10);
   const list = useQuery({
     queryKey: photoKeys.all,
@@ -211,9 +215,9 @@ export function PhotosStep() {
           }
         />
       )}
-      <Text variant="caption" color="muted">
-        {t.hint}
-      </Text>
+      <View style={styles.hint}>
+        <HintCard icon={<LineIcon name="lines" size={17} color={c.ink} />} text={t.hint} />
+      </View>
 
       <Sheet visible={open} onClose={close} title={titles[view.kind]}>
         <View style={styles.sheet}>
@@ -304,5 +308,6 @@ export function PhotosStep() {
 }
 
 const styles = StyleSheet.create({
+  hint: { marginTop: -1 }, // 14 under the grid, where fields are 15 apart
   sheet: { gap: space.sm },
 });

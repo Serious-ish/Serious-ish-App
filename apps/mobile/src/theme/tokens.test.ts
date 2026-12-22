@@ -87,16 +87,16 @@ describe('design tokens match Frontend Specification v1.5 section 02', () => {
 });
 
 describe('type, spacing and shape match sections 03 and 04', () => {
-  it('type scale (3.1)', () => {
+  it('type scale: the deck’s numbers where it draws a style, else 3.1', () => {
     const scale = (k: keyof typeof typography) => {
       const s = typography[k] as { fontFamily: string; fontSize: number; lineHeight: number };
       return [s.fontFamily, s.fontSize, s.lineHeight];
     };
-    expect(scale('displayL')).toEqual(['Prata_400Regular', 34, 42]);
+    expect(scale('displayL')).toEqual(['Sora_500Medium', 36, 39.6]);
     expect(scale('display')).toEqual(['Prata_400Regular', 28, 36]);
-    expect(scale('h1')).toEqual(['Sora_600SemiBold', 24, 30]);
+    expect(scale('h1')).toEqual(['Sora_500Medium', 30, 33]);
     expect(scale('h2')).toEqual(['Sora_600SemiBold', 20, 26]);
-    expect(scale('h3')).toEqual(['Sora_600SemiBold', 17, 22]);
+    expect(scale('h3')).toEqual(['Sora_500Medium', 16, 19.2]);
     expect(scale('bodyL')).toEqual(['Outfit_400Regular', 17, 26]);
     expect(scale('body')).toEqual(['Outfit_400Regular', 16, 24]);
     expect(scale('bodyS')).toEqual(['Outfit_400Regular', 14, 20]);

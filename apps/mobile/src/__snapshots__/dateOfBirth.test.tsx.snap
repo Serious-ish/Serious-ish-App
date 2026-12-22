@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`P01 The basics: date of birth saves a date, then shows only the age and the support route (dark) 1`] = `
+exports[`P01 The basics: date of birth reads the date back in words with the age, then saves it before the step (dark) 1`] = `
 <RNCSafeAreaProvider
   onInsetsChange={[Function]}
   style={
@@ -25,690 +25,945 @@ exports[`P01 The basics: date of birth saves a date, then shows only the age and
     }
   >
     <View
+      pointerEvents="none"
       style={
         [
           {
-            "paddingHorizontal": 20,
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
           },
           {
-            "backgroundColor": "#141010",
-            "paddingTop": 0,
+            "experimental_backgroundImage": "radial-gradient(130% 42% at 50% -4%, #302221 0%, #30222100 72%)",
+            "opacity": 0.9,
           },
-          false,
+        ]
+      }
+    />
+    <View
+      onLayout={[Function]}
+      style={
+        [
+          {
+            "flex": 1,
+          },
+          {
+            "paddingBottom": 0,
+          },
         ]
       }
     >
       <View
-        style={
-          {
-            "alignItems": "center",
-            "flexDirection": "row",
-            "minHeight": 56,
-          }
-        }
-      >
-        <Text
-          accessibilityRole="header"
-          maxFontSizeMultiplier={1.4}
-          numberOfLines={1}
-          style={
-            [
-              {
-                "fontFamily": "Sora_600SemiBold",
-                "fontSize": 24,
-                "lineHeight": 30,
-              },
-              {
-                "color": "#F3F1F1",
-              },
-              undefined,
-            ]
-          }
-        >
-          The basics
-        </Text>
-      </View>
-    </View>
-    <View
-      style={
-        {
-          "gap": 8,
-          "paddingHorizontal": 20,
-        }
-      }
-    >
-      <View
-        accessibilityLabel="1 of 11"
-        accessibilityRole="progressbar"
-        accessibilityValue={
-          {
-            "max": 100,
-            "min": 0,
-            "now": 9,
-          }
-        }
-        accessible={true}
-        style={
-          {
-            "flexDirection": "row",
-            "gap": 4,
-          }
-        }
-      >
-        <View
-          style={
-            [
-              {
-                "borderRadius": 999,
-                "height": 4,
-              },
-              {
-                "flex": 1,
-                "overflow": "hidden",
-              },
-              {
-                "backgroundColor": "#3D3333",
-              },
-            ]
-          }
-        >
-          <View
-            style={
-              [
-                {
-                  "borderRadius": 999,
-                  "height": 4,
-                },
-                {
-                  "backgroundColor": "#CE4746",
-                  "width": "9.090909090909092%",
-                },
-              ]
-            }
-          />
-        </View>
-      </View>
-      <Text
-        maxFontSizeMultiplier={1.4}
         style={
           [
             {
-              "fontFamily": "Outfit_400Regular",
-              "fontSize": 12,
-              "lineHeight": 16,
+              "alignItems": "center",
+              "flexDirection": "row",
+              "gap": 12,
+              "minHeight": 56,
+              "paddingHorizontal": 22,
             },
             {
-              "color": "#A59797",
+              "marginTop": 0,
             },
-            undefined,
           ]
         }
       >
-        1 of 11
-      </Text>
-    </View>
-    <RCTScrollView
-      automaticallyAdjustKeyboardInsets={true}
-      contentContainerStyle={
-        {
-          "gap": 20,
-          "padding": 20,
-        }
-      }
-      keyboardShouldPersistTaps="handled"
-    >
-      <View>
-        <Text
-          maxFontSizeMultiplier={1.4}
-          style={
-            [
-              {
-                "fontFamily": "Outfit_400Regular",
-                "fontSize": 16,
-                "lineHeight": 24,
-              },
-              {
-                "color": "#A59797",
-              },
-              undefined,
-            ]
-          }
-        >
-          Your birth date and location are required. Both shape who you see first.
-        </Text>
         <View
-          style={
+          accessibilityLabel="Back"
+          accessibilityRole="button"
+          accessibilityState={
             {
-              "gap": 12,
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
             }
           }
-        >
-          <Text
-            maxFontSizeMultiplier={1.4}
-            style={
-              [
-                {
-                  "fontFamily": "Outfit_500Medium",
-                  "fontSize": 14,
-                  "lineHeight": 18,
-                },
-                {
-                  "color": "#F3F1F1",
-                },
-                undefined,
-              ]
-            }
-          >
-            Date of birth
-          </Text>
-          <View
-            style={
-              {
-                "flexDirection": "row",
-              }
-            }
-          >
-            <View
-              style={
-                [
-                  {
-                    "borderRadius": 999,
-                    "justifyContent": "center",
-                    "minHeight": 32,
-                    "paddingHorizontal": 12,
-                  },
-                  {
-                    "backgroundColor": "#302221",
-                  },
-                ]
-              }
-            >
-              <Text
-                maxFontSizeMultiplier={1.2}
-                style={
-                  [
-                    {
-                      "fontFamily": "Outfit_500Medium",
-                      "fontSize": 14,
-                      "lineHeight": 18,
-                    },
-                    {
-                      "color": "#F3F1F1",
-                    },
-                    undefined,
-                  ]
-                }
-              >
-                Age 36
-              </Text>
-            </View>
-          </View>
-          <Text
-            maxFontSizeMultiplier={1.4}
-            style={
-              [
-                {
-                  "fontFamily": "Outfit_400Regular",
-                  "fontSize": 12,
-                  "lineHeight": 16,
-                },
-                {
-                  "color": "#A59797",
-                },
-                undefined,
-              ]
-            }
-          >
-            Only your age is shown on your profile. If your date of birth is wrong, contact support.
-          </Text>
-        </View>
-        <View
-          style={
+          accessibilityValue={
             {
-              "gap": 12,
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
             }
           }
-        >
-          <Text
-            maxFontSizeMultiplier={1.4}
-            style={
-              [
-                {
-                  "fontFamily": "Outfit_500Medium",
-                  "fontSize": 14,
-                  "lineHeight": 18,
-                },
-                {
-                  "color": "#F3F1F1",
-                },
-                undefined,
-              ]
-            }
-          >
-            Location
-          </Text>
-          <Text
-            maxFontSizeMultiplier={1.4}
-            style={
-              [
-                {
-                  "fontFamily": "Outfit_400Regular",
-                  "fontSize": 16,
-                  "lineHeight": 24,
-                },
-                {
-                  "color": "#A59797",
-                },
-                undefined,
-              ]
-            }
-          >
-            We use your neighbourhood to suggest people near you. Only a rounded area is saved, and others see a broad area at most.
-          </Text>
-          <View
-            accessibilityLabel="Choose my neighbourhood"
-            accessibilityRole="button"
-            accessibilityState={
-              {
-                "busy": false,
-                "checked": undefined,
-                "disabled": false,
-                "expanded": undefined,
-                "selected": undefined,
-              }
-            }
-            accessibilityValue={
-              {
-                "max": undefined,
-                "min": undefined,
-                "now": undefined,
-                "text": undefined,
-              }
-            }
-            accessible={true}
-            collapsable={false}
-            focusable={true}
-            onBlur={[Function]}
-            onClick={[Function]}
-            onFocus={[Function]}
-            onResponderGrant={[Function]}
-            onResponderMove={[Function]}
-            onResponderRelease={[Function]}
-            onResponderTerminate={[Function]}
-            onResponderTerminationRequest={[Function]}
-            onStartShouldSetResponder={[Function]}
-            style={
-              {
-                "minHeight": 56,
-                "minWidth": 48,
-              }
-            }
-          >
-            <View
-              style={
-                [
-                  {
-                    "alignItems": "center",
-                    "borderRadius": 999,
-                    "flexDirection": "row",
-                    "flexGrow": 1,
-                    "gap": 8,
-                    "justifyContent": "center",
-                  },
-                  {
-                    "paddingHorizontal": 24,
-                    "paddingVertical": 8,
-                  },
-                  {
-                    "backgroundColor": "#2B2121",
-                  },
-                  {
-                    "borderColor": "#3D3333",
-                    "borderWidth": 1.5,
-                  },
-                  {
-                    "boxShadow": "0 1px 3px rgba(0,0,0,0.44), inset 0 1px 0 rgba(255,255,255,.07)",
-                  },
-                  {
-                    "transform": [
-                      {
-                        "scale": 1,
-                      },
-                    ],
-                  },
-                ]
-              }
-            >
-              <Text
-                maxFontSizeMultiplier={1.2}
-                style={
-                  [
-                    {
-                      "fontFamily": "Outfit_600SemiBold",
-                      "fontSize": 17,
-                      "lineHeight": 22,
-                    },
-                    {
-                      "color": "#F3F1F1",
-                    },
-                    [
-                      false,
-                      false,
-                    ],
-                  ]
-                }
-              >
-                Choose my neighbourhood
-              </Text>
-            </View>
-          </View>
-        </View>
-        <View
-          style={
-            {
-              "gap": 8,
-            }
-          }
-        >
-          <Text
-            maxFontSizeMultiplier={1.4}
-            style={
-              [
-                {
-                  "fontFamily": "Outfit_500Medium",
-                  "fontSize": 14,
-                  "lineHeight": 18,
-                },
-                {
-                  "color": "#F3F1F1",
-                },
-                undefined,
-              ]
-            }
-          >
-            Hometown (optional)
-          </Text>
-          <View
-            style={
-              [
-                {
-                  "borderRadius": 16,
-                  "flexDirection": "row",
-                  "gap": 8,
-                  "paddingHorizontal": 16,
-                },
-                {
-                  "alignItems": "center",
-                  "minHeight": 56,
-                },
-                {
-                  "backgroundColor": "#2B2121",
-                },
-                {
-                  "borderColor": "#A59797",
-                  "borderWidth": 1.5,
-                },
-              ]
-            }
-          >
-            <TextInput
-              accessibilityLabel="Hometown (optional)"
-              accessibilityState={
-                {
-                  "disabled": false,
-                }
-              }
-              autoCapitalize="words"
-              editable={true}
-              maxFontSizeMultiplier={1.4}
-              maxLength={50}
-              onBlur={[Function]}
-              onChangeText={[Function]}
-              onFocus={[Function]}
-              placeholderTextColor="#A59797"
-              scrollEnabled={false}
-              selectionColor="#CE4746"
-              style={
-                [
-                  {
-                    "fontFamily": "Outfit_400Regular",
-                    "fontSize": 16,
-                    "lineHeight": 24,
-                  },
-                  {
-                    "alignSelf": "stretch",
-                    "flex": 1,
-                  },
-                  {
-                    "color": "#F3F1F1",
-                  },
-                  false,
-                ]
-              }
-              value=""
-            />
-          </View>
-          <View
-            style={
-              {
-                "flexDirection": "row",
-                "gap": 8,
-                "marginTop": -2,
-              }
-            }
-          >
-            <Text
-              maxFontSizeMultiplier={1.4}
-              style={
-                [
-                  {
-                    "fontFamily": "Outfit_400Regular",
-                    "fontSize": 12,
-                    "lineHeight": 16,
-                  },
-                  {
-                    "color": "#A59797",
-                  },
-                  {
-                    "marginLeft": "auto",
-                  },
-                ]
-              }
-            >
-              0 / 50
-            </Text>
-          </View>
-        </View>
-        <View
-          style={
-            {
-              "gap": 8,
-            }
-          }
-        >
-          <Text
-            maxFontSizeMultiplier={1.4}
-            style={
-              [
-                {
-                  "fontFamily": "Outfit_500Medium",
-                  "fontSize": 14,
-                  "lineHeight": 18,
-                },
-                {
-                  "color": "#F3F1F1",
-                },
-                undefined,
-              ]
-            }
-          >
-            Height in cm (optional)
-          </Text>
-          <View
-            style={
-              [
-                {
-                  "borderRadius": 16,
-                  "flexDirection": "row",
-                  "gap": 8,
-                  "paddingHorizontal": 16,
-                },
-                {
-                  "alignItems": "center",
-                  "minHeight": 56,
-                },
-                {
-                  "backgroundColor": "#2B2121",
-                },
-                {
-                  "borderColor": "#A59797",
-                  "borderWidth": 1.5,
-                },
-              ]
-            }
-          >
-            <TextInput
-              accessibilityLabel="Height in cm (optional)"
-              accessibilityState={
-                {
-                  "disabled": false,
-                }
-              }
-              editable={true}
-              keyboardType="number-pad"
-              maxFontSizeMultiplier={1.4}
-              onBlur={[Function]}
-              onChangeText={[Function]}
-              onFocus={[Function]}
-              placeholderTextColor="#A59797"
-              scrollEnabled={false}
-              selectionColor="#CE4746"
-              style={
-                [
-                  {
-                    "fontFamily": "Outfit_400Regular",
-                    "fontSize": 16,
-                    "lineHeight": 24,
-                  },
-                  {
-                    "alignSelf": "stretch",
-                    "flex": 1,
-                  },
-                  {
-                    "color": "#F3F1F1",
-                  },
-                  false,
-                ]
-              }
-              value=""
-            />
-          </View>
-        </View>
-      </View>
-    </RCTScrollView>
-    <View
-      style={
-        [
-          {
-            "gap": 12,
-            "paddingHorizontal": 20,
-          },
-          {
-            "paddingBottom": 20,
-          },
-        ]
-      }
-    >
-      <View
-        accessibilityLabel="Continue"
-        accessibilityRole="button"
-        accessibilityState={
-          {
-            "busy": false,
-            "checked": undefined,
-            "disabled": false,
-            "expanded": undefined,
-            "selected": undefined,
-          }
-        }
-        accessibilityValue={
-          {
-            "max": undefined,
-            "min": undefined,
-            "now": undefined,
-            "text": undefined,
-          }
-        }
-        accessible={true}
-        collapsable={false}
-        focusable={true}
-        onBlur={[Function]}
-        onClick={[Function]}
-        onFocus={[Function]}
-        onResponderGrant={[Function]}
-        onResponderMove={[Function]}
-        onResponderRelease={[Function]}
-        onResponderTerminate={[Function]}
-        onResponderTerminationRequest={[Function]}
-        onStartShouldSetResponder={[Function]}
-        style={
-          {
-            "minHeight": 56,
-            "minWidth": 48,
-          }
-        }
-      >
-        <View
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          hitSlop={2}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
           style={
             [
               {
                 "alignItems": "center",
                 "borderRadius": 999,
-                "flexDirection": "row",
-                "flexGrow": 1,
-                "gap": 8,
+                "height": 48,
                 "justifyContent": "center",
+                "width": 48,
               },
               {
-                "paddingHorizontal": 24,
-                "paddingVertical": 8,
+                "height": 44,
+                "marginLeft": -6,
+                "width": 44,
               },
               {
-                "backgroundColor": "#CE4746",
+                "backgroundColor": "#2B2121",
+                "boxShadow": "inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,0.32999999999999996), 0 8px 20px rgba(0,0,0,0.44)",
               },
-              false,
-              undefined,
-              {
-                "transform": [
+            ]
+          }
+        >
+          <RNSVGSvgView
+            accessible={false}
+            align="xMidYMid"
+            bbHeight={20}
+            bbWidth={20}
+            fill="none"
+            focusable={false}
+            height={20}
+            meetOrSlice={0}
+            minX={0}
+            minY={0}
+            style={
+              [
+                {
+                  "backgroundColor": "transparent",
+                  "borderWidth": 0,
+                },
+                {
+                  "flex": 0,
+                  "height": 20,
+                  "width": 20,
+                },
+              ]
+            }
+            vbHeight={24}
+            vbWidth={24}
+            width={20}
+          >
+            <RNSVGGroup
+              fill={null}
+              propList={
+                [
+                  "fill",
+                ]
+              }
+            >
+              <RNSVGPath
+                d="m14.5 5.5-7 6.5 7 6.5"
+                fill={
                   {
-                    "scale": 1,
+                    "payload": 4278190080,
+                    "type": 0,
+                  }
+                }
+                propList={
+                  [
+                    "stroke",
+                    "strokeWidth",
+                    "strokeLinecap",
+                    "strokeLinejoin",
+                  ]
+                }
+                stroke={
+                  {
+                    "payload": 4294177265,
+                    "type": 0,
+                  }
+                }
+                strokeLinecap={1}
+                strokeLinejoin={1}
+                strokeWidth={1.8}
+              />
+            </RNSVGGroup>
+          </RNSVGSvgView>
+        </View>
+        <View
+          style={
+            {
+              "flex": 1,
+            }
+          }
+        >
+          <View
+            accessibilityLabel="1 of 11"
+            accessibilityRole="progressbar"
+            accessibilityValue={
+              {
+                "max": 100,
+                "min": 0,
+                "now": 9,
+              }
+            }
+            accessible={true}
+            style={
+              {
+                "flexDirection": "row",
+                "gap": 4,
+              }
+            }
+          >
+            <View
+              style={
+                [
+                  {
+                    "borderRadius": 999,
+                    "height": 4,
                   },
-                ],
+                  {
+                    "flex": 1,
+                    "overflow": "hidden",
+                  },
+                  {
+                    "backgroundColor": "#3D3333",
+                  },
+                ]
+              }
+            >
+              <View
+                style={
+                  [
+                    {
+                      "borderRadius": 999,
+                      "height": 4,
+                    },
+                    {
+                      "backgroundColor": "#CE4746",
+                      "width": "9.090909090909092%",
+                    },
+                  ]
+                }
+              />
+            </View>
+          </View>
+        </View>
+        <View
+          style={
+            [
+              {
+                "borderRadius": 999,
+                "justifyContent": "center",
+                "minHeight": 30,
+                "paddingHorizontal": 12,
+              },
+              {
+                "backgroundColor": "#2B2121",
+                "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 6px 14px rgba(0,0,0,0.44)",
               },
             ]
           }
         >
           <Text
+            lineBreakStrategyIOS="push-out"
             maxFontSizeMultiplier={1.2}
             style={
               [
                 {
-                  "fontFamily": "Outfit_600SemiBold",
-                  "fontSize": 17,
-                  "lineHeight": 22,
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 12,
+                  "lineHeight": 16,
                 },
+                undefined,
                 {
-                  "color": "#FFFFFF",
+                  "color": "#F3F1F1",
                 },
-                [
-                  false,
-                  false,
-                ],
+                undefined,
               ]
             }
           >
-            Continue
+            1 of 11
           </Text>
+        </View>
+      </View>
+      <RCTScrollView
+        contentContainerStyle={
+          {
+            "gap": 15,
+            "paddingBottom": 24,
+            "paddingHorizontal": 22,
+            "paddingTop": 4,
+          }
+        }
+        keyboardShouldPersistTaps="handled"
+      >
+        <View>
+          <View
+            style={
+              {
+                "gap": 9,
+                "marginBottom": 1,
+              }
+            }
+          >
+            <Text
+              accessibilityRole="header"
+              lineBreakStrategyIOS="none"
+              maxFontSizeMultiplier={1.4}
+              style={
+                [
+                  {
+                    "fontFamily": "Sora_500Medium",
+                    "fontSize": 30,
+                    "letterSpacing": -1.2,
+                    "lineHeight": 33,
+                  },
+                  {
+                    "transform": [
+                      {
+                        "translateY": 2.3999999999999986,
+                      },
+                    ],
+                  },
+                  {
+                    "color": "#F3F1F1",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              The basics
+            </Text>
+            <Text
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.4}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 14.5,
+                    "lineHeight": 21.5,
+                  },
+                  undefined,
+                  {
+                    "color": "#A59797",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Birthdate and location are required. Both shape who you see first.
+            </Text>
+          </View>
+          <View
+            style={
+              {
+                "gap": 7,
+              }
+            }
+          >
+            <Text
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.4}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 12.5,
+                    "lineHeight": 16,
+                    "marginVertical": -2,
+                  },
+                  undefined,
+                  {
+                    "color": "#A59797",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Date of birth
+            </Text>
+            <View
+              accessibilityHint="Only your age is shown. This cannot be changed later."
+              accessibilityLabel="Date of birth, 1 April 1990"
+              accessibilityRole="text"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": true,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "borderRadius": 18,
+                    "flexDirection": "row",
+                    "paddingHorizontal": 16,
+                  },
+                  {
+                    "alignItems": "center",
+                    "minHeight": 78,
+                  },
+                  {
+                    "backgroundColor": "#2B2121",
+                    "boxShadow": "inset 0 0 0 1px #3D3333",
+                  },
+                ]
+              }
+            >
+              <Text
+                lineBreakStrategyIOS="push-out"
+                maxFontSizeMultiplier={1.4}
+                style={
+                  [
+                    {
+                      "fontFamily": "Outfit_400Regular",
+                      "fontSize": 15,
+                      "lineHeight": 20.25,
+                    },
+                    undefined,
+                    {
+                      "color": "#F3F1F1",
+                    },
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                1 April 1990
+              </Text>
+              <View
+                style={
+                  [
+                    {
+                      "alignItems": "center",
+                      "borderRadius": 12,
+                      "flexDirection": "row",
+                      "gap": 5,
+                      "height": 32,
+                      "marginRight": -6,
+                      "paddingHorizontal": 12,
+                    },
+                    {
+                      "backgroundColor": "#CE4746",
+                      "boxShadow": "0 6px 14px rgba(166,38,37,0.28)",
+                    },
+                  ]
+                }
+              >
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.2}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Sora_500Medium",
+                        "fontSize": 15,
+                        "lineHeight": 20,
+                      },
+                      undefined,
+                      {
+                        "color": "#FFFFFF",
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  36
+                </Text>
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.2}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 13,
+                        "lineHeight": 19.5,
+                      },
+                      undefined,
+                      {
+                        "color": "#FFFFFF",
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  years old
+                </Text>
+              </View>
+            </View>
+            <View
+              style={
+                {
+                  "flexDirection": "row",
+                  "gap": 8,
+                  "marginTop": 1,
+                }
+              }
+            >
+              <Text
+                lineBreakStrategyIOS="push-out"
+                maxFontSizeMultiplier={1.4}
+                style={
+                  [
+                    {
+                      "fontFamily": "Outfit_400Regular",
+                      "fontSize": 12,
+                      "lineHeight": 17.4,
+                    },
+                    undefined,
+                    {
+                      "color": "#A59797",
+                    },
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Only your age is shown. This cannot be changed later.
+              </Text>
+            </View>
+          </View>
+          <View
+            style={
+              {
+                "gap": 7,
+              }
+            }
+          >
+            <Text
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.4}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 12.5,
+                    "lineHeight": 16,
+                    "marginVertical": -2,
+                  },
+                  undefined,
+                  {
+                    "color": "#A59797",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Location
+            </Text>
+            <View
+              accessibilityLabel="Location, Leslieville"
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": false,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "borderRadius": 18,
+                    "flexDirection": "row",
+                    "paddingHorizontal": 16,
+                  },
+                  {
+                    "alignItems": "center",
+                    "minHeight": 78,
+                  },
+                  {
+                    "backgroundColor": "#2B2121",
+                    "boxShadow": "inset 0 0 0 1px #3D3333",
+                  },
+                ]
+              }
+            >
+              <Text
+                lineBreakStrategyIOS="push-out"
+                maxFontSizeMultiplier={1.4}
+                style={
+                  [
+                    {
+                      "fontFamily": "Outfit_400Regular",
+                      "fontSize": 15,
+                      "lineHeight": 20.25,
+                    },
+                    undefined,
+                    {
+                      "color": "#F3F1F1",
+                    },
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Leslieville
+              </Text>
+            </View>
+          </View>
+          <View
+            style={
+              {
+                "gap": 7,
+              }
+            }
+          >
+            <Text
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.4}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 12.5,
+                    "lineHeight": 16,
+                    "marginVertical": -2,
+                  },
+                  undefined,
+                  {
+                    "color": "#A59797",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Hometown
+            </Text>
+            <View
+              style={
+                {
+                  "flexDirection": "row",
+                  "gap": 8,
+                }
+              }
+            >
+              <View
+                style={
+                  [
+                    {
+                      "borderRadius": 18,
+                      "flexDirection": "row",
+                      "paddingHorizontal": 16,
+                    },
+                    {
+                      "flex": 1,
+                    },
+                    {
+                      "alignItems": "center",
+                      "minHeight": 78,
+                    },
+                    {
+                      "backgroundColor": "#2B2121",
+                      "boxShadow": "inset 0 0 0 1px #3D3333",
+                    },
+                  ]
+                }
+              >
+                <TextInput
+                  accessibilityLabel="Hometown"
+                  accessibilityState={
+                    {
+                      "disabled": false,
+                    }
+                  }
+                  autoCapitalize="words"
+                  editable={true}
+                  maxFontSizeMultiplier={1.4}
+                  maxLength={50}
+                  onBlur={[Function]}
+                  onChangeText={[Function]}
+                  onFocus={[Function]}
+                  placeholderTextColor="#A59797"
+                  scrollEnabled={false}
+                  selectionColor="#CE4746"
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 15,
+                        "lineHeight": 20.25,
+                      },
+                      {
+                        "lineHeight": undefined,
+                      },
+                      {
+                        "alignSelf": "stretch",
+                        "flex": 1,
+                      },
+                      {
+                        "color": "#F3F1F1",
+                      },
+                      false,
+                    ]
+                  }
+                  value=""
+                />
+              </View>
+            </View>
+          </View>
+          <View
+            style={
+              {
+                "gap": 7,
+              }
+            }
+          >
+            <Text
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.4}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 12.5,
+                    "lineHeight": 16,
+                    "marginVertical": -2,
+                  },
+                  undefined,
+                  {
+                    "color": "#A59797",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Height
+            </Text>
+            <View
+              style={
+                {
+                  "flexDirection": "row",
+                  "gap": 8,
+                }
+              }
+            >
+              <View
+                style={
+                  [
+                    {
+                      "borderRadius": 18,
+                      "flexDirection": "row",
+                      "paddingHorizontal": 16,
+                    },
+                    {
+                      "flex": 1,
+                    },
+                    {
+                      "alignItems": "center",
+                      "minHeight": 78,
+                    },
+                    {
+                      "backgroundColor": "#2B2121",
+                      "boxShadow": "inset 0 0 0 1px #3D3333",
+                    },
+                  ]
+                }
+              >
+                <TextInput
+                  accessibilityLabel="Height"
+                  accessibilityState={
+                    {
+                      "disabled": false,
+                    }
+                  }
+                  editable={true}
+                  keyboardType="number-pad"
+                  maxFontSizeMultiplier={1.4}
+                  onBlur={[Function]}
+                  onChangeText={[Function]}
+                  onFocus={[Function]}
+                  placeholder="cm"
+                  placeholderTextColor="#A59797"
+                  scrollEnabled={false}
+                  selectionColor="#CE4746"
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 15,
+                        "lineHeight": 20.25,
+                      },
+                      {
+                        "lineHeight": undefined,
+                      },
+                      {
+                        "alignSelf": "stretch",
+                        "flex": 1,
+                      },
+                      {
+                        "color": "#F3F1F1",
+                      },
+                      false,
+                    ]
+                  }
+                  value=""
+                />
+              </View>
+            </View>
+          </View>
+        </View>
+      </RCTScrollView>
+      <View
+        style={
+          [
+            {
+              "gap": 9,
+              "paddingHorizontal": 22,
+              "paddingTop": 14,
+            },
+            {
+              "paddingBottom": 32,
+            },
+          ]
+        }
+      >
+        <View
+          accessibilityLabel="Continue"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": false,
+              "checked": undefined,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "minHeight": 56,
+              "minWidth": 48,
+            }
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "borderRadius": 999,
+                  "flexDirection": "row",
+                  "flexGrow": 1,
+                  "gap": 8,
+                  "justifyContent": "center",
+                },
+                {
+                  "paddingHorizontal": 24,
+                  "paddingVertical": 8,
+                },
+                {
+                  "backgroundColor": "#CE4746",
+                },
+                false,
+                {
+                  "boxShadow": "0 12px 26px rgba(166,38,37,0.3)",
+                },
+                {
+                  "transform": [
+                    {
+                      "scale": 1,
+                    },
+                  ],
+                },
+              ]
+            }
+          >
+            <Text
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.2}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_500Medium",
+                    "fontSize": 16,
+                    "lineHeight": 20,
+                  },
+                  undefined,
+                  {
+                    "color": "#FFFFFF",
+                  },
+                  [
+                    false,
+                    false,
+                  ],
+                ]
+              }
+            >
+              Continue
+            </Text>
+          </View>
         </View>
       </View>
     </View>
@@ -716,7 +971,7 @@ exports[`P01 The basics: date of birth saves a date, then shows only the age and
 </RNCSafeAreaProvider>
 `;
 
-exports[`P01 The basics: date of birth saves a date, then shows only the age and the support route (light) 1`] = `
+exports[`P01 The basics: date of birth reads the date back in words with the age, then saves it before the step (light) 1`] = `
 <RNCSafeAreaProvider
   onInsetsChange={[Function]}
   style={
@@ -741,687 +996,945 @@ exports[`P01 The basics: date of birth saves a date, then shows only the age and
     }
   >
     <View
+      pointerEvents="none"
       style={
         [
           {
-            "paddingHorizontal": 20,
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
           },
           {
-            "backgroundColor": "#FFFFFF",
-            "paddingTop": 0,
+            "experimental_backgroundImage": "radial-gradient(130% 42% at 50% -4%, #F5D8D5 0%, #F5D8D500 72%)",
+            "opacity": 0.9,
           },
-          false,
+        ]
+      }
+    />
+    <View
+      onLayout={[Function]}
+      style={
+        [
+          {
+            "flex": 1,
+          },
+          {
+            "paddingBottom": 0,
+          },
         ]
       }
     >
       <View
-        style={
-          {
-            "alignItems": "center",
-            "flexDirection": "row",
-            "minHeight": 56,
-          }
-        }
-      >
-        <Text
-          accessibilityRole="header"
-          maxFontSizeMultiplier={1.4}
-          numberOfLines={1}
-          style={
-            [
-              {
-                "fontFamily": "Sora_600SemiBold",
-                "fontSize": 24,
-                "lineHeight": 30,
-              },
-              {
-                "color": "#361616",
-              },
-              undefined,
-            ]
-          }
-        >
-          The basics
-        </Text>
-      </View>
-    </View>
-    <View
-      style={
-        {
-          "gap": 8,
-          "paddingHorizontal": 20,
-        }
-      }
-    >
-      <View
-        accessibilityLabel="1 of 11"
-        accessibilityRole="progressbar"
-        accessibilityValue={
-          {
-            "max": 100,
-            "min": 0,
-            "now": 9,
-          }
-        }
-        accessible={true}
-        style={
-          {
-            "flexDirection": "row",
-            "gap": 4,
-          }
-        }
-      >
-        <View
-          style={
-            [
-              {
-                "borderRadius": 999,
-                "height": 4,
-              },
-              {
-                "flex": 1,
-                "overflow": "hidden",
-              },
-              {
-                "backgroundColor": "#E9D2D2",
-              },
-            ]
-          }
-        >
-          <View
-            style={
-              [
-                {
-                  "borderRadius": 999,
-                  "height": 4,
-                },
-                {
-                  "backgroundColor": "#A62625",
-                  "width": "9.090909090909092%",
-                },
-              ]
-            }
-          />
-        </View>
-      </View>
-      <Text
-        maxFontSizeMultiplier={1.4}
         style={
           [
             {
-              "fontFamily": "Outfit_400Regular",
-              "fontSize": 12,
-              "lineHeight": 16,
+              "alignItems": "center",
+              "flexDirection": "row",
+              "gap": 12,
+              "minHeight": 56,
+              "paddingHorizontal": 22,
             },
             {
-              "color": "#886363",
+              "marginTop": 0,
             },
-            undefined,
           ]
         }
       >
-        1 of 11
-      </Text>
-    </View>
-    <RCTScrollView
-      automaticallyAdjustKeyboardInsets={true}
-      contentContainerStyle={
-        {
-          "gap": 20,
-          "padding": 20,
-        }
-      }
-      keyboardShouldPersistTaps="handled"
-    >
-      <View>
-        <Text
-          maxFontSizeMultiplier={1.4}
-          style={
-            [
-              {
-                "fontFamily": "Outfit_400Regular",
-                "fontSize": 16,
-                "lineHeight": 24,
-              },
-              {
-                "color": "#886363",
-              },
-              undefined,
-            ]
-          }
-        >
-          Your birth date and location are required. Both shape who you see first.
-        </Text>
         <View
-          style={
+          accessibilityLabel="Back"
+          accessibilityRole="button"
+          accessibilityState={
             {
-              "gap": 12,
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
             }
           }
-        >
-          <Text
-            maxFontSizeMultiplier={1.4}
-            style={
-              [
-                {
-                  "fontFamily": "Outfit_500Medium",
-                  "fontSize": 14,
-                  "lineHeight": 18,
-                },
-                {
-                  "color": "#361616",
-                },
-                undefined,
-              ]
-            }
-          >
-            Date of birth
-          </Text>
-          <View
-            style={
-              {
-                "flexDirection": "row",
-              }
-            }
-          >
-            <View
-              style={
-                [
-                  {
-                    "borderRadius": 999,
-                    "justifyContent": "center",
-                    "minHeight": 32,
-                    "paddingHorizontal": 12,
-                  },
-                  {
-                    "backgroundColor": "#F5D8D5",
-                  },
-                ]
-              }
-            >
-              <Text
-                maxFontSizeMultiplier={1.2}
-                style={
-                  [
-                    {
-                      "fontFamily": "Outfit_500Medium",
-                      "fontSize": 14,
-                      "lineHeight": 18,
-                    },
-                    {
-                      "color": "#361616",
-                    },
-                    undefined,
-                  ]
-                }
-              >
-                Age 36
-              </Text>
-            </View>
-          </View>
-          <Text
-            maxFontSizeMultiplier={1.4}
-            style={
-              [
-                {
-                  "fontFamily": "Outfit_400Regular",
-                  "fontSize": 12,
-                  "lineHeight": 16,
-                },
-                {
-                  "color": "#886363",
-                },
-                undefined,
-              ]
-            }
-          >
-            Only your age is shown on your profile. If your date of birth is wrong, contact support.
-          </Text>
-        </View>
-        <View
-          style={
+          accessibilityValue={
             {
-              "gap": 12,
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
             }
           }
-        >
-          <Text
-            maxFontSizeMultiplier={1.4}
-            style={
-              [
-                {
-                  "fontFamily": "Outfit_500Medium",
-                  "fontSize": 14,
-                  "lineHeight": 18,
-                },
-                {
-                  "color": "#361616",
-                },
-                undefined,
-              ]
-            }
-          >
-            Location
-          </Text>
-          <Text
-            maxFontSizeMultiplier={1.4}
-            style={
-              [
-                {
-                  "fontFamily": "Outfit_400Regular",
-                  "fontSize": 16,
-                  "lineHeight": 24,
-                },
-                {
-                  "color": "#886363",
-                },
-                undefined,
-              ]
-            }
-          >
-            We use your neighbourhood to suggest people near you. Only a rounded area is saved, and others see a broad area at most.
-          </Text>
-          <View
-            accessibilityLabel="Choose my neighbourhood"
-            accessibilityRole="button"
-            accessibilityState={
-              {
-                "busy": false,
-                "checked": undefined,
-                "disabled": false,
-                "expanded": undefined,
-                "selected": undefined,
-              }
-            }
-            accessibilityValue={
-              {
-                "max": undefined,
-                "min": undefined,
-                "now": undefined,
-                "text": undefined,
-              }
-            }
-            accessible={true}
-            collapsable={false}
-            focusable={true}
-            onBlur={[Function]}
-            onClick={[Function]}
-            onFocus={[Function]}
-            onResponderGrant={[Function]}
-            onResponderMove={[Function]}
-            onResponderRelease={[Function]}
-            onResponderTerminate={[Function]}
-            onResponderTerminationRequest={[Function]}
-            onStartShouldSetResponder={[Function]}
-            style={
-              {
-                "minHeight": 56,
-                "minWidth": 48,
-              }
-            }
-          >
-            <View
-              style={
-                [
-                  {
-                    "alignItems": "center",
-                    "borderRadius": 999,
-                    "flexDirection": "row",
-                    "flexGrow": 1,
-                    "gap": 8,
-                    "justifyContent": "center",
-                  },
-                  {
-                    "paddingHorizontal": 24,
-                    "paddingVertical": 8,
-                  },
-                  {
-                    "backgroundColor": "#FFFFFF",
-                  },
-                  false,
-                  {
-                    "boxShadow": "0 1px 3px rgba(54,22,22,0.08)",
-                  },
-                  {
-                    "transform": [
-                      {
-                        "scale": 1,
-                      },
-                    ],
-                  },
-                ]
-              }
-            >
-              <Text
-                maxFontSizeMultiplier={1.2}
-                style={
-                  [
-                    {
-                      "fontFamily": "Outfit_600SemiBold",
-                      "fontSize": 17,
-                      "lineHeight": 22,
-                    },
-                    {
-                      "color": "#361616",
-                    },
-                    [
-                      false,
-                      false,
-                    ],
-                  ]
-                }
-              >
-                Choose my neighbourhood
-              </Text>
-            </View>
-          </View>
-        </View>
-        <View
-          style={
-            {
-              "gap": 8,
-            }
-          }
-        >
-          <Text
-            maxFontSizeMultiplier={1.4}
-            style={
-              [
-                {
-                  "fontFamily": "Outfit_500Medium",
-                  "fontSize": 14,
-                  "lineHeight": 18,
-                },
-                {
-                  "color": "#361616",
-                },
-                undefined,
-              ]
-            }
-          >
-            Hometown (optional)
-          </Text>
-          <View
-            style={
-              [
-                {
-                  "borderRadius": 16,
-                  "flexDirection": "row",
-                  "gap": 8,
-                  "paddingHorizontal": 16,
-                },
-                {
-                  "alignItems": "center",
-                  "minHeight": 56,
-                },
-                {
-                  "backgroundColor": "#FFFFFF",
-                },
-                {
-                  "borderColor": "#886363",
-                  "borderWidth": 1.5,
-                },
-              ]
-            }
-          >
-            <TextInput
-              accessibilityLabel="Hometown (optional)"
-              accessibilityState={
-                {
-                  "disabled": false,
-                }
-              }
-              autoCapitalize="words"
-              editable={true}
-              maxFontSizeMultiplier={1.4}
-              maxLength={50}
-              onBlur={[Function]}
-              onChangeText={[Function]}
-              onFocus={[Function]}
-              placeholderTextColor="#886363"
-              scrollEnabled={false}
-              selectionColor="#A62625"
-              style={
-                [
-                  {
-                    "fontFamily": "Outfit_400Regular",
-                    "fontSize": 16,
-                    "lineHeight": 24,
-                  },
-                  {
-                    "alignSelf": "stretch",
-                    "flex": 1,
-                  },
-                  {
-                    "color": "#361616",
-                  },
-                  false,
-                ]
-              }
-              value=""
-            />
-          </View>
-          <View
-            style={
-              {
-                "flexDirection": "row",
-                "gap": 8,
-                "marginTop": -2,
-              }
-            }
-          >
-            <Text
-              maxFontSizeMultiplier={1.4}
-              style={
-                [
-                  {
-                    "fontFamily": "Outfit_400Regular",
-                    "fontSize": 12,
-                    "lineHeight": 16,
-                  },
-                  {
-                    "color": "#886363",
-                  },
-                  {
-                    "marginLeft": "auto",
-                  },
-                ]
-              }
-            >
-              0 / 50
-            </Text>
-          </View>
-        </View>
-        <View
-          style={
-            {
-              "gap": 8,
-            }
-          }
-        >
-          <Text
-            maxFontSizeMultiplier={1.4}
-            style={
-              [
-                {
-                  "fontFamily": "Outfit_500Medium",
-                  "fontSize": 14,
-                  "lineHeight": 18,
-                },
-                {
-                  "color": "#361616",
-                },
-                undefined,
-              ]
-            }
-          >
-            Height in cm (optional)
-          </Text>
-          <View
-            style={
-              [
-                {
-                  "borderRadius": 16,
-                  "flexDirection": "row",
-                  "gap": 8,
-                  "paddingHorizontal": 16,
-                },
-                {
-                  "alignItems": "center",
-                  "minHeight": 56,
-                },
-                {
-                  "backgroundColor": "#FFFFFF",
-                },
-                {
-                  "borderColor": "#886363",
-                  "borderWidth": 1.5,
-                },
-              ]
-            }
-          >
-            <TextInput
-              accessibilityLabel="Height in cm (optional)"
-              accessibilityState={
-                {
-                  "disabled": false,
-                }
-              }
-              editable={true}
-              keyboardType="number-pad"
-              maxFontSizeMultiplier={1.4}
-              onBlur={[Function]}
-              onChangeText={[Function]}
-              onFocus={[Function]}
-              placeholderTextColor="#886363"
-              scrollEnabled={false}
-              selectionColor="#A62625"
-              style={
-                [
-                  {
-                    "fontFamily": "Outfit_400Regular",
-                    "fontSize": 16,
-                    "lineHeight": 24,
-                  },
-                  {
-                    "alignSelf": "stretch",
-                    "flex": 1,
-                  },
-                  {
-                    "color": "#361616",
-                  },
-                  false,
-                ]
-              }
-              value=""
-            />
-          </View>
-        </View>
-      </View>
-    </RCTScrollView>
-    <View
-      style={
-        [
-          {
-            "gap": 12,
-            "paddingHorizontal": 20,
-          },
-          {
-            "paddingBottom": 20,
-          },
-        ]
-      }
-    >
-      <View
-        accessibilityLabel="Continue"
-        accessibilityRole="button"
-        accessibilityState={
-          {
-            "busy": false,
-            "checked": undefined,
-            "disabled": false,
-            "expanded": undefined,
-            "selected": undefined,
-          }
-        }
-        accessibilityValue={
-          {
-            "max": undefined,
-            "min": undefined,
-            "now": undefined,
-            "text": undefined,
-          }
-        }
-        accessible={true}
-        collapsable={false}
-        focusable={true}
-        onBlur={[Function]}
-        onClick={[Function]}
-        onFocus={[Function]}
-        onResponderGrant={[Function]}
-        onResponderMove={[Function]}
-        onResponderRelease={[Function]}
-        onResponderTerminate={[Function]}
-        onResponderTerminationRequest={[Function]}
-        onStartShouldSetResponder={[Function]}
-        style={
-          {
-            "minHeight": 56,
-            "minWidth": 48,
-          }
-        }
-      >
-        <View
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          hitSlop={2}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
           style={
             [
               {
                 "alignItems": "center",
                 "borderRadius": 999,
-                "flexDirection": "row",
-                "flexGrow": 1,
-                "gap": 8,
+                "height": 48,
                 "justifyContent": "center",
+                "width": 48,
               },
               {
-                "paddingHorizontal": 24,
-                "paddingVertical": 8,
+                "height": 44,
+                "marginLeft": -6,
+                "width": 44,
               },
               {
-                "backgroundColor": "#A62625",
+                "backgroundColor": "#FFFFFF",
+                "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 8px 20px rgba(54,22,22,0.08)",
               },
-              false,
-              undefined,
-              {
-                "transform": [
+            ]
+          }
+        >
+          <RNSVGSvgView
+            accessible={false}
+            align="xMidYMid"
+            bbHeight={20}
+            bbWidth={20}
+            fill="none"
+            focusable={false}
+            height={20}
+            meetOrSlice={0}
+            minX={0}
+            minY={0}
+            style={
+              [
+                {
+                  "backgroundColor": "transparent",
+                  "borderWidth": 0,
+                },
+                {
+                  "flex": 0,
+                  "height": 20,
+                  "width": 20,
+                },
+              ]
+            }
+            vbHeight={24}
+            vbWidth={24}
+            width={20}
+          >
+            <RNSVGGroup
+              fill={null}
+              propList={
+                [
+                  "fill",
+                ]
+              }
+            >
+              <RNSVGPath
+                d="m14.5 5.5-7 6.5 7 6.5"
+                fill={
                   {
-                    "scale": 1,
+                    "payload": 4278190080,
+                    "type": 0,
+                  }
+                }
+                propList={
+                  [
+                    "stroke",
+                    "strokeWidth",
+                    "strokeLinecap",
+                    "strokeLinejoin",
+                  ]
+                }
+                stroke={
+                  {
+                    "payload": 4281734678,
+                    "type": 0,
+                  }
+                }
+                strokeLinecap={1}
+                strokeLinejoin={1}
+                strokeWidth={1.8}
+              />
+            </RNSVGGroup>
+          </RNSVGSvgView>
+        </View>
+        <View
+          style={
+            {
+              "flex": 1,
+            }
+          }
+        >
+          <View
+            accessibilityLabel="1 of 11"
+            accessibilityRole="progressbar"
+            accessibilityValue={
+              {
+                "max": 100,
+                "min": 0,
+                "now": 9,
+              }
+            }
+            accessible={true}
+            style={
+              {
+                "flexDirection": "row",
+                "gap": 4,
+              }
+            }
+          >
+            <View
+              style={
+                [
+                  {
+                    "borderRadius": 999,
+                    "height": 4,
                   },
-                ],
+                  {
+                    "flex": 1,
+                    "overflow": "hidden",
+                  },
+                  {
+                    "backgroundColor": "#E9D2D2",
+                  },
+                ]
+              }
+            >
+              <View
+                style={
+                  [
+                    {
+                      "borderRadius": 999,
+                      "height": 4,
+                    },
+                    {
+                      "backgroundColor": "#A62625",
+                      "width": "9.090909090909092%",
+                    },
+                  ]
+                }
+              />
+            </View>
+          </View>
+        </View>
+        <View
+          style={
+            [
+              {
+                "borderRadius": 999,
+                "justifyContent": "center",
+                "minHeight": 30,
+                "paddingHorizontal": 12,
+              },
+              {
+                "backgroundColor": "#FFFFFF",
+                "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 6px 14px rgba(54,22,22,0.08)",
               },
             ]
           }
         >
           <Text
+            lineBreakStrategyIOS="push-out"
             maxFontSizeMultiplier={1.2}
             style={
               [
                 {
-                  "fontFamily": "Outfit_600SemiBold",
-                  "fontSize": 17,
-                  "lineHeight": 22,
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 12,
+                  "lineHeight": 16,
                 },
+                undefined,
                 {
-                  "color": "#FBF4F4",
+                  "color": "#361616",
                 },
-                [
-                  false,
-                  false,
-                ],
+                undefined,
               ]
             }
           >
-            Continue
+            1 of 11
           </Text>
+        </View>
+      </View>
+      <RCTScrollView
+        contentContainerStyle={
+          {
+            "gap": 15,
+            "paddingBottom": 24,
+            "paddingHorizontal": 22,
+            "paddingTop": 4,
+          }
+        }
+        keyboardShouldPersistTaps="handled"
+      >
+        <View>
+          <View
+            style={
+              {
+                "gap": 9,
+                "marginBottom": 1,
+              }
+            }
+          >
+            <Text
+              accessibilityRole="header"
+              lineBreakStrategyIOS="none"
+              maxFontSizeMultiplier={1.4}
+              style={
+                [
+                  {
+                    "fontFamily": "Sora_500Medium",
+                    "fontSize": 30,
+                    "letterSpacing": -1.2,
+                    "lineHeight": 33,
+                  },
+                  {
+                    "transform": [
+                      {
+                        "translateY": 2.3999999999999986,
+                      },
+                    ],
+                  },
+                  {
+                    "color": "#361616",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              The basics
+            </Text>
+            <Text
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.4}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 14.5,
+                    "lineHeight": 21.5,
+                  },
+                  undefined,
+                  {
+                    "color": "#886363",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Birthdate and location are required. Both shape who you see first.
+            </Text>
+          </View>
+          <View
+            style={
+              {
+                "gap": 7,
+              }
+            }
+          >
+            <Text
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.4}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 12.5,
+                    "lineHeight": 16,
+                    "marginVertical": -2,
+                  },
+                  undefined,
+                  {
+                    "color": "#886363",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Date of birth
+            </Text>
+            <View
+              accessibilityHint="Only your age is shown. This cannot be changed later."
+              accessibilityLabel="Date of birth, 1 April 1990"
+              accessibilityRole="text"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": true,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "borderRadius": 18,
+                    "flexDirection": "row",
+                    "paddingHorizontal": 16,
+                  },
+                  {
+                    "alignItems": "center",
+                    "minHeight": 78,
+                  },
+                  {
+                    "backgroundColor": "#FFFFFF",
+                    "boxShadow": "inset 0 0 0 1px #E9D2D2",
+                  },
+                ]
+              }
+            >
+              <Text
+                lineBreakStrategyIOS="push-out"
+                maxFontSizeMultiplier={1.4}
+                style={
+                  [
+                    {
+                      "fontFamily": "Outfit_400Regular",
+                      "fontSize": 15,
+                      "lineHeight": 20.25,
+                    },
+                    undefined,
+                    {
+                      "color": "#361616",
+                    },
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                1 April 1990
+              </Text>
+              <View
+                style={
+                  [
+                    {
+                      "alignItems": "center",
+                      "borderRadius": 12,
+                      "flexDirection": "row",
+                      "gap": 5,
+                      "height": 32,
+                      "marginRight": -6,
+                      "paddingHorizontal": 12,
+                    },
+                    {
+                      "backgroundColor": "#A62625",
+                      "boxShadow": "0 6px 14px rgba(166,38,37,0.28)",
+                    },
+                  ]
+                }
+              >
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.2}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Sora_500Medium",
+                        "fontSize": 15,
+                        "lineHeight": 20,
+                      },
+                      undefined,
+                      {
+                        "color": "#FBF4F4",
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  36
+                </Text>
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.2}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 13,
+                        "lineHeight": 19.5,
+                      },
+                      undefined,
+                      {
+                        "color": "#FBF4F4",
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  years old
+                </Text>
+              </View>
+            </View>
+            <View
+              style={
+                {
+                  "flexDirection": "row",
+                  "gap": 8,
+                  "marginTop": 1,
+                }
+              }
+            >
+              <Text
+                lineBreakStrategyIOS="push-out"
+                maxFontSizeMultiplier={1.4}
+                style={
+                  [
+                    {
+                      "fontFamily": "Outfit_400Regular",
+                      "fontSize": 12,
+                      "lineHeight": 17.4,
+                    },
+                    undefined,
+                    {
+                      "color": "#886363",
+                    },
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Only your age is shown. This cannot be changed later.
+              </Text>
+            </View>
+          </View>
+          <View
+            style={
+              {
+                "gap": 7,
+              }
+            }
+          >
+            <Text
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.4}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 12.5,
+                    "lineHeight": 16,
+                    "marginVertical": -2,
+                  },
+                  undefined,
+                  {
+                    "color": "#886363",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Location
+            </Text>
+            <View
+              accessibilityLabel="Location, Leslieville"
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": false,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "borderRadius": 18,
+                    "flexDirection": "row",
+                    "paddingHorizontal": 16,
+                  },
+                  {
+                    "alignItems": "center",
+                    "minHeight": 78,
+                  },
+                  {
+                    "backgroundColor": "#FFFFFF",
+                    "boxShadow": "inset 0 0 0 1px #E9D2D2",
+                  },
+                ]
+              }
+            >
+              <Text
+                lineBreakStrategyIOS="push-out"
+                maxFontSizeMultiplier={1.4}
+                style={
+                  [
+                    {
+                      "fontFamily": "Outfit_400Regular",
+                      "fontSize": 15,
+                      "lineHeight": 20.25,
+                    },
+                    undefined,
+                    {
+                      "color": "#361616",
+                    },
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Leslieville
+              </Text>
+            </View>
+          </View>
+          <View
+            style={
+              {
+                "gap": 7,
+              }
+            }
+          >
+            <Text
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.4}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 12.5,
+                    "lineHeight": 16,
+                    "marginVertical": -2,
+                  },
+                  undefined,
+                  {
+                    "color": "#886363",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Hometown
+            </Text>
+            <View
+              style={
+                {
+                  "flexDirection": "row",
+                  "gap": 8,
+                }
+              }
+            >
+              <View
+                style={
+                  [
+                    {
+                      "borderRadius": 18,
+                      "flexDirection": "row",
+                      "paddingHorizontal": 16,
+                    },
+                    {
+                      "flex": 1,
+                    },
+                    {
+                      "alignItems": "center",
+                      "minHeight": 78,
+                    },
+                    {
+                      "backgroundColor": "#FFFFFF",
+                      "boxShadow": "inset 0 0 0 1px #E9D2D2",
+                    },
+                  ]
+                }
+              >
+                <TextInput
+                  accessibilityLabel="Hometown"
+                  accessibilityState={
+                    {
+                      "disabled": false,
+                    }
+                  }
+                  autoCapitalize="words"
+                  editable={true}
+                  maxFontSizeMultiplier={1.4}
+                  maxLength={50}
+                  onBlur={[Function]}
+                  onChangeText={[Function]}
+                  onFocus={[Function]}
+                  placeholderTextColor="#886363"
+                  scrollEnabled={false}
+                  selectionColor="#A62625"
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 15,
+                        "lineHeight": 20.25,
+                      },
+                      {
+                        "lineHeight": undefined,
+                      },
+                      {
+                        "alignSelf": "stretch",
+                        "flex": 1,
+                      },
+                      {
+                        "color": "#361616",
+                      },
+                      false,
+                    ]
+                  }
+                  value=""
+                />
+              </View>
+            </View>
+          </View>
+          <View
+            style={
+              {
+                "gap": 7,
+              }
+            }
+          >
+            <Text
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.4}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 12.5,
+                    "lineHeight": 16,
+                    "marginVertical": -2,
+                  },
+                  undefined,
+                  {
+                    "color": "#886363",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Height
+            </Text>
+            <View
+              style={
+                {
+                  "flexDirection": "row",
+                  "gap": 8,
+                }
+              }
+            >
+              <View
+                style={
+                  [
+                    {
+                      "borderRadius": 18,
+                      "flexDirection": "row",
+                      "paddingHorizontal": 16,
+                    },
+                    {
+                      "flex": 1,
+                    },
+                    {
+                      "alignItems": "center",
+                      "minHeight": 78,
+                    },
+                    {
+                      "backgroundColor": "#FFFFFF",
+                      "boxShadow": "inset 0 0 0 1px #E9D2D2",
+                    },
+                  ]
+                }
+              >
+                <TextInput
+                  accessibilityLabel="Height"
+                  accessibilityState={
+                    {
+                      "disabled": false,
+                    }
+                  }
+                  editable={true}
+                  keyboardType="number-pad"
+                  maxFontSizeMultiplier={1.4}
+                  onBlur={[Function]}
+                  onChangeText={[Function]}
+                  onFocus={[Function]}
+                  placeholder="cm"
+                  placeholderTextColor="#886363"
+                  scrollEnabled={false}
+                  selectionColor="#A62625"
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 15,
+                        "lineHeight": 20.25,
+                      },
+                      {
+                        "lineHeight": undefined,
+                      },
+                      {
+                        "alignSelf": "stretch",
+                        "flex": 1,
+                      },
+                      {
+                        "color": "#361616",
+                      },
+                      false,
+                    ]
+                  }
+                  value=""
+                />
+              </View>
+            </View>
+          </View>
+        </View>
+      </RCTScrollView>
+      <View
+        style={
+          [
+            {
+              "gap": 9,
+              "paddingHorizontal": 22,
+              "paddingTop": 14,
+            },
+            {
+              "paddingBottom": 32,
+            },
+          ]
+        }
+      >
+        <View
+          accessibilityLabel="Continue"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": false,
+              "checked": undefined,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "minHeight": 56,
+              "minWidth": 48,
+            }
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "borderRadius": 999,
+                  "flexDirection": "row",
+                  "flexGrow": 1,
+                  "gap": 8,
+                  "justifyContent": "center",
+                },
+                {
+                  "paddingHorizontal": 24,
+                  "paddingVertical": 8,
+                },
+                {
+                  "backgroundColor": "#A62625",
+                },
+                false,
+                {
+                  "boxShadow": "0 12px 26px rgba(166,38,37,0.3)",
+                },
+                {
+                  "transform": [
+                    {
+                      "scale": 1,
+                    },
+                  ],
+                },
+              ]
+            }
+          >
+            <Text
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.2}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_500Medium",
+                    "fontSize": 16,
+                    "lineHeight": 20,
+                  },
+                  undefined,
+                  {
+                    "color": "#FBF4F4",
+                  },
+                  [
+                    false,
+                    false,
+                  ],
+                ]
+              }
+            >
+              Continue
+            </Text>
+          </View>
         </View>
       </View>
     </View>

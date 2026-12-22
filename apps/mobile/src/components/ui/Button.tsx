@@ -1,4 +1,11 @@
-import { border, icon as iconSize, radius, space, type Theme } from '@serious-ish/design-tokens';
+import {
+  border,
+  depth,
+  icon as iconSize,
+  radius,
+  space,
+  type Theme,
+} from '@serious-ish/design-tokens';
 import { ActivityIndicator, Pressable, StyleSheet } from 'react-native';
 import Animated, {
   Easing,
@@ -9,39 +16,49 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { en } from '@/i18n/en';
-import { elevationStyle } from '@/theme/shadow';
 import { useTheme } from '@/theme/useTheme';
 
 import { DISABLED_OPACITY, TOUCH, motion } from './constants';
 import { FocusRing, useFocusRing } from './focus';
 import type { Icon } from './icons';
+import { LineIcon } from './LineIcon';
 import { Text, type Colour } from './Text';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'text' | 'destructive' | 'destructiveConfirm';
 export type ButtonSize = 'large' | 'medium' | 'small';
 
-// 5.1: large 56, medium 48, small 40 (padded to a 48 touch area); text buttons at least 44.
+// 5.1: large 56, medium 48, small 40 (padded to a 48 touch area); text buttons are the deck's 46.
 const HEIGHT = { large: 56, medium: TOUCH, small: 40 } as const;
-const TEXT_HEIGHT = 44;
+const TEXT_HEIGHT = 46;
 const LABEL = { large: 'buttonL', medium: 'buttonM', small: 'buttonS' } as const;
 
-type Look = { fill: string; label: Colour; outline?: string; raised?: boolean };
+type Look = { fill: string; label: Colour; outline?: string; shadow?: string };
 
 // 5.1 and 5.2. Dark pressed and destructive fills take a --bg label (2.7).
-function look(variant: ButtonVariant, t: Theme, dark: boolean, pressed: boolean, off: boolean) {
+function look(
+  variant: ButtonVariant,
+  t: Theme,
+  dark: boolean,
+  pressed: boolean,
+  off: boolean,
+  large: boolean,
+) {
   const none = 'transparent';
+  const d = depth(t);
   const looks: Record<ButtonVariant, Look> = {
     primary: off
       ? { fill: t.surf, label: 'muted' }
-      : { fill: pressed ? t.brandh : t.brand, label: pressed && dark ? 'bg' : 'onbrand' },
+      : {
+          fill: pressed ? t.brandh : t.brand,
+          label: pressed && dark ? 'bg' : 'onbrand',
+          shadow: large ? d.button : d.small,
+        },
     secondary: {
       fill: off ? t.elev : pressed ? t.surf : t.raise,
       label: off ? 'muted' : 'ink',
-      // In dark the shadow cannot be seen, so a --line outline keeps the shape.
-      outline: dark ? t.line : undefined,
-      raised: !off,
+      shadow: off ? undefined : d.pill,
     },
-    text: { fill: pressed ? t.sheen : none, label: off ? 'muted' : 'ink' },
+    text: { fill: pressed ? t.sheen : none, label: 'muted' },
     destructive: { fill: pressed ? t.sheen : none, label: off ? 'muted' : 'ink', outline: t.err },
     destructiveConfirm: off
       ? { fill: t.surf, label: 'muted' }
@@ -59,7 +76,7 @@ type Props = {
   loading?: boolean;
   // Destructive buttons show an --err icon before the label.
   icon?: Icon;
-  // Text buttons are --ink; red only where the link must stand out.
+  // Text buttons are --muted, as in the deck; red only where the link must stand out.
   emphasis?: boolean;
   accessibilityHint?: string;
 };
@@ -108,7 +125,7 @@ export function Button({
       {...focusProps}
     >
       {({ pressed }) => {
-        const l = look(variant, c, mode === 'dark', pressed, disabled);
+        const l = look(variant, c, mode === 'dark', pressed, disabled, size === 'large');
         return (
           <Animated.View
             style={[
@@ -116,16 +133,20 @@ export function Button({
               isText ? styles.textBody : styles.filledBody,
               { backgroundColor: l.fill },
               l.outline !== undefined && { borderWidth: border.control, borderColor: l.outline },
-              l.raised && elevationStyle(c, 1),
+              l.shadow !== undefined && { boxShadow: l.shadow },
               scaleStyle,
             ]}
           >
             {LeadingIcon && <LeadingIcon size={iconSize.sm} color={c.err} />}
             <Text
               control
-              variant={isText ? 'bodyS' : LABEL[size]}
+              variant={isText ? 'buttonText' : LABEL[size]}
               color={isText && emphasis && !disabled ? 'brandink' : l.label}
-              style={[loading && styles.hidden, disabled && styles.disabled]}
+              // The deck's disabled red button keeps its grey label at full strength.
+              style={[
+                loading && styles.hidden,
+                disabled && variant !== 'primary' && styles.disabled,
+              ]}
             >
               {label}
             </Text>
@@ -170,6 +191,31 @@ export function IconButton({
   );
 }
 
+// The deck's back arrow: a 44 white circle with a soft shadow, reaching 6 into the margin.
+const BACK = 44;
+const BACK_ICON = 20;
+export function BackButton({ onPress }: { onPress: () => void }) {
+  const { c } = useTheme();
+  const { focused, focusProps } = useFocusRing();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={en.nav.back}
+      onPress={onPress}
+      hitSlop={(TOUCH - BACK) / 2}
+      style={({ pressed }) => [
+        styles.icon,
+        styles.back,
+        { backgroundColor: pressed ? c.surf : c.raise, boxShadow: depth(c).pill },
+      ]}
+      {...focusProps}
+    >
+      <LineIcon name="back" size={BACK_ICON} color={c.ink} />
+      {focused && <FocusRing radius={radius.pill} />}
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
   body: {
     flexGrow: 1,
@@ -182,6 +228,7 @@ const styles = StyleSheet.create({
   filledBody: { paddingHorizontal: space.xl, paddingVertical: space.xs },
   textBody: { paddingHorizontal: space.xs },
   hidden: { opacity: 0 },
+  back: { width: BACK, height: BACK, marginLeft: -6 },
   disabled: { opacity: DISABLED_OPACITY },
   icon: {
     width: TOUCH,

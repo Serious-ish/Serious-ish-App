@@ -5,6 +5,7 @@ import type { ReactElement } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { dateOfBirthProblem, isoDate } from '@/features/auth/signUpDetails';
+import { readProfileDraft, saveStep } from '@/features/profile/profileSteps';
 import { TheBasics } from '@/features/profile/TheBasics';
 import { en } from '@/i18n/en';
 import { checkAgeSignal } from '@/lib/ageSignal';
@@ -20,6 +21,16 @@ jest.mock('@/lib/api', () => {
   const actual = jest.requireActual('@/lib/api');
   return { ...actual, rpc: jest.fn() };
 });
+// The rest of the step is already answered, so only the date is asked for here.
+jest.mock('@/features/profile/profileSteps', () => ({
+  ...jest.requireActual('@/features/profile/profileSteps'),
+  readProfileDraft: jest.fn(async () => ({
+    area_label: 'Leslieville',
+    hometown: null,
+    height_cm: null,
+  })),
+  saveStep: jest.fn(async () => {}),
+}));
 jest.mock('@/lib/session', () => ({ useSession: () => ({ ready: true, userId: 'm1' }) }));
 jest.mock('@/lib/ageSignal', () => ({ checkAgeSignal: jest.fn(async () => 'adult') }));
 
@@ -84,53 +95,70 @@ const show = (ui: ReactElement, mode: 'light' | 'dark' = 'light') =>
     ),
   });
 
-const enter = async (month: string, day: string, year: string) => {
-  await screen.findByLabelText(en.basics.month);
-  const fields: [string, string][] = [
-    [en.basics.month, month],
-    [en.basics.day, day],
-    [en.basics.year, year],
-  ];
-  for (const [label, text] of fields) {
-    await act(async () => fireEvent.changeText(screen.getByLabelText(label), text));
-  }
+// Typed as DD MM YYYY, then Continue.
+const type = async (digits: string) => {
+  const field = await screen.findByLabelText(en.basics.dateOfBirth);
+  await act(async () => fireEvent.changeText(field, digits));
+};
+const enter = async (digits: string) => {
+  await type(digits);
   await act(async () => fireEvent.press(screen.getByRole('button', { name: en.auth.continue })));
 };
+const dateSent = () =>
+  jest.mocked(rpc).mock.calls.filter(([name]) => name === 'save_my_date_of_birth');
 
 describe('P01 The basics: date of birth', () => {
   it('refuses an impossible date under the fields and sends nothing', async () => {
     await show(<TheBasics />);
-    await enter('2', '31', '2001');
+    await enter('31022001');
     expect(screen.getByText(en.errors.V02!)).toBeTruthy();
-    expect(rpc).not.toHaveBeenCalledWith(
-      'save_my_date_of_birth',
-      expect.anything(),
-      expect.anything(),
-    );
+    expect(dateSent()).toEqual([]);
   });
 
   it.each(['light', 'dark'] as const)(
-    'saves a date, then shows only the age and the support route (%s)',
+    'reads the date back in words with the age, then saves it before the step (%s)',
     async (mode) => {
       await show(<TheBasics />, mode);
       expect(await screen.findByText(en.basics.notice)).toBeTruthy();
-      await enter('4', '1', '1990');
+      await type('01041990');
+      expect(screen.getByDisplayValue('1 April 1990')).toBeTruthy();
+      expect(screen.getByText(en.basics.yearsOld)).toBeTruthy();
+      expect(dateSent()).toEqual([]);
+      await enter('01041990');
       expect(rpc).toHaveBeenCalledWith(
         'save_my_date_of_birth',
         { p_date: '1990-04-01' },
         expect.objectContaining({ kind: 'write' }),
       );
-      expect(await screen.findByText(en.basics.age(36))).toBeTruthy();
-      expect(screen.getByText(en.basics.saved)).toBeTruthy();
-      expect(screen.queryByLabelText(en.basics.month)).toBeNull();
+      expect(saveStep).toHaveBeenCalledWith(1, { hometown: '', height_cm: null });
+      // Locked: the age comes from the server, and there is no field to type in.
+      expect(await screen.findByText('36')).toBeTruthy();
+      expect(screen.queryByLabelText(en.basics.dateOfBirth)).toBeNull();
       expect(screen.toJSON()).toMatchSnapshot();
     },
   );
 
+  it('saves no date while another answer on the screen is missing, because it can’t be undone', async () => {
+    jest.mocked(readProfileDraft).mockResolvedValueOnce(null);
+    await show(<TheBasics />);
+    await enter('01041990');
+    expect(screen.getByText(en.errors.P02!)).toBeTruthy();
+    expect(dateSent()).toEqual([]);
+  });
+
+  it('does not send the date again when only the rest of the step failed', async () => {
+    jest.mocked(saveStep).mockRejectedValueOnce(new ApiError('SERVER_ERROR', 500));
+    await show(<TheBasics />);
+    await enter('01041990');
+    await act(async () => fireEvent.press(screen.getByRole('button', { name: en.auth.continue })));
+    expect(dateSent()).toHaveLength(1);
+    expect(saveStep).toHaveBeenCalledTimes(2);
+  });
+
   // FT-018: the phone's store age signal is asked only after an adult date (lib/ageSignal.test.ts).
   it('asks for the store age signal after an adult date of birth', async () => {
     await show(<TheBasics />);
-    await enter('4', '1', '1990');
+    await enter('01041990');
     expect(checkAgeSignal).toHaveBeenCalledWith('m1');
   });
 
@@ -141,8 +169,9 @@ describe('P01 The basics: date of birth', () => {
         name === 'my_sign_up_details' ? details : 'under_18',
       );
     await show(<TheBasics />);
-    await enter('4', '1', '2012');
+    await enter('01042012');
     expect(checkAgeSignal).not.toHaveBeenCalled();
+    expect(saveStep).not.toHaveBeenCalled();
   });
 
   it('shows a server refusal of the date under the fields', async () => {
@@ -151,14 +180,7 @@ describe('P01 The basics: date of birth', () => {
       throw new ApiError('DOB_INVALID', 422);
     });
     await show(<TheBasics />);
-    await enter('4', '1', '1990');
+    await enter('01041990');
     expect(screen.getByText(en.errors.V02!)).toBeTruthy();
-  });
-
-  it('“Learn more” explains the lock and the support route', async () => {
-    await show(<TheBasics />);
-    const learnMore = await screen.findByRole('button', { name: en.basics.learnMore });
-    await act(async () => fireEvent.press(learnMore));
-    expect(screen.getByText(en.basics.lockedBody)).toBeTruthy();
   });
 });

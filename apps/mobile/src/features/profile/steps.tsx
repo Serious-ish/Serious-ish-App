@@ -3,12 +3,12 @@ import { useQuery } from '@tanstack/react-query';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { Button } from '@/components/ui/Button';
+import { Checkbox } from '@/components/ui/Checkbox';
 import { Chip } from '@/components/ui/Chip';
 import { ErrorState } from '@/components/ui/ErrorState';
-import { Switch } from '@/components/ui/Switch';
 import { Text } from '@/components/ui/Text';
 import { TextField } from '@/components/ui/TextField';
+import { ToggleCard } from '@/components/ui/ToggleCard';
 import { en } from '@/i18n/en';
 import { ApiError } from '@/lib/api';
 import { describeError } from '@/lib/errorCatalog';
@@ -24,7 +24,7 @@ import {
   type ProfileDraft,
 } from './profileSteps';
 import { PromptsStep } from './PromptsStep';
-import { ChipGroup, StepFrame, useStepSave } from './StepFrame';
+import { ChipGroup, GROUP_GAP, StepFrame, useStepSave } from './StepFrame';
 
 // P02 to P11 (PRD 4.2; Frontend Specification 7.5). Each reads the member's saved answers, so
 // coming back to a step shows what was chosen. Hide choices go to the server with the step.
@@ -50,6 +50,10 @@ export function ProfileStepScreen({ step }: { step: number }) {
   return Step ? <Step draft={draft.data} /> : null;
 }
 
+const Hide = (props: { label: string; value: boolean; onValueChange: (on: boolean) => void }) => (
+  <ToggleCard {...props} words={t.hideWords} />
+);
+
 const hidden = (draft: ProfileDraft, field: string) => draft.hidden_fields.includes(field);
 const hiddenList = (fields: Record<string, boolean>) =>
   Object.entries(fields)
@@ -60,11 +64,9 @@ function Identity({ draft }: StepProps) {
   const { saving, error, save } = useStepSave(2);
   const listed = (choices.pronouns as readonly string[]).includes(draft.pronouns ?? '');
   const [gender, setGender] = useState(draft.gender);
-  const [more, setMore] = useState(
-    (choices.moreGenders as readonly string[]).includes(draft.gender ?? ''),
-  );
   const [pronouns, setPronouns] = useState(listed ? draft.pronouns : null);
   const [own, setOwn] = useState(listed ? '' : (draft.pronouns ?? ''));
+  const [writing, setWriting] = useState(own !== '');
   const [sexuality, setSexuality] = useState(draft.sexual_orientation);
   const [ethnicity, setEthnicity] = useState(draft.ethnicity);
   const [hidePronouns, setHidePronouns] = useState(hidden(draft, 'pronouns'));
@@ -94,14 +96,12 @@ function Identity({ draft }: StepProps) {
     >
       <ChipGroup
         label={t.identity.gender}
-        options={more ? [...choices.gender, ...choices.moreGenders] : choices.gender}
+        options={choices.gender}
+        extra={choices.moreGenders}
         value={gender}
         onChange={(v) => setGender(v as string | null)}
         error={checked && !gender ? en.errors.P02! : undefined}
       />
-      {!more && (
-        <Button label={t.identity.moreOptions} variant="text" onPress={() => setMore(true)} />
-      )}
       <ChipGroup
         label={`${t.identity.pronouns} ${en.ui.optional}`}
         options={choices.pronouns}
@@ -109,38 +109,45 @@ function Identity({ draft }: StepProps) {
         onChange={(v) => {
           setPronouns(v as string | null);
           setOwn('');
+          setWriting(false);
+        }}
+        more={{
+          label: t.identity.addPronouns,
+          selected: writing,
+          onPress: () => {
+            setWriting(!writing);
+            setPronouns(null);
+            setOwn('');
+          },
         }}
       />
-      <TextField
-        label={t.identity.ownPronouns}
-        value={own}
-        onChangeText={(v) => {
-          setOwn(v);
-          if (v) setPronouns(null);
-        }}
-        maxLength={20}
-        optional
-        autoCapitalize="none"
-        error={error?.id === 'P03' && own ? en.errors.P03! : undefined}
-      />
-      <Switch
-        label={t.identity.hidePronouns}
-        value={hidePronouns}
-        onValueChange={setHidePronouns}
-      />
+      {writing && (
+        <TextField
+          label={t.identity.ownPronouns}
+          value={own}
+          onChangeText={setOwn}
+          maxLength={20}
+          autoCapitalize="none"
+          error={error?.id === 'P03' && own ? en.errors.P03! : undefined}
+        />
+      )}
       <ChipGroup
-        label={`${t.identity.sexuality} ${en.ui.optional}`}
+        label={t.identity.sexuality}
         options={choices.sexuality}
+        extra={choices.moreSexualities}
         value={sexuality}
         onChange={(v) => setSexuality(v as string | null)}
       />
       <ChipGroup
         label={`${t.identity.ethnicity} ${en.ui.optional}`}
         options={choices.ethnicity}
+        extra={choices.moreEthnicities}
         value={ethnicity}
         onChange={(v) => setEthnicity(v as string | null)}
       />
-      <Switch
+      {/* Not in the deck, so after everything it draws. */}
+      <Hide label={t.identity.hidePronouns} value={hidePronouns} onValueChange={setHidePronouns} />
+      <Hide
         label={t.identity.hideEthnicity}
         value={hideEthnicity}
         onValueChange={setHideEthnicity}
@@ -186,13 +193,11 @@ function Preferences({ draft }: StepProps) {
         options={choices.seeking}
         value={seeking}
         onChange={(v) => chooseSeeking(v as string[])}
+        helper={t.preferences.seekingHelper}
         error={checked && seeking.length === 0 ? en.errors.P02! : undefined}
       />
-      <Text variant="caption" color="muted">
-        {t.preferences.seekingHelper}
-      </Text>
       <ChipGroup
-        label={`${t.preferences.intent} ${en.ui.optional}`}
+        label={t.preferences.intent}
         options={choices.intent}
         value={intent}
         onChange={(v) => setIntent(v as string | null)}
@@ -201,7 +206,9 @@ function Preferences({ draft }: StepProps) {
   );
 }
 
-// The deck's two frames, education then workplace, as one step. All optional.
+// The deck's two frames, education then workplace, saved together as one step. All optional: Skip on
+// the first leaves what was saved before and opens the second.
+// ponytail: the second frame is state, not a route, so an edge swipe on it goes back two frames.
 function Work({ draft }: StepProps) {
   const { saving, error, save } = useStepSave(4);
   const [education, setEducation] = useState(draft.education_level);
@@ -209,14 +216,49 @@ function Work({ draft }: StepProps) {
   const [studying, setStudying] = useState(draft.currently_studying ?? false);
   const [employer, setEmployer] = useState(draft.employer ?? '');
   const [jobTitle, setJobTitle] = useState(draft.job_title ?? '');
-  const answers = () => ({ education, school, studying, employer, job_title: jobTitle });
+  const [atWork, setAtWork] = useState(false);
+  const learnt = { education, school, studying };
+
+  if (atWork) {
+    return (
+      <StepFrame
+        key="work"
+        step={4}
+        title={t.work.workTitle}
+        onBack={() => setAtWork(false)}
+        onContinue={() => void save({ ...learnt, employer, job_title: jobTitle })}
+        onSkip={() => void save(learnt)}
+        saving={saving}
+        error={error?.message}
+      >
+        <TextField
+          label={t.work.employer}
+          value={employer}
+          onChangeText={setEmployer}
+          maxLength={TEXT_MAX}
+        />
+        <TextField
+          label={t.work.jobTitle}
+          value={jobTitle}
+          onChangeText={setJobTitle}
+          maxLength={TEXT_MAX}
+        />
+      </StepFrame>
+    );
+  }
   return (
     <StepFrame
+      key="education"
       step={4}
       title={t.work.title}
       intro={t.work.intro}
-      onContinue={() => void save(answers())}
-      onSkip={() => void save({})}
+      onContinue={() => setAtWork(true)}
+      onSkip={() => {
+        setEducation(draft.education_level);
+        setSchool(draft.school ?? '');
+        setStudying(draft.currently_studying ?? false);
+        setAtWork(true);
+      }}
       saving={saving}
       error={error?.message}
     >
@@ -232,23 +274,8 @@ function Work({ draft }: StepProps) {
         onChangeText={setSchool}
         helper={t.work.schoolHelper}
         maxLength={TEXT_MAX}
-        optional
       />
-      <Switch label={t.work.studying} value={studying} onValueChange={setStudying} />
-      <TextField
-        label={t.work.employer}
-        value={employer}
-        onChangeText={setEmployer}
-        maxLength={TEXT_MAX}
-        optional
-      />
-      <TextField
-        label={t.work.jobTitle}
-        value={jobTitle}
-        onChangeText={setJobTitle}
-        maxLength={TEXT_MAX}
-        optional
-      />
+      <Checkbox label={t.work.studying} value={studying} onValueChange={setStudying} />
     </StepFrame>
   );
 }
@@ -285,7 +312,7 @@ function Children({ draft }: StepProps) {
         value={wants}
         onChange={(v) => setWants(v as string | null)}
       />
-      <Switch label={t.hideFromProfile} value={hide} onValueChange={setHide} />
+      <Hide label={t.hideFromProfile} value={hide} onValueChange={setHide} />
     </StepFrame>
   );
 }
@@ -294,7 +321,7 @@ function Children({ draft }: StepProps) {
 function oneAnswerStep(
   step: number,
   field: 'religion' | 'politics',
-  copy: { title: string; intro: string; label: string },
+  copy: { title: string; helper: string; label: string },
 ) {
   return function OneAnswer({ draft }: StepProps) {
     const { saving, error, save } = useStepSave(step);
@@ -304,7 +331,6 @@ function oneAnswerStep(
       <StepFrame
         step={step}
         title={copy.title}
-        intro={copy.intro}
         onContinue={() => void save({ [field]: answer, hidden: hide ? [field] : [] })}
         onSkip={() => void save({})}
         saving={saving}
@@ -312,11 +338,12 @@ function oneAnswerStep(
       >
         <ChipGroup
           label={copy.label}
+          helper={copy.helper}
           options={choices[field]}
           value={answer}
           onChange={(v) => setAnswer(v as string | null)}
         />
-        <Switch label={t.hideFromProfile} value={hide} onValueChange={setHide} />
+        <Hide label={t.hideFromProfile} value={hide} onValueChange={setHide} />
       </StepFrame>
     );
   };
@@ -337,19 +364,19 @@ function Lifestyle({ draft }: StepProps) {
       error={error?.message}
     >
       <ChipGroup
-        label={`${t.lifestyle.drinking} ${en.ui.optional}`}
+        label={t.lifestyle.drinking}
         options={choices.drinking}
         value={drinking}
         onChange={(v) => setDrinking(v as string | null)}
       />
       <ChipGroup
-        label={`${t.lifestyle.smoking} ${en.ui.optional}`}
+        label={t.lifestyle.smoking}
         options={choices.smoking}
         value={smoking}
         onChange={(v) => setSmoking(v as string | null)}
       />
       <ChipGroup
-        label={`${t.lifestyle.cannabis} ${en.ui.optional}`}
+        label={t.lifestyle.cannabis}
         options={choices.cannabis}
         value={cannabis}
         onChange={(v) => setCannabis(v as string | null)}
@@ -381,12 +408,12 @@ function Interests({ draft }: StepProps) {
       saving={saving}
       error={error?.message}
     >
-      <Text variant="caption" color="muted" accessibilityLiveRegion="polite">
+      <Text variant="hint" color="muted" accessibilityLiveRegion="polite">
         {t.choose(chosen.length, INTERESTS_MAX)}
       </Text>
       {categories.map((category) => (
         <View key={category} style={styles.group}>
-          <Text variant="label" accessibilityRole="header">
+          <Text variant="fieldLabel" color="muted" accessibilityRole="header">
             {category}
           </Text>
           <View style={styles.chips}>
@@ -421,6 +448,6 @@ const STEPS: Record<number, (props: StepProps) => ReactNode> = {
 };
 
 const styles = StyleSheet.create({
-  group: { gap: space.sm },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
+  group: { gap: GROUP_GAP },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },
 });
