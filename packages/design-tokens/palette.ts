@@ -95,21 +95,51 @@ export const photoDepth = {
   card: '0 20px 44px rgba(16,8,6,.3)',
   tag: 'inset 0 1px 0 rgba(255,255,255,.22)',
   round: '0 6px 16px rgba(16,8,6,.18)',
+  // Discover's stack: the top card, the two behind it, and the buttons on it.
+  top: '0 20px 44px rgba(16,8,6,.34)',
+  behind: '0 18px 40px rgba(20,10,8,.28)',
+  action: 'inset 0 1px 0 rgba(255,255,255,.28), 0 10px 24px rgba(16,8,6,.18)',
+  superLike: '0 12px 28px rgba(16,8,6,.3)',
 } as const;
 
-// The deck's frosted band over the bottom of a photo card, under the words. blur in points, height
-// as a part of the card; tint is [position, alpha] of a colour taken from the photo itself, and mask
-// is how the band fades in. dark is the colour until the photo is read.
+// What Discover draws on a card besides the words: the red New here tag, and the stamps that fade in
+// as it is dragged.
+export const onCard = {
+  // The round buttons, a little brighter than the tags.
+  button: 'rgba(255,255,255,.18)',
+  buttonEdge: 'rgba(255,255,255,.3)',
+  newHere: 'rgba(166,38,37,.94)',
+  like: { edge: '#FFFFFF', fill: 'rgba(166,38,37,.55)' },
+  pass: { edge: 'rgba(255,255,255,.85)', fill: 'rgba(54,22,22,.45)' },
+  superLike: { edge: '#FFFFFF', fill: 'rgba(166,38,37,.88)' },
+  // The shadow the cross and the heart cast on their buttons.
+  passShadow: 'rgba(54,22,22,.45)',
+  likeShadow: 'rgba(114,25,24,.3)',
+  shine: '#FFFFFF',
+  // Under the band, over the whole card.
+  shade: 'linear-gradient(to top, rgba(16,8,6,.28) 0%, rgba(16,8,6,0) 45%)',
+} as const;
+
+// The red ball behind the logo on Discover's empty card.
+export const logoBall = {
+  fill: 'radial-gradient(circle at 32% 28%, #D46B6A 0%, #A62625 58%, #721918 100%)',
+  glow: '0 12px 26px rgba(166,38,37,.28)',
+} as const;
+
+// The deck's frosted band over the bottom of a photo card, under the words. height is its part of the
+// card; layers are blurs in points, one over the other, each with how it fades in; tint is [position,
+// alpha] of a colour taken from the photo itself, which fades in with the blur unless it is over it
+// (tintOver). dark is the colour until the photo is read.
+const fadeIn = [
+  [0, 0],
+  [0.12, 0.35],
+  [0.34, 1],
+] as const;
 export const photoBand = {
-  height: 0.34,
-  mask: [
-    [0, 0],
-    [0.12, 0.35],
-    [0.34, 1],
-  ],
   dark: [38, 20, 19],
   card: {
-    blur: 22,
+    height: 0.34,
+    layers: [{ blur: 22, fade: fadeIn }],
     saturate: 1.5,
     tint: [
       [0, 0],
@@ -118,7 +148,8 @@ export const photoBand = {
     ],
   },
   profile: {
-    blur: 24,
+    height: 0.34,
+    layers: [{ blur: 24, fade: fadeIn }],
     saturate: 1.45,
     tint: [
       [0, 0],
@@ -128,13 +159,48 @@ export const photoBand = {
   },
   // Over a review tile, which has no photo to darken it.
   tile: {
-    blur: 0,
+    height: 0.34,
+    layers: [{ blur: 0, fade: fadeIn }],
     saturate: 1,
     tint: [
       [0, 0],
       [0.34, 0.5],
       [1, 0.86],
     ],
+  },
+  // Discover: taller, and the blur grows on the way down. The deck's two lightest blurs are too fine for
+  // the band, so the photo itself is softened there, in steps from these places down.
+  stack: {
+    height: 0.5,
+    soft: { blur: 6, steps: [0.1, 0.2, 0.3], opacity: 0.6 },
+    layers: [
+      {
+        blur: 14,
+        fade: [
+          [0.36, 0],
+          [0.66, 1],
+        ],
+      },
+      {
+        blur: 28,
+        fade: [
+          [0.54, 0],
+          [0.82, 1],
+        ],
+      },
+    ],
+    // The deck brightens each layer, which here would only bring out the rounding of the photo's colours.
+    saturate: 1,
+    // onCard.shade, which the deck blurs along with the photo.
+    shade: { colour: [16, 8, 6], alpha: 0.28, height: 0.45 },
+    tint: [
+      [0, 0],
+      [0.22, 0.08],
+      [0.48, 0.34],
+      [0.74, 0.62],
+      [1, 0.74],
+    ],
+    tintOver: true,
   },
 } as const;
 
@@ -159,14 +225,6 @@ export const glassBlur = 18;
 export const gradient = {
   likeHeart: { colors: ['#EDA5A3', '#D46B6A', '#B23B3A'], locations: [0, 0.55, 1] },
   passCross: { colors: ['#FFFFFF', '#EDE4E3'], locations: [0, 1] },
-  // Card frost tint: [position, alpha]; the colour is sampled from each photo.
-  frostStops: [
-    [0, 0],
-    [0.22, 0.08],
-    [0.48, 0.34],
-    [0.74, 0.62],
-    [1, 0.74],
-  ],
 } as const;
 
 // 2.5: the blush glow at the top of every screen. Pass the theme's --surf (or 'var(--surf)').
@@ -202,6 +260,7 @@ export const depth = (t: Theme) => {
     chip: `${drop(1, 2, 0.06)}, ${drop(4, 12, 0.07)}`,
     counter: `${drop(1, 2, 0.06)}, ${drop(6, 14, 0.08)}`,
     pill: `${edge}${drop(1, 2, 0.06)}, ${drop(8, 20, 0.08)}`,
+    empty: `${edge}${drop(1, 2, 0.05)}, ${drop(14, 34, 0.08)}`,
     glass: `${edge}${drop(1, 2, 0.05)}, ${drop(10, 28, 0.07)}`,
     photo: `${edge}${drop(1, 2, 0.06)}, ${drop(10, 24, 0.14)}`,
     hero: `${edge}${drop(2, 4, 0.06)}, ${drop(20, 44, 0.16)}`,
@@ -230,6 +289,7 @@ export const depth = (t: Theme) => {
 export const font = {
   display: 'Prata_400Regular',
   head: 'Sora_600SemiBold',
+  headBold: 'Sora_700Bold',
   headMedium: 'Sora_500Medium',
   headRegular: 'Sora_400Regular',
   bodyLight: 'Outfit_300Light',
@@ -281,7 +341,24 @@ export const typography = {
   cardAge: { fontFamily: font.bodyLight, fontSize: 24, lineHeight: 30.24, marginVertical: -2.88 },
   cardLine: { fontFamily: font.body, fontSize: 13.5, lineHeight: 18.225 },
   cardTag: { fontFamily: font.body, fontSize: 12, lineHeight: 16 },
+  // Discover's cards, set as the card preview's words are.
+  wordmark: { fontFamily: font.display, fontSize: 28, lineHeight: 38, letterSpacing: -0.14 },
+  stackName: {
+    fontFamily: font.head,
+    fontSize: 29,
+    lineHeight: 36.54,
+    marginVertical: -3.48,
+    letterSpacing: -1.015,
+  },
+  stackAge: { fontFamily: font.bodyLight, fontSize: 26, lineHeight: 32.76, marginVertical: -3.12 },
+  stackLine: { fontFamily: font.body, fontSize: 14, lineHeight: 18.2 },
+  stackTag: { fontFamily: font.body, fontSize: 12.5, lineHeight: 16 },
+  newHere: { fontFamily: font.bodyBold, fontSize: 11.5, lineHeight: 15 },
+  allowance: { fontFamily: font.bodyBold, fontSize: 9, lineHeight: 14 },
+  stamp: { fontFamily: font.headBold, fontSize: 26, lineHeight: 26, letterSpacing: 1.56 },
+  stampSuper: { fontFamily: font.headBold, fontSize: 24, lineHeight: 24, letterSpacing: 1.44 },
   heroName: { fontFamily: font.headMedium, fontSize: 34, lineHeight: 34.68, letterSpacing: -1.36 },
+  emptyBody: { fontFamily: font.body, fontSize: 14, lineHeight: 21 },
   heroAge: { fontFamily: font.headRegular },
   heroLine: { fontFamily: font.body, fontSize: 14, lineHeight: 19.6 },
   sectionLabel: { fontFamily: font.body, fontSize: 12.5, lineHeight: 15 },

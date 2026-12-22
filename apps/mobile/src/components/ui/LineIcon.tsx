@@ -29,6 +29,12 @@ const icons = {
   },
   edit: { d: 'M4.5 19.5h15M6 15.8l9.3-9.3a2 2 0 0 1 2.8 2.8L8.8 18.6l-3.6.7Z', width: 1.6 },
   editBold: { d: 'M4.5 19.5h15M6 15.8l9.3-9.3a2 2 0 0 1 2.8 2.8L8.8 18.6l-3.6.7Z', width: 2 },
+  // Discover's header.
+  rewind: { d: 'M4 5v5h5M4.6 10a8 8 0 1 1 1.4 7', width: 1.7 },
+  filters: {
+    d: 'M4 7h10M18 7h2M4 17h4M12 17h8M18.1 7a2.1 2.1 0 1 1-4.2 0 2.1 2.1 0 1 1 4.2 0ZM12.1 17a2.1 2.1 0 1 1-4.2 0 2.1 2.1 0 1 1 4.2 0Z',
+    width: 1.7,
+  },
   check: { d: 'm5.5 12.5 4.2 4.2L18.5 8', width: 3 },
 } as const;
 

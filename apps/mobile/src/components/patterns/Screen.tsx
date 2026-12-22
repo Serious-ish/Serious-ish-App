@@ -12,13 +12,19 @@ import { useTheme } from '@/theme/useTheme';
 // A screen with its header. A paused member sees the persistent "Your profile is hidden" banner
 // under the header on every tab (Frontend Specification 7.2). The Unpause button arrives with the
 // pause setting.
-export function Screen({ title, children }: { title: string; children?: ReactNode }) {
+type Props = { children?: ReactNode } & (
+  | { title: string; header?: never }
+  // Its own header, as Discover has.
+  | { header: ReactNode; title?: never }
+);
+
+export function Screen({ title, header, children }: Props) {
   const { c } = useTheme();
   const { place } = useGate();
   return (
     <View style={[styles.screen, { backgroundColor: c.bg }]}>
       <Glow />
-      <Header title={title} />
+      {header ?? <Header title={title!} />}
       {place.to === 'tabs' && place.paused && (
         <View style={styles.banner}>
           <Banner kind="info" message={en.gate.paused} />
