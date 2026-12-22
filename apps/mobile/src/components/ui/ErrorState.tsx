@@ -13,13 +13,15 @@ type Props = {
   // From describeError(): the catalogue's message, never server text.
   message: string;
   onRetry?: () => void;
+  // When the button does something else, such as going back.
+  retryLabel?: string;
   // The crash report's short reference (error G08 only), so support can find it.
   reference?: string;
 };
 
 // 5.6 Inline error state: a full-screen state for a screen that cannot load. Icon 48, the message
 // in Heading 3 and one primary button, "Try again". Announced without moving focus (6.2).
-export function ErrorState({ message, onRetry, reference }: Props) {
+export function ErrorState({ message, onRetry, retryLabel = en.ui.tryAgain, reference }: Props) {
   const { c } = useTheme();
   useEffect(() => {
     AccessibilityInfo.announceForAccessibility(message);
@@ -36,7 +38,7 @@ export function ErrorState({ message, onRetry, reference }: Props) {
           {en.ui.reference(reference)}
         </Text>
       )}
-      {onRetry && <Button label={en.ui.tryAgain} onPress={onRetry} />}
+      {onRetry && <Button label={retryLabel} onPress={onRetry} />}
     </View>
   );
 }

@@ -8,7 +8,8 @@ import {
   space,
 } from '@serious-ish/design-tokens';
 import { Image } from 'expo-image';
-import { useEffect, useRef, useState } from 'react';
+import { router } from 'expo-router';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, {
@@ -31,7 +32,7 @@ import { en } from '@/i18n/en';
 import type { Allowance } from '@/lib/usage';
 import { useTheme } from '@/theme/useTheme';
 
-import type { FeedCard } from './feed';
+import { onDecision, type Decision, type FeedCard } from './feed';
 import { SwipeButtons, type SwipeAction } from './SwipeButtons';
 
 // One card of the stack, as the deck draws it. The top one follows the finger: right is Like, left is
@@ -50,6 +51,7 @@ const STAMP = { side: 24, up: 40, over: 80 };
 const AWAY = { x: 520, y: -760 };
 const FLY_MS = 250;
 const SETTLE_MS = 240;
+const PROFILE_CLOSES_MS = 280;
 const BACK = { damping: 18, stiffness: 180 };
 
 const t = en.discover;
@@ -69,10 +71,11 @@ type Props = {
   // 0 is the top card.
   place: number;
   superlike: Allowance | undefined;
-  onSwiped: (card: FeedCard, action: SwipeAction) => void;
+  // It has left the stack: by a choice, or because the member can no longer be seen.
+  onGone: (card: FeedCard, action: Decision) => void;
 };
 
-export function StackCard({ card, place, superlike, onSwiped }: Props) {
+export function StackCard({ card, place, superlike, onGone }: Props) {
   const { c } = useTheme();
   const { width } = useWindowDimensions();
   const reduce = useReducedMotion();
@@ -99,7 +102,7 @@ export function StackCard({ card, place, superlike, onSwiped }: Props) {
   const leave = (action: SwipeAction) => {
     if (leaving.current) return;
     leaving.current = true;
-    const done = () => onSwiped(card, action);
+    const done = () => onGone(card, action);
     const landed = (finished?: boolean) => {
       'worklet';
       if (finished) runOnJS(done)();
@@ -112,6 +115,23 @@ export function StackCard({ card, place, superlike, onSwiped }: Props) {
       x.set(withTiming(action === 'like' ? away : -away, { duration: FLY_MS }, landed));
     }
   };
+
+  // Pass, Like or Super like on the full profile: the card goes once the profile has faded away.
+  const follow = useEffectEvent((decision: Decision) => {
+    if (decision === 'gone') onGone(card, decision);
+    else leave(decision);
+  });
+  useEffect(() => {
+    let wait: ReturnType<typeof setTimeout>;
+    const stop = onDecision(card.member_id, (decision) => {
+      wait = setTimeout(() => follow(decision), PROFILE_CLOSES_MS);
+    });
+    return () => {
+      stop();
+      clearTimeout(wait);
+    };
+  }, [card.member_id]);
+  const open = () => router.navigate({ pathname: '/member/[id]', params: { id: card.member_id } });
 
   const pan = usePanGesture({
     enabled: top,
@@ -176,6 +196,13 @@ export function StackCard({ card, place, superlike, onSwiped }: Props) {
         >
           {top && (
             <>
+              {/* The deck opens the profile from anywhere on the card; the sides change the photo. */}
+              <Pressable
+                style={StyleSheet.absoluteFill}
+                onPress={open}
+                accessible={false}
+                importantForAccessibility="no"
+              />
               {ids.length > 1 && (
                 <Photos name={card.display_name} shown={shown} of={ids.length} onShow={setShown} />
               )}
@@ -192,17 +219,27 @@ export function StackCard({ card, place, superlike, onSwiped }: Props) {
                   </Text>
                 </View>
               )}
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={t.fullProfile}
+                hitSlop={space.xs}
+                onPress={open}
+                style={styles.info}
+              >
+                <LineIcon name="info" size={INFO_ICON} color={onPhotoWhite} />
+              </Pressable>
               <Stamps x={x} y={y} />
               <View style={styles.foot} pointerEvents="box-none">
-                <View
-                  accessible
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityHint={t.openProfile}
+                  onPress={open}
                   accessibilityLabel={[
                     `${card.display_name}, ${card.age}`,
                     ...(card.new_here ? [t.newHere] : []),
                     ...line,
                     ...tags,
                   ].join('. ')}
-                  pointerEvents="none"
                 >
                   <View style={styles.name}>
                     <Text variant="stackName" numberOfLines={1} style={[white, styles.shrink]}>
@@ -245,7 +282,7 @@ export function StackCard({ card, place, superlike, onSwiped }: Props) {
                       </View>
                     ))}
                   </View>
-                </View>
+                </Pressable>
                 <SwipeButtons superlike={superlike} onPress={leave} />
               </View>
               <GetReady photo={photoAt(shown + 1)} />
@@ -385,6 +422,8 @@ function Stamps({ x, y }: { x: SharedValue<number>; y: SharedValue<number> }) {
 
 const TAG = 29;
 const EDGE = 18;
+const INFO = 28;
+const INFO_ICON = 16;
 const STAMP_EDGE = 22;
 const styles = StyleSheet.create({
   card: { ...StyleSheet.absoluteFill, borderRadius: CORNER },
@@ -411,6 +450,19 @@ const styles = StyleSheet.create({
     paddingHorizontal: deckSpace.inline,
     borderRadius: radius.pill,
     backgroundColor: onCard.newHere,
+  },
+  // The ticket's, not the deck's: as its tags are drawn, across from New here.
+  info: {
+    position: 'absolute',
+    top: EDGE,
+    right: EDGE,
+    width: INFO,
+    height: INFO,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: radius.pill,
+    backgroundColor: photo.shade,
+    boxShadow: `inset 0 0 0 1px ${photo.chipEdge}`,
   },
   stamp: { paddingVertical: space.xs, borderWidth: 3, borderRadius: 10 },
   stampLike: {

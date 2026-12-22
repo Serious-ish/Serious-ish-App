@@ -120,6 +120,14 @@ export const onCard = {
   shade: 'linear-gradient(to top, rgba(16,8,6,.28) 0%, rgba(16,8,6,0) 45%)',
 } as const;
 
+// The bar of buttons over a full profile.
+export const profileBar = {
+  shadow: '0 14px 38px rgba(16,8,6,.18)',
+  superLike: `0 10px 24px rgba(166,38,37,.3)`,
+  passShadow: 'rgba(54,22,22,.18)',
+  likeShadow: 'rgba(114,25,24,.4)',
+} as const;
+
 // The red ball behind the logo on Discover's empty card.
 export const logoBall = {
   fill: 'radial-gradient(circle at 32% 28%, #D46B6A 0%, #A62625 58%, #721918 100%)',
@@ -225,6 +233,8 @@ export const glassBlur = 18;
 export const gradient = {
   likeHeart: { colors: ['#EDA5A3', '#D46B6A', '#B23B3A'], locations: [0, 0.55, 1] },
   passCross: { colors: ['#FFFFFF', '#EDE4E3'], locations: [0, 1] },
+  // On the full profile's bar.
+  profileHeart: { colors: ['#E9AFAD', '#C16867'], locations: [0, 1] },
 } as const;
 
 // 2.5: the blush glow at the top of every screen. Pass the theme's --surf (or 'var(--surf)').
@@ -267,6 +277,7 @@ export const depth = (t: Theme) => {
     picture: `${edge}${drop(2, 4, 0.05)}, ${drop(16, 36, 0.12)}`,
     section: `${edge}${drop(1, 2, 0.05)}, ${drop(10, 28, 0.06)}`,
     tag: `${edge}${drop(1, 2, 0.06)}, ${drop(4, 12, 0.06)}`,
+    action: `${edge}${drop(1, 2, 0.08)}, ${drop(6, 16, 0.1)}`,
     lifted: `${edge}${drop(18, 36, 0.28)}`,
     digit: `${drop(1, 2, 0.06)}, ${drop(8, 20, 0.1)}`,
     field: outline(1, t.line),
@@ -361,6 +372,7 @@ export const typography = {
   emptyBody: { fontFamily: font.body, fontSize: 14, lineHeight: 21 },
   heroAge: { fontFamily: font.headRegular },
   heroLine: { fontFamily: font.body, fontSize: 14, lineHeight: 19.6 },
+  report: { fontFamily: font.body, fontSize: 13.5, lineHeight: 18 },
   sectionLabel: { fontFamily: font.body, fontSize: 12.5, lineHeight: 15 },
   about: { fontFamily: font.body, fontSize: 15.5, lineHeight: 24.025 },
   profileTag: { fontFamily: font.body, fontSize: 13, lineHeight: 17 },

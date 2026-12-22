@@ -28,7 +28,8 @@ import { ReviewTile } from './ReviewTile';
 
 // The deck's full profile: the first photo, About, then each prompt with the next photo after it, and
 // the area. The deck draws no place for the other answers, so they follow in its own cards, named as
-// in its Edit profile. Likes, Report and Block come with other members' profiles (FT-031).
+// in its Edit profile. Another member's (FT-031) also has the distance as a band, the way to report or
+// block them, and Pass, Super like and Like in a bar over it.
 const t = en.card;
 const words = en.profile;
 
@@ -37,13 +38,18 @@ type Props = {
   photos: CardPhoto[];
   links: Record<string, string>;
   onBack: () => void;
+  // Another member's profile only.
+  actions?: ReactNode;
 };
 
-export function FullProfile({ card, photos, links, onBack }: Props) {
+export function FullProfile({ card, photos, links, onBack, actions }: Props) {
   const { c } = useTheme();
   const insets = useSafeAreaInsets();
+  // Clear of the home indicator, and of Android's buttons.
+  const barGap = Math.max(BAR.bottom, insets.bottom - space.xs);
   const [first, ...rest] = photos;
   const { bio, interests, prompts, answers } = card;
+  const distance = card.distance_band && en.discover.distance[card.distance_band];
   const intent = {
     label: words.preferences.intent,
     answer: words.options[card.relationship_intent] ?? card.relationship_intent,
@@ -65,7 +71,7 @@ export function FullProfile({ card, photos, links, onBack }: Props) {
       <ScrollView
         contentContainerStyle={{
           paddingTop: insets.top + HERO.top,
-          paddingBottom: insets.bottom + space.xl,
+          paddingBottom: actions ? BAR.room + barGap - BAR.bottom : insets.bottom + space.xl,
           paddingHorizontal: space.sm,
         }}
       >
@@ -85,7 +91,7 @@ export function FullProfile({ card, photos, links, onBack }: Props) {
               <View style={styles.heroLine}>
                 <LineIcon name="pin" size={PIN} color={onPhotoWhite} />
                 <Text variant="heroLine" style={[styles.white, styles.flex]}>
-                  {[card.area_label, answers.job_title].filter(Boolean).join(' · ')}
+                  {[distance ?? card.area_label, answers.job_title].filter(Boolean).join(' · ')}
                 </Text>
               </View>
             </View>
@@ -126,9 +132,14 @@ export function FullProfile({ card, photos, links, onBack }: Props) {
             ]}
           >
             <LineIcon name="pin" size={icon.sm} color={c.ink} />
-            <Text variant="setting" style={styles.flex}>
-              {card.area_label}
-            </Text>
+            <View style={styles.flex}>
+              <Text variant="setting">{card.area_label}</Text>
+              {distance && (
+                <Text variant="settingNote" color="muted">
+                  {en.discover.fromYou(distance)}
+                </Text>
+              )}
+            </View>
           </View>
           {groups.map(({ title, rows }) => (
             <Section key={title} title={title}>
@@ -144,8 +155,14 @@ export function FullProfile({ card, photos, links, onBack }: Props) {
               </View>
             </Section>
           ))}
+          {actions && <ReportOrBlock name={card.display_name} />}
         </View>
       </ScrollView>
+      {actions && (
+        <View style={[styles.bar, { bottom: barGap }]} pointerEvents="box-none">
+          {actions}
+        </View>
+      )}
     </View>
   );
 }
@@ -163,6 +180,26 @@ function Back({ onPress }: { onPress: () => void }) {
     >
       <LineIcon name="back" size={icon.sm} color={palette.light.ink} />
       {focused && <FocusRing radius={radius.pill} />}
+    </Pressable>
+  );
+}
+
+// Drawn, but not working yet: Report is FT-049 and Block FT-050.
+function ReportOrBlock({ name }: { name: string }) {
+  const { c } = useTheme();
+  const label = en.discover.reportOrBlock(name);
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: true }}
+      disabled
+      style={styles.report}
+    >
+      <LineIcon name="flag" size={FLAG} color={c.muted} />
+      <Text variant="report" color="muted" control>
+        {label}
+      </Text>
     </Pressable>
   );
 }
@@ -201,6 +238,9 @@ function Picture({ photo, link }: { photo: CardPhoto; link: string | undefined }
 const HERO = { top: 2, height: 500, corner: 34, inset: 22 };
 const PIN = 14;
 const BACK = 44;
+const FLAG = 16;
+// The bar of buttons: its distance from the bottom, and the space kept under the page for it.
+const BAR = { bottom: 26, room: 128 };
 const TAG = 34;
 const styles = StyleSheet.create({
   screen: { flex: 1 },
@@ -236,6 +276,15 @@ const styles = StyleSheet.create({
     gap: deckSpace.area,
   },
   rows: { gap: deckSpace.row },
+  report: {
+    alignSelf: 'center',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.xs,
+    minHeight: 44,
+    paddingHorizontal: deckSpace.row,
+  },
+  bar: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },
   // 16 under the bio.
   tagsAfter: { marginTop: deckSpace.onCard },

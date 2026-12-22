@@ -3189,28 +3189,34 @@ exports[`the full profile looks like the deck in dark 1`] = `
                 />
               </RNSVGGroup>
             </RNSVGSvgView>
-            <Text
-              lineBreakStrategyIOS="push-out"
-              maxFontSizeMultiplier={1.4}
+            <View
               style={
-                [
-                  {
-                    "fontFamily": "Outfit_400Regular",
-                    "fontSize": 15,
-                    "lineHeight": 19.5,
-                  },
-                  undefined,
-                  {
-                    "color": "#F3F1F1",
-                  },
-                  {
-                    "flex": 1,
-                  },
-                ]
+                {
+                  "flex": 1,
+                }
               }
             >
-              Leslieville
-            </Text>
+              <Text
+                lineBreakStrategyIOS="push-out"
+                maxFontSizeMultiplier={1.4}
+                style={
+                  [
+                    {
+                      "fontFamily": "Outfit_400Regular",
+                      "fontSize": 15,
+                      "lineHeight": 19.5,
+                    },
+                    undefined,
+                    {
+                      "color": "#F3F1F1",
+                    },
+                    undefined,
+                  ]
+                }
+              >
+                Leslieville
+              </Text>
+            </View>
           </View>
           <View
             style={
@@ -4421,28 +4427,34 @@ exports[`the full profile looks like the deck in light 1`] = `
                 />
               </RNSVGGroup>
             </RNSVGSvgView>
-            <Text
-              lineBreakStrategyIOS="push-out"
-              maxFontSizeMultiplier={1.4}
+            <View
               style={
-                [
-                  {
-                    "fontFamily": "Outfit_400Regular",
-                    "fontSize": 15,
-                    "lineHeight": 19.5,
-                  },
-                  undefined,
-                  {
-                    "color": "#361616",
-                  },
-                  {
-                    "flex": 1,
-                  },
-                ]
+                {
+                  "flex": 1,
+                }
               }
             >
-              Leslieville
-            </Text>
+              <Text
+                lineBreakStrategyIOS="push-out"
+                maxFontSizeMultiplier={1.4}
+                style={
+                  [
+                    {
+                      "fontFamily": "Outfit_400Regular",
+                      "fontSize": 15,
+                      "lineHeight": 19.5,
+                    },
+                    undefined,
+                    {
+                      "color": "#361616",
+                    },
+                    undefined,
+                  ]
+                }
+              >
+                Leslieville
+              </Text>
+            </View>
           </View>
           <View
             style={
