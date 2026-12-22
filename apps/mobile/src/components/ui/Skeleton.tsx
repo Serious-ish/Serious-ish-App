@@ -17,8 +17,9 @@ import { motion } from './constants';
 
 type Props = {
   width: DimensionValue;
-  height: number;
-  radius?: keyof typeof corner;
+  height: DimensionValue;
+  // A corner from the tokens, or the deck's own in points.
+  radius?: keyof typeof corner | number;
 };
 
 // 5.7 and 6.1: a shape in --skel moving to --elev on a 1.2 second loop, in the shape of the real
@@ -49,7 +50,15 @@ export function Skeleton({ width, height, radius = 'sm' }: Props) {
     <Animated.View
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
-      style={[{ width, height, borderRadius: corner[radius], backgroundColor: c.skel }, tint]}
+      style={[
+        {
+          width,
+          height,
+          borderRadius: typeof radius === 'number' ? radius : corner[radius],
+          backgroundColor: c.skel,
+        },
+        tint,
+      ]}
     />
   );
 }

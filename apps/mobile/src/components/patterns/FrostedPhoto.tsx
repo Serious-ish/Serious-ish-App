@@ -1,4 +1,4 @@
-import { photoBand } from '@serious-ish/design-tokens';
+import { onCard, photoBand } from '@serious-ish/design-tokens';
 import { useQuery } from '@tanstack/react-query';
 import { Image } from 'expo-image';
 import { useState, type ReactNode } from 'react';
@@ -23,11 +23,21 @@ async function readColours({ id, url }: ShownPhoto) {
   return hash ? { hash, width: small.width, height: small.height } : null;
 }
 
+// Kept with the server data, so it goes on sign-out too.
+export const usePhotoColours = (photo?: ShownPhoto) =>
+  useQuery({
+    queryKey: ['photo-colours', photo?.id],
+    queryFn: () => readColours(photo!),
+    enabled: Boolean(photo?.url),
+    staleTime: Infinity,
+  }).data ?? null;
+
 type Props = {
   // Without one, tile is shown in its place.
   photo?: ShownPhoto;
   tile?: ReactNode;
-  band: 'card' | 'profile';
+  // None yet on Discover's cards behind the top one, which only get their photo ready.
+  band: 'card' | 'profile' | 'stack' | null;
   // Where the photo sits, top to bottom (0 to 1), when it is taller than its place.
   focus: number;
   style?: StyleProp<ViewStyle>;
@@ -35,19 +45,13 @@ type Props = {
 };
 
 // A photo with the deck's frosted band under the words at its bottom, the same in both themes. The
-// card preview and the full profile use it.
+// card preview, the full profile and Discover use it.
 export function FrostedPhoto({ photo, tile, band, focus, style, children }: Props) {
   const { c } = useTheme();
   const [size, setSize] = useState<{ width: number; height: number } | null>(null);
-  // Kept with the server data, so it goes on sign-out too.
-  const { data: colours = null } = useQuery({
-    queryKey: ['photo-colours', photo?.id],
-    queryFn: () => readColours(photo!),
-    enabled: Boolean(photo?.url),
-    staleTime: Infinity,
-  });
-  const uri =
-    size && frostBand(photo ? colours : null, size, focus, photoBand[photo ? band : 'tile']);
+  const colours = usePhotoColours(photo);
+  const shape = band && photoBand[photo ? band : 'tile'];
+  const uri = size && shape && frostBand(photo ? colours : null, size, focus, shape);
   return (
     <View
       style={[styles.clip, { backgroundColor: c.surf }, style]}
@@ -68,8 +72,21 @@ export function FrostedPhoto({ photo, tile, band, focus, style, children }: Prop
             ) : (
               tile
             )}
+            {band === 'stack' && photo?.url && size && (
+              <Softened photo={photo} focus={focus} card={size} />
+            )}
+            {band === 'stack' && (
+              <View
+                style={[StyleSheet.absoluteFill, { experimental_backgroundImage: onCard.shade }]}
+              />
+            )}
             {uri && (
-              <Image source={{ uri }} style={styles.band} contentFit="fill" accessible={false} />
+              <Image
+                source={{ uri }}
+                style={[styles.band, { height: `${shape.height * 100}%` }]}
+                contentFit="fill"
+                accessible={false}
+              />
             )}
           </>
         }
@@ -80,6 +97,38 @@ export function FrostedPhoto({ photo, tile, band, focus, style, children }: Prop
   );
 }
 
+// The lower part of the photo again, a little blurred, over itself.
+function Softened({
+  photo,
+  focus,
+  card,
+}: {
+  photo: ShownPhoto;
+  focus: number;
+  card: { width: number; height: number };
+}) {
+  const { height, soft } = photoBand.stack;
+  return soft.steps.map((from) => (
+    <View
+      key={from}
+      style={[
+        styles.band,
+        styles.clip,
+        { height: card.height * height * (1 - from), opacity: soft.opacity },
+      ]}
+    >
+      <Image
+        source={{ uri: photo.url, cacheKey: photo.id }}
+        blurRadius={soft.blur}
+        style={[styles.band, { height: card.height }]}
+        contentFit="cover"
+        contentPosition={{ left: '50%', top: `${focus * 100}%` }}
+        accessible={false}
+      />
+    </View>
+  ));
+}
+
 const styles = StyleSheet.create({
   clip: { overflow: 'hidden' },
   fill: { flex: 1 },
@@ -88,6 +137,5 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    height: `${photoBand.height * 100}%`,
   },
 });

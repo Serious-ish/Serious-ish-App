@@ -6,6 +6,7 @@ import { Prata_400Regular } from '@expo-google-fonts/prata/400Regular';
 import { Sora_400Regular } from '@expo-google-fonts/sora/400Regular';
 import { Sora_500Medium } from '@expo-google-fonts/sora/500Medium';
 import { Sora_600SemiBold } from '@expo-google-fonts/sora/600SemiBold';
+import { Sora_700Bold } from '@expo-google-fonts/sora/700Bold';
 import { useFonts } from 'expo-font';
 import {
   DarkTheme,
@@ -56,6 +57,7 @@ export default function RootLayout() {
     Sora_400Regular,
     Sora_500Medium,
     Sora_600SemiBold,
+    Sora_700Bold,
     Outfit_300Light,
     Outfit_400Regular,
     Outfit_500Medium,

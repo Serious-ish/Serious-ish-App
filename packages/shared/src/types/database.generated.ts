@@ -937,6 +937,9 @@ isOneToOne: false
 "forgive_phone_code_miss":
 { Args: { "p_device": string,"p_network": string }; Returns: undefined
                            },
+"get_discovery_feed":
+{ Args: { "p_except"?: (string)[] }; Returns: Json
+                           },
 "lift_evidence_legal_hold":
 { Args: { "p_hold": string }; Returns: undefined
                            },

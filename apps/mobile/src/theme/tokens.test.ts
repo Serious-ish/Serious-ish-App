@@ -6,6 +6,7 @@ import {
   icon,
   palette,
   photo,
+  photoBand,
   radius,
   space,
   typography,
@@ -77,7 +78,7 @@ describe('design tokens match Frontend Specification v1.5 section 02', () => {
       locations: [0, 0.55, 1],
     });
     expect(gradient.passCross).toEqual({ colors: ['#FFFFFF', '#EDE4E3'], locations: [0, 1] });
-    expect(gradient.frostStops).toEqual([
+    expect(photoBand.stack.tint).toEqual([
       [0, 0],
       [0.22, 0.08],
       [0.48, 0.34],
