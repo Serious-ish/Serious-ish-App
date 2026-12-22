@@ -9,12 +9,15 @@ import {
 } from '@serious-ish/design-tokens';
 import { useQuery } from '@tanstack/react-query';
 import { Image } from 'expo-image';
+import { router } from 'expo-router';
 import { useEffect } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Screen } from '@/components/patterns/Screen';
+import { FocusRing, useFocusRing } from '@/components/ui/focus';
 import { ErrorState } from '@/components/ui/ErrorState';
+import { TOUCH } from '@/components/ui/constants';
 import { LineIcon } from '@/components/ui/LineIcon';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Text } from '@/components/ui/Text';
@@ -89,32 +92,42 @@ function Header({ rewind }: { rewind: Allowance | undefined }) {
         {t.wordmark}
       </Text>
       <HeaderButton icon="rewind" label={withAllowance(t.rewind, rewind)} allowance={rewind} />
-      <HeaderButton icon="filters" label={t.filters} />
+      <HeaderButton icon="filters" label={t.filters} onPress={() => router.push('/filters')} />
     </View>
   );
 }
 
-// Drawn, but not working yet: Rewind is FT-033 and Filters FT-032.
+// Rewind is drawn, but not working yet (FT-033).
 function HeaderButton({
   icon: name,
   label,
   allowance,
+  onPress,
 }: {
   icon: 'rewind' | 'filters';
   label: string;
   allowance?: Allowance;
+  onPress?: () => void;
 }) {
   const { c } = useTheme();
+  const { focused, focusProps } = useFocusRing();
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityState={{ disabled: true }}
-      disabled
-      style={[styles.button, { backgroundColor: c.raise, boxShadow: depth(c).pill }]}
+      accessibilityState={{ disabled: !onPress }}
+      disabled={!onPress}
+      onPress={onPress}
+      hitSlop={(TOUCH - BUTTON) / 2}
+      style={({ pressed }) => [
+        styles.button,
+        { backgroundColor: pressed ? c.surf : c.raise, boxShadow: depth(c).pill },
+      ]}
+      {...focusProps}
     >
       <LineIcon name={name} size={icon.sm} color={c.ink} />
       <AllowanceBadge allowance={allowance} />
+      {focused && <FocusRing radius={radius.pill} />}
     </Pressable>
   );
 }

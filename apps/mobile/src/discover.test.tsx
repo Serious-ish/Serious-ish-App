@@ -1,6 +1,7 @@
 import { palette } from '@serious-ish/design-tokens';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { router } from 'expo-router';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -130,6 +131,12 @@ describe('Discover (B01)', () => {
       expect(screen.getByText(words, { includeHiddenElements: true })).toBeTruthy();
     expect(screen.queryByText('Baking')).toBeNull();
     expect(track).toHaveBeenCalledWith('discover_card_viewed');
+  });
+
+  it('opens Filters', async () => {
+    await show();
+    await press('Filters');
+    expect(router.push).toHaveBeenCalledWith('/filters');
   });
 
   it('shows the area when the server gives no distance', async () => {

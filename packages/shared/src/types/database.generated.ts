@@ -1019,6 +1019,9 @@ isOneToOne: false
 "save_my_date_of_birth":
 { Args: { "p_date": string }; Returns: string
                            },
+"save_my_filters":
+{ Args: { "p_active_this_week": boolean,"p_age_max": number,"p_age_min": number,"p_complete_profiles": boolean,"p_go_further": boolean,"p_max_distance_km": number,"p_seeking": (string)[] }; Returns: undefined
+                           },
 "save_my_name":
 { Args: { "p_first_name": string,"p_last_name": string }; Returns: undefined
                            },

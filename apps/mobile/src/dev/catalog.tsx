@@ -84,19 +84,15 @@ function Distance() {
   const [km, setKm] = useState(50);
   return (
     <Slider
+      name="Radius"
       label="Maximum distance"
       min={1}
-      max={160}
+      max={150}
       value={km}
       onChange={setKm}
-      format={(n) => `${n} km`}
+      text={`${km} km`}
     />
   );
-}
-
-function AgeRange() {
-  const [ages, setAges] = useState<[number, number]>([24, 35]);
-  return <Slider label="Age range" min={18} max={80} value={ages} onChange={setAges} />;
 }
 
 // Timed messages come back with a button, so the gallery can show them again.
@@ -403,10 +399,7 @@ export const catalog: Section[] = [
   {
     title: 'Sliders',
     wide: true,
-    demos: [
-      { name: 'Single value', render: () => <Distance /> },
-      { name: 'Range', render: () => <AgeRange /> },
-    ],
+    demos: [{ name: 'Single value', render: () => <Distance /> }],
   },
   {
     title: 'Progress',
