@@ -19,7 +19,7 @@ const places: [string, Place][] = [
   ['welcome', { to: 'welcome' }],
   ['details', { to: 'details' }],
   ['step 4', { to: 'profile-step', step: 4 }],
-  ['age check', { to: 'age-check' }],
+  ['card preview', { to: 'preview' }],
   ['review', { to: 'review' }],
   ['go live', { to: 'go-live' }],
   ['under 18', { to: 'age-blocked' }],

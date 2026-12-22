@@ -248,6 +248,7 @@ export const en = {
         rejected: 'Not approved',
       },
       paused: 'Upload paused',
+      lost: 'This photo didn’t finish uploading. Go back to add it again.',
       describe: (n: number, of: number, status: string) => `Photo ${n} of ${of}, ${status}`,
       reasons: {
         explicit_content: 'It shows something we don’t allow, such as nudity.',
@@ -368,6 +369,17 @@ export const en = {
       never: 'Never',
       regularly: 'Regularly',
     } as Record<string, string>,
+  },
+
+  // The card preview and the full profile (FT-027). The deck's words.
+  card: {
+    title: 'This is your card',
+    note: 'This is exactly what people see once you go live.',
+    looksRight: 'Looks right',
+    goBack: 'Go back and edit',
+    openProfile: 'Opens your full profile',
+    about: 'About',
+    studying: (school: string) => `${school} · Currently studying`,
   },
 
   // What a member shows on their profile (FT-026). The deck has the row that opens it and the

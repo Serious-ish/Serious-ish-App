@@ -10,15 +10,15 @@ import { useTheme } from '@/theme/useTheme';
 const CORNER = 22;
 const PADDING = 14;
 
-type Props = { icon: ReactNode; text: string; variant?: 'note' | 'noteL' };
+type Props = { icon: ReactNode; text: string; variant?: 'note' | 'noteL'; wide?: boolean };
 
-export function HintCard({ icon, text, variant = 'note' }: Props) {
+export function HintCard({ icon, text, variant = 'note', wide = false }: Props) {
   const { c } = useTheme();
   return (
     <View
       style={[
         styles.card,
-        styles[variant],
+        styles[wide ? 'noteL' : variant],
         { backgroundColor: c.glass, boxShadow: depth(c).glass },
       ]}
     >

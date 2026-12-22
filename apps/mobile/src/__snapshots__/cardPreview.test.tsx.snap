@@ -1,0 +1,4771 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`This is your card (P12) looks like the deck in dark 1`] = `
+<RNCSafeAreaProvider
+  onInsetsChange={[Function]}
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    style={
+      [
+        {
+          "flex": 1,
+        },
+        {
+          "backgroundColor": "#141010",
+        },
+      ]
+    }
+  >
+    <View
+      pointerEvents="none"
+      style={
+        [
+          {
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          },
+          {
+            "experimental_backgroundImage": "radial-gradient(130% 42% at 50% -4%, #302221 0%, #30222100 72%)",
+            "opacity": 0.9,
+          },
+        ]
+      }
+    />
+    <View
+      onLayout={[Function]}
+      style={
+        [
+          {
+            "flex": 1,
+          },
+          {
+            "paddingBottom": 0,
+          },
+        ]
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "gap": 12,
+              "minHeight": 56,
+              "paddingHorizontal": 22,
+            },
+            {
+              "marginTop": 0,
+            },
+          ]
+        }
+      >
+        <View
+          accessibilityLabel="Back"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          hitSlop={2}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 999,
+                "height": 48,
+                "justifyContent": "center",
+                "width": 48,
+              },
+              {
+                "height": 44,
+                "marginLeft": -6,
+                "width": 44,
+              },
+              {
+                "backgroundColor": "#2B2121",
+                "boxShadow": "inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,0.32999999999999996), 0 8px 20px rgba(0,0,0,0.44)",
+              },
+            ]
+          }
+        >
+          <RNSVGSvgView
+            accessible={false}
+            align="xMidYMid"
+            bbHeight={20}
+            bbWidth={20}
+            fill="none"
+            focusable={false}
+            height={20}
+            meetOrSlice={0}
+            minX={0}
+            minY={0}
+            style={
+              [
+                {
+                  "backgroundColor": "transparent",
+                  "borderWidth": 0,
+                },
+                {
+                  "flex": 0,
+                  "height": 20,
+                  "width": 20,
+                },
+              ]
+            }
+            vbHeight={24}
+            vbWidth={24}
+            width={20}
+          >
+            <RNSVGGroup
+              fill={null}
+              propList={
+                [
+                  "fill",
+                ]
+              }
+            >
+              <RNSVGPath
+                d="m14.5 5.5-7 6.5 7 6.5"
+                fill={
+                  {
+                    "payload": 4278190080,
+                    "type": 0,
+                  }
+                }
+                propList={
+                  [
+                    "stroke",
+                    "strokeWidth",
+                    "strokeLinecap",
+                    "strokeLinejoin",
+                  ]
+                }
+                stroke={
+                  {
+                    "payload": 4294177265,
+                    "type": 0,
+                  }
+                }
+                strokeLinecap={1}
+                strokeLinejoin={1}
+                strokeWidth={1.8}
+              />
+            </RNSVGGroup>
+          </RNSVGSvgView>
+        </View>
+      </View>
+      <RCTScrollView
+        contentContainerStyle={
+          [
+            {
+              "gap": 15,
+              "paddingBottom": 24,
+              "paddingHorizontal": 22,
+              "paddingTop": 4,
+            },
+            {
+              "flexGrow": 1,
+              "paddingBottom": 0,
+            },
+          ]
+        }
+        keyboardShouldPersistTaps="handled"
+      >
+        <View>
+          <View
+            style={
+              {
+                "gap": 9,
+                "marginBottom": 1,
+              }
+            }
+          >
+            <Text
+              accessibilityRole="header"
+              lineBreakStrategyIOS="none"
+              maxFontSizeMultiplier={1.4}
+              style={
+                [
+                  {
+                    "fontFamily": "Sora_500Medium",
+                    "fontSize": 30,
+                    "letterSpacing": -1.2,
+                    "lineHeight": 33,
+                  },
+                  {
+                    "transform": [
+                      {
+                        "translateY": 2.3999999999999986,
+                      },
+                    ],
+                  },
+                  {
+                    "color": "#F3F1F1",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              This is your card
+            </Text>
+          </View>
+          <View
+            style={
+              {
+                "flex": 1,
+                "gap": 14,
+              }
+            }
+          >
+            <View
+              accessibilityHint="Opens your full profile"
+              accessibilityLabel="Amara, 29. Leslieville · Policy analyst. Cycling. Hiking. Live jazz"
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "borderRadius": 32,
+                  "boxShadow": "0 20px 44px rgba(16,8,6,.3)",
+                  "flex": 1,
+                  "minHeight": 320,
+                }
+              }
+            >
+              <View
+                onLayout={[Function]}
+                style={
+                  [
+                    {
+                      "overflow": "hidden",
+                    },
+                    {
+                      "backgroundColor": "#302221",
+                    },
+                    {
+                      "borderRadius": 32,
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                <View
+                  style={
+                    {
+                      "flex": 1,
+                    }
+                  }
+                >
+                  <View
+                    style={
+                      {
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                      }
+                    }
+                  >
+                    <ViewManagerAdapter_ExpoImage
+                      accessible={false}
+                      bottom={0}
+                      containerViewRef={"[React.ref]"}
+                      contentFit="cover"
+                      contentPosition={
+                        {
+                          "left": "50%",
+                          "top": "18%",
+                        }
+                      }
+                      left={0}
+                      nativeViewRef={"[React.ref]"}
+                      onError={[Function]}
+                      onLoad={[Function]}
+                      onLoadStart={[Function]}
+                      onProgress={[Function]}
+                      placeholder={[]}
+                      position="absolute"
+                      right={0}
+                      sfEffect={null}
+                      source={
+                        [
+                          {
+                            "cacheKey": "one",
+                            "uri": "https://x/one",
+                          },
+                        ]
+                      }
+                      style={
+                        {
+                          "bottom": 0,
+                          "left": 0,
+                          "position": "absolute",
+                          "right": 0,
+                          "top": 0,
+                        }
+                      }
+                      svgVariables={null}
+                      symbolSize={null}
+                      symbolWeight={null}
+                      top={0}
+                      transition={null}
+                    />
+                  </View>
+                  <View
+                    style={
+                      {
+                        "bottom": 20,
+                        "left": 20,
+                        "position": "absolute",
+                        "right": 20,
+                      }
+                    }
+                  >
+                    <View
+                      style={
+                        {
+                          "alignItems": "baseline",
+                          "flexDirection": "row",
+                          "gap": 8,
+                        }
+                      }
+                    >
+                      <Text
+                        lineBreakStrategyIOS="push-out"
+                        maxFontSizeMultiplier={1.4}
+                        numberOfLines={1}
+                        style={
+                          [
+                            {
+                              "fontFamily": "Sora_600SemiBold",
+                              "fontSize": 27,
+                              "letterSpacing": -0.945,
+                              "lineHeight": 34.02,
+                              "marginVertical": -3.24,
+                            },
+                            undefined,
+                            {
+                              "color": "#F3F1F1",
+                            },
+                            [
+                              {
+                                "color": "#FFFFFF",
+                              },
+                              {
+                                "flexShrink": 1,
+                              },
+                            ],
+                          ]
+                        }
+                      >
+                        Amara
+                      </Text>
+                      <Text
+                        lineBreakStrategyIOS="push-out"
+                        maxFontSizeMultiplier={1.4}
+                        style={
+                          [
+                            {
+                              "fontFamily": "Outfit_300Light",
+                              "fontSize": 24,
+                              "lineHeight": 30.24,
+                              "marginVertical": -2.88,
+                            },
+                            undefined,
+                            {
+                              "color": "#F3F1F1",
+                            },
+                            [
+                              {
+                                "color": "#FFFFFF",
+                              },
+                              {
+                                "opacity": 0.78,
+                              },
+                            ],
+                          ]
+                        }
+                      >
+                        29
+                      </Text>
+                    </View>
+                    <Text
+                      lineBreakStrategyIOS="push-out"
+                      maxFontSizeMultiplier={1.4}
+                      numberOfLines={2}
+                      style={
+                        [
+                          {
+                            "fontFamily": "Outfit_400Regular",
+                            "fontSize": 13.5,
+                            "lineHeight": 18.225,
+                          },
+                          undefined,
+                          {
+                            "color": "#F3F1F1",
+                          },
+                          [
+                            {
+                              "color": "#FFFFFF",
+                            },
+                            {
+                              "marginTop": 7,
+                              "opacity": 0.92,
+                            },
+                          ],
+                        ]
+                      }
+                    >
+                      Leslieville · Policy analyst
+                    </Text>
+                    <View
+                      style={
+                        {
+                          "flexDirection": "row",
+                          "flexWrap": "wrap",
+                          "gap": 7,
+                          "marginTop": 11,
+                        }
+                      }
+                    >
+                      <View
+                        style={
+                          [
+                            {
+                              "borderRadius": 999,
+                              "justifyContent": "center",
+                              "minHeight": 28,
+                              "paddingHorizontal": 11,
+                            },
+                            {
+                              "boxShadow": "inset 0 1px 0 rgba(255,255,255,.22)",
+                            },
+                          ]
+                        }
+                      >
+                        <View
+                          pointerEvents="none"
+                          style={
+                            [
+                              {
+                                "bottom": 0,
+                                "left": 0,
+                                "position": "absolute",
+                                "right": 0,
+                                "top": 0,
+                              },
+                              {
+                                "overflow": "hidden",
+                              },
+                              {
+                                "borderRadius": 999,
+                              },
+                            ]
+                          }
+                        >
+                          <View
+                            blurMethod="dimezisBlurViewSdk31Plus"
+                            blurReductionFactor={1}
+                            intensity={40}
+                            style={
+                              {
+                                "bottom": 0,
+                                "left": 0,
+                                "position": "absolute",
+                                "right": 0,
+                                "top": 0,
+                              }
+                            }
+                            tint="light"
+                          />
+                          <View
+                            style={
+                              [
+                                {
+                                  "bottom": 0,
+                                  "left": 0,
+                                  "position": "absolute",
+                                  "right": 0,
+                                  "top": 0,
+                                },
+                                {
+                                  "backgroundColor": "rgba(255,255,255,.16)",
+                                },
+                              ]
+                            }
+                          />
+                          <View
+                            style={
+                              [
+                                {
+                                  "bottom": 0,
+                                  "left": 0,
+                                  "position": "absolute",
+                                  "right": 0,
+                                  "top": 0,
+                                },
+                                {
+                                  "borderRadius": 999,
+                                },
+                                {
+                                  "borderColor": "rgba(255,255,255,.26)",
+                                  "borderWidth": 1,
+                                },
+                              ]
+                            }
+                          />
+                        </View>
+                        <Text
+                          lineBreakStrategyIOS="push-out"
+                          maxFontSizeMultiplier={1.2}
+                          style={
+                            [
+                              {
+                                "fontFamily": "Outfit_400Regular",
+                                "fontSize": 12,
+                                "lineHeight": 16,
+                              },
+                              undefined,
+                              {
+                                "color": "#F3F1F1",
+                              },
+                              {
+                                "color": "#FFFFFF",
+                              },
+                            ]
+                          }
+                        >
+                          Cycling
+                        </Text>
+                      </View>
+                      <View
+                        style={
+                          [
+                            {
+                              "borderRadius": 999,
+                              "justifyContent": "center",
+                              "minHeight": 28,
+                              "paddingHorizontal": 11,
+                            },
+                            {
+                              "boxShadow": "inset 0 1px 0 rgba(255,255,255,.22)",
+                            },
+                          ]
+                        }
+                      >
+                        <View
+                          pointerEvents="none"
+                          style={
+                            [
+                              {
+                                "bottom": 0,
+                                "left": 0,
+                                "position": "absolute",
+                                "right": 0,
+                                "top": 0,
+                              },
+                              {
+                                "overflow": "hidden",
+                              },
+                              {
+                                "borderRadius": 999,
+                              },
+                            ]
+                          }
+                        >
+                          <View
+                            blurMethod="dimezisBlurViewSdk31Plus"
+                            blurReductionFactor={1}
+                            intensity={40}
+                            style={
+                              {
+                                "bottom": 0,
+                                "left": 0,
+                                "position": "absolute",
+                                "right": 0,
+                                "top": 0,
+                              }
+                            }
+                            tint="light"
+                          />
+                          <View
+                            style={
+                              [
+                                {
+                                  "bottom": 0,
+                                  "left": 0,
+                                  "position": "absolute",
+                                  "right": 0,
+                                  "top": 0,
+                                },
+                                {
+                                  "backgroundColor": "rgba(255,255,255,.16)",
+                                },
+                              ]
+                            }
+                          />
+                          <View
+                            style={
+                              [
+                                {
+                                  "bottom": 0,
+                                  "left": 0,
+                                  "position": "absolute",
+                                  "right": 0,
+                                  "top": 0,
+                                },
+                                {
+                                  "borderRadius": 999,
+                                },
+                                {
+                                  "borderColor": "rgba(255,255,255,.26)",
+                                  "borderWidth": 1,
+                                },
+                              ]
+                            }
+                          />
+                        </View>
+                        <Text
+                          lineBreakStrategyIOS="push-out"
+                          maxFontSizeMultiplier={1.2}
+                          style={
+                            [
+                              {
+                                "fontFamily": "Outfit_400Regular",
+                                "fontSize": 12,
+                                "lineHeight": 16,
+                              },
+                              undefined,
+                              {
+                                "color": "#F3F1F1",
+                              },
+                              {
+                                "color": "#FFFFFF",
+                              },
+                            ]
+                          }
+                        >
+                          Hiking
+                        </Text>
+                      </View>
+                      <View
+                        style={
+                          [
+                            {
+                              "borderRadius": 999,
+                              "justifyContent": "center",
+                              "minHeight": 28,
+                              "paddingHorizontal": 11,
+                            },
+                            {
+                              "boxShadow": "inset 0 1px 0 rgba(255,255,255,.22)",
+                            },
+                          ]
+                        }
+                      >
+                        <View
+                          pointerEvents="none"
+                          style={
+                            [
+                              {
+                                "bottom": 0,
+                                "left": 0,
+                                "position": "absolute",
+                                "right": 0,
+                                "top": 0,
+                              },
+                              {
+                                "overflow": "hidden",
+                              },
+                              {
+                                "borderRadius": 999,
+                              },
+                            ]
+                          }
+                        >
+                          <View
+                            blurMethod="dimezisBlurViewSdk31Plus"
+                            blurReductionFactor={1}
+                            intensity={40}
+                            style={
+                              {
+                                "bottom": 0,
+                                "left": 0,
+                                "position": "absolute",
+                                "right": 0,
+                                "top": 0,
+                              }
+                            }
+                            tint="light"
+                          />
+                          <View
+                            style={
+                              [
+                                {
+                                  "bottom": 0,
+                                  "left": 0,
+                                  "position": "absolute",
+                                  "right": 0,
+                                  "top": 0,
+                                },
+                                {
+                                  "backgroundColor": "rgba(255,255,255,.16)",
+                                },
+                              ]
+                            }
+                          />
+                          <View
+                            style={
+                              [
+                                {
+                                  "bottom": 0,
+                                  "left": 0,
+                                  "position": "absolute",
+                                  "right": 0,
+                                  "top": 0,
+                                },
+                                {
+                                  "borderRadius": 999,
+                                },
+                                {
+                                  "borderColor": "rgba(255,255,255,.26)",
+                                  "borderWidth": 1,
+                                },
+                              ]
+                            }
+                          />
+                        </View>
+                        <Text
+                          lineBreakStrategyIOS="push-out"
+                          maxFontSizeMultiplier={1.2}
+                          style={
+                            [
+                              {
+                                "fontFamily": "Outfit_400Regular",
+                                "fontSize": 12,
+                                "lineHeight": 16,
+                              },
+                              undefined,
+                              {
+                                "color": "#F3F1F1",
+                              },
+                              {
+                                "color": "#FFFFFF",
+                              },
+                            ]
+                          }
+                        >
+                          Live jazz
+                        </Text>
+                      </View>
+                    </View>
+                  </View>
+                </View>
+              </View>
+            </View>
+            <View
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderRadius": 22,
+                    "flexDirection": "row",
+                    "paddingHorizontal": 16,
+                    "paddingVertical": 14,
+                  },
+                  {
+                    "gap": 11,
+                  },
+                  {
+                    "backgroundColor": "rgba(48,34,33,.62)",
+                    "boxShadow": "inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,0.275), 0 10px 28px rgba(0,0,0,0.385)",
+                  },
+                ]
+              }
+            >
+              <RNSVGSvgView
+                accessible={false}
+                align="xMidYMid"
+                bbHeight={18}
+                bbWidth={18}
+                fill="none"
+                focusable={false}
+                height={18}
+                meetOrSlice={0}
+                minX={0}
+                minY={0}
+                style={
+                  [
+                    {
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
+                    },
+                    {
+                      "flex": 0,
+                      "height": 18,
+                      "width": 18,
+                    },
+                  ]
+                }
+                vbHeight={24}
+                vbWidth={24}
+                width={18}
+              >
+                <RNSVGGroup
+                  fill={null}
+                  propList={
+                    [
+                      "fill",
+                    ]
+                  }
+                >
+                  <RNSVGPath
+                    d="M20.6 12a8.6 8.6 0 1 1-17.2 0 8.6 8.6 0 1 1 17.2 0ZM12 11v5.4M12 7.6h.01"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                    propList={
+                      [
+                        "stroke",
+                        "strokeWidth",
+                        "strokeLinecap",
+                        "strokeLinejoin",
+                      ]
+                    }
+                    stroke={
+                      {
+                        "payload": 4294177265,
+                        "type": 0,
+                      }
+                    }
+                    strokeLinecap={1}
+                    strokeLinejoin={1}
+                    strokeWidth={1.8}
+                  />
+                </RNSVGGroup>
+              </RNSVGSvgView>
+              <Text
+                lineBreakStrategyIOS="push-out"
+                maxFontSizeMultiplier={1.4}
+                style={
+                  [
+                    {
+                      "fontFamily": "Outfit_400Regular",
+                      "fontSize": 12.5,
+                      "lineHeight": 18.125,
+                    },
+                    undefined,
+                    {
+                      "color": "#F3F1F1",
+                    },
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                This is exactly what people see once you go live.
+              </Text>
+            </View>
+          </View>
+        </View>
+      </RCTScrollView>
+      <View
+        style={
+          [
+            {
+              "gap": 9,
+              "paddingHorizontal": 22,
+              "paddingTop": 14,
+            },
+            {
+              "paddingBottom": 32,
+            },
+          ]
+        }
+      >
+        <View
+          accessibilityLabel="Looks right"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": false,
+              "checked": undefined,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "minHeight": 56,
+              "minWidth": 48,
+            }
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "borderRadius": 999,
+                  "flexDirection": "row",
+                  "flexGrow": 1,
+                  "gap": 8,
+                  "justifyContent": "center",
+                },
+                {
+                  "paddingHorizontal": 24,
+                  "paddingVertical": 8,
+                },
+                {
+                  "backgroundColor": "#CE4746",
+                },
+                false,
+                {
+                  "boxShadow": "0 12px 26px rgba(166,38,37,0.3)",
+                },
+                {
+                  "transform": [
+                    {
+                      "scale": 1,
+                    },
+                  ],
+                },
+              ]
+            }
+          >
+            <Text
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.2}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_500Medium",
+                    "fontSize": 16,
+                    "lineHeight": 20,
+                  },
+                  undefined,
+                  {
+                    "color": "#FFFFFF",
+                  },
+                  [
+                    false,
+                    false,
+                  ],
+                ]
+              }
+            >
+              Looks right
+            </Text>
+          </View>
+        </View>
+        <View
+          accessibilityLabel="Go back and edit"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": false,
+              "checked": undefined,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          hitSlop={
+            {
+              "bottom": 1,
+              "top": 1,
+            }
+          }
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "minHeight": 46,
+              "minWidth": 48,
+            }
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "borderRadius": 999,
+                  "flexDirection": "row",
+                  "flexGrow": 1,
+                  "gap": 8,
+                  "justifyContent": "center",
+                },
+                {
+                  "paddingHorizontal": 8,
+                },
+                {
+                  "backgroundColor": "transparent",
+                },
+                false,
+                false,
+                {
+                  "transform": [
+                    {
+                      "scale": 1,
+                    },
+                  ],
+                },
+              ]
+            }
+          >
+            <Text
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.2}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_500Medium",
+                    "fontSize": 14.5,
+                    "lineHeight": 18,
+                  },
+                  undefined,
+                  {
+                    "color": "#A59797",
+                  },
+                  [
+                    false,
+                    false,
+                  ],
+                ]
+              }
+            >
+              Go back and edit
+            </Text>
+          </View>
+        </View>
+      </View>
+    </View>
+  </View>
+</RNCSafeAreaProvider>
+`;
+
+exports[`This is your card (P12) looks like the deck in light 1`] = `
+<RNCSafeAreaProvider
+  onInsetsChange={[Function]}
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    style={
+      [
+        {
+          "flex": 1,
+        },
+        {
+          "backgroundColor": "#FFFFFF",
+        },
+      ]
+    }
+  >
+    <View
+      pointerEvents="none"
+      style={
+        [
+          {
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          },
+          {
+            "experimental_backgroundImage": "radial-gradient(130% 42% at 50% -4%, #F5D8D5 0%, #F5D8D500 72%)",
+            "opacity": 0.9,
+          },
+        ]
+      }
+    />
+    <View
+      onLayout={[Function]}
+      style={
+        [
+          {
+            "flex": 1,
+          },
+          {
+            "paddingBottom": 0,
+          },
+        ]
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "gap": 12,
+              "minHeight": 56,
+              "paddingHorizontal": 22,
+            },
+            {
+              "marginTop": 0,
+            },
+          ]
+        }
+      >
+        <View
+          accessibilityLabel="Back"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": undefined,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          hitSlop={2}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 999,
+                "height": 48,
+                "justifyContent": "center",
+                "width": 48,
+              },
+              {
+                "height": 44,
+                "marginLeft": -6,
+                "width": 44,
+              },
+              {
+                "backgroundColor": "#FFFFFF",
+                "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 8px 20px rgba(54,22,22,0.08)",
+              },
+            ]
+          }
+        >
+          <RNSVGSvgView
+            accessible={false}
+            align="xMidYMid"
+            bbHeight={20}
+            bbWidth={20}
+            fill="none"
+            focusable={false}
+            height={20}
+            meetOrSlice={0}
+            minX={0}
+            minY={0}
+            style={
+              [
+                {
+                  "backgroundColor": "transparent",
+                  "borderWidth": 0,
+                },
+                {
+                  "flex": 0,
+                  "height": 20,
+                  "width": 20,
+                },
+              ]
+            }
+            vbHeight={24}
+            vbWidth={24}
+            width={20}
+          >
+            <RNSVGGroup
+              fill={null}
+              propList={
+                [
+                  "fill",
+                ]
+              }
+            >
+              <RNSVGPath
+                d="m14.5 5.5-7 6.5 7 6.5"
+                fill={
+                  {
+                    "payload": 4278190080,
+                    "type": 0,
+                  }
+                }
+                propList={
+                  [
+                    "stroke",
+                    "strokeWidth",
+                    "strokeLinecap",
+                    "strokeLinejoin",
+                  ]
+                }
+                stroke={
+                  {
+                    "payload": 4281734678,
+                    "type": 0,
+                  }
+                }
+                strokeLinecap={1}
+                strokeLinejoin={1}
+                strokeWidth={1.8}
+              />
+            </RNSVGGroup>
+          </RNSVGSvgView>
+        </View>
+      </View>
+      <RCTScrollView
+        contentContainerStyle={
+          [
+            {
+              "gap": 15,
+              "paddingBottom": 24,
+              "paddingHorizontal": 22,
+              "paddingTop": 4,
+            },
+            {
+              "flexGrow": 1,
+              "paddingBottom": 0,
+            },
+          ]
+        }
+        keyboardShouldPersistTaps="handled"
+      >
+        <View>
+          <View
+            style={
+              {
+                "gap": 9,
+                "marginBottom": 1,
+              }
+            }
+          >
+            <Text
+              accessibilityRole="header"
+              lineBreakStrategyIOS="none"
+              maxFontSizeMultiplier={1.4}
+              style={
+                [
+                  {
+                    "fontFamily": "Sora_500Medium",
+                    "fontSize": 30,
+                    "letterSpacing": -1.2,
+                    "lineHeight": 33,
+                  },
+                  {
+                    "transform": [
+                      {
+                        "translateY": 2.3999999999999986,
+                      },
+                    ],
+                  },
+                  {
+                    "color": "#361616",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              This is your card
+            </Text>
+          </View>
+          <View
+            style={
+              {
+                "flex": 1,
+                "gap": 14,
+              }
+            }
+          >
+            <View
+              accessibilityHint="Opens your full profile"
+              accessibilityLabel="Amara, 29. Leslieville · Policy analyst. Cycling. Hiking. Live jazz"
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "borderRadius": 32,
+                  "boxShadow": "0 20px 44px rgba(16,8,6,.3)",
+                  "flex": 1,
+                  "minHeight": 320,
+                }
+              }
+            >
+              <View
+                onLayout={[Function]}
+                style={
+                  [
+                    {
+                      "overflow": "hidden",
+                    },
+                    {
+                      "backgroundColor": "#F5D8D5",
+                    },
+                    {
+                      "borderRadius": 32,
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                <View
+                  style={
+                    {
+                      "flex": 1,
+                    }
+                  }
+                >
+                  <View
+                    style={
+                      {
+                        "bottom": 0,
+                        "left": 0,
+                        "position": "absolute",
+                        "right": 0,
+                        "top": 0,
+                      }
+                    }
+                  >
+                    <ViewManagerAdapter_ExpoImage
+                      accessible={false}
+                      bottom={0}
+                      containerViewRef={"[React.ref]"}
+                      contentFit="cover"
+                      contentPosition={
+                        {
+                          "left": "50%",
+                          "top": "18%",
+                        }
+                      }
+                      left={0}
+                      nativeViewRef={"[React.ref]"}
+                      onError={[Function]}
+                      onLoad={[Function]}
+                      onLoadStart={[Function]}
+                      onProgress={[Function]}
+                      placeholder={[]}
+                      position="absolute"
+                      right={0}
+                      sfEffect={null}
+                      source={
+                        [
+                          {
+                            "cacheKey": "one",
+                            "uri": "https://x/one",
+                          },
+                        ]
+                      }
+                      style={
+                        {
+                          "bottom": 0,
+                          "left": 0,
+                          "position": "absolute",
+                          "right": 0,
+                          "top": 0,
+                        }
+                      }
+                      svgVariables={null}
+                      symbolSize={null}
+                      symbolWeight={null}
+                      top={0}
+                      transition={null}
+                    />
+                  </View>
+                  <View
+                    style={
+                      {
+                        "bottom": 20,
+                        "left": 20,
+                        "position": "absolute",
+                        "right": 20,
+                      }
+                    }
+                  >
+                    <View
+                      style={
+                        {
+                          "alignItems": "baseline",
+                          "flexDirection": "row",
+                          "gap": 8,
+                        }
+                      }
+                    >
+                      <Text
+                        lineBreakStrategyIOS="push-out"
+                        maxFontSizeMultiplier={1.4}
+                        numberOfLines={1}
+                        style={
+                          [
+                            {
+                              "fontFamily": "Sora_600SemiBold",
+                              "fontSize": 27,
+                              "letterSpacing": -0.945,
+                              "lineHeight": 34.02,
+                              "marginVertical": -3.24,
+                            },
+                            undefined,
+                            {
+                              "color": "#361616",
+                            },
+                            [
+                              {
+                                "color": "#FFFFFF",
+                              },
+                              {
+                                "flexShrink": 1,
+                              },
+                            ],
+                          ]
+                        }
+                      >
+                        Amara
+                      </Text>
+                      <Text
+                        lineBreakStrategyIOS="push-out"
+                        maxFontSizeMultiplier={1.4}
+                        style={
+                          [
+                            {
+                              "fontFamily": "Outfit_300Light",
+                              "fontSize": 24,
+                              "lineHeight": 30.24,
+                              "marginVertical": -2.88,
+                            },
+                            undefined,
+                            {
+                              "color": "#361616",
+                            },
+                            [
+                              {
+                                "color": "#FFFFFF",
+                              },
+                              {
+                                "opacity": 0.78,
+                              },
+                            ],
+                          ]
+                        }
+                      >
+                        29
+                      </Text>
+                    </View>
+                    <Text
+                      lineBreakStrategyIOS="push-out"
+                      maxFontSizeMultiplier={1.4}
+                      numberOfLines={2}
+                      style={
+                        [
+                          {
+                            "fontFamily": "Outfit_400Regular",
+                            "fontSize": 13.5,
+                            "lineHeight": 18.225,
+                          },
+                          undefined,
+                          {
+                            "color": "#361616",
+                          },
+                          [
+                            {
+                              "color": "#FFFFFF",
+                            },
+                            {
+                              "marginTop": 7,
+                              "opacity": 0.92,
+                            },
+                          ],
+                        ]
+                      }
+                    >
+                      Leslieville · Policy analyst
+                    </Text>
+                    <View
+                      style={
+                        {
+                          "flexDirection": "row",
+                          "flexWrap": "wrap",
+                          "gap": 7,
+                          "marginTop": 11,
+                        }
+                      }
+                    >
+                      <View
+                        style={
+                          [
+                            {
+                              "borderRadius": 999,
+                              "justifyContent": "center",
+                              "minHeight": 28,
+                              "paddingHorizontal": 11,
+                            },
+                            {
+                              "boxShadow": "inset 0 1px 0 rgba(255,255,255,.22)",
+                            },
+                          ]
+                        }
+                      >
+                        <View
+                          pointerEvents="none"
+                          style={
+                            [
+                              {
+                                "bottom": 0,
+                                "left": 0,
+                                "position": "absolute",
+                                "right": 0,
+                                "top": 0,
+                              },
+                              {
+                                "overflow": "hidden",
+                              },
+                              {
+                                "borderRadius": 999,
+                              },
+                            ]
+                          }
+                        >
+                          <View
+                            blurMethod="dimezisBlurViewSdk31Plus"
+                            blurReductionFactor={1}
+                            intensity={40}
+                            style={
+                              {
+                                "bottom": 0,
+                                "left": 0,
+                                "position": "absolute",
+                                "right": 0,
+                                "top": 0,
+                              }
+                            }
+                            tint="light"
+                          />
+                          <View
+                            style={
+                              [
+                                {
+                                  "bottom": 0,
+                                  "left": 0,
+                                  "position": "absolute",
+                                  "right": 0,
+                                  "top": 0,
+                                },
+                                {
+                                  "backgroundColor": "rgba(255,255,255,.16)",
+                                },
+                              ]
+                            }
+                          />
+                          <View
+                            style={
+                              [
+                                {
+                                  "bottom": 0,
+                                  "left": 0,
+                                  "position": "absolute",
+                                  "right": 0,
+                                  "top": 0,
+                                },
+                                {
+                                  "borderRadius": 999,
+                                },
+                                {
+                                  "borderColor": "rgba(255,255,255,.26)",
+                                  "borderWidth": 1,
+                                },
+                              ]
+                            }
+                          />
+                        </View>
+                        <Text
+                          lineBreakStrategyIOS="push-out"
+                          maxFontSizeMultiplier={1.2}
+                          style={
+                            [
+                              {
+                                "fontFamily": "Outfit_400Regular",
+                                "fontSize": 12,
+                                "lineHeight": 16,
+                              },
+                              undefined,
+                              {
+                                "color": "#361616",
+                              },
+                              {
+                                "color": "#FFFFFF",
+                              },
+                            ]
+                          }
+                        >
+                          Cycling
+                        </Text>
+                      </View>
+                      <View
+                        style={
+                          [
+                            {
+                              "borderRadius": 999,
+                              "justifyContent": "center",
+                              "minHeight": 28,
+                              "paddingHorizontal": 11,
+                            },
+                            {
+                              "boxShadow": "inset 0 1px 0 rgba(255,255,255,.22)",
+                            },
+                          ]
+                        }
+                      >
+                        <View
+                          pointerEvents="none"
+                          style={
+                            [
+                              {
+                                "bottom": 0,
+                                "left": 0,
+                                "position": "absolute",
+                                "right": 0,
+                                "top": 0,
+                              },
+                              {
+                                "overflow": "hidden",
+                              },
+                              {
+                                "borderRadius": 999,
+                              },
+                            ]
+                          }
+                        >
+                          <View
+                            blurMethod="dimezisBlurViewSdk31Plus"
+                            blurReductionFactor={1}
+                            intensity={40}
+                            style={
+                              {
+                                "bottom": 0,
+                                "left": 0,
+                                "position": "absolute",
+                                "right": 0,
+                                "top": 0,
+                              }
+                            }
+                            tint="light"
+                          />
+                          <View
+                            style={
+                              [
+                                {
+                                  "bottom": 0,
+                                  "left": 0,
+                                  "position": "absolute",
+                                  "right": 0,
+                                  "top": 0,
+                                },
+                                {
+                                  "backgroundColor": "rgba(255,255,255,.16)",
+                                },
+                              ]
+                            }
+                          />
+                          <View
+                            style={
+                              [
+                                {
+                                  "bottom": 0,
+                                  "left": 0,
+                                  "position": "absolute",
+                                  "right": 0,
+                                  "top": 0,
+                                },
+                                {
+                                  "borderRadius": 999,
+                                },
+                                {
+                                  "borderColor": "rgba(255,255,255,.26)",
+                                  "borderWidth": 1,
+                                },
+                              ]
+                            }
+                          />
+                        </View>
+                        <Text
+                          lineBreakStrategyIOS="push-out"
+                          maxFontSizeMultiplier={1.2}
+                          style={
+                            [
+                              {
+                                "fontFamily": "Outfit_400Regular",
+                                "fontSize": 12,
+                                "lineHeight": 16,
+                              },
+                              undefined,
+                              {
+                                "color": "#361616",
+                              },
+                              {
+                                "color": "#FFFFFF",
+                              },
+                            ]
+                          }
+                        >
+                          Hiking
+                        </Text>
+                      </View>
+                      <View
+                        style={
+                          [
+                            {
+                              "borderRadius": 999,
+                              "justifyContent": "center",
+                              "minHeight": 28,
+                              "paddingHorizontal": 11,
+                            },
+                            {
+                              "boxShadow": "inset 0 1px 0 rgba(255,255,255,.22)",
+                            },
+                          ]
+                        }
+                      >
+                        <View
+                          pointerEvents="none"
+                          style={
+                            [
+                              {
+                                "bottom": 0,
+                                "left": 0,
+                                "position": "absolute",
+                                "right": 0,
+                                "top": 0,
+                              },
+                              {
+                                "overflow": "hidden",
+                              },
+                              {
+                                "borderRadius": 999,
+                              },
+                            ]
+                          }
+                        >
+                          <View
+                            blurMethod="dimezisBlurViewSdk31Plus"
+                            blurReductionFactor={1}
+                            intensity={40}
+                            style={
+                              {
+                                "bottom": 0,
+                                "left": 0,
+                                "position": "absolute",
+                                "right": 0,
+                                "top": 0,
+                              }
+                            }
+                            tint="light"
+                          />
+                          <View
+                            style={
+                              [
+                                {
+                                  "bottom": 0,
+                                  "left": 0,
+                                  "position": "absolute",
+                                  "right": 0,
+                                  "top": 0,
+                                },
+                                {
+                                  "backgroundColor": "rgba(255,255,255,.16)",
+                                },
+                              ]
+                            }
+                          />
+                          <View
+                            style={
+                              [
+                                {
+                                  "bottom": 0,
+                                  "left": 0,
+                                  "position": "absolute",
+                                  "right": 0,
+                                  "top": 0,
+                                },
+                                {
+                                  "borderRadius": 999,
+                                },
+                                {
+                                  "borderColor": "rgba(255,255,255,.26)",
+                                  "borderWidth": 1,
+                                },
+                              ]
+                            }
+                          />
+                        </View>
+                        <Text
+                          lineBreakStrategyIOS="push-out"
+                          maxFontSizeMultiplier={1.2}
+                          style={
+                            [
+                              {
+                                "fontFamily": "Outfit_400Regular",
+                                "fontSize": 12,
+                                "lineHeight": 16,
+                              },
+                              undefined,
+                              {
+                                "color": "#361616",
+                              },
+                              {
+                                "color": "#FFFFFF",
+                              },
+                            ]
+                          }
+                        >
+                          Live jazz
+                        </Text>
+                      </View>
+                    </View>
+                  </View>
+                </View>
+              </View>
+            </View>
+            <View
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderRadius": 22,
+                    "flexDirection": "row",
+                    "paddingHorizontal": 16,
+                    "paddingVertical": 14,
+                  },
+                  {
+                    "gap": 11,
+                  },
+                  {
+                    "backgroundColor": "rgba(251,244,244,.86)",
+                    "boxShadow": "0 1px 2px rgba(54,22,22,0.05), 0 10px 28px rgba(54,22,22,0.07)",
+                  },
+                ]
+              }
+            >
+              <RNSVGSvgView
+                accessible={false}
+                align="xMidYMid"
+                bbHeight={18}
+                bbWidth={18}
+                fill="none"
+                focusable={false}
+                height={18}
+                meetOrSlice={0}
+                minX={0}
+                minY={0}
+                style={
+                  [
+                    {
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
+                    },
+                    {
+                      "flex": 0,
+                      "height": 18,
+                      "width": 18,
+                    },
+                  ]
+                }
+                vbHeight={24}
+                vbWidth={24}
+                width={18}
+              >
+                <RNSVGGroup
+                  fill={null}
+                  propList={
+                    [
+                      "fill",
+                    ]
+                  }
+                >
+                  <RNSVGPath
+                    d="M20.6 12a8.6 8.6 0 1 1-17.2 0 8.6 8.6 0 1 1 17.2 0ZM12 11v5.4M12 7.6h.01"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                    propList={
+                      [
+                        "stroke",
+                        "strokeWidth",
+                        "strokeLinecap",
+                        "strokeLinejoin",
+                      ]
+                    }
+                    stroke={
+                      {
+                        "payload": 4281734678,
+                        "type": 0,
+                      }
+                    }
+                    strokeLinecap={1}
+                    strokeLinejoin={1}
+                    strokeWidth={1.8}
+                  />
+                </RNSVGGroup>
+              </RNSVGSvgView>
+              <Text
+                lineBreakStrategyIOS="push-out"
+                maxFontSizeMultiplier={1.4}
+                style={
+                  [
+                    {
+                      "fontFamily": "Outfit_400Regular",
+                      "fontSize": 12.5,
+                      "lineHeight": 18.125,
+                    },
+                    undefined,
+                    {
+                      "color": "#361616",
+                    },
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                This is exactly what people see once you go live.
+              </Text>
+            </View>
+          </View>
+        </View>
+      </RCTScrollView>
+      <View
+        style={
+          [
+            {
+              "gap": 9,
+              "paddingHorizontal": 22,
+              "paddingTop": 14,
+            },
+            {
+              "paddingBottom": 32,
+            },
+          ]
+        }
+      >
+        <View
+          accessibilityLabel="Looks right"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": false,
+              "checked": undefined,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "minHeight": 56,
+              "minWidth": 48,
+            }
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "borderRadius": 999,
+                  "flexDirection": "row",
+                  "flexGrow": 1,
+                  "gap": 8,
+                  "justifyContent": "center",
+                },
+                {
+                  "paddingHorizontal": 24,
+                  "paddingVertical": 8,
+                },
+                {
+                  "backgroundColor": "#A62625",
+                },
+                false,
+                {
+                  "boxShadow": "0 12px 26px rgba(166,38,37,0.3)",
+                },
+                {
+                  "transform": [
+                    {
+                      "scale": 1,
+                    },
+                  ],
+                },
+              ]
+            }
+          >
+            <Text
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.2}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_500Medium",
+                    "fontSize": 16,
+                    "lineHeight": 20,
+                  },
+                  undefined,
+                  {
+                    "color": "#FBF4F4",
+                  },
+                  [
+                    false,
+                    false,
+                  ],
+                ]
+              }
+            >
+              Looks right
+            </Text>
+          </View>
+        </View>
+        <View
+          accessibilityLabel="Go back and edit"
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": false,
+              "checked": undefined,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          hitSlop={
+            {
+              "bottom": 1,
+              "top": 1,
+            }
+          }
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "minHeight": 46,
+              "minWidth": 48,
+            }
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "borderRadius": 999,
+                  "flexDirection": "row",
+                  "flexGrow": 1,
+                  "gap": 8,
+                  "justifyContent": "center",
+                },
+                {
+                  "paddingHorizontal": 8,
+                },
+                {
+                  "backgroundColor": "transparent",
+                },
+                false,
+                false,
+                {
+                  "transform": [
+                    {
+                      "scale": 1,
+                    },
+                  ],
+                },
+              ]
+            }
+          >
+            <Text
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.2}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_500Medium",
+                    "fontSize": 14.5,
+                    "lineHeight": 18,
+                  },
+                  undefined,
+                  {
+                    "color": "#886363",
+                  },
+                  [
+                    false,
+                    false,
+                  ],
+                ]
+              }
+            >
+              Go back and edit
+            </Text>
+          </View>
+        </View>
+      </View>
+    </View>
+  </View>
+</RNCSafeAreaProvider>
+`;
+
+exports[`the full profile looks like the deck in dark 1`] = `
+<RNCSafeAreaProvider
+  onInsetsChange={[Function]}
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    style={
+      [
+        {
+          "flex": 1,
+        },
+        {
+          "backgroundColor": "#141010",
+        },
+      ]
+    }
+  >
+    <View
+      pointerEvents="none"
+      style={
+        [
+          {
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          },
+          {
+            "experimental_backgroundImage": "radial-gradient(130% 40% at 50% 62%, #302221 0%, #30222100 70%)",
+            "opacity": 0.7,
+          },
+        ]
+      }
+    />
+    <RCTScrollView
+      contentContainerStyle={
+        {
+          "paddingBottom": 24,
+          "paddingHorizontal": 12,
+          "paddingTop": 2,
+        }
+      }
+    >
+      <View>
+        <View
+          style={
+            [
+              {
+                "borderRadius": 34,
+                "height": 500,
+              },
+              {
+                "boxShadow": "inset 0 1px 0 rgba(255,255,255,.07), 0 2px 4px rgba(0,0,0,0.32999999999999996), 0 20px 44px rgba(0,0,0,0.88)",
+              },
+            ]
+          }
+        >
+          <View
+            onLayout={[Function]}
+            style={
+              [
+                {
+                  "overflow": "hidden",
+                },
+                {
+                  "backgroundColor": "#302221",
+                },
+                {
+                  "borderRadius": 34,
+                  "flex": 1,
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
+              }
+            >
+              <View
+                style={
+                  {
+                    "bottom": 0,
+                    "left": 0,
+                    "position": "absolute",
+                    "right": 0,
+                    "top": 0,
+                  }
+                }
+              >
+                <ViewManagerAdapter_ExpoImage
+                  accessible={false}
+                  bottom={0}
+                  containerViewRef={"[React.ref]"}
+                  contentFit="cover"
+                  contentPosition={
+                    {
+                      "left": "50%",
+                      "top": "20%",
+                    }
+                  }
+                  left={0}
+                  nativeViewRef={"[React.ref]"}
+                  onError={[Function]}
+                  onLoad={[Function]}
+                  onLoadStart={[Function]}
+                  onProgress={[Function]}
+                  placeholder={[]}
+                  position="absolute"
+                  right={0}
+                  sfEffect={null}
+                  source={
+                    [
+                      {
+                        "cacheKey": "one",
+                        "uri": "https://x/one",
+                      },
+                    ]
+                  }
+                  style={
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    }
+                  }
+                  svgVariables={null}
+                  symbolSize={null}
+                  symbolWeight={null}
+                  top={0}
+                  transition={null}
+                />
+              </View>
+              <View
+                style={
+                  {
+                    "bottom": 22,
+                    "gap": 8,
+                    "left": 22,
+                    "position": "absolute",
+                    "right": 22,
+                  }
+                }
+              >
+                <Text
+                  accessibilityRole="header"
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.4}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Sora_500Medium",
+                        "fontSize": 34,
+                        "letterSpacing": -1.36,
+                        "lineHeight": 34.68,
+                      },
+                      {
+                        "transform": [
+                          {
+                            "translateY": 4.080000000000002,
+                          },
+                        ],
+                      },
+                      {
+                        "color": "#F3F1F1",
+                      },
+                      {
+                        "color": "#FFFFFF",
+                      },
+                    ]
+                  }
+                >
+                  Amara
+                  <Text
+                    lineBreakStrategyIOS="push-out"
+                    maxFontSizeMultiplier={1.4}
+                    style={
+                      [
+                        {
+                          "fontFamily": "Sora_400Regular",
+                        },
+                        undefined,
+                        {
+                          "color": "#F3F1F1",
+                        },
+                        [
+                          {
+                            "color": "#FFFFFF",
+                          },
+                          {
+                            "opacity": 0.8,
+                          },
+                        ],
+                      ]
+                    }
+                  >
+                    , 29
+                  </Text>
+                </Text>
+                <View
+                  style={
+                    {
+                      "alignItems": "center",
+                      "flexDirection": "row",
+                      "gap": 7,
+                      "opacity": 0.92,
+                    }
+                  }
+                >
+                  <RNSVGSvgView
+                    accessible={false}
+                    align="xMidYMid"
+                    bbHeight={14}
+                    bbWidth={14}
+                    fill="none"
+                    focusable={false}
+                    height={14}
+                    meetOrSlice={0}
+                    minX={0}
+                    minY={0}
+                    style={
+                      [
+                        {
+                          "backgroundColor": "transparent",
+                          "borderWidth": 0,
+                        },
+                        {
+                          "flex": 0,
+                          "height": 14,
+                          "width": 14,
+                        },
+                      ]
+                    }
+                    vbHeight={24}
+                    vbWidth={24}
+                    width={14}
+                  >
+                    <RNSVGGroup
+                      fill={null}
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                    >
+                      <RNSVGPath
+                        d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11ZM14.4 10a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 1 1 4.8 0Z"
+                        fill={
+                          {
+                            "payload": 4278190080,
+                            "type": 0,
+                          }
+                        }
+                        propList={
+                          [
+                            "stroke",
+                            "strokeWidth",
+                            "strokeLinecap",
+                            "strokeLinejoin",
+                          ]
+                        }
+                        stroke={
+                          {
+                            "payload": 4294967295,
+                            "type": 0,
+                          }
+                        }
+                        strokeLinecap={1}
+                        strokeLinejoin={1}
+                        strokeWidth={1.8}
+                      />
+                    </RNSVGGroup>
+                  </RNSVGSvgView>
+                  <Text
+                    lineBreakStrategyIOS="push-out"
+                    maxFontSizeMultiplier={1.4}
+                    style={
+                      [
+                        {
+                          "fontFamily": "Outfit_400Regular",
+                          "fontSize": 14,
+                          "lineHeight": 19.6,
+                        },
+                        undefined,
+                        {
+                          "color": "#F3F1F1",
+                        },
+                        [
+                          {
+                            "color": "#FFFFFF",
+                          },
+                          {
+                            "flex": 1,
+                          },
+                        ],
+                      ]
+                    }
+                  >
+                    Leslieville · Policy analyst
+                  </Text>
+                </View>
+              </View>
+            </View>
+          </View>
+          <View
+            accessibilityLabel="Back"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            hitSlop={4}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "borderRadius": 999,
+                  "height": 44,
+                  "justifyContent": "center",
+                  "left": 14,
+                  "position": "absolute",
+                  "top": 14,
+                  "width": 44,
+                },
+                {
+                  "backgroundColor": "rgba(255,255,255,.9)",
+                  "boxShadow": "0 6px 16px rgba(16,8,6,.18)",
+                },
+              ]
+            }
+          >
+            <RNSVGSvgView
+              accessible={false}
+              align="xMidYMid"
+              bbHeight={20}
+              bbWidth={20}
+              fill="none"
+              focusable={false}
+              height={20}
+              meetOrSlice={0}
+              minX={0}
+              minY={0}
+              style={
+                [
+                  {
+                    "backgroundColor": "transparent",
+                    "borderWidth": 0,
+                  },
+                  {
+                    "flex": 0,
+                    "height": 20,
+                    "width": 20,
+                  },
+                ]
+              }
+              vbHeight={24}
+              vbWidth={24}
+              width={20}
+            >
+              <RNSVGGroup
+                fill={null}
+                propList={
+                  [
+                    "fill",
+                  ]
+                }
+              >
+                <RNSVGPath
+                  d="m14.5 5.5-7 6.5 7 6.5"
+                  fill={
+                    {
+                      "payload": 4278190080,
+                      "type": 0,
+                    }
+                  }
+                  propList={
+                    [
+                      "stroke",
+                      "strokeWidth",
+                      "strokeLinecap",
+                      "strokeLinejoin",
+                    ]
+                  }
+                  stroke={
+                    {
+                      "payload": 4281734678,
+                      "type": 0,
+                    }
+                  }
+                  strokeLinecap={1}
+                  strokeLinejoin={1}
+                  strokeWidth={1.8}
+                />
+              </RNSVGGroup>
+            </RNSVGSvgView>
+          </View>
+        </View>
+        <View
+          style={
+            {
+              "gap": 12,
+              "marginTop": 14,
+              "paddingHorizontal": 4,
+            }
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 24,
+                  "gap": 9,
+                  "padding": 18,
+                },
+                {
+                  "backgroundColor": "rgba(48,34,33,.62)",
+                  "boxShadow": "inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,0.275), 0 10px 28px rgba(0,0,0,0.32999999999999996)",
+                },
+              ]
+            }
+          >
+            <Text
+              accessibilityRole="header"
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.4}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 12.5,
+                    "lineHeight": 15,
+                  },
+                  undefined,
+                  {
+                    "color": "#A59797",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              About
+            </Text>
+            <Text
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.4}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 15.5,
+                    "lineHeight": 24.025,
+                  },
+                  undefined,
+                  {
+                    "color": "#F3F1F1",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Policy by day.
+            </Text>
+            <View
+              style={
+                [
+                  {
+                    "flexDirection": "row",
+                    "flexWrap": "wrap",
+                    "gap": 8,
+                  },
+                  {
+                    "marginTop": 7,
+                  },
+                ]
+              }
+            >
+              <View
+                style={
+                  [
+                    {
+                      "borderRadius": 999,
+                      "justifyContent": "center",
+                      "minHeight": 34,
+                      "paddingHorizontal": 14,
+                    },
+                    {
+                      "backgroundColor": "#2B2121",
+                      "boxShadow": "inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,0.32999999999999996), 0 4px 12px rgba(0,0,0,0.32999999999999996)",
+                    },
+                  ]
+                }
+              >
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.2}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 13,
+                        "lineHeight": 17,
+                      },
+                      undefined,
+                      {
+                        "color": "#F3F1F1",
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  Cycling
+                </Text>
+              </View>
+              <View
+                style={
+                  [
+                    {
+                      "borderRadius": 999,
+                      "justifyContent": "center",
+                      "minHeight": 34,
+                      "paddingHorizontal": 14,
+                    },
+                    {
+                      "backgroundColor": "#2B2121",
+                      "boxShadow": "inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,0.32999999999999996), 0 4px 12px rgba(0,0,0,0.32999999999999996)",
+                    },
+                  ]
+                }
+              >
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.2}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 13,
+                        "lineHeight": 17,
+                      },
+                      undefined,
+                      {
+                        "color": "#F3F1F1",
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  Hiking
+                </Text>
+              </View>
+              <View
+                style={
+                  [
+                    {
+                      "borderRadius": 999,
+                      "justifyContent": "center",
+                      "minHeight": 34,
+                      "paddingHorizontal": 14,
+                    },
+                    {
+                      "backgroundColor": "#2B2121",
+                      "boxShadow": "inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,0.32999999999999996), 0 4px 12px rgba(0,0,0,0.32999999999999996)",
+                    },
+                  ]
+                }
+              >
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.2}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 13,
+                        "lineHeight": 17,
+                      },
+                      undefined,
+                      {
+                        "color": "#F3F1F1",
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  Live jazz
+                </Text>
+              </View>
+              <View
+                style={
+                  [
+                    {
+                      "borderRadius": 999,
+                      "justifyContent": "center",
+                      "minHeight": 34,
+                      "paddingHorizontal": 14,
+                    },
+                    {
+                      "backgroundColor": "#2B2121",
+                      "boxShadow": "inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,0.32999999999999996), 0 4px 12px rgba(0,0,0,0.32999999999999996)",
+                    },
+                  ]
+                }
+              >
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.2}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 13,
+                        "lineHeight": 17,
+                      },
+                      undefined,
+                      {
+                        "color": "#F3F1F1",
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  Museums
+                </Text>
+              </View>
+            </View>
+          </View>
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 22,
+                  "padding": 18,
+                },
+                {
+                  "borderRadius": 24,
+                  "paddingVertical": 20,
+                },
+                {
+                  "backgroundColor": "rgba(48,34,33,.62)",
+                  "boxShadow": "inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,0.275), 0 10px 28px rgba(0,0,0,0.32999999999999996)",
+                },
+              ]
+            }
+          >
+            <View
+              accessibilityLabel="A perfect Sunday is. A long run"
+              accessible={true}
+              style={
+                [
+                  {
+                    "gap": 8,
+                  },
+                  {
+                    "gap": 9,
+                  },
+                ]
+              }
+            >
+              <Text
+                lineBreakStrategyIOS="push-out"
+                maxFontSizeMultiplier={1.4}
+                style={
+                  [
+                    {
+                      "fontFamily": "Outfit_400Regular",
+                      "fontSize": 12.5,
+                      "lineHeight": 15,
+                    },
+                    undefined,
+                    {
+                      "color": "#A59797",
+                    },
+                    undefined,
+                  ]
+                }
+              >
+                A perfect Sunday is
+              </Text>
+              <Text
+                lineBreakStrategyIOS="push-out"
+                maxFontSizeMultiplier={1.4}
+                style={
+                  [
+                    {
+                      "fontFamily": "Sora_500Medium",
+                      "fontSize": 21,
+                      "letterSpacing": -0.525,
+                      "lineHeight": 27.72,
+                    },
+                    undefined,
+                    {
+                      "color": "#F3F1F1",
+                    },
+                    undefined,
+                  ]
+                }
+              >
+                A long run
+              </Text>
+            </View>
+          </View>
+          <View
+            style={
+              [
+                {
+                  "aspectRatio": 0.8,
+                  "borderRadius": 30,
+                  "overflow": "hidden",
+                },
+                {
+                  "backgroundColor": "#302221",
+                  "boxShadow": "inset 0 1px 0 rgba(255,255,255,.07), 0 2px 4px rgba(0,0,0,0.275), 0 16px 36px rgba(0,0,0,0.6599999999999999)",
+                },
+              ]
+            }
+          >
+            <ViewManagerAdapter_ExpoImage
+              accessible={false}
+              bottom={0}
+              containerViewRef={"[React.ref]"}
+              contentFit="cover"
+              contentPosition={
+                {
+                  "left": "50%",
+                  "top": "22%",
+                }
+              }
+              left={0}
+              nativeViewRef={"[React.ref]"}
+              onError={[Function]}
+              onLoad={[Function]}
+              onLoadStart={[Function]}
+              onProgress={[Function]}
+              placeholder={[]}
+              position="absolute"
+              right={0}
+              sfEffect={null}
+              source={
+                [
+                  {
+                    "cacheKey": "two",
+                    "uri": "https://x/two",
+                  },
+                ]
+              }
+              style={
+                {
+                  "bottom": 0,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                }
+              }
+              svgVariables={null}
+              symbolSize={null}
+              symbolWeight={null}
+              top={0}
+              transition={null}
+            />
+          </View>
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 24,
+                  "gap": 9,
+                  "padding": 18,
+                },
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "gap": 13,
+                  "paddingVertical": 16,
+                },
+                {
+                  "backgroundColor": "rgba(48,34,33,.62)",
+                  "boxShadow": "inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,0.275), 0 10px 28px rgba(0,0,0,0.32999999999999996)",
+                },
+              ]
+            }
+          >
+            <RNSVGSvgView
+              accessible={false}
+              align="xMidYMid"
+              bbHeight={20}
+              bbWidth={20}
+              fill="none"
+              focusable={false}
+              height={20}
+              meetOrSlice={0}
+              minX={0}
+              minY={0}
+              style={
+                [
+                  {
+                    "backgroundColor": "transparent",
+                    "borderWidth": 0,
+                  },
+                  {
+                    "flex": 0,
+                    "height": 20,
+                    "width": 20,
+                  },
+                ]
+              }
+              vbHeight={24}
+              vbWidth={24}
+              width={20}
+            >
+              <RNSVGGroup
+                fill={null}
+                propList={
+                  [
+                    "fill",
+                  ]
+                }
+              >
+                <RNSVGPath
+                  d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11ZM14.4 10a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 1 1 4.8 0Z"
+                  fill={
+                    {
+                      "payload": 4278190080,
+                      "type": 0,
+                    }
+                  }
+                  propList={
+                    [
+                      "stroke",
+                      "strokeWidth",
+                      "strokeLinecap",
+                      "strokeLinejoin",
+                    ]
+                  }
+                  stroke={
+                    {
+                      "payload": 4294177265,
+                      "type": 0,
+                    }
+                  }
+                  strokeLinecap={1}
+                  strokeLinejoin={1}
+                  strokeWidth={1.8}
+                />
+              </RNSVGGroup>
+            </RNSVGSvgView>
+            <Text
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.4}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 15,
+                    "lineHeight": 19.5,
+                  },
+                  undefined,
+                  {
+                    "color": "#F3F1F1",
+                  },
+                  {
+                    "flex": 1,
+                  },
+                ]
+              }
+            >
+              Leslieville
+            </Text>
+          </View>
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 24,
+                  "gap": 9,
+                  "padding": 18,
+                },
+                {
+                  "backgroundColor": "rgba(48,34,33,.62)",
+                  "boxShadow": "inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,0.275), 0 10px 28px rgba(0,0,0,0.32999999999999996)",
+                },
+              ]
+            }
+          >
+            <Text
+              accessibilityRole="header"
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.4}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 12.5,
+                    "lineHeight": 15,
+                  },
+                  undefined,
+                  {
+                    "color": "#A59797",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Basics
+            </Text>
+            <View
+              style={
+                {
+                  "gap": 14,
+                }
+              }
+            >
+              <View
+                accessibilityLabel="Type of relationship. Serious-ish"
+                accessible={true}
+              >
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.4}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 15,
+                        "lineHeight": 19.5,
+                      },
+                      undefined,
+                      {
+                        "color": "#F3F1F1",
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  Serious-ish
+                </Text>
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.4}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 12.5,
+                        "lineHeight": 16.875,
+                        "marginTop": 2,
+                      },
+                      undefined,
+                      {
+                        "color": "#A59797",
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  Type of relationship
+                </Text>
+              </View>
+              <View
+                accessibilityLabel="Height. 5′6″ · 168 cm"
+                accessible={true}
+              >
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.4}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 15,
+                        "lineHeight": 19.5,
+                      },
+                      undefined,
+                      {
+                        "color": "#F3F1F1",
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  5′6″ · 168 cm
+                </Text>
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.4}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 12.5,
+                        "lineHeight": 16.875,
+                        "marginTop": 2,
+                      },
+                      undefined,
+                      {
+                        "color": "#A59797",
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  Height
+                </Text>
+              </View>
+            </View>
+          </View>
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 24,
+                  "gap": 9,
+                  "padding": 18,
+                },
+                {
+                  "backgroundColor": "rgba(48,34,33,.62)",
+                  "boxShadow": "inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,0.275), 0 10px 28px rgba(0,0,0,0.32999999999999996)",
+                },
+              ]
+            }
+          >
+            <Text
+              accessibilityRole="header"
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.4}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 12.5,
+                    "lineHeight": 15,
+                  },
+                  undefined,
+                  {
+                    "color": "#A59797",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Work & education
+            </Text>
+            <View
+              style={
+                {
+                  "gap": 14,
+                }
+              }
+            >
+              <View
+                accessibilityLabel="Job title. Policy analyst"
+                accessible={true}
+              >
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.4}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 15,
+                        "lineHeight": 19.5,
+                      },
+                      undefined,
+                      {
+                        "color": "#F3F1F1",
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  Policy analyst
+                </Text>
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.4}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 12.5,
+                        "lineHeight": 16.875,
+                        "marginTop": 2,
+                      },
+                      undefined,
+                      {
+                        "color": "#A59797",
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  Job title
+                </Text>
+              </View>
+            </View>
+          </View>
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 24,
+                  "gap": 9,
+                  "padding": 18,
+                },
+                {
+                  "backgroundColor": "rgba(48,34,33,.62)",
+                  "boxShadow": "inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,0.275), 0 10px 28px rgba(0,0,0,0.32999999999999996)",
+                },
+              ]
+            }
+          >
+            <Text
+              accessibilityRole="header"
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.4}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 12.5,
+                    "lineHeight": 15,
+                  },
+                  undefined,
+                  {
+                    "color": "#A59797",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Lifestyle & family
+            </Text>
+            <View
+              style={
+                {
+                  "gap": 14,
+                }
+              }
+            >
+              <View
+                accessibilityLabel="Cannabis. Never"
+                accessible={true}
+              >
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.4}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 15,
+                        "lineHeight": 19.5,
+                      },
+                      undefined,
+                      {
+                        "color": "#F3F1F1",
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  Never
+                </Text>
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.4}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 12.5,
+                        "lineHeight": 16.875,
+                        "marginTop": 2,
+                      },
+                      undefined,
+                      {
+                        "color": "#A59797",
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  Cannabis
+                </Text>
+              </View>
+            </View>
+          </View>
+        </View>
+      </View>
+    </RCTScrollView>
+  </View>
+</RNCSafeAreaProvider>
+`;
+
+exports[`the full profile looks like the deck in light 1`] = `
+<RNCSafeAreaProvider
+  onInsetsChange={[Function]}
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    style={
+      [
+        {
+          "flex": 1,
+        },
+        {
+          "backgroundColor": "#FFFFFF",
+        },
+      ]
+    }
+  >
+    <View
+      pointerEvents="none"
+      style={
+        [
+          {
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          },
+          {
+            "experimental_backgroundImage": "radial-gradient(130% 40% at 50% 62%, #F5D8D5 0%, #F5D8D500 70%)",
+            "opacity": 0.7,
+          },
+        ]
+      }
+    />
+    <RCTScrollView
+      contentContainerStyle={
+        {
+          "paddingBottom": 24,
+          "paddingHorizontal": 12,
+          "paddingTop": 2,
+        }
+      }
+    >
+      <View>
+        <View
+          style={
+            [
+              {
+                "borderRadius": 34,
+                "height": 500,
+              },
+              {
+                "boxShadow": "0 2px 4px rgba(54,22,22,0.06), 0 20px 44px rgba(54,22,22,0.16)",
+              },
+            ]
+          }
+        >
+          <View
+            onLayout={[Function]}
+            style={
+              [
+                {
+                  "overflow": "hidden",
+                },
+                {
+                  "backgroundColor": "#F5D8D5",
+                },
+                {
+                  "borderRadius": 34,
+                  "flex": 1,
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
+              }
+            >
+              <View
+                style={
+                  {
+                    "bottom": 0,
+                    "left": 0,
+                    "position": "absolute",
+                    "right": 0,
+                    "top": 0,
+                  }
+                }
+              >
+                <ViewManagerAdapter_ExpoImage
+                  accessible={false}
+                  bottom={0}
+                  containerViewRef={"[React.ref]"}
+                  contentFit="cover"
+                  contentPosition={
+                    {
+                      "left": "50%",
+                      "top": "20%",
+                    }
+                  }
+                  left={0}
+                  nativeViewRef={"[React.ref]"}
+                  onError={[Function]}
+                  onLoad={[Function]}
+                  onLoadStart={[Function]}
+                  onProgress={[Function]}
+                  placeholder={[]}
+                  position="absolute"
+                  right={0}
+                  sfEffect={null}
+                  source={
+                    [
+                      {
+                        "cacheKey": "one",
+                        "uri": "https://x/one",
+                      },
+                    ]
+                  }
+                  style={
+                    {
+                      "bottom": 0,
+                      "left": 0,
+                      "position": "absolute",
+                      "right": 0,
+                      "top": 0,
+                    }
+                  }
+                  svgVariables={null}
+                  symbolSize={null}
+                  symbolWeight={null}
+                  top={0}
+                  transition={null}
+                />
+              </View>
+              <View
+                style={
+                  {
+                    "bottom": 22,
+                    "gap": 8,
+                    "left": 22,
+                    "position": "absolute",
+                    "right": 22,
+                  }
+                }
+              >
+                <Text
+                  accessibilityRole="header"
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.4}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Sora_500Medium",
+                        "fontSize": 34,
+                        "letterSpacing": -1.36,
+                        "lineHeight": 34.68,
+                      },
+                      {
+                        "transform": [
+                          {
+                            "translateY": 4.080000000000002,
+                          },
+                        ],
+                      },
+                      {
+                        "color": "#361616",
+                      },
+                      {
+                        "color": "#FFFFFF",
+                      },
+                    ]
+                  }
+                >
+                  Amara
+                  <Text
+                    lineBreakStrategyIOS="push-out"
+                    maxFontSizeMultiplier={1.4}
+                    style={
+                      [
+                        {
+                          "fontFamily": "Sora_400Regular",
+                        },
+                        undefined,
+                        {
+                          "color": "#361616",
+                        },
+                        [
+                          {
+                            "color": "#FFFFFF",
+                          },
+                          {
+                            "opacity": 0.8,
+                          },
+                        ],
+                      ]
+                    }
+                  >
+                    , 29
+                  </Text>
+                </Text>
+                <View
+                  style={
+                    {
+                      "alignItems": "center",
+                      "flexDirection": "row",
+                      "gap": 7,
+                      "opacity": 0.92,
+                    }
+                  }
+                >
+                  <RNSVGSvgView
+                    accessible={false}
+                    align="xMidYMid"
+                    bbHeight={14}
+                    bbWidth={14}
+                    fill="none"
+                    focusable={false}
+                    height={14}
+                    meetOrSlice={0}
+                    minX={0}
+                    minY={0}
+                    style={
+                      [
+                        {
+                          "backgroundColor": "transparent",
+                          "borderWidth": 0,
+                        },
+                        {
+                          "flex": 0,
+                          "height": 14,
+                          "width": 14,
+                        },
+                      ]
+                    }
+                    vbHeight={24}
+                    vbWidth={24}
+                    width={14}
+                  >
+                    <RNSVGGroup
+                      fill={null}
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                    >
+                      <RNSVGPath
+                        d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11ZM14.4 10a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 1 1 4.8 0Z"
+                        fill={
+                          {
+                            "payload": 4278190080,
+                            "type": 0,
+                          }
+                        }
+                        propList={
+                          [
+                            "stroke",
+                            "strokeWidth",
+                            "strokeLinecap",
+                            "strokeLinejoin",
+                          ]
+                        }
+                        stroke={
+                          {
+                            "payload": 4294967295,
+                            "type": 0,
+                          }
+                        }
+                        strokeLinecap={1}
+                        strokeLinejoin={1}
+                        strokeWidth={1.8}
+                      />
+                    </RNSVGGroup>
+                  </RNSVGSvgView>
+                  <Text
+                    lineBreakStrategyIOS="push-out"
+                    maxFontSizeMultiplier={1.4}
+                    style={
+                      [
+                        {
+                          "fontFamily": "Outfit_400Regular",
+                          "fontSize": 14,
+                          "lineHeight": 19.6,
+                        },
+                        undefined,
+                        {
+                          "color": "#361616",
+                        },
+                        [
+                          {
+                            "color": "#FFFFFF",
+                          },
+                          {
+                            "flex": 1,
+                          },
+                        ],
+                      ]
+                    }
+                  >
+                    Leslieville · Policy analyst
+                  </Text>
+                </View>
+              </View>
+            </View>
+          </View>
+          <View
+            accessibilityLabel="Back"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            hitSlop={4}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "borderRadius": 999,
+                  "height": 44,
+                  "justifyContent": "center",
+                  "left": 14,
+                  "position": "absolute",
+                  "top": 14,
+                  "width": 44,
+                },
+                {
+                  "backgroundColor": "rgba(255,255,255,.9)",
+                  "boxShadow": "0 6px 16px rgba(16,8,6,.18)",
+                },
+              ]
+            }
+          >
+            <RNSVGSvgView
+              accessible={false}
+              align="xMidYMid"
+              bbHeight={20}
+              bbWidth={20}
+              fill="none"
+              focusable={false}
+              height={20}
+              meetOrSlice={0}
+              minX={0}
+              minY={0}
+              style={
+                [
+                  {
+                    "backgroundColor": "transparent",
+                    "borderWidth": 0,
+                  },
+                  {
+                    "flex": 0,
+                    "height": 20,
+                    "width": 20,
+                  },
+                ]
+              }
+              vbHeight={24}
+              vbWidth={24}
+              width={20}
+            >
+              <RNSVGGroup
+                fill={null}
+                propList={
+                  [
+                    "fill",
+                  ]
+                }
+              >
+                <RNSVGPath
+                  d="m14.5 5.5-7 6.5 7 6.5"
+                  fill={
+                    {
+                      "payload": 4278190080,
+                      "type": 0,
+                    }
+                  }
+                  propList={
+                    [
+                      "stroke",
+                      "strokeWidth",
+                      "strokeLinecap",
+                      "strokeLinejoin",
+                    ]
+                  }
+                  stroke={
+                    {
+                      "payload": 4281734678,
+                      "type": 0,
+                    }
+                  }
+                  strokeLinecap={1}
+                  strokeLinejoin={1}
+                  strokeWidth={1.8}
+                />
+              </RNSVGGroup>
+            </RNSVGSvgView>
+          </View>
+        </View>
+        <View
+          style={
+            {
+              "gap": 12,
+              "marginTop": 14,
+              "paddingHorizontal": 4,
+            }
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 24,
+                  "gap": 9,
+                  "padding": 18,
+                },
+                {
+                  "backgroundColor": "rgba(251,244,244,.86)",
+                  "boxShadow": "0 1px 2px rgba(54,22,22,0.05), 0 10px 28px rgba(54,22,22,0.06)",
+                },
+              ]
+            }
+          >
+            <Text
+              accessibilityRole="header"
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.4}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 12.5,
+                    "lineHeight": 15,
+                  },
+                  undefined,
+                  {
+                    "color": "#886363",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              About
+            </Text>
+            <Text
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.4}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 15.5,
+                    "lineHeight": 24.025,
+                  },
+                  undefined,
+                  {
+                    "color": "#361616",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Policy by day.
+            </Text>
+            <View
+              style={
+                [
+                  {
+                    "flexDirection": "row",
+                    "flexWrap": "wrap",
+                    "gap": 8,
+                  },
+                  {
+                    "marginTop": 7,
+                  },
+                ]
+              }
+            >
+              <View
+                style={
+                  [
+                    {
+                      "borderRadius": 999,
+                      "justifyContent": "center",
+                      "minHeight": 34,
+                      "paddingHorizontal": 14,
+                    },
+                    {
+                      "backgroundColor": "#FFFFFF",
+                      "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 4px 12px rgba(54,22,22,0.06)",
+                    },
+                  ]
+                }
+              >
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.2}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 13,
+                        "lineHeight": 17,
+                      },
+                      undefined,
+                      {
+                        "color": "#361616",
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  Cycling
+                </Text>
+              </View>
+              <View
+                style={
+                  [
+                    {
+                      "borderRadius": 999,
+                      "justifyContent": "center",
+                      "minHeight": 34,
+                      "paddingHorizontal": 14,
+                    },
+                    {
+                      "backgroundColor": "#FFFFFF",
+                      "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 4px 12px rgba(54,22,22,0.06)",
+                    },
+                  ]
+                }
+              >
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.2}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 13,
+                        "lineHeight": 17,
+                      },
+                      undefined,
+                      {
+                        "color": "#361616",
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  Hiking
+                </Text>
+              </View>
+              <View
+                style={
+                  [
+                    {
+                      "borderRadius": 999,
+                      "justifyContent": "center",
+                      "minHeight": 34,
+                      "paddingHorizontal": 14,
+                    },
+                    {
+                      "backgroundColor": "#FFFFFF",
+                      "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 4px 12px rgba(54,22,22,0.06)",
+                    },
+                  ]
+                }
+              >
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.2}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 13,
+                        "lineHeight": 17,
+                      },
+                      undefined,
+                      {
+                        "color": "#361616",
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  Live jazz
+                </Text>
+              </View>
+              <View
+                style={
+                  [
+                    {
+                      "borderRadius": 999,
+                      "justifyContent": "center",
+                      "minHeight": 34,
+                      "paddingHorizontal": 14,
+                    },
+                    {
+                      "backgroundColor": "#FFFFFF",
+                      "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 4px 12px rgba(54,22,22,0.06)",
+                    },
+                  ]
+                }
+              >
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.2}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 13,
+                        "lineHeight": 17,
+                      },
+                      undefined,
+                      {
+                        "color": "#361616",
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  Museums
+                </Text>
+              </View>
+            </View>
+          </View>
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 22,
+                  "padding": 18,
+                },
+                {
+                  "borderRadius": 24,
+                  "paddingVertical": 20,
+                },
+                {
+                  "backgroundColor": "rgba(251,244,244,.86)",
+                  "boxShadow": "0 1px 2px rgba(54,22,22,0.05), 0 10px 28px rgba(54,22,22,0.06)",
+                },
+              ]
+            }
+          >
+            <View
+              accessibilityLabel="A perfect Sunday is. A long run"
+              accessible={true}
+              style={
+                [
+                  {
+                    "gap": 8,
+                  },
+                  {
+                    "gap": 9,
+                  },
+                ]
+              }
+            >
+              <Text
+                lineBreakStrategyIOS="push-out"
+                maxFontSizeMultiplier={1.4}
+                style={
+                  [
+                    {
+                      "fontFamily": "Outfit_400Regular",
+                      "fontSize": 12.5,
+                      "lineHeight": 15,
+                    },
+                    undefined,
+                    {
+                      "color": "#886363",
+                    },
+                    undefined,
+                  ]
+                }
+              >
+                A perfect Sunday is
+              </Text>
+              <Text
+                lineBreakStrategyIOS="push-out"
+                maxFontSizeMultiplier={1.4}
+                style={
+                  [
+                    {
+                      "fontFamily": "Sora_500Medium",
+                      "fontSize": 21,
+                      "letterSpacing": -0.525,
+                      "lineHeight": 27.72,
+                    },
+                    undefined,
+                    {
+                      "color": "#361616",
+                    },
+                    undefined,
+                  ]
+                }
+              >
+                A long run
+              </Text>
+            </View>
+          </View>
+          <View
+            style={
+              [
+                {
+                  "aspectRatio": 0.8,
+                  "borderRadius": 30,
+                  "overflow": "hidden",
+                },
+                {
+                  "backgroundColor": "#F5D8D5",
+                  "boxShadow": "0 2px 4px rgba(54,22,22,0.05), 0 16px 36px rgba(54,22,22,0.12)",
+                },
+              ]
+            }
+          >
+            <ViewManagerAdapter_ExpoImage
+              accessible={false}
+              bottom={0}
+              containerViewRef={"[React.ref]"}
+              contentFit="cover"
+              contentPosition={
+                {
+                  "left": "50%",
+                  "top": "22%",
+                }
+              }
+              left={0}
+              nativeViewRef={"[React.ref]"}
+              onError={[Function]}
+              onLoad={[Function]}
+              onLoadStart={[Function]}
+              onProgress={[Function]}
+              placeholder={[]}
+              position="absolute"
+              right={0}
+              sfEffect={null}
+              source={
+                [
+                  {
+                    "cacheKey": "two",
+                    "uri": "https://x/two",
+                  },
+                ]
+              }
+              style={
+                {
+                  "bottom": 0,
+                  "left": 0,
+                  "position": "absolute",
+                  "right": 0,
+                  "top": 0,
+                }
+              }
+              svgVariables={null}
+              symbolSize={null}
+              symbolWeight={null}
+              top={0}
+              transition={null}
+            />
+          </View>
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 24,
+                  "gap": 9,
+                  "padding": 18,
+                },
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "gap": 13,
+                  "paddingVertical": 16,
+                },
+                {
+                  "backgroundColor": "rgba(251,244,244,.86)",
+                  "boxShadow": "0 1px 2px rgba(54,22,22,0.05), 0 10px 28px rgba(54,22,22,0.06)",
+                },
+              ]
+            }
+          >
+            <RNSVGSvgView
+              accessible={false}
+              align="xMidYMid"
+              bbHeight={20}
+              bbWidth={20}
+              fill="none"
+              focusable={false}
+              height={20}
+              meetOrSlice={0}
+              minX={0}
+              minY={0}
+              style={
+                [
+                  {
+                    "backgroundColor": "transparent",
+                    "borderWidth": 0,
+                  },
+                  {
+                    "flex": 0,
+                    "height": 20,
+                    "width": 20,
+                  },
+                ]
+              }
+              vbHeight={24}
+              vbWidth={24}
+              width={20}
+            >
+              <RNSVGGroup
+                fill={null}
+                propList={
+                  [
+                    "fill",
+                  ]
+                }
+              >
+                <RNSVGPath
+                  d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11ZM14.4 10a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 1 1 4.8 0Z"
+                  fill={
+                    {
+                      "payload": 4278190080,
+                      "type": 0,
+                    }
+                  }
+                  propList={
+                    [
+                      "stroke",
+                      "strokeWidth",
+                      "strokeLinecap",
+                      "strokeLinejoin",
+                    ]
+                  }
+                  stroke={
+                    {
+                      "payload": 4281734678,
+                      "type": 0,
+                    }
+                  }
+                  strokeLinecap={1}
+                  strokeLinejoin={1}
+                  strokeWidth={1.8}
+                />
+              </RNSVGGroup>
+            </RNSVGSvgView>
+            <Text
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.4}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 15,
+                    "lineHeight": 19.5,
+                  },
+                  undefined,
+                  {
+                    "color": "#361616",
+                  },
+                  {
+                    "flex": 1,
+                  },
+                ]
+              }
+            >
+              Leslieville
+            </Text>
+          </View>
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 24,
+                  "gap": 9,
+                  "padding": 18,
+                },
+                {
+                  "backgroundColor": "rgba(251,244,244,.86)",
+                  "boxShadow": "0 1px 2px rgba(54,22,22,0.05), 0 10px 28px rgba(54,22,22,0.06)",
+                },
+              ]
+            }
+          >
+            <Text
+              accessibilityRole="header"
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.4}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 12.5,
+                    "lineHeight": 15,
+                  },
+                  undefined,
+                  {
+                    "color": "#886363",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Basics
+            </Text>
+            <View
+              style={
+                {
+                  "gap": 14,
+                }
+              }
+            >
+              <View
+                accessibilityLabel="Type of relationship. Serious-ish"
+                accessible={true}
+              >
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.4}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 15,
+                        "lineHeight": 19.5,
+                      },
+                      undefined,
+                      {
+                        "color": "#361616",
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  Serious-ish
+                </Text>
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.4}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 12.5,
+                        "lineHeight": 16.875,
+                        "marginTop": 2,
+                      },
+                      undefined,
+                      {
+                        "color": "#886363",
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  Type of relationship
+                </Text>
+              </View>
+              <View
+                accessibilityLabel="Height. 5′6″ · 168 cm"
+                accessible={true}
+              >
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.4}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 15,
+                        "lineHeight": 19.5,
+                      },
+                      undefined,
+                      {
+                        "color": "#361616",
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  5′6″ · 168 cm
+                </Text>
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.4}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 12.5,
+                        "lineHeight": 16.875,
+                        "marginTop": 2,
+                      },
+                      undefined,
+                      {
+                        "color": "#886363",
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  Height
+                </Text>
+              </View>
+            </View>
+          </View>
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 24,
+                  "gap": 9,
+                  "padding": 18,
+                },
+                {
+                  "backgroundColor": "rgba(251,244,244,.86)",
+                  "boxShadow": "0 1px 2px rgba(54,22,22,0.05), 0 10px 28px rgba(54,22,22,0.06)",
+                },
+              ]
+            }
+          >
+            <Text
+              accessibilityRole="header"
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.4}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 12.5,
+                    "lineHeight": 15,
+                  },
+                  undefined,
+                  {
+                    "color": "#886363",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Work & education
+            </Text>
+            <View
+              style={
+                {
+                  "gap": 14,
+                }
+              }
+            >
+              <View
+                accessibilityLabel="Job title. Policy analyst"
+                accessible={true}
+              >
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.4}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 15,
+                        "lineHeight": 19.5,
+                      },
+                      undefined,
+                      {
+                        "color": "#361616",
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  Policy analyst
+                </Text>
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.4}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 12.5,
+                        "lineHeight": 16.875,
+                        "marginTop": 2,
+                      },
+                      undefined,
+                      {
+                        "color": "#886363",
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  Job title
+                </Text>
+              </View>
+            </View>
+          </View>
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 24,
+                  "gap": 9,
+                  "padding": 18,
+                },
+                {
+                  "backgroundColor": "rgba(251,244,244,.86)",
+                  "boxShadow": "0 1px 2px rgba(54,22,22,0.05), 0 10px 28px rgba(54,22,22,0.06)",
+                },
+              ]
+            }
+          >
+            <Text
+              accessibilityRole="header"
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.4}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_400Regular",
+                    "fontSize": 12.5,
+                    "lineHeight": 15,
+                  },
+                  undefined,
+                  {
+                    "color": "#886363",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Lifestyle & family
+            </Text>
+            <View
+              style={
+                {
+                  "gap": 14,
+                }
+              }
+            >
+              <View
+                accessibilityLabel="Cannabis. Never"
+                accessible={true}
+              >
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.4}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 15,
+                        "lineHeight": 19.5,
+                      },
+                      undefined,
+                      {
+                        "color": "#361616",
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  Never
+                </Text>
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.4}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_400Regular",
+                        "fontSize": 12.5,
+                        "lineHeight": 16.875,
+                        "marginTop": 2,
+                      },
+                      undefined,
+                      {
+                        "color": "#886363",
+                      },
+                      undefined,
+                    ]
+                  }
+                >
+                  Cannabis
+                </Text>
+              </View>
+            </View>
+          </View>
+        </View>
+      </View>
+    </RCTScrollView>
+  </View>
+</RNCSafeAreaProvider>
+`;

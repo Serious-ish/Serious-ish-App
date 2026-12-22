@@ -289,12 +289,15 @@ exports[`P01 The basics without location access, explains and continues in the w
       </View>
       <RCTScrollView
         contentContainerStyle={
-          {
-            "gap": 15,
-            "paddingBottom": 24,
-            "paddingHorizontal": 22,
-            "paddingTop": 4,
-          }
+          [
+            {
+              "gap": 15,
+              "paddingBottom": 24,
+              "paddingHorizontal": 22,
+              "paddingTop": 4,
+            },
+            false,
+          ]
         }
         keyboardShouldPersistTaps="handled"
       >
@@ -1260,12 +1263,15 @@ exports[`P01 The basics without location access, explains and continues in the w
       </View>
       <RCTScrollView
         contentContainerStyle={
-          {
-            "gap": 15,
-            "paddingBottom": 24,
-            "paddingHorizontal": 22,
-            "paddingTop": 4,
-          }
+          [
+            {
+              "gap": 15,
+              "paddingBottom": 24,
+              "paddingHorizontal": 22,
+              "paddingTop": 4,
+            },
+            false,
+          ]
         }
         keyboardShouldPersistTaps="handled"
       >
@@ -2293,12 +2299,15 @@ exports[`P11 prompts and bio (FT-025) matches its snapshot (dark) 1`] = `
       </View>
       <RCTScrollView
         contentContainerStyle={
-          {
-            "gap": 15,
-            "paddingBottom": 24,
-            "paddingHorizontal": 22,
-            "paddingTop": 4,
-          }
+          [
+            {
+              "gap": 15,
+              "paddingBottom": 24,
+              "paddingHorizontal": 22,
+              "paddingTop": 4,
+            },
+            false,
+          ]
         }
         keyboardShouldPersistTaps="handled"
       >
@@ -2374,6 +2383,7 @@ exports[`P11 prompts and bio (FT-025) matches its snapshot (dark) 1`] = `
                     "borderRadius": 22,
                     "padding": 18,
                   },
+                  false,
                   {
                     "backgroundColor": "rgba(48,34,33,.62)",
                     "boxShadow": "inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,0.275), 0 10px 28px rgba(0,0,0,0.385)",
@@ -2385,9 +2395,12 @@ exports[`P11 prompts and bio (FT-025) matches its snapshot (dark) 1`] = `
                 accessibilityLabel="A perfect Sunday is. Answer 0"
                 accessible={true}
                 style={
-                  {
-                    "gap": 8,
-                  }
+                  [
+                    {
+                      "gap": 8,
+                    },
+                    false,
+                  ]
                 }
               >
                 <Text
@@ -2530,6 +2543,7 @@ exports[`P11 prompts and bio (FT-025) matches its snapshot (dark) 1`] = `
                     "borderRadius": 22,
                     "padding": 18,
                   },
+                  false,
                   {
                     "backgroundColor": "rgba(48,34,33,.62)",
                     "boxShadow": "inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,0.275), 0 10px 28px rgba(0,0,0,0.385)",
@@ -2541,9 +2555,12 @@ exports[`P11 prompts and bio (FT-025) matches its snapshot (dark) 1`] = `
                 accessibilityLabel="My simple pleasures. Answer 1"
                 accessible={true}
                 style={
-                  {
-                    "gap": 8,
-                  }
+                  [
+                    {
+                      "gap": 8,
+                    },
+                    false,
+                  ]
                 }
               >
                 <Text
@@ -3766,12 +3783,15 @@ exports[`P11 prompts and bio (FT-025) matches its snapshot (light) 1`] = `
       </View>
       <RCTScrollView
         contentContainerStyle={
-          {
-            "gap": 15,
-            "paddingBottom": 24,
-            "paddingHorizontal": 22,
-            "paddingTop": 4,
-          }
+          [
+            {
+              "gap": 15,
+              "paddingBottom": 24,
+              "paddingHorizontal": 22,
+              "paddingTop": 4,
+            },
+            false,
+          ]
         }
         keyboardShouldPersistTaps="handled"
       >
@@ -3847,6 +3867,7 @@ exports[`P11 prompts and bio (FT-025) matches its snapshot (light) 1`] = `
                     "borderRadius": 22,
                     "padding": 18,
                   },
+                  false,
                   {
                     "backgroundColor": "rgba(251,244,244,.86)",
                     "boxShadow": "0 1px 2px rgba(54,22,22,0.05), 0 10px 28px rgba(54,22,22,0.07)",
@@ -3858,9 +3879,12 @@ exports[`P11 prompts and bio (FT-025) matches its snapshot (light) 1`] = `
                 accessibilityLabel="A perfect Sunday is. Answer 0"
                 accessible={true}
                 style={
-                  {
-                    "gap": 8,
-                  }
+                  [
+                    {
+                      "gap": 8,
+                    },
+                    false,
+                  ]
                 }
               >
                 <Text
@@ -4003,6 +4027,7 @@ exports[`P11 prompts and bio (FT-025) matches its snapshot (light) 1`] = `
                     "borderRadius": 22,
                     "padding": 18,
                   },
+                  false,
                   {
                     "backgroundColor": "rgba(251,244,244,.86)",
                     "boxShadow": "0 1px 2px rgba(54,22,22,0.05), 0 10px 28px rgba(54,22,22,0.07)",
@@ -4014,9 +4039,12 @@ exports[`P11 prompts and bio (FT-025) matches its snapshot (light) 1`] = `
                 accessibilityLabel="My simple pleasures. Answer 1"
                 accessible={true}
                 style={
-                  {
-                    "gap": 8,
-                  }
+                  [
+                    {
+                      "gap": 8,
+                    },
+                    false,
+                  ]
                 }
               >
                 <Text
@@ -7091,12 +7119,15 @@ exports[`the other steps P02 needs a gender and keeps hide choices (dark) 1`] = 
       </View>
       <RCTScrollView
         contentContainerStyle={
-          {
-            "gap": 15,
-            "paddingBottom": 24,
-            "paddingHorizontal": 22,
-            "paddingTop": 4,
-          }
+          [
+            {
+              "gap": 15,
+              "paddingBottom": 24,
+              "paddingHorizontal": 22,
+              "paddingTop": 4,
+            },
+            false,
+          ]
         }
         keyboardShouldPersistTaps="handled"
       >
@@ -9596,12 +9627,15 @@ exports[`the other steps P02 needs a gender and keeps hide choices (light) 1`] =
       </View>
       <RCTScrollView
         contentContainerStyle={
-          {
-            "gap": 15,
-            "paddingBottom": 24,
-            "paddingHorizontal": 22,
-            "paddingTop": 4,
-          }
+          [
+            {
+              "gap": 15,
+              "paddingBottom": 24,
+              "paddingHorizontal": 22,
+              "paddingTop": 4,
+            },
+            false,
+          ]
         }
         keyboardShouldPersistTaps="handled"
       >

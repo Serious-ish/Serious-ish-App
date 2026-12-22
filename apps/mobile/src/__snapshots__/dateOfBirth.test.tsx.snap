@@ -289,12 +289,15 @@ exports[`P01 The basics: date of birth reads the date back in words with the age
       </View>
       <RCTScrollView
         contentContainerStyle={
-          {
-            "gap": 15,
-            "paddingBottom": 24,
-            "paddingHorizontal": 22,
-            "paddingTop": 4,
-          }
+          [
+            {
+              "gap": 15,
+              "paddingBottom": 24,
+              "paddingHorizontal": 22,
+              "paddingTop": 4,
+            },
+            false,
+          ]
         }
         keyboardShouldPersistTaps="handled"
       >
@@ -1260,12 +1263,15 @@ exports[`P01 The basics: date of birth reads the date back in words with the age
       </View>
       <RCTScrollView
         contentContainerStyle={
-          {
-            "gap": 15,
-            "paddingBottom": 24,
-            "paddingHorizontal": 22,
-            "paddingTop": 4,
-          }
+          [
+            {
+              "gap": 15,
+              "paddingBottom": 24,
+              "paddingHorizontal": 22,
+              "paddingTop": 4,
+            },
+            false,
+          ]
         }
         keyboardShouldPersistTaps="handled"
       >

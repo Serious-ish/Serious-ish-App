@@ -15,12 +15,13 @@ type Answer = { field: string; label: string; answer: string; hidden: boolean };
 
 // The answers the member has given, in the deck's Edit profile groups. "Prefer not to say" is never
 // on the card, so there is nothing to hide.
-export function hideableAnswers(draft: ProfileDraft): { title: string; answers: Answer[] }[] {
+type Given = Partial<Omit<ProfileDraft, 'seeking' | 'interests' | 'prompts'>>;
+export function hideableAnswers(draft: Given): { title: string; answers: Answer[] }[] {
   const option = (value: string | null | undefined) =>
     value && value !== 'prefer_not_to_say' ? (words.options[value] ?? value) : null;
   const cm = draft.height_cm;
   const height = cm && en.basics.heightShown(feetAndInches(cm).feet, feetAndInches(cm).inches, cm);
-  const groups: [string, [string, string, string | number | null][]][] = [
+  const groups: [string, [string, string, string | number | null | undefined][]][] = [
     [
       t.groups.basics,
       [
@@ -63,7 +64,14 @@ export function hideableAnswers(draft: ProfileDraft): { title: string; answers: 
       title,
       answers: rows.flatMap(([field, label, answer]) =>
         answer
-          ? [{ field, label, answer: String(answer), hidden: draft.hidden_fields.includes(field) }]
+          ? [
+              {
+                field,
+                label,
+                answer: String(answer),
+                hidden: draft.hidden_fields?.includes(field) ?? false,
+              },
+            ]
           : [],
       ),
     }))

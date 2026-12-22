@@ -145,7 +145,7 @@ export async function saveStep(step: number, answers: Record<string, unknown>) {
 }
 
 // Where Continue goes: the next step, or null after the last one, when the app goes back to the
-// start and the status gate picks the age check.
+// start and the status gate picks the card preview.
 export const nextStep = (step: number) => (step < PROFILE_STEPS ? step + 1 : null);
 
 // The furthest step a member may open: any finished one, and the first unfinished one. With no
