@@ -336,7 +336,7 @@ How long it is kept, with the approved starting values in `app_config.evidence_r
 
 ### Retention and deletion
 
-The retention worker (FT-067, migration `20261226000100_retention_worker.sql`) erases data on
+The retention worker (FT-067, migration `20261228000100_retention_worker.sql`) erases data on
 the approved schedule in Security & Access 8.1. The values live in `app_config.retention_days`:
 
 | Data                      | Kept for                                                      |
