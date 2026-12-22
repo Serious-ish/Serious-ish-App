@@ -291,16 +291,15 @@ Changing plan or term must replace the old subscription, not add a second one:
 - Google Play: the app passes the member's current product as `oldProductIdentifier`
   (`buyPlan` in `src/lib/purchases.ts`).
 
-Two RevenueCat project settings still need a decision before launch (open with Parveen):
+Two RevenueCat project settings, decided 22 December 2026:
 
-- **Sandbox testing access.** By default a sandbox purchase unlocks a plan like a real one.
-  Only TestFlight, development builds and App Review can make sandbox purchases, never a store
-  build bought by the public. App Review needs it to work, so the suggestion is to leave it open
-  and accept that testers get plans for free.
-- **Restore behaviour.** By default a restore moves the purchase to whoever is signed in, so two
-  members sharing a store account could take each other's plan. The suggestion is to move it
-  only when the store account has no active subscription. The server follows whatever RevenueCat
-  decides, through the TRANSFER event, so this is a settings choice, not a code change.
+- **Sandbox testing access: open to everyone.** A sandbox purchase unlocks a plan like a real
+  one. Only TestFlight, development builds and App Review can make sandbox purchases, never a
+  store build bought by the public, and App Review needs it to work. Testers get plans for free.
+- **Restore behaviour: transfer only if there are no active subscriptions.** A restore moves a
+  purchase to the member signed in only when its current owner has no active plan, so two members
+  sharing a store account cannot take each other's live plan. The server follows whatever
+  RevenueCat decides, through the TRANSFER event, so changing this later is a setting, not code.
 
 To set up an environment:
 
