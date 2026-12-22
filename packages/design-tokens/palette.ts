@@ -155,6 +155,7 @@ export const depth = (t: Theme) => {
     error: outline(1.5, t.err),
     button: `0 12px 26px ${redGlow(0.3)}`,
     small: `0 6px 14px ${redGlow(0.28)}`,
+    knob: '0 1px 3px rgba(0,0,0,.28)',
   };
 };
 
@@ -176,6 +177,7 @@ export const typography = {
   h1: { fontFamily: font.headMedium, fontSize: 30, lineHeight: 33, letterSpacing: -1.2 },
   h2: { fontFamily: font.head, fontSize: 20, lineHeight: 26 },
   h3: { fontFamily: font.headMedium, fontSize: 16, lineHeight: 19.2, letterSpacing: -0.24 },
+  title: { fontFamily: font.headMedium, fontSize: 22, lineHeight: 28, letterSpacing: -0.66 },
   intro: { fontFamily: font.body, fontSize: 14.5, lineHeight: 21.5 },
   // The deck sets field labels on a 12.5 line; the margins give that back without clipping.
   fieldLabel: { fontFamily: font.body, fontSize: 12.5, lineHeight: 16, marginVertical: -2 },
@@ -188,6 +190,8 @@ export const typography = {
   edit: { fontFamily: font.bodyMedium, fontSize: 12.5, lineHeight: 16.25 },
   legal: { fontFamily: font.body, fontSize: 11.5, lineHeight: 17.25 },
   row: { fontFamily: font.body, fontSize: 14.5, lineHeight: 19.575 },
+  setting: { fontFamily: font.body, fontSize: 15, lineHeight: 19.5 },
+  settingNote: { fontFamily: font.body, fontSize: 12.5, lineHeight: 16.875, marginTop: 2 },
   rowStrong: { fontFamily: font.bodyMedium, fontSize: 15, lineHeight: 19.5 },
   promptQuestion: { fontFamily: font.body, fontSize: 12.5, lineHeight: 16.25 },
   promptAnswer: {

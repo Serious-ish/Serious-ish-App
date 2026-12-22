@@ -7,6 +7,7 @@ import type { ReactElement } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import ProfileStep from '../app/(onboarding)/profile/[step]';
+import Privacy from '../app/privacy';
 import { feetAndInches, furthestStep } from '@/features/profile/profileSteps';
 import { en } from '@/i18n/en';
 import { ApiError, read, rpc } from '@/lib/api';
@@ -297,6 +298,62 @@ describe('the other steps', () => {
     );
     await press(en.auth.continue);
     expect(saved(6)?.p_answers).toEqual({ religion: 'buddhist', hidden: ['religion'] });
+  });
+
+  it('P08 can hide the lifestyle answers', async () => {
+    profile = row({ onboarding_step: 7 });
+    await openStep(8);
+    await act(async () =>
+      fireEvent.press(await screen.findByRole('switch', { name: en.profile.hideFromProfile })),
+    );
+    await press(en.auth.continue);
+    expect(saved(8)?.p_answers).toMatchObject({ hidden: ['drinking', 'smoking', 'cannabis'] });
+  });
+
+  it.each(['light', 'dark'] as const)(
+    'Account & privacy hides and shows each answer given (%s)',
+    async (mode) => {
+      profile = row({
+        onboarding_step: 11,
+        height_cm: 168,
+        ethnicity: 'prefer_not_to_say',
+        religion: 'buddhist',
+        politics: 'liberal',
+        other_habits: { cannabis: 'never' },
+        hidden_fields: ['politics'],
+      });
+      await show(<Privacy />, mode);
+      const religion = await screen.findByRole('switch', { name: 'Religion, Buddhist' });
+      expect(religion.props.accessibilityState.checked).toBe(true);
+      expect(
+        screen.getByRole('switch', { name: 'Politics, Liberal' }).props.accessibilityState.checked,
+      ).toBe(false);
+      // Nothing to hide: not answered, or "Prefer not to say".
+      expect(screen.getAllByRole('switch')).toHaveLength(4);
+      expect(screen.toJSON()).toMatchSnapshot();
+
+      await act(async () => fireEvent.press(religion));
+      expect(rpc).toHaveBeenCalledWith(
+        'set_my_field_hidden',
+        { p_field: 'religion', p_hidden: true },
+        expect.anything(),
+      );
+      expect(
+        screen.getByRole('switch', { name: 'Religion, Buddhist' }).props.accessibilityState.checked,
+      ).toBe(false);
+    },
+  );
+
+  it('puts a switch back, and says so, when the server does not save it', async () => {
+    profile = row({ religion: 'buddhist' });
+    await show(<Privacy />);
+    const religion = await screen.findByRole('switch', { name: 'Religion, Buddhist' });
+    jest.mocked(rpc).mockRejectedValueOnce(new ApiError('SERVER_ERROR', null));
+    await act(async () => fireEvent.press(religion));
+    expect(
+      screen.getByRole('switch', { name: 'Religion, Buddhist' }).props.accessibilityState.checked,
+    ).toBe(true);
+    expect(screen.getByText(en.errors.G02!)).toBeTruthy();
   });
 
   it('P04 asks for education, then work, and saves both together', async () => {

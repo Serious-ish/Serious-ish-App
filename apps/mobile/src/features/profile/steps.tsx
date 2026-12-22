@@ -70,6 +70,7 @@ function Identity({ draft }: StepProps) {
   const [sexuality, setSexuality] = useState(draft.sexual_orientation);
   const [ethnicity, setEthnicity] = useState(draft.ethnicity);
   const [hidePronouns, setHidePronouns] = useState(hidden(draft, 'pronouns'));
+  const [hideSexuality, setHideSexuality] = useState(hidden(draft, 'sexual_orientation'));
   const [hideEthnicity, setHideEthnicity] = useState(hidden(draft, 'ethnicity'));
   const [checked, setChecked] = useState(false);
 
@@ -81,7 +82,11 @@ function Identity({ draft }: StepProps) {
       pronouns: own.trim() || pronouns,
       sexuality,
       ethnicity,
-      hidden: hiddenList({ pronouns: hidePronouns, ethnicity: hideEthnicity }),
+      hidden: hiddenList({
+        pronouns: hidePronouns,
+        sexual_orientation: hideSexuality,
+        ethnicity: hideEthnicity,
+      }),
     });
   };
 
@@ -147,6 +152,11 @@ function Identity({ draft }: StepProps) {
       />
       {/* Not in the deck, so after everything it draws. */}
       <Hide label={t.identity.hidePronouns} value={hidePronouns} onValueChange={setHidePronouns} />
+      <Hide
+        label={t.identity.hideSexuality}
+        value={hideSexuality}
+        onValueChange={setHideSexuality}
+      />
       <Hide
         label={t.identity.hideEthnicity}
         value={hideEthnicity}
@@ -354,12 +364,14 @@ function Lifestyle({ draft }: StepProps) {
   const [drinking, setDrinking] = useState(draft.drinking);
   const [smoking, setSmoking] = useState(draft.smoking);
   const [cannabis, setCannabis] = useState(draft.other_habits?.cannabis ?? null);
+  const fields = ['drinking', 'smoking', 'cannabis'];
+  const [hide, setHide] = useState(fields.some((field) => hidden(draft, field)));
   return (
     <StepFrame
       step={8}
       title={t.lifestyle.title}
       intro={t.lifestyle.intro}
-      onContinue={() => void save({ drinking, smoking, cannabis })}
+      onContinue={() => void save({ drinking, smoking, cannabis, hidden: hide ? fields : [] })}
       saving={saving}
       error={error?.message}
     >
@@ -381,6 +393,8 @@ function Lifestyle({ draft }: StepProps) {
         value={cannabis}
         onChange={(v) => setCannabis(v as string | null)}
       />
+      {/* Not in the deck, so after everything it draws. */}
+      <Hide label={t.hideFromProfile} value={hide} onValueChange={setHide} />
     </StepFrame>
   );
 }

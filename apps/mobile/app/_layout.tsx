@@ -142,6 +142,7 @@ function GatedStack() {
         {/* Detail screens (full profile, chat, event) join this group, so they push over the tabs. */}
         <Stack.Protected guard={open('tabs')}>
           <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="privacy" />
         </Stack.Protected>
         <Stack.Protected guard={open('hold')}>
           <Stack.Screen name="hold-notice" />

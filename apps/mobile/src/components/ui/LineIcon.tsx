@@ -1,6 +1,6 @@
 import Svg, { Path } from 'react-native-svg';
 
-// The few line icons the deck draws itself on sign-up and profile steps, from its own paths and
+// The few line icons the deck draws itself, from its own paths and
 // weights. Everything else is Phosphor (icons.ts, FE-03).
 const icons = {
   back: { d: 'm14.5 5.5-7 6.5 7 6.5', width: 1.8 },
@@ -8,6 +8,10 @@ const icons = {
   down: { d: 'm6 9 6 6 6-6', width: 2.2 },
   plus: { d: 'M12 5.5v13M5.5 12h13', width: 2 },
   lines: { d: 'M8 7h8M8 12h8M8 17h8', width: 1.8 },
+  lock: {
+    d: 'M7.2 10.6h9.6a2.6 2.6 0 0 1 2.6 2.6v4.6a2.6 2.6 0 0 1-2.6 2.6H7.2a2.6 2.6 0 0 1-2.6-2.6v-4.6a2.6 2.6 0 0 1 2.6-2.6ZM8.4 10.6V8a3.6 3.6 0 0 1 7.2 0v2.6',
+    width: 1.6,
+  },
   check: { d: 'm5.5 12.5 4.2 4.2L18.5 8', width: 3 },
 } as const;
 
