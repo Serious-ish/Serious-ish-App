@@ -9,7 +9,7 @@ import { hideableAnswers } from './privacy';
 
 // The member's own card (FT-027), from the same server function Discover reads (member_card), so
 // the two cannot differ. A hidden answer never reaches the phone.
-const memberCard = z.object({
+export const memberCard = z.object({
   member_id: z.string(),
   display_name: z.string(),
   age: z.number().int(),

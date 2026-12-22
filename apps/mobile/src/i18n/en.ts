@@ -388,6 +388,35 @@ export const en = {
     studying: (school: string) => `${school} · Currently studying`,
   },
 
+  // Discover, the Home tab (FT-029). The deck's words, with the distance as a band.
+  discover: {
+    wordmark: 'Serious-ish',
+    rewind: 'Rewind',
+    filters: 'Filters',
+    pass: 'Pass',
+    superLike: 'Super like',
+    like: 'Like',
+    left: (label: string, n: string) => `${label}, ${n} left`,
+    unlimited: 'unlimited',
+    newHere: 'New here',
+    stamps: { like: 'LIKE', pass: 'NOPE', superlike: 'SUPER LIKE' },
+    distance: {
+      under_5_km: 'Under 5 km away',
+      '5_to_10_km': '5 to 10 km away',
+      '10_to_25_km': '10 to 25 km away',
+      '25_to_50_km': '25 to 50 km away',
+      over_50_km: 'Over 50 km away',
+    },
+    photo: (n: number, of: number, name: string) => `Photo ${n} of ${of} of ${name}`,
+    previousPhoto: 'Previous photo',
+    nextPhoto: 'Next photo',
+    loading: 'Loading profiles',
+    emptyStart: 'You’re all',
+    emptyEnd: 'caught up',
+    emptyBody:
+      'New people in Toronto join every day. Widen your distance or check back this evening.',
+  },
+
   // Edit profile and the Profile tab (FT-028). The deck's words, less three photos (two was decided,
   // FE-13). The date-of-birth note and the unsaved changes dialog, which it doesn't draw, are draft
   // copy for the founder's review (FE-04).

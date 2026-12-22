@@ -5,7 +5,7 @@ import { photoBand } from '@serious-ish/design-tokens';
 // image and stretched over the card. The photo comes as a blurhash, which is a sum of cosine waves:
 // a wave blurred by CSS only gets weaker, so the blur is exact.
 
-type Style = (typeof photoBand)['card' | 'profile' | 'tile'];
+type Style = (typeof photoBand)['card' | 'profile' | 'tile' | 'stack'];
 type Size = { width: number; height: number };
 type Rgb = [number, number, number];
 type Wave = { x: number; y: number; rgb: Rgb };
@@ -20,6 +20,11 @@ const toByte = (v: number) => {
   return 255 * (x <= 0.0031308 ? x * 12.92 : 1.055 * x ** (1 / 2.4) - 0.055);
 };
 
+// A blurhash rounds each colour of each wave, which shows as false greens and purples. The broad waves
+// carry the photo's colour; the finer ones only say light or dark.
+const COLOUR_WAVES = 4;
+const brightness = ([r, g, b]: Rgb) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+
 function readWaves(hash: string): Wave[] {
   const size = base83(hash[0]!);
   const across = (size % 9) + 1;
@@ -31,7 +36,10 @@ function readWaves(hash: string): Wave[] {
       i === 0
         ? [toLinear(n >> 16), toLinear((n >> 8) & 255), toLinear(n & 255)]
         : [signed(Math.floor(n / 361)), signed(Math.floor(n / 19) % 19), signed(n % 19)];
-    return { x: i % across, y: Math.floor(i / across), rgb };
+    const x = i % across;
+    const y = Math.floor(i / across);
+    const grey = brightness(rgb);
+    return { x, y, rgb: x + y > COLOUR_WAVES ? [grey, grey, grey] : rgb };
   });
 }
 
@@ -61,7 +69,7 @@ export function photoTint(waves: Wave[]): Rgb {
     total[3]! += weight;
   }
   const [r, g, b] = total.map((c) => c / total[3]!) as Rgb;
-  const light = (r * 0.2126 + g * 0.7152 + b * 0.0722) / 255;
+  const light = brightness([r, g, b]) / 255;
   const dim = light > 0 ? Math.min(1, 0.19 / light) : 1;
   return [r * dim, g * dim, b * dim].map(Math.round) as Rgb;
 }
@@ -73,6 +81,16 @@ function between(stops: Stops, at: number) {
   const [from, a] = stops[i - 1]!;
   const [to, b] = stops[i]!;
   return a + ((b - a) * (at - from)) / (to - from);
+}
+
+// In the dark that rounding is as strong as the colour itself, so there the photo's own tint, at the
+// same brightness, takes over. Bright places keep theirs.
+const DARK = 80;
+function steady(rgb: Rgb, tint: readonly number[]): Rgb {
+  const light = brightness(rgb);
+  const k = Math.max(0, 1 - light / DARK);
+  const scale = light / (brightness(tint as Rgb) || 1);
+  return rgb.map((c, i) => c * (1 - k) + tint[i]! * scale * k) as Rgb;
 }
 
 const saturate = ([r, g, b]: Rgb, s: number): Rgb => {
@@ -98,31 +116,54 @@ export function frostBand(
     : { width: 1, height: 1 };
   const left = (shown.width - card.width) / 2;
   const top = (shown.height - card.height) * focus;
-  const weaker = (n: number, length: number) =>
-    Math.exp(-(((style.blur * Math.PI * n) / length) ** 2) / 2);
-  const blurred = waves?.map(({ x, y, rgb }) => {
-    const k = weaker(x, shown.width) * weaker(y, shown.height);
-    return { x, y, rgb: rgb.map((c) => c * k) as Rgb };
+  // Each layer blurs and brightens what the ones before it made.
+  let spread = 0;
+  const layers = style.layers.map(({ blur, fade }, i) => {
+    spread = Math.hypot(spread, blur);
+    const weaker = (n: number, length: number) =>
+      Math.exp(-(((spread * Math.PI * n) / length) ** 2) / 2);
+    const blurred = waves?.map(({ x, y, rgb }) => {
+      const k = weaker(x, shown.width) * weaker(y, shown.height);
+      return { x, y, rgb: rgb.map((c) => c * k) as Rgb };
+    });
+    return { blurred, fade, saturate: style.saturate ** (i + 1) };
   });
+  const over = 'tintOver' in style;
+  const shade = 'shade' in style ? style.shade : null;
 
   const rows = new Uint8Array(HEIGHT * (1 + WIDTH * 4));
   let at = 0;
   for (let row = 0; row < HEIGHT; row++) {
     const down = (row + 0.5) / HEIGHT;
     const cover = between(style.tint, down);
-    const seen = between(photoBand.mask, down);
+    const dark = shade
+      ? shade.alpha * Math.max(0, 1 - (style.height * (1 - down)) / shade.height)
+      : 0;
     at++; // PNG: this row is stored as it is
     for (let column = 0; column < WIDTH; column++) {
-      let rgb = tint;
-      let alpha = seen * cover; // with no photo, only the tint
-      if (blurred) {
-        const u = (left + ((column + 0.5) / WIDTH) * card.width) / shown.width;
-        const v = (top + (1 - photoBand.height * (1 - down)) * card.height) / shown.height;
-        const behind = saturate(colourAt(blurred, u, v), style.saturate);
-        rgb = behind.map((c, i) => c * (1 - cover) + tint[i]! * cover);
-        alpha = seen;
+      const u = (left + ((column + 0.5) / WIDTH) * card.width) / shown.width;
+      const v = (top + (1 - style.height * (1 - down)) * card.height) / shown.height;
+      let rgb: readonly number[] = [0, 0, 0]; // times alpha
+      let alpha = 0;
+      const lay = (colour: readonly number[], k: number) => {
+        rgb = rgb.map((c, i) => c * (1 - k) + colour[i]! * k);
+        alpha = alpha * (1 - k) + k;
+      };
+      for (const { blurred, fade, saturate: s } of layers) {
+        const seen = between(fade, down);
+        if (seen === 0) continue;
+        if (blurred) {
+          const plain = steady(colourAt(blurred, u, v), tint);
+          const shaded = shade
+            ? plain.map((c, i) => c * (1 - dark) + shade.colour[i]! * dark)
+            : plain;
+          const behind = saturate(shaded as Rgb, s);
+          lay(over ? behind : behind.map((c, i) => c * (1 - cover) + tint[i]! * cover), seen);
+        } else if (!over) lay(tint, seen * cover); // with no photo, only the tint
       }
-      for (const c of rgb) rows[at++] = Math.min(255, Math.max(0, Math.round(c)));
+      if (over) lay(tint, cover);
+      for (const c of rgb)
+        rows[at++] = Math.min(255, Math.max(0, Math.round(alpha ? c / alpha : 0)));
       rows[at++] = Math.round(alpha * 255);
     }
   }
