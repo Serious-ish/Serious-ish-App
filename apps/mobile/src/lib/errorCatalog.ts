@@ -106,6 +106,10 @@ export const catalog = {
   LIKE_LIMIT: { id: 'D03', show: 'dialog' },
   REWIND_LIMIT: { id: 'D04', show: 'dialog' },
   SUPERLIKE_LIMIT: { id: 'D05', show: 'dialog' },
+
+  // Plans (FT-056): sync-plan could not reach RevenueCat. The app treats the purchase as waiting
+  // and never shows this; the entry is the general message in case another screen meets it.
+  STORE_UNAVAILABLE: { id: 'G02', show: 'banner' },
 } as const satisfies Record<string, Entry | 'status'>;
 
 export type ErrorCode = keyof typeof catalog;

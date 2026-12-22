@@ -868,6 +868,9 @@ isOneToOne: false
             "allow_sign_in_link":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
+"apply_store_state":
+{ Args: { "p_member": string,"p_state": Json }; Returns: string
+                           },
 "case_for_review":
 { Args: { "p_report": string }; Returns: Json
                            },

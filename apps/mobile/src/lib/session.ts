@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react';
 
 import { resetAnalytics } from './analytics';
 import { clearPhotoCache } from './photo-cache';
+import { startPurchases, stopPurchases } from './purchases';
 import { queryClient } from './queryClient';
 import { supabase } from './supabase';
 
@@ -19,6 +20,9 @@ supabase?.auth.onAuthStateChange((_event, session) => {
   if (state.ready && state.userId === userId) return;
   state = { ready: true, userId };
   listeners.forEach((listener) => listener());
+  // Purchases belong to the signed-in member (FT-056). A failure here only means the plans screen
+  // shows nothing to buy; it never blocks the app.
+  void (userId ? startPurchases(userId) : stopPurchases()).catch(() => undefined);
 });
 
 function subscribe(listener: () => void) {
@@ -40,6 +44,7 @@ export async function signOut(): Promise<void> {
     await supabase.auth.signOut({ scope: 'local' });
   }
   queryClient.clear();
+  await stopPurchases().catch(() => undefined);
   resetAnalytics();
   await clearPhotoCache();
 }
