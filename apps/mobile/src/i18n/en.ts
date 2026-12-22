@@ -180,6 +180,7 @@ export const en = {
       sexuality: 'Sexuality',
       ethnicity: 'Ethnicity',
       hidePronouns: 'Hide my pronouns',
+      hideSexuality: 'Hide my sexuality',
       hideEthnicity: 'Hide my ethnicity',
     },
     preferences: {
@@ -367,6 +368,28 @@ export const en = {
       never: 'Never',
       regularly: 'Regularly',
     } as Record<string, string>,
+  },
+
+  // What a member shows on their profile (FT-026). The deck has the row that opens it and the
+  // section names, from Edit profile.
+  privacy: {
+    appSettings: 'App settings',
+    title: 'Account & privacy',
+    intro:
+      'Your first name, age and neighbourhood are always on your profile. Turn off any answer you want to keep to yourself. We never use a hidden answer for matching.',
+    empty: 'You haven’t added any answers you can hide yet.',
+    hint: 'Shows this answer on your profile',
+    groups: {
+      basics: 'Basics',
+      identity: 'Identity',
+      work: 'Work & education',
+      lifestyle: 'Lifestyle & family',
+    },
+    hometown: 'Hometown',
+    height: 'Height',
+    education: 'Education',
+    religion: 'Religion',
+    politics: 'Politics',
   },
 
   // The hold, restricted and deletion notices and their appeal and support path (FT-046). The

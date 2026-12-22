@@ -1,16 +1,18 @@
-import { border, icon, space } from '@serious-ish/design-tokens';
+import { border, deckSpace, icon, space } from '@serious-ish/design-tokens';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useTheme } from '@/theme/useTheme';
 
 import { FocusRing, useFocusRing } from './focus';
-import { CaretRightIcon, type Icon } from './icons';
+import type { Icon } from './icons';
+import { LineIcon } from './LineIcon';
 import { Text } from './Text';
 
-// 5.7: at least 56 high, 16 padding, icon or avatar on the left, a chevron when tappable, a
-// --sheen fill when pressed. Dividers are 1 point, --line, inset 16 (4.2).
+// The deck's settings row: at least 56 high, 16 padding, icon or avatar on the left, a chevron when
+// tappable, a --sheen fill when pressed, and a full-width divider.
 const HEIGHT = 56;
+const CHEVRON = 16;
 
 type Props = {
   label: string;
@@ -27,11 +29,21 @@ export function ListRow({ label, value, icon: Glyph, leading, onPress, divider =
   const { focused, focusProps } = useFocusRing();
   const body = (
     <>
-      {Glyph && <Glyph size={icon.md} color={c.ink} />}
+      {Glyph && <Glyph size={icon.sm} color={c.ink} />}
       {leading}
-      <Text style={styles.label}>{label}</Text>
-      {value !== undefined && <Text color="muted">{value}</Text>}
-      {onPress && <CaretRightIcon size={icon.sm} color={c.muted} />}
+      <Text variant="setting" style={styles.label}>
+        {label}
+      </Text>
+      {value !== undefined && (
+        <Text variant="setting" color="muted">
+          {value}
+        </Text>
+      )}
+      {onPress && (
+        <View style={styles.chevron}>
+          <LineIcon name="next" size={CHEVRON} color={c.muted} />
+        </View>
+      )}
       {divider && <View style={[styles.divider, { backgroundColor: c.line }]} />}
       {focused && <FocusRing radius={0} inside />}
     </>
@@ -56,13 +68,14 @@ const styles = StyleSheet.create({
     minHeight: HEIGHT,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: space.md,
+    gap: deckSpace.row,
     paddingHorizontal: space.md,
   },
   label: { flex: 1 },
+  chevron: { opacity: 0.7 },
   divider: {
     position: 'absolute',
-    left: space.md,
+    left: 0,
     right: 0,
     bottom: 0,
     height: border.divider,

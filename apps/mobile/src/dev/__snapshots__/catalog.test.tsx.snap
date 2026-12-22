@@ -4457,7 +4457,7 @@ exports[`dark theme Cards › Settings group 1`] = `
             {
               "alignItems": "center",
               "flexDirection": "row",
-              "gap": 16,
+              "gap": 14,
               "minHeight": 56,
               "paddingHorizontal": 16,
             },
@@ -4467,13 +4467,13 @@ exports[`dark theme Cards › Settings group 1`] = `
       >
         <RNSVGSvgView
           align="xMidYMid"
-          bbHeight={24}
-          bbWidth={24}
+          bbHeight={20}
+          bbWidth={20}
           className="bell-undefined__svg-icon-phosphor"
           color="#F3F1F1"
           fill="currentColor"
           focusable={false}
-          height={24}
+          height={20}
           meetOrSlice={0}
           minX={0}
           minY={0}
@@ -4490,15 +4490,15 @@ exports[`dark theme Cards › Settings group 1`] = `
               ],
               {
                 "flex": 0,
-                "height": 24,
-                "width": 24,
+                "height": 20,
+                "width": 20,
               },
             ]
           }
           testID="phosphor-react-native-bell-undefined"
           vbHeight={256}
           vbWidth={256}
-          width={24}
+          width={20}
         >
           <RNSVGGroup
             fill={
@@ -4544,8 +4544,8 @@ exports[`dark theme Cards › Settings group 1`] = `
             [
               {
                 "fontFamily": "Outfit_400Regular",
-                "fontSize": 16,
-                "lineHeight": 24,
+                "fontSize": 15,
+                "lineHeight": 19.5,
               },
               undefined,
               {
@@ -4559,60 +4559,43 @@ exports[`dark theme Cards › Settings group 1`] = `
         >
           Notifications
         </Text>
-        <RNSVGSvgView
-          align="xMidYMid"
-          bbHeight={20}
-          bbWidth={20}
-          className="caret-right-undefined__svg-icon-phosphor"
-          color="#A59797"
-          fill="currentColor"
-          focusable={false}
-          height={20}
-          meetOrSlice={0}
-          minX={0}
-          minY={0}
+        <View
           style={
-            [
-              {
-                "backgroundColor": "transparent",
-                "borderWidth": 0,
-              },
-              [
-                undefined,
-                undefined,
-                {},
-              ],
-              {
-                "flex": 0,
-                "height": 20,
-                "width": 20,
-              },
-            ]
-          }
-          testID="phosphor-react-native-caret-right-undefined"
-          vbHeight={256}
-          vbWidth={256}
-          width={20}
-        >
-          <RNSVGGroup
-            fill={
-              {
-                "type": 2,
-              }
+            {
+              "opacity": 0.7,
             }
-            propList={
+          }
+        >
+          <RNSVGSvgView
+            accessible={false}
+            align="xMidYMid"
+            bbHeight={16}
+            bbWidth={16}
+            fill="none"
+            focusable={false}
+            height={16}
+            meetOrSlice={0}
+            minX={0}
+            minY={0}
+            style={
               [
-                "fill",
+                {
+                  "backgroundColor": "transparent",
+                  "borderWidth": 0,
+                },
+                {
+                  "flex": 0,
+                  "height": 16,
+                  "width": 16,
+                },
               ]
             }
+            vbHeight={24}
+            vbWidth={24}
+            width={16}
           >
             <RNSVGGroup
-              fill={
-                {
-                  "payload": 4289042327,
-                  "type": 0,
-                }
-              }
+              fill={null}
               propList={
                 [
                   "fill",
@@ -4620,24 +4603,41 @@ exports[`dark theme Cards › Settings group 1`] = `
               }
             >
               <RNSVGPath
-                d="m181.66 133.66-80 80a8 8 0 0 1-11.32-11.32L164.69 128 90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"
+                d="m9.5 5.5 7 6.5-7 6.5"
                 fill={
                   {
                     "payload": 4278190080,
                     "type": 0,
                   }
                 }
+                propList={
+                  [
+                    "stroke",
+                    "strokeWidth",
+                    "strokeLinecap",
+                    "strokeLinejoin",
+                  ]
+                }
+                stroke={
+                  {
+                    "payload": 4289042327,
+                    "type": 0,
+                  }
+                }
+                strokeLinecap={1}
+                strokeLinejoin={1}
+                strokeWidth={2}
               />
             </RNSVGGroup>
-          </RNSVGGroup>
-        </RNSVGSvgView>
+          </RNSVGSvgView>
+        </View>
         <View
           style={
             [
               {
                 "bottom": 0,
                 "height": 1,
-                "left": 16,
+                "left": 0,
                 "position": "absolute",
                 "right": 0,
               },
@@ -4685,7 +4685,7 @@ exports[`dark theme Cards › Settings group 1`] = `
             {
               "alignItems": "center",
               "flexDirection": "row",
-              "gap": 16,
+              "gap": 14,
               "minHeight": 56,
               "paddingHorizontal": 16,
             },
@@ -4695,13 +4695,13 @@ exports[`dark theme Cards › Settings group 1`] = `
       >
         <RNSVGSvgView
           align="xMidYMid"
-          bbHeight={24}
-          bbWidth={24}
+          bbHeight={20}
+          bbWidth={20}
           className="gear-undefined__svg-icon-phosphor"
           color="#F3F1F1"
           fill="currentColor"
           focusable={false}
-          height={24}
+          height={20}
           meetOrSlice={0}
           minX={0}
           minY={0}
@@ -4718,15 +4718,15 @@ exports[`dark theme Cards › Settings group 1`] = `
               ],
               {
                 "flex": 0,
-                "height": 24,
-                "width": 24,
+                "height": 20,
+                "width": 20,
               },
             ]
           }
           testID="phosphor-react-native-gear-undefined"
           vbHeight={256}
           vbWidth={256}
-          width={24}
+          width={20}
         >
           <RNSVGGroup
             fill={
@@ -4772,8 +4772,8 @@ exports[`dark theme Cards › Settings group 1`] = `
             [
               {
                 "fontFamily": "Outfit_400Regular",
-                "fontSize": 16,
-                "lineHeight": 24,
+                "fontSize": 15,
+                "lineHeight": 19.5,
               },
               undefined,
               {
@@ -4794,8 +4794,8 @@ exports[`dark theme Cards › Settings group 1`] = `
             [
               {
                 "fontFamily": "Outfit_400Regular",
-                "fontSize": 16,
-                "lineHeight": 24,
+                "fontSize": 15,
+                "lineHeight": 19.5,
               },
               undefined,
               {
@@ -4807,60 +4807,43 @@ exports[`dark theme Cards › Settings group 1`] = `
         >
           System
         </Text>
-        <RNSVGSvgView
-          align="xMidYMid"
-          bbHeight={20}
-          bbWidth={20}
-          className="caret-right-undefined__svg-icon-phosphor"
-          color="#A59797"
-          fill="currentColor"
-          focusable={false}
-          height={20}
-          meetOrSlice={0}
-          minX={0}
-          minY={0}
+        <View
           style={
-            [
-              {
-                "backgroundColor": "transparent",
-                "borderWidth": 0,
-              },
-              [
-                undefined,
-                undefined,
-                {},
-              ],
-              {
-                "flex": 0,
-                "height": 20,
-                "width": 20,
-              },
-            ]
-          }
-          testID="phosphor-react-native-caret-right-undefined"
-          vbHeight={256}
-          vbWidth={256}
-          width={20}
-        >
-          <RNSVGGroup
-            fill={
-              {
-                "type": 2,
-              }
+            {
+              "opacity": 0.7,
             }
-            propList={
+          }
+        >
+          <RNSVGSvgView
+            accessible={false}
+            align="xMidYMid"
+            bbHeight={16}
+            bbWidth={16}
+            fill="none"
+            focusable={false}
+            height={16}
+            meetOrSlice={0}
+            minX={0}
+            minY={0}
+            style={
               [
-                "fill",
+                {
+                  "backgroundColor": "transparent",
+                  "borderWidth": 0,
+                },
+                {
+                  "flex": 0,
+                  "height": 16,
+                  "width": 16,
+                },
               ]
             }
+            vbHeight={24}
+            vbWidth={24}
+            width={16}
           >
             <RNSVGGroup
-              fill={
-                {
-                  "payload": 4289042327,
-                  "type": 0,
-                }
-              }
+              fill={null}
               propList={
                 [
                   "fill",
@@ -4868,17 +4851,34 @@ exports[`dark theme Cards › Settings group 1`] = `
               }
             >
               <RNSVGPath
-                d="m181.66 133.66-80 80a8 8 0 0 1-11.32-11.32L164.69 128 90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"
+                d="m9.5 5.5 7 6.5-7 6.5"
                 fill={
                   {
                     "payload": 4278190080,
                     "type": 0,
                   }
                 }
+                propList={
+                  [
+                    "stroke",
+                    "strokeWidth",
+                    "strokeLinecap",
+                    "strokeLinejoin",
+                  ]
+                }
+                stroke={
+                  {
+                    "payload": 4289042327,
+                    "type": 0,
+                  }
+                }
+                strokeLinecap={1}
+                strokeLinejoin={1}
+                strokeWidth={2}
               />
             </RNSVGGroup>
-          </RNSVGGroup>
-        </RNSVGSvgView>
+          </RNSVGSvgView>
+        </View>
       </View>
     </View>
   </RNCSafeAreaProvider>
@@ -8422,7 +8422,7 @@ exports[`dark theme Glass › Frosted sheet 1`] = `
                 {
                   "alignItems": "center",
                   "flexDirection": "row",
-                  "gap": 16,
+                  "gap": 14,
                   "minHeight": 56,
                   "paddingHorizontal": 16,
                 },
@@ -8437,8 +8437,8 @@ exports[`dark theme Glass › Frosted sheet 1`] = `
                 [
                   {
                     "fontFamily": "Outfit_400Regular",
-                    "fontSize": 16,
-                    "lineHeight": 24,
+                    "fontSize": 15,
+                    "lineHeight": 19.5,
                   },
                   undefined,
                   {
@@ -8452,60 +8452,43 @@ exports[`dark theme Glass › Frosted sheet 1`] = `
             >
               Fake profile
             </Text>
-            <RNSVGSvgView
-              align="xMidYMid"
-              bbHeight={20}
-              bbWidth={20}
-              className="caret-right-undefined__svg-icon-phosphor"
-              color="#A59797"
-              fill="currentColor"
-              focusable={false}
-              height={20}
-              meetOrSlice={0}
-              minX={0}
-              minY={0}
+            <View
               style={
-                [
-                  {
-                    "backgroundColor": "transparent",
-                    "borderWidth": 0,
-                  },
-                  [
-                    undefined,
-                    undefined,
-                    {},
-                  ],
-                  {
-                    "flex": 0,
-                    "height": 20,
-                    "width": 20,
-                  },
-                ]
-              }
-              testID="phosphor-react-native-caret-right-undefined"
-              vbHeight={256}
-              vbWidth={256}
-              width={20}
-            >
-              <RNSVGGroup
-                fill={
-                  {
-                    "type": 2,
-                  }
+                {
+                  "opacity": 0.7,
                 }
-                propList={
+              }
+            >
+              <RNSVGSvgView
+                accessible={false}
+                align="xMidYMid"
+                bbHeight={16}
+                bbWidth={16}
+                fill="none"
+                focusable={false}
+                height={16}
+                meetOrSlice={0}
+                minX={0}
+                minY={0}
+                style={
                   [
-                    "fill",
+                    {
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
+                    },
+                    {
+                      "flex": 0,
+                      "height": 16,
+                      "width": 16,
+                    },
                   ]
                 }
+                vbHeight={24}
+                vbWidth={24}
+                width={16}
               >
                 <RNSVGGroup
-                  fill={
-                    {
-                      "payload": 4289042327,
-                      "type": 0,
-                    }
-                  }
+                  fill={null}
                   propList={
                     [
                       "fill",
@@ -8513,24 +8496,41 @@ exports[`dark theme Glass › Frosted sheet 1`] = `
                   }
                 >
                   <RNSVGPath
-                    d="m181.66 133.66-80 80a8 8 0 0 1-11.32-11.32L164.69 128 90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"
+                    d="m9.5 5.5 7 6.5-7 6.5"
                     fill={
                       {
                         "payload": 4278190080,
                         "type": 0,
                       }
                     }
+                    propList={
+                      [
+                        "stroke",
+                        "strokeWidth",
+                        "strokeLinecap",
+                        "strokeLinejoin",
+                      ]
+                    }
+                    stroke={
+                      {
+                        "payload": 4289042327,
+                        "type": 0,
+                      }
+                    }
+                    strokeLinecap={1}
+                    strokeLinejoin={1}
+                    strokeWidth={2}
                   />
                 </RNSVGGroup>
-              </RNSVGGroup>
-            </RNSVGSvgView>
+              </RNSVGSvgView>
+            </View>
             <View
               style={
                 [
                   {
                     "bottom": 0,
                     "height": 1,
-                    "left": 16,
+                    "left": 0,
                     "position": "absolute",
                     "right": 0,
                   },
@@ -8578,7 +8578,7 @@ exports[`dark theme Glass › Frosted sheet 1`] = `
                 {
                   "alignItems": "center",
                   "flexDirection": "row",
-                  "gap": 16,
+                  "gap": 14,
                   "minHeight": 56,
                   "paddingHorizontal": 16,
                 },
@@ -8593,8 +8593,8 @@ exports[`dark theme Glass › Frosted sheet 1`] = `
                 [
                   {
                     "fontFamily": "Outfit_400Regular",
-                    "fontSize": 16,
-                    "lineHeight": 24,
+                    "fontSize": 15,
+                    "lineHeight": 19.5,
                   },
                   undefined,
                   {
@@ -8608,60 +8608,43 @@ exports[`dark theme Glass › Frosted sheet 1`] = `
             >
               Inappropriate photos
             </Text>
-            <RNSVGSvgView
-              align="xMidYMid"
-              bbHeight={20}
-              bbWidth={20}
-              className="caret-right-undefined__svg-icon-phosphor"
-              color="#A59797"
-              fill="currentColor"
-              focusable={false}
-              height={20}
-              meetOrSlice={0}
-              minX={0}
-              minY={0}
+            <View
               style={
-                [
-                  {
-                    "backgroundColor": "transparent",
-                    "borderWidth": 0,
-                  },
-                  [
-                    undefined,
-                    undefined,
-                    {},
-                  ],
-                  {
-                    "flex": 0,
-                    "height": 20,
-                    "width": 20,
-                  },
-                ]
-              }
-              testID="phosphor-react-native-caret-right-undefined"
-              vbHeight={256}
-              vbWidth={256}
-              width={20}
-            >
-              <RNSVGGroup
-                fill={
-                  {
-                    "type": 2,
-                  }
+                {
+                  "opacity": 0.7,
                 }
-                propList={
+              }
+            >
+              <RNSVGSvgView
+                accessible={false}
+                align="xMidYMid"
+                bbHeight={16}
+                bbWidth={16}
+                fill="none"
+                focusable={false}
+                height={16}
+                meetOrSlice={0}
+                minX={0}
+                minY={0}
+                style={
                   [
-                    "fill",
+                    {
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
+                    },
+                    {
+                      "flex": 0,
+                      "height": 16,
+                      "width": 16,
+                    },
                   ]
                 }
+                vbHeight={24}
+                vbWidth={24}
+                width={16}
               >
                 <RNSVGGroup
-                  fill={
-                    {
-                      "payload": 4289042327,
-                      "type": 0,
-                    }
-                  }
+                  fill={null}
                   propList={
                     [
                       "fill",
@@ -8669,17 +8652,34 @@ exports[`dark theme Glass › Frosted sheet 1`] = `
                   }
                 >
                   <RNSVGPath
-                    d="m181.66 133.66-80 80a8 8 0 0 1-11.32-11.32L164.69 128 90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"
+                    d="m9.5 5.5 7 6.5-7 6.5"
                     fill={
                       {
                         "payload": 4278190080,
                         "type": 0,
                       }
                     }
+                    propList={
+                      [
+                        "stroke",
+                        "strokeWidth",
+                        "strokeLinecap",
+                        "strokeLinejoin",
+                      ]
+                    }
+                    stroke={
+                      {
+                        "payload": 4289042327,
+                        "type": 0,
+                      }
+                    }
+                    strokeLinecap={1}
+                    strokeLinejoin={1}
+                    strokeWidth={2}
                   />
                 </RNSVGGroup>
-              </RNSVGGroup>
-            </RNSVGSvgView>
+              </RNSVGSvgView>
+            </View>
           </View>
         </View>
       </View>
@@ -9676,7 +9676,7 @@ exports[`dark theme List rows › Plain 1`] = `
         {
           "alignItems": "center",
           "flexDirection": "row",
-          "gap": 16,
+          "gap": 14,
           "minHeight": 56,
           "paddingHorizontal": 16,
         }
@@ -9689,8 +9689,8 @@ exports[`dark theme List rows › Plain 1`] = `
           [
             {
               "fontFamily": "Outfit_400Regular",
-              "fontSize": 16,
-              "lineHeight": 24,
+              "fontSize": 15,
+              "lineHeight": 19.5,
             },
             undefined,
             {
@@ -9711,8 +9711,8 @@ exports[`dark theme List rows › Plain 1`] = `
           [
             {
               "fontFamily": "Outfit_400Regular",
-              "fontSize": 16,
-              "lineHeight": 24,
+              "fontSize": 15,
+              "lineHeight": 19.5,
             },
             undefined,
             {
@@ -9785,7 +9785,7 @@ exports[`dark theme List rows › Tappable 1`] = `
           {
             "alignItems": "center",
             "flexDirection": "row",
-            "gap": 16,
+            "gap": 14,
             "minHeight": 56,
             "paddingHorizontal": 16,
           },
@@ -9795,13 +9795,13 @@ exports[`dark theme List rows › Tappable 1`] = `
     >
       <RNSVGSvgView
         align="xMidYMid"
-        bbHeight={24}
-        bbWidth={24}
+        bbHeight={20}
+        bbWidth={20}
         className="gear-undefined__svg-icon-phosphor"
         color="#F3F1F1"
         fill="currentColor"
         focusable={false}
-        height={24}
+        height={20}
         meetOrSlice={0}
         minX={0}
         minY={0}
@@ -9818,15 +9818,15 @@ exports[`dark theme List rows › Tappable 1`] = `
             ],
             {
               "flex": 0,
-              "height": 24,
-              "width": 24,
+              "height": 20,
+              "width": 20,
             },
           ]
         }
         testID="phosphor-react-native-gear-undefined"
         vbHeight={256}
         vbWidth={256}
-        width={24}
+        width={20}
       >
         <RNSVGGroup
           fill={
@@ -9872,8 +9872,8 @@ exports[`dark theme List rows › Tappable 1`] = `
           [
             {
               "fontFamily": "Outfit_400Regular",
-              "fontSize": 16,
-              "lineHeight": 24,
+              "fontSize": 15,
+              "lineHeight": 19.5,
             },
             undefined,
             {
@@ -9887,60 +9887,43 @@ exports[`dark theme List rows › Tappable 1`] = `
       >
         Privacy
       </Text>
-      <RNSVGSvgView
-        align="xMidYMid"
-        bbHeight={20}
-        bbWidth={20}
-        className="caret-right-undefined__svg-icon-phosphor"
-        color="#A59797"
-        fill="currentColor"
-        focusable={false}
-        height={20}
-        meetOrSlice={0}
-        minX={0}
-        minY={0}
+      <View
         style={
-          [
-            {
-              "backgroundColor": "transparent",
-              "borderWidth": 0,
-            },
-            [
-              undefined,
-              undefined,
-              {},
-            ],
-            {
-              "flex": 0,
-              "height": 20,
-              "width": 20,
-            },
-          ]
-        }
-        testID="phosphor-react-native-caret-right-undefined"
-        vbHeight={256}
-        vbWidth={256}
-        width={20}
-      >
-        <RNSVGGroup
-          fill={
-            {
-              "type": 2,
-            }
+          {
+            "opacity": 0.7,
           }
-          propList={
+        }
+      >
+        <RNSVGSvgView
+          accessible={false}
+          align="xMidYMid"
+          bbHeight={16}
+          bbWidth={16}
+          fill="none"
+          focusable={false}
+          height={16}
+          meetOrSlice={0}
+          minX={0}
+          minY={0}
+          style={
             [
-              "fill",
+              {
+                "backgroundColor": "transparent",
+                "borderWidth": 0,
+              },
+              {
+                "flex": 0,
+                "height": 16,
+                "width": 16,
+              },
             ]
           }
+          vbHeight={24}
+          vbWidth={24}
+          width={16}
         >
           <RNSVGGroup
-            fill={
-              {
-                "payload": 4289042327,
-                "type": 0,
-              }
-            }
+            fill={null}
             propList={
               [
                 "fill",
@@ -9948,17 +9931,34 @@ exports[`dark theme List rows › Tappable 1`] = `
             }
           >
             <RNSVGPath
-              d="m181.66 133.66-80 80a8 8 0 0 1-11.32-11.32L164.69 128 90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"
+              d="m9.5 5.5 7 6.5-7 6.5"
               fill={
                 {
                   "payload": 4278190080,
                   "type": 0,
                 }
               }
+              propList={
+                [
+                  "stroke",
+                  "strokeWidth",
+                  "strokeLinecap",
+                  "strokeLinejoin",
+                ]
+              }
+              stroke={
+                {
+                  "payload": 4289042327,
+                  "type": 0,
+                }
+              }
+              strokeLinecap={1}
+              strokeLinejoin={1}
+              strokeWidth={2}
             />
           </RNSVGGroup>
-        </RNSVGGroup>
-      </RNSVGSvgView>
+        </RNSVGSvgView>
+      </View>
     </View>
   </RNCSafeAreaProvider>
 </View>
@@ -10020,7 +10020,7 @@ exports[`dark theme List rows › With divider 1`] = `
           {
             "alignItems": "center",
             "flexDirection": "row",
-            "gap": 16,
+            "gap": 14,
             "minHeight": 56,
             "paddingHorizontal": 16,
           },
@@ -10035,8 +10035,8 @@ exports[`dark theme List rows › With divider 1`] = `
           [
             {
               "fontFamily": "Outfit_400Regular",
-              "fontSize": 16,
-              "lineHeight": 24,
+              "fontSize": 15,
+              "lineHeight": 19.5,
             },
             undefined,
             {
@@ -10050,60 +10050,43 @@ exports[`dark theme List rows › With divider 1`] = `
       >
         Contact details
       </Text>
-      <RNSVGSvgView
-        align="xMidYMid"
-        bbHeight={20}
-        bbWidth={20}
-        className="caret-right-undefined__svg-icon-phosphor"
-        color="#A59797"
-        fill="currentColor"
-        focusable={false}
-        height={20}
-        meetOrSlice={0}
-        minX={0}
-        minY={0}
+      <View
         style={
-          [
-            {
-              "backgroundColor": "transparent",
-              "borderWidth": 0,
-            },
-            [
-              undefined,
-              undefined,
-              {},
-            ],
-            {
-              "flex": 0,
-              "height": 20,
-              "width": 20,
-            },
-          ]
-        }
-        testID="phosphor-react-native-caret-right-undefined"
-        vbHeight={256}
-        vbWidth={256}
-        width={20}
-      >
-        <RNSVGGroup
-          fill={
-            {
-              "type": 2,
-            }
+          {
+            "opacity": 0.7,
           }
-          propList={
+        }
+      >
+        <RNSVGSvgView
+          accessible={false}
+          align="xMidYMid"
+          bbHeight={16}
+          bbWidth={16}
+          fill="none"
+          focusable={false}
+          height={16}
+          meetOrSlice={0}
+          minX={0}
+          minY={0}
+          style={
             [
-              "fill",
+              {
+                "backgroundColor": "transparent",
+                "borderWidth": 0,
+              },
+              {
+                "flex": 0,
+                "height": 16,
+                "width": 16,
+              },
             ]
           }
+          vbHeight={24}
+          vbWidth={24}
+          width={16}
         >
           <RNSVGGroup
-            fill={
-              {
-                "payload": 4289042327,
-                "type": 0,
-              }
-            }
+            fill={null}
             propList={
               [
                 "fill",
@@ -10111,24 +10094,41 @@ exports[`dark theme List rows › With divider 1`] = `
             }
           >
             <RNSVGPath
-              d="m181.66 133.66-80 80a8 8 0 0 1-11.32-11.32L164.69 128 90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"
+              d="m9.5 5.5 7 6.5-7 6.5"
               fill={
                 {
                   "payload": 4278190080,
                   "type": 0,
                 }
               }
+              propList={
+                [
+                  "stroke",
+                  "strokeWidth",
+                  "strokeLinecap",
+                  "strokeLinejoin",
+                ]
+              }
+              stroke={
+                {
+                  "payload": 4289042327,
+                  "type": 0,
+                }
+              }
+              strokeLinecap={1}
+              strokeLinejoin={1}
+              strokeWidth={2}
             />
           </RNSVGGroup>
-        </RNSVGGroup>
-      </RNSVGSvgView>
+        </RNSVGSvgView>
+      </View>
       <View
         style={
           [
             {
               "bottom": 0,
               "height": 1,
-              "left": 16,
+              "left": 0,
               "position": "absolute",
               "right": 0,
             },
@@ -10166,7 +10166,7 @@ exports[`dark theme Navigation › Header, detail 1`] = `
       style={
         [
           {
-            "paddingHorizontal": 20,
+            "paddingRight": 16,
           },
           {
             "paddingTop": 59,
@@ -10177,11 +10177,20 @@ exports[`dark theme Navigation › Header, detail 1`] = `
     >
       <View
         style={
-          {
-            "alignItems": "center",
-            "flexDirection": "row",
-            "minHeight": 56,
-          }
+          [
+            {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "gap": 12,
+              "minHeight": 56,
+              "paddingLeft": 16,
+              "paddingTop": 4,
+            },
+            {
+              "paddingBottom": 8,
+              "paddingLeft": 22,
+            },
+          ]
         }
       >
         <View
@@ -10312,36 +10321,22 @@ exports[`dark theme Navigation › Header, detail 1`] = `
             [
               {
                 "fontFamily": "Sora_500Medium",
-                "fontSize": 16,
-                "letterSpacing": -0.24,
-                "lineHeight": 19.2,
+                "fontSize": 22,
+                "letterSpacing": -0.66,
+                "lineHeight": 28,
               },
-              {
-                "transform": [
-                  {
-                    "translateY": 0.4800000000000004,
-                  },
-                ],
-              },
+              undefined,
               {
                 "color": "#F3F1F1",
               },
               {
                 "flex": 1,
-                "textAlign": "center",
               },
             ]
           }
         >
           Maya, 29
         </Text>
-        <View
-          style={
-            {
-              "width": 48,
-            }
-          }
-        />
       </View>
     </View>
   </RNCSafeAreaProvider>
@@ -10371,7 +10366,7 @@ exports[`dark theme Navigation › Header, scrolled 1`] = `
       style={
         [
           {
-            "paddingHorizontal": 20,
+            "paddingRight": 16,
           },
           {
             "paddingTop": 59,
@@ -10386,37 +10381,39 @@ exports[`dark theme Navigation › Header, scrolled 1`] = `
     >
       <View
         style={
-          {
-            "alignItems": "center",
-            "flexDirection": "row",
-            "minHeight": 56,
-          }
+          [
+            {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "gap": 12,
+              "minHeight": 56,
+              "paddingLeft": 16,
+              "paddingTop": 4,
+            },
+            undefined,
+          ]
         }
       >
         <Text
           accessibilityRole="header"
-          lineBreakStrategyIOS="none"
+          lineBreakStrategyIOS="push-out"
           maxFontSizeMultiplier={1.4}
           numberOfLines={1}
           style={
             [
               {
                 "fontFamily": "Sora_500Medium",
-                "fontSize": 30,
-                "letterSpacing": -1.2,
-                "lineHeight": 33,
+                "fontSize": 22,
+                "letterSpacing": -0.66,
+                "lineHeight": 28,
               },
-              {
-                "transform": [
-                  {
-                    "translateY": 2.3999999999999986,
-                  },
-                ],
-              },
+              undefined,
               {
                 "color": "#F3F1F1",
               },
-              undefined,
+              {
+                "flex": 1,
+              },
             ]
           }
         >
@@ -10451,7 +10448,7 @@ exports[`dark theme Navigation › Header, top-level 1`] = `
       style={
         [
           {
-            "paddingHorizontal": 20,
+            "paddingRight": 16,
           },
           {
             "paddingTop": 59,
@@ -10462,37 +10459,39 @@ exports[`dark theme Navigation › Header, top-level 1`] = `
     >
       <View
         style={
-          {
-            "alignItems": "center",
-            "flexDirection": "row",
-            "minHeight": 56,
-          }
+          [
+            {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "gap": 12,
+              "minHeight": 56,
+              "paddingLeft": 16,
+              "paddingTop": 4,
+            },
+            undefined,
+          ]
         }
       >
         <Text
           accessibilityRole="header"
-          lineBreakStrategyIOS="none"
+          lineBreakStrategyIOS="push-out"
           maxFontSizeMultiplier={1.4}
           numberOfLines={1}
           style={
             [
               {
                 "fontFamily": "Sora_500Medium",
-                "fontSize": 30,
-                "letterSpacing": -1.2,
-                "lineHeight": 33,
+                "fontSize": 22,
+                "letterSpacing": -0.66,
+                "lineHeight": 28,
               },
-              {
-                "transform": [
-                  {
-                    "translateY": 2.3999999999999986,
-                  },
-                ],
-              },
+              undefined,
               {
                 "color": "#F3F1F1",
               },
-              undefined,
+              {
+                "flex": 1,
+              },
             ]
           }
         >
@@ -12729,7 +12728,7 @@ exports[`dark theme Sheet › Bottom sheet 1`] = `
                 {
                   "alignItems": "center",
                   "flexDirection": "row",
-                  "gap": 16,
+                  "gap": 14,
                   "minHeight": 56,
                   "paddingHorizontal": 16,
                 },
@@ -12744,8 +12743,8 @@ exports[`dark theme Sheet › Bottom sheet 1`] = `
                 [
                   {
                     "fontFamily": "Outfit_400Regular",
-                    "fontSize": 16,
-                    "lineHeight": 24,
+                    "fontSize": 15,
+                    "lineHeight": 19.5,
                   },
                   undefined,
                   {
@@ -12759,60 +12758,43 @@ exports[`dark theme Sheet › Bottom sheet 1`] = `
             >
               Fake profile
             </Text>
-            <RNSVGSvgView
-              align="xMidYMid"
-              bbHeight={20}
-              bbWidth={20}
-              className="caret-right-undefined__svg-icon-phosphor"
-              color="#A59797"
-              fill="currentColor"
-              focusable={false}
-              height={20}
-              meetOrSlice={0}
-              minX={0}
-              minY={0}
+            <View
               style={
-                [
-                  {
-                    "backgroundColor": "transparent",
-                    "borderWidth": 0,
-                  },
-                  [
-                    undefined,
-                    undefined,
-                    {},
-                  ],
-                  {
-                    "flex": 0,
-                    "height": 20,
-                    "width": 20,
-                  },
-                ]
-              }
-              testID="phosphor-react-native-caret-right-undefined"
-              vbHeight={256}
-              vbWidth={256}
-              width={20}
-            >
-              <RNSVGGroup
-                fill={
-                  {
-                    "type": 2,
-                  }
+                {
+                  "opacity": 0.7,
                 }
-                propList={
+              }
+            >
+              <RNSVGSvgView
+                accessible={false}
+                align="xMidYMid"
+                bbHeight={16}
+                bbWidth={16}
+                fill="none"
+                focusable={false}
+                height={16}
+                meetOrSlice={0}
+                minX={0}
+                minY={0}
+                style={
                   [
-                    "fill",
+                    {
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
+                    },
+                    {
+                      "flex": 0,
+                      "height": 16,
+                      "width": 16,
+                    },
                   ]
                 }
+                vbHeight={24}
+                vbWidth={24}
+                width={16}
               >
                 <RNSVGGroup
-                  fill={
-                    {
-                      "payload": 4289042327,
-                      "type": 0,
-                    }
-                  }
+                  fill={null}
                   propList={
                     [
                       "fill",
@@ -12820,24 +12802,41 @@ exports[`dark theme Sheet › Bottom sheet 1`] = `
                   }
                 >
                   <RNSVGPath
-                    d="m181.66 133.66-80 80a8 8 0 0 1-11.32-11.32L164.69 128 90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"
+                    d="m9.5 5.5 7 6.5-7 6.5"
                     fill={
                       {
                         "payload": 4278190080,
                         "type": 0,
                       }
                     }
+                    propList={
+                      [
+                        "stroke",
+                        "strokeWidth",
+                        "strokeLinecap",
+                        "strokeLinejoin",
+                      ]
+                    }
+                    stroke={
+                      {
+                        "payload": 4289042327,
+                        "type": 0,
+                      }
+                    }
+                    strokeLinecap={1}
+                    strokeLinejoin={1}
+                    strokeWidth={2}
                   />
                 </RNSVGGroup>
-              </RNSVGGroup>
-            </RNSVGSvgView>
+              </RNSVGSvgView>
+            </View>
             <View
               style={
                 [
                   {
                     "bottom": 0,
                     "height": 1,
-                    "left": 16,
+                    "left": 0,
                     "position": "absolute",
                     "right": 0,
                   },
@@ -12885,7 +12884,7 @@ exports[`dark theme Sheet › Bottom sheet 1`] = `
                 {
                   "alignItems": "center",
                   "flexDirection": "row",
-                  "gap": 16,
+                  "gap": 14,
                   "minHeight": 56,
                   "paddingHorizontal": 16,
                 },
@@ -12900,8 +12899,8 @@ exports[`dark theme Sheet › Bottom sheet 1`] = `
                 [
                   {
                     "fontFamily": "Outfit_400Regular",
-                    "fontSize": 16,
-                    "lineHeight": 24,
+                    "fontSize": 15,
+                    "lineHeight": 19.5,
                   },
                   undefined,
                   {
@@ -12915,60 +12914,43 @@ exports[`dark theme Sheet › Bottom sheet 1`] = `
             >
               Inappropriate photos
             </Text>
-            <RNSVGSvgView
-              align="xMidYMid"
-              bbHeight={20}
-              bbWidth={20}
-              className="caret-right-undefined__svg-icon-phosphor"
-              color="#A59797"
-              fill="currentColor"
-              focusable={false}
-              height={20}
-              meetOrSlice={0}
-              minX={0}
-              minY={0}
+            <View
               style={
-                [
-                  {
-                    "backgroundColor": "transparent",
-                    "borderWidth": 0,
-                  },
-                  [
-                    undefined,
-                    undefined,
-                    {},
-                  ],
-                  {
-                    "flex": 0,
-                    "height": 20,
-                    "width": 20,
-                  },
-                ]
-              }
-              testID="phosphor-react-native-caret-right-undefined"
-              vbHeight={256}
-              vbWidth={256}
-              width={20}
-            >
-              <RNSVGGroup
-                fill={
-                  {
-                    "type": 2,
-                  }
+                {
+                  "opacity": 0.7,
                 }
-                propList={
+              }
+            >
+              <RNSVGSvgView
+                accessible={false}
+                align="xMidYMid"
+                bbHeight={16}
+                bbWidth={16}
+                fill="none"
+                focusable={false}
+                height={16}
+                meetOrSlice={0}
+                minX={0}
+                minY={0}
+                style={
                   [
-                    "fill",
+                    {
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
+                    },
+                    {
+                      "flex": 0,
+                      "height": 16,
+                      "width": 16,
+                    },
                   ]
                 }
+                vbHeight={24}
+                vbWidth={24}
+                width={16}
               >
                 <RNSVGGroup
-                  fill={
-                    {
-                      "payload": 4289042327,
-                      "type": 0,
-                    }
-                  }
+                  fill={null}
                   propList={
                     [
                       "fill",
@@ -12976,17 +12958,34 @@ exports[`dark theme Sheet › Bottom sheet 1`] = `
                   }
                 >
                   <RNSVGPath
-                    d="m181.66 133.66-80 80a8 8 0 0 1-11.32-11.32L164.69 128 90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"
+                    d="m9.5 5.5 7 6.5-7 6.5"
                     fill={
                       {
                         "payload": 4278190080,
                         "type": 0,
                       }
                     }
+                    propList={
+                      [
+                        "stroke",
+                        "strokeWidth",
+                        "strokeLinecap",
+                        "strokeLinejoin",
+                      ]
+                    }
+                    stroke={
+                      {
+                        "payload": 4289042327,
+                        "type": 0,
+                      }
+                    }
+                    strokeLinecap={1}
+                    strokeLinejoin={1}
+                    strokeWidth={2}
                   />
                 </RNSVGGroup>
-              </RNSVGGroup>
-            </RNSVGSvgView>
+              </RNSVGSvgView>
+            </View>
           </View>
         </View>
       </View>
@@ -13510,43 +13509,52 @@ exports[`dark theme Switches › Disabled 1`] = `
         [
           {
             "alignItems": "center",
-            "borderRadius": 12,
             "flexDirection": "row",
-            "gap": 16,
-            "minHeight": 56,
+            "gap": 14,
             "paddingHorizontal": 16,
+            "paddingVertical": 10,
           },
+          {
+            "minHeight": 56,
+          },
+          false,
           false,
         ]
       }
     >
-      <Text
-        lineBreakStrategyIOS="push-out"
-        maxFontSizeMultiplier={1.4}
+      <View
         style={
           [
             {
-              "fontFamily": "Outfit_400Regular",
-              "fontSize": 16,
-              "lineHeight": 24,
+              "flex": 1,
             },
-            undefined,
             {
-              "color": "#A59797",
+              "opacity": 0.6,
             },
-            [
-              {
-                "flex": 1,
-              },
-              {
-                "opacity": 0.6,
-              },
-            ],
           ]
         }
       >
-        Show me in Discovery
-      </Text>
+        <Text
+          lineBreakStrategyIOS="push-out"
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_400Regular",
+                "fontSize": 15,
+                "lineHeight": 19.5,
+              },
+              undefined,
+              {
+                "color": "#A59797",
+              },
+              undefined,
+            ]
+          }
+        >
+          Show me in Discovery
+        </Text>
+      </View>
       <View
         style={
           [
@@ -13556,7 +13564,7 @@ exports[`dark theme Switches › Disabled 1`] = `
               "width": 52,
             },
             {
-              "backgroundColor": "#CE4746",
+              "backgroundColor": "#46C15D",
             },
             {
               "opacity": 0.6,
@@ -13569,18 +13577,15 @@ exports[`dark theme Switches › Disabled 1`] = `
             [
               {
                 "borderRadius": 999,
-                "height": 28,
-                "left": 2,
+                "height": 26,
+                "left": 3,
                 "position": "absolute",
-                "top": 2,
-                "width": 28,
+                "top": 3,
+                "width": 26,
               },
               {
-                "backgroundColor": "#2B2121",
-              },
-              {
-                "borderColor": "rgba(255,255,255,.14)",
-                "borderWidth": 1,
+                "backgroundColor": "#FFFFFF",
+                "boxShadow": "0 1px 3px rgba(0,0,0,.28)",
               },
               {
                 "transform": [
@@ -13653,41 +13658,50 @@ exports[`dark theme Switches › Off 1`] = `
         [
           {
             "alignItems": "center",
-            "borderRadius": 12,
             "flexDirection": "row",
-            "gap": 16,
-            "minHeight": 56,
+            "gap": 14,
             "paddingHorizontal": 16,
+            "paddingVertical": 10,
           },
+          {
+            "minHeight": 56,
+          },
+          false,
           false,
         ]
       }
     >
-      <Text
-        lineBreakStrategyIOS="push-out"
-        maxFontSizeMultiplier={1.4}
+      <View
         style={
           [
             {
-              "fontFamily": "Outfit_400Regular",
-              "fontSize": 16,
-              "lineHeight": 24,
+              "flex": 1,
             },
-            undefined,
-            {
-              "color": "#F3F1F1",
-            },
-            [
-              {
-                "flex": 1,
-              },
-              false,
-            ],
+            false,
           ]
         }
       >
-        Show me in Discovery
-      </Text>
+        <Text
+          lineBreakStrategyIOS="push-out"
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_400Regular",
+                "fontSize": 15,
+                "lineHeight": 19.5,
+              },
+              undefined,
+              {
+                "color": "#F3F1F1",
+              },
+              undefined,
+            ]
+          }
+        >
+          Show me in Discovery
+        </Text>
+      </View>
       <View
         style={
           [
@@ -13697,7 +13711,7 @@ exports[`dark theme Switches › Off 1`] = `
               "width": 52,
             },
             {
-              "backgroundColor": "#A59797",
+              "backgroundColor": "#3D3333",
             },
             false,
           ]
@@ -13708,18 +13722,15 @@ exports[`dark theme Switches › Off 1`] = `
             [
               {
                 "borderRadius": 999,
-                "height": 28,
-                "left": 2,
+                "height": 26,
+                "left": 3,
                 "position": "absolute",
-                "top": 2,
-                "width": 28,
+                "top": 3,
+                "width": 26,
               },
               {
-                "backgroundColor": "#2B2121",
-              },
-              {
-                "borderColor": "rgba(255,255,255,.14)",
-                "borderWidth": 1,
+                "backgroundColor": "#FFFFFF",
+                "boxShadow": "0 1px 3px rgba(0,0,0,.28)",
               },
               {
                 "transform": [
@@ -13792,41 +13803,50 @@ exports[`dark theme Switches › On 1`] = `
         [
           {
             "alignItems": "center",
-            "borderRadius": 12,
             "flexDirection": "row",
-            "gap": 16,
-            "minHeight": 56,
+            "gap": 14,
             "paddingHorizontal": 16,
+            "paddingVertical": 10,
           },
+          {
+            "minHeight": 56,
+          },
+          false,
           false,
         ]
       }
     >
-      <Text
-        lineBreakStrategyIOS="push-out"
-        maxFontSizeMultiplier={1.4}
+      <View
         style={
           [
             {
-              "fontFamily": "Outfit_400Regular",
-              "fontSize": 16,
-              "lineHeight": 24,
+              "flex": 1,
             },
-            undefined,
-            {
-              "color": "#F3F1F1",
-            },
-            [
-              {
-                "flex": 1,
-              },
-              false,
-            ],
+            false,
           ]
         }
       >
-        Show me in Discovery
-      </Text>
+        <Text
+          lineBreakStrategyIOS="push-out"
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_400Regular",
+                "fontSize": 15,
+                "lineHeight": 19.5,
+              },
+              undefined,
+              {
+                "color": "#F3F1F1",
+              },
+              undefined,
+            ]
+          }
+        >
+          Show me in Discovery
+        </Text>
+      </View>
       <View
         style={
           [
@@ -13836,7 +13856,7 @@ exports[`dark theme Switches › On 1`] = `
               "width": 52,
             },
             {
-              "backgroundColor": "#CE4746",
+              "backgroundColor": "#46C15D",
             },
             false,
           ]
@@ -13847,18 +13867,15 @@ exports[`dark theme Switches › On 1`] = `
             [
               {
                 "borderRadius": 999,
-                "height": 28,
-                "left": 2,
+                "height": 26,
+                "left": 3,
                 "position": "absolute",
-                "top": 2,
-                "width": 28,
+                "top": 3,
+                "width": 26,
               },
               {
-                "backgroundColor": "#2B2121",
-              },
-              {
-                "borderColor": "rgba(255,255,255,.14)",
-                "borderWidth": 1,
+                "backgroundColor": "#FFFFFF",
+                "boxShadow": "0 1px 3px rgba(0,0,0,.28)",
               },
               {
                 "transform": [
@@ -19768,7 +19785,7 @@ exports[`light theme Cards › Settings group 1`] = `
             {
               "alignItems": "center",
               "flexDirection": "row",
-              "gap": 16,
+              "gap": 14,
               "minHeight": 56,
               "paddingHorizontal": 16,
             },
@@ -19778,13 +19795,13 @@ exports[`light theme Cards › Settings group 1`] = `
       >
         <RNSVGSvgView
           align="xMidYMid"
-          bbHeight={24}
-          bbWidth={24}
+          bbHeight={20}
+          bbWidth={20}
           className="bell-undefined__svg-icon-phosphor"
           color="#361616"
           fill="currentColor"
           focusable={false}
-          height={24}
+          height={20}
           meetOrSlice={0}
           minX={0}
           minY={0}
@@ -19801,15 +19818,15 @@ exports[`light theme Cards › Settings group 1`] = `
               ],
               {
                 "flex": 0,
-                "height": 24,
-                "width": 24,
+                "height": 20,
+                "width": 20,
               },
             ]
           }
           testID="phosphor-react-native-bell-undefined"
           vbHeight={256}
           vbWidth={256}
-          width={24}
+          width={20}
         >
           <RNSVGGroup
             fill={
@@ -19855,8 +19872,8 @@ exports[`light theme Cards › Settings group 1`] = `
             [
               {
                 "fontFamily": "Outfit_400Regular",
-                "fontSize": 16,
-                "lineHeight": 24,
+                "fontSize": 15,
+                "lineHeight": 19.5,
               },
               undefined,
               {
@@ -19870,60 +19887,43 @@ exports[`light theme Cards › Settings group 1`] = `
         >
           Notifications
         </Text>
-        <RNSVGSvgView
-          align="xMidYMid"
-          bbHeight={20}
-          bbWidth={20}
-          className="caret-right-undefined__svg-icon-phosphor"
-          color="#886363"
-          fill="currentColor"
-          focusable={false}
-          height={20}
-          meetOrSlice={0}
-          minX={0}
-          minY={0}
+        <View
           style={
-            [
-              {
-                "backgroundColor": "transparent",
-                "borderWidth": 0,
-              },
-              [
-                undefined,
-                undefined,
-                {},
-              ],
-              {
-                "flex": 0,
-                "height": 20,
-                "width": 20,
-              },
-            ]
-          }
-          testID="phosphor-react-native-caret-right-undefined"
-          vbHeight={256}
-          vbWidth={256}
-          width={20}
-        >
-          <RNSVGGroup
-            fill={
-              {
-                "type": 2,
-              }
+            {
+              "opacity": 0.7,
             }
-            propList={
+          }
+        >
+          <RNSVGSvgView
+            accessible={false}
+            align="xMidYMid"
+            bbHeight={16}
+            bbWidth={16}
+            fill="none"
+            focusable={false}
+            height={16}
+            meetOrSlice={0}
+            minX={0}
+            minY={0}
+            style={
               [
-                "fill",
+                {
+                  "backgroundColor": "transparent",
+                  "borderWidth": 0,
+                },
+                {
+                  "flex": 0,
+                  "height": 16,
+                  "width": 16,
+                },
               ]
             }
+            vbHeight={24}
+            vbWidth={24}
+            width={16}
           >
             <RNSVGGroup
-              fill={
-                {
-                  "payload": 4287128419,
-                  "type": 0,
-                }
-              }
+              fill={null}
               propList={
                 [
                   "fill",
@@ -19931,24 +19931,41 @@ exports[`light theme Cards › Settings group 1`] = `
               }
             >
               <RNSVGPath
-                d="m181.66 133.66-80 80a8 8 0 0 1-11.32-11.32L164.69 128 90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"
+                d="m9.5 5.5 7 6.5-7 6.5"
                 fill={
                   {
                     "payload": 4278190080,
                     "type": 0,
                   }
                 }
+                propList={
+                  [
+                    "stroke",
+                    "strokeWidth",
+                    "strokeLinecap",
+                    "strokeLinejoin",
+                  ]
+                }
+                stroke={
+                  {
+                    "payload": 4287128419,
+                    "type": 0,
+                  }
+                }
+                strokeLinecap={1}
+                strokeLinejoin={1}
+                strokeWidth={2}
               />
             </RNSVGGroup>
-          </RNSVGGroup>
-        </RNSVGSvgView>
+          </RNSVGSvgView>
+        </View>
         <View
           style={
             [
               {
                 "bottom": 0,
                 "height": 1,
-                "left": 16,
+                "left": 0,
                 "position": "absolute",
                 "right": 0,
               },
@@ -19996,7 +20013,7 @@ exports[`light theme Cards › Settings group 1`] = `
             {
               "alignItems": "center",
               "flexDirection": "row",
-              "gap": 16,
+              "gap": 14,
               "minHeight": 56,
               "paddingHorizontal": 16,
             },
@@ -20006,13 +20023,13 @@ exports[`light theme Cards › Settings group 1`] = `
       >
         <RNSVGSvgView
           align="xMidYMid"
-          bbHeight={24}
-          bbWidth={24}
+          bbHeight={20}
+          bbWidth={20}
           className="gear-undefined__svg-icon-phosphor"
           color="#361616"
           fill="currentColor"
           focusable={false}
-          height={24}
+          height={20}
           meetOrSlice={0}
           minX={0}
           minY={0}
@@ -20029,15 +20046,15 @@ exports[`light theme Cards › Settings group 1`] = `
               ],
               {
                 "flex": 0,
-                "height": 24,
-                "width": 24,
+                "height": 20,
+                "width": 20,
               },
             ]
           }
           testID="phosphor-react-native-gear-undefined"
           vbHeight={256}
           vbWidth={256}
-          width={24}
+          width={20}
         >
           <RNSVGGroup
             fill={
@@ -20083,8 +20100,8 @@ exports[`light theme Cards › Settings group 1`] = `
             [
               {
                 "fontFamily": "Outfit_400Regular",
-                "fontSize": 16,
-                "lineHeight": 24,
+                "fontSize": 15,
+                "lineHeight": 19.5,
               },
               undefined,
               {
@@ -20105,8 +20122,8 @@ exports[`light theme Cards › Settings group 1`] = `
             [
               {
                 "fontFamily": "Outfit_400Regular",
-                "fontSize": 16,
-                "lineHeight": 24,
+                "fontSize": 15,
+                "lineHeight": 19.5,
               },
               undefined,
               {
@@ -20118,60 +20135,43 @@ exports[`light theme Cards › Settings group 1`] = `
         >
           System
         </Text>
-        <RNSVGSvgView
-          align="xMidYMid"
-          bbHeight={20}
-          bbWidth={20}
-          className="caret-right-undefined__svg-icon-phosphor"
-          color="#886363"
-          fill="currentColor"
-          focusable={false}
-          height={20}
-          meetOrSlice={0}
-          minX={0}
-          minY={0}
+        <View
           style={
-            [
-              {
-                "backgroundColor": "transparent",
-                "borderWidth": 0,
-              },
-              [
-                undefined,
-                undefined,
-                {},
-              ],
-              {
-                "flex": 0,
-                "height": 20,
-                "width": 20,
-              },
-            ]
-          }
-          testID="phosphor-react-native-caret-right-undefined"
-          vbHeight={256}
-          vbWidth={256}
-          width={20}
-        >
-          <RNSVGGroup
-            fill={
-              {
-                "type": 2,
-              }
+            {
+              "opacity": 0.7,
             }
-            propList={
+          }
+        >
+          <RNSVGSvgView
+            accessible={false}
+            align="xMidYMid"
+            bbHeight={16}
+            bbWidth={16}
+            fill="none"
+            focusable={false}
+            height={16}
+            meetOrSlice={0}
+            minX={0}
+            minY={0}
+            style={
               [
-                "fill",
+                {
+                  "backgroundColor": "transparent",
+                  "borderWidth": 0,
+                },
+                {
+                  "flex": 0,
+                  "height": 16,
+                  "width": 16,
+                },
               ]
             }
+            vbHeight={24}
+            vbWidth={24}
+            width={16}
           >
             <RNSVGGroup
-              fill={
-                {
-                  "payload": 4287128419,
-                  "type": 0,
-                }
-              }
+              fill={null}
               propList={
                 [
                   "fill",
@@ -20179,17 +20179,34 @@ exports[`light theme Cards › Settings group 1`] = `
               }
             >
               <RNSVGPath
-                d="m181.66 133.66-80 80a8 8 0 0 1-11.32-11.32L164.69 128 90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"
+                d="m9.5 5.5 7 6.5-7 6.5"
                 fill={
                   {
                     "payload": 4278190080,
                     "type": 0,
                   }
                 }
+                propList={
+                  [
+                    "stroke",
+                    "strokeWidth",
+                    "strokeLinecap",
+                    "strokeLinejoin",
+                  ]
+                }
+                stroke={
+                  {
+                    "payload": 4287128419,
+                    "type": 0,
+                  }
+                }
+                strokeLinecap={1}
+                strokeLinejoin={1}
+                strokeWidth={2}
               />
             </RNSVGGroup>
-          </RNSVGGroup>
-        </RNSVGSvgView>
+          </RNSVGSvgView>
+        </View>
       </View>
     </View>
   </RNCSafeAreaProvider>
@@ -23731,7 +23748,7 @@ exports[`light theme Glass › Frosted sheet 1`] = `
                 {
                   "alignItems": "center",
                   "flexDirection": "row",
-                  "gap": 16,
+                  "gap": 14,
                   "minHeight": 56,
                   "paddingHorizontal": 16,
                 },
@@ -23746,8 +23763,8 @@ exports[`light theme Glass › Frosted sheet 1`] = `
                 [
                   {
                     "fontFamily": "Outfit_400Regular",
-                    "fontSize": 16,
-                    "lineHeight": 24,
+                    "fontSize": 15,
+                    "lineHeight": 19.5,
                   },
                   undefined,
                   {
@@ -23761,60 +23778,43 @@ exports[`light theme Glass › Frosted sheet 1`] = `
             >
               Fake profile
             </Text>
-            <RNSVGSvgView
-              align="xMidYMid"
-              bbHeight={20}
-              bbWidth={20}
-              className="caret-right-undefined__svg-icon-phosphor"
-              color="#886363"
-              fill="currentColor"
-              focusable={false}
-              height={20}
-              meetOrSlice={0}
-              minX={0}
-              minY={0}
+            <View
               style={
-                [
-                  {
-                    "backgroundColor": "transparent",
-                    "borderWidth": 0,
-                  },
-                  [
-                    undefined,
-                    undefined,
-                    {},
-                  ],
-                  {
-                    "flex": 0,
-                    "height": 20,
-                    "width": 20,
-                  },
-                ]
-              }
-              testID="phosphor-react-native-caret-right-undefined"
-              vbHeight={256}
-              vbWidth={256}
-              width={20}
-            >
-              <RNSVGGroup
-                fill={
-                  {
-                    "type": 2,
-                  }
+                {
+                  "opacity": 0.7,
                 }
-                propList={
+              }
+            >
+              <RNSVGSvgView
+                accessible={false}
+                align="xMidYMid"
+                bbHeight={16}
+                bbWidth={16}
+                fill="none"
+                focusable={false}
+                height={16}
+                meetOrSlice={0}
+                minX={0}
+                minY={0}
+                style={
                   [
-                    "fill",
+                    {
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
+                    },
+                    {
+                      "flex": 0,
+                      "height": 16,
+                      "width": 16,
+                    },
                   ]
                 }
+                vbHeight={24}
+                vbWidth={24}
+                width={16}
               >
                 <RNSVGGroup
-                  fill={
-                    {
-                      "payload": 4287128419,
-                      "type": 0,
-                    }
-                  }
+                  fill={null}
                   propList={
                     [
                       "fill",
@@ -23822,24 +23822,41 @@ exports[`light theme Glass › Frosted sheet 1`] = `
                   }
                 >
                   <RNSVGPath
-                    d="m181.66 133.66-80 80a8 8 0 0 1-11.32-11.32L164.69 128 90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"
+                    d="m9.5 5.5 7 6.5-7 6.5"
                     fill={
                       {
                         "payload": 4278190080,
                         "type": 0,
                       }
                     }
+                    propList={
+                      [
+                        "stroke",
+                        "strokeWidth",
+                        "strokeLinecap",
+                        "strokeLinejoin",
+                      ]
+                    }
+                    stroke={
+                      {
+                        "payload": 4287128419,
+                        "type": 0,
+                      }
+                    }
+                    strokeLinecap={1}
+                    strokeLinejoin={1}
+                    strokeWidth={2}
                   />
                 </RNSVGGroup>
-              </RNSVGGroup>
-            </RNSVGSvgView>
+              </RNSVGSvgView>
+            </View>
             <View
               style={
                 [
                   {
                     "bottom": 0,
                     "height": 1,
-                    "left": 16,
+                    "left": 0,
                     "position": "absolute",
                     "right": 0,
                   },
@@ -23887,7 +23904,7 @@ exports[`light theme Glass › Frosted sheet 1`] = `
                 {
                   "alignItems": "center",
                   "flexDirection": "row",
-                  "gap": 16,
+                  "gap": 14,
                   "minHeight": 56,
                   "paddingHorizontal": 16,
                 },
@@ -23902,8 +23919,8 @@ exports[`light theme Glass › Frosted sheet 1`] = `
                 [
                   {
                     "fontFamily": "Outfit_400Regular",
-                    "fontSize": 16,
-                    "lineHeight": 24,
+                    "fontSize": 15,
+                    "lineHeight": 19.5,
                   },
                   undefined,
                   {
@@ -23917,60 +23934,43 @@ exports[`light theme Glass › Frosted sheet 1`] = `
             >
               Inappropriate photos
             </Text>
-            <RNSVGSvgView
-              align="xMidYMid"
-              bbHeight={20}
-              bbWidth={20}
-              className="caret-right-undefined__svg-icon-phosphor"
-              color="#886363"
-              fill="currentColor"
-              focusable={false}
-              height={20}
-              meetOrSlice={0}
-              minX={0}
-              minY={0}
+            <View
               style={
-                [
-                  {
-                    "backgroundColor": "transparent",
-                    "borderWidth": 0,
-                  },
-                  [
-                    undefined,
-                    undefined,
-                    {},
-                  ],
-                  {
-                    "flex": 0,
-                    "height": 20,
-                    "width": 20,
-                  },
-                ]
-              }
-              testID="phosphor-react-native-caret-right-undefined"
-              vbHeight={256}
-              vbWidth={256}
-              width={20}
-            >
-              <RNSVGGroup
-                fill={
-                  {
-                    "type": 2,
-                  }
+                {
+                  "opacity": 0.7,
                 }
-                propList={
+              }
+            >
+              <RNSVGSvgView
+                accessible={false}
+                align="xMidYMid"
+                bbHeight={16}
+                bbWidth={16}
+                fill="none"
+                focusable={false}
+                height={16}
+                meetOrSlice={0}
+                minX={0}
+                minY={0}
+                style={
                   [
-                    "fill",
+                    {
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
+                    },
+                    {
+                      "flex": 0,
+                      "height": 16,
+                      "width": 16,
+                    },
                   ]
                 }
+                vbHeight={24}
+                vbWidth={24}
+                width={16}
               >
                 <RNSVGGroup
-                  fill={
-                    {
-                      "payload": 4287128419,
-                      "type": 0,
-                    }
-                  }
+                  fill={null}
                   propList={
                     [
                       "fill",
@@ -23978,17 +23978,34 @@ exports[`light theme Glass › Frosted sheet 1`] = `
                   }
                 >
                   <RNSVGPath
-                    d="m181.66 133.66-80 80a8 8 0 0 1-11.32-11.32L164.69 128 90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"
+                    d="m9.5 5.5 7 6.5-7 6.5"
                     fill={
                       {
                         "payload": 4278190080,
                         "type": 0,
                       }
                     }
+                    propList={
+                      [
+                        "stroke",
+                        "strokeWidth",
+                        "strokeLinecap",
+                        "strokeLinejoin",
+                      ]
+                    }
+                    stroke={
+                      {
+                        "payload": 4287128419,
+                        "type": 0,
+                      }
+                    }
+                    strokeLinecap={1}
+                    strokeLinejoin={1}
+                    strokeWidth={2}
                   />
                 </RNSVGGroup>
-              </RNSVGGroup>
-            </RNSVGSvgView>
+              </RNSVGSvgView>
+            </View>
           </View>
         </View>
       </View>
@@ -24985,7 +25002,7 @@ exports[`light theme List rows › Plain 1`] = `
         {
           "alignItems": "center",
           "flexDirection": "row",
-          "gap": 16,
+          "gap": 14,
           "minHeight": 56,
           "paddingHorizontal": 16,
         }
@@ -24998,8 +25015,8 @@ exports[`light theme List rows › Plain 1`] = `
           [
             {
               "fontFamily": "Outfit_400Regular",
-              "fontSize": 16,
-              "lineHeight": 24,
+              "fontSize": 15,
+              "lineHeight": 19.5,
             },
             undefined,
             {
@@ -25020,8 +25037,8 @@ exports[`light theme List rows › Plain 1`] = `
           [
             {
               "fontFamily": "Outfit_400Regular",
-              "fontSize": 16,
-              "lineHeight": 24,
+              "fontSize": 15,
+              "lineHeight": 19.5,
             },
             undefined,
             {
@@ -25094,7 +25111,7 @@ exports[`light theme List rows › Tappable 1`] = `
           {
             "alignItems": "center",
             "flexDirection": "row",
-            "gap": 16,
+            "gap": 14,
             "minHeight": 56,
             "paddingHorizontal": 16,
           },
@@ -25104,13 +25121,13 @@ exports[`light theme List rows › Tappable 1`] = `
     >
       <RNSVGSvgView
         align="xMidYMid"
-        bbHeight={24}
-        bbWidth={24}
+        bbHeight={20}
+        bbWidth={20}
         className="gear-undefined__svg-icon-phosphor"
         color="#361616"
         fill="currentColor"
         focusable={false}
-        height={24}
+        height={20}
         meetOrSlice={0}
         minX={0}
         minY={0}
@@ -25127,15 +25144,15 @@ exports[`light theme List rows › Tappable 1`] = `
             ],
             {
               "flex": 0,
-              "height": 24,
-              "width": 24,
+              "height": 20,
+              "width": 20,
             },
           ]
         }
         testID="phosphor-react-native-gear-undefined"
         vbHeight={256}
         vbWidth={256}
-        width={24}
+        width={20}
       >
         <RNSVGGroup
           fill={
@@ -25181,8 +25198,8 @@ exports[`light theme List rows › Tappable 1`] = `
           [
             {
               "fontFamily": "Outfit_400Regular",
-              "fontSize": 16,
-              "lineHeight": 24,
+              "fontSize": 15,
+              "lineHeight": 19.5,
             },
             undefined,
             {
@@ -25196,60 +25213,43 @@ exports[`light theme List rows › Tappable 1`] = `
       >
         Privacy
       </Text>
-      <RNSVGSvgView
-        align="xMidYMid"
-        bbHeight={20}
-        bbWidth={20}
-        className="caret-right-undefined__svg-icon-phosphor"
-        color="#886363"
-        fill="currentColor"
-        focusable={false}
-        height={20}
-        meetOrSlice={0}
-        minX={0}
-        minY={0}
+      <View
         style={
-          [
-            {
-              "backgroundColor": "transparent",
-              "borderWidth": 0,
-            },
-            [
-              undefined,
-              undefined,
-              {},
-            ],
-            {
-              "flex": 0,
-              "height": 20,
-              "width": 20,
-            },
-          ]
-        }
-        testID="phosphor-react-native-caret-right-undefined"
-        vbHeight={256}
-        vbWidth={256}
-        width={20}
-      >
-        <RNSVGGroup
-          fill={
-            {
-              "type": 2,
-            }
+          {
+            "opacity": 0.7,
           }
-          propList={
+        }
+      >
+        <RNSVGSvgView
+          accessible={false}
+          align="xMidYMid"
+          bbHeight={16}
+          bbWidth={16}
+          fill="none"
+          focusable={false}
+          height={16}
+          meetOrSlice={0}
+          minX={0}
+          minY={0}
+          style={
             [
-              "fill",
+              {
+                "backgroundColor": "transparent",
+                "borderWidth": 0,
+              },
+              {
+                "flex": 0,
+                "height": 16,
+                "width": 16,
+              },
             ]
           }
+          vbHeight={24}
+          vbWidth={24}
+          width={16}
         >
           <RNSVGGroup
-            fill={
-              {
-                "payload": 4287128419,
-                "type": 0,
-              }
-            }
+            fill={null}
             propList={
               [
                 "fill",
@@ -25257,17 +25257,34 @@ exports[`light theme List rows › Tappable 1`] = `
             }
           >
             <RNSVGPath
-              d="m181.66 133.66-80 80a8 8 0 0 1-11.32-11.32L164.69 128 90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"
+              d="m9.5 5.5 7 6.5-7 6.5"
               fill={
                 {
                   "payload": 4278190080,
                   "type": 0,
                 }
               }
+              propList={
+                [
+                  "stroke",
+                  "strokeWidth",
+                  "strokeLinecap",
+                  "strokeLinejoin",
+                ]
+              }
+              stroke={
+                {
+                  "payload": 4287128419,
+                  "type": 0,
+                }
+              }
+              strokeLinecap={1}
+              strokeLinejoin={1}
+              strokeWidth={2}
             />
           </RNSVGGroup>
-        </RNSVGGroup>
-      </RNSVGSvgView>
+        </RNSVGSvgView>
+      </View>
     </View>
   </RNCSafeAreaProvider>
 </View>
@@ -25329,7 +25346,7 @@ exports[`light theme List rows › With divider 1`] = `
           {
             "alignItems": "center",
             "flexDirection": "row",
-            "gap": 16,
+            "gap": 14,
             "minHeight": 56,
             "paddingHorizontal": 16,
           },
@@ -25344,8 +25361,8 @@ exports[`light theme List rows › With divider 1`] = `
           [
             {
               "fontFamily": "Outfit_400Regular",
-              "fontSize": 16,
-              "lineHeight": 24,
+              "fontSize": 15,
+              "lineHeight": 19.5,
             },
             undefined,
             {
@@ -25359,60 +25376,43 @@ exports[`light theme List rows › With divider 1`] = `
       >
         Contact details
       </Text>
-      <RNSVGSvgView
-        align="xMidYMid"
-        bbHeight={20}
-        bbWidth={20}
-        className="caret-right-undefined__svg-icon-phosphor"
-        color="#886363"
-        fill="currentColor"
-        focusable={false}
-        height={20}
-        meetOrSlice={0}
-        minX={0}
-        minY={0}
+      <View
         style={
-          [
-            {
-              "backgroundColor": "transparent",
-              "borderWidth": 0,
-            },
-            [
-              undefined,
-              undefined,
-              {},
-            ],
-            {
-              "flex": 0,
-              "height": 20,
-              "width": 20,
-            },
-          ]
-        }
-        testID="phosphor-react-native-caret-right-undefined"
-        vbHeight={256}
-        vbWidth={256}
-        width={20}
-      >
-        <RNSVGGroup
-          fill={
-            {
-              "type": 2,
-            }
+          {
+            "opacity": 0.7,
           }
-          propList={
+        }
+      >
+        <RNSVGSvgView
+          accessible={false}
+          align="xMidYMid"
+          bbHeight={16}
+          bbWidth={16}
+          fill="none"
+          focusable={false}
+          height={16}
+          meetOrSlice={0}
+          minX={0}
+          minY={0}
+          style={
             [
-              "fill",
+              {
+                "backgroundColor": "transparent",
+                "borderWidth": 0,
+              },
+              {
+                "flex": 0,
+                "height": 16,
+                "width": 16,
+              },
             ]
           }
+          vbHeight={24}
+          vbWidth={24}
+          width={16}
         >
           <RNSVGGroup
-            fill={
-              {
-                "payload": 4287128419,
-                "type": 0,
-              }
-            }
+            fill={null}
             propList={
               [
                 "fill",
@@ -25420,24 +25420,41 @@ exports[`light theme List rows › With divider 1`] = `
             }
           >
             <RNSVGPath
-              d="m181.66 133.66-80 80a8 8 0 0 1-11.32-11.32L164.69 128 90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"
+              d="m9.5 5.5 7 6.5-7 6.5"
               fill={
                 {
                   "payload": 4278190080,
                   "type": 0,
                 }
               }
+              propList={
+                [
+                  "stroke",
+                  "strokeWidth",
+                  "strokeLinecap",
+                  "strokeLinejoin",
+                ]
+              }
+              stroke={
+                {
+                  "payload": 4287128419,
+                  "type": 0,
+                }
+              }
+              strokeLinecap={1}
+              strokeLinejoin={1}
+              strokeWidth={2}
             />
           </RNSVGGroup>
-        </RNSVGGroup>
-      </RNSVGSvgView>
+        </RNSVGSvgView>
+      </View>
       <View
         style={
           [
             {
               "bottom": 0,
               "height": 1,
-              "left": 16,
+              "left": 0,
               "position": "absolute",
               "right": 0,
             },
@@ -25475,7 +25492,7 @@ exports[`light theme Navigation › Header, detail 1`] = `
       style={
         [
           {
-            "paddingHorizontal": 20,
+            "paddingRight": 16,
           },
           {
             "paddingTop": 59,
@@ -25486,11 +25503,20 @@ exports[`light theme Navigation › Header, detail 1`] = `
     >
       <View
         style={
-          {
-            "alignItems": "center",
-            "flexDirection": "row",
-            "minHeight": 56,
-          }
+          [
+            {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "gap": 12,
+              "minHeight": 56,
+              "paddingLeft": 16,
+              "paddingTop": 4,
+            },
+            {
+              "paddingBottom": 8,
+              "paddingLeft": 22,
+            },
+          ]
         }
       >
         <View
@@ -25621,36 +25647,22 @@ exports[`light theme Navigation › Header, detail 1`] = `
             [
               {
                 "fontFamily": "Sora_500Medium",
-                "fontSize": 16,
-                "letterSpacing": -0.24,
-                "lineHeight": 19.2,
+                "fontSize": 22,
+                "letterSpacing": -0.66,
+                "lineHeight": 28,
               },
-              {
-                "transform": [
-                  {
-                    "translateY": 0.4800000000000004,
-                  },
-                ],
-              },
+              undefined,
               {
                 "color": "#361616",
               },
               {
                 "flex": 1,
-                "textAlign": "center",
               },
             ]
           }
         >
           Maya, 29
         </Text>
-        <View
-          style={
-            {
-              "width": 48,
-            }
-          }
-        />
       </View>
     </View>
   </RNCSafeAreaProvider>
@@ -25680,7 +25692,7 @@ exports[`light theme Navigation › Header, scrolled 1`] = `
       style={
         [
           {
-            "paddingHorizontal": 20,
+            "paddingRight": 16,
           },
           {
             "paddingTop": 59,
@@ -25695,37 +25707,39 @@ exports[`light theme Navigation › Header, scrolled 1`] = `
     >
       <View
         style={
-          {
-            "alignItems": "center",
-            "flexDirection": "row",
-            "minHeight": 56,
-          }
+          [
+            {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "gap": 12,
+              "minHeight": 56,
+              "paddingLeft": 16,
+              "paddingTop": 4,
+            },
+            undefined,
+          ]
         }
       >
         <Text
           accessibilityRole="header"
-          lineBreakStrategyIOS="none"
+          lineBreakStrategyIOS="push-out"
           maxFontSizeMultiplier={1.4}
           numberOfLines={1}
           style={
             [
               {
                 "fontFamily": "Sora_500Medium",
-                "fontSize": 30,
-                "letterSpacing": -1.2,
-                "lineHeight": 33,
+                "fontSize": 22,
+                "letterSpacing": -0.66,
+                "lineHeight": 28,
               },
-              {
-                "transform": [
-                  {
-                    "translateY": 2.3999999999999986,
-                  },
-                ],
-              },
+              undefined,
               {
                 "color": "#361616",
               },
-              undefined,
+              {
+                "flex": 1,
+              },
             ]
           }
         >
@@ -25760,7 +25774,7 @@ exports[`light theme Navigation › Header, top-level 1`] = `
       style={
         [
           {
-            "paddingHorizontal": 20,
+            "paddingRight": 16,
           },
           {
             "paddingTop": 59,
@@ -25771,37 +25785,39 @@ exports[`light theme Navigation › Header, top-level 1`] = `
     >
       <View
         style={
-          {
-            "alignItems": "center",
-            "flexDirection": "row",
-            "minHeight": 56,
-          }
+          [
+            {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "gap": 12,
+              "minHeight": 56,
+              "paddingLeft": 16,
+              "paddingTop": 4,
+            },
+            undefined,
+          ]
         }
       >
         <Text
           accessibilityRole="header"
-          lineBreakStrategyIOS="none"
+          lineBreakStrategyIOS="push-out"
           maxFontSizeMultiplier={1.4}
           numberOfLines={1}
           style={
             [
               {
                 "fontFamily": "Sora_500Medium",
-                "fontSize": 30,
-                "letterSpacing": -1.2,
-                "lineHeight": 33,
+                "fontSize": 22,
+                "letterSpacing": -0.66,
+                "lineHeight": 28,
               },
-              {
-                "transform": [
-                  {
-                    "translateY": 2.3999999999999986,
-                  },
-                ],
-              },
+              undefined,
               {
                 "color": "#361616",
               },
-              undefined,
+              {
+                "flex": 1,
+              },
             ]
           }
         >
@@ -28038,7 +28054,7 @@ exports[`light theme Sheet › Bottom sheet 1`] = `
                 {
                   "alignItems": "center",
                   "flexDirection": "row",
-                  "gap": 16,
+                  "gap": 14,
                   "minHeight": 56,
                   "paddingHorizontal": 16,
                 },
@@ -28053,8 +28069,8 @@ exports[`light theme Sheet › Bottom sheet 1`] = `
                 [
                   {
                     "fontFamily": "Outfit_400Regular",
-                    "fontSize": 16,
-                    "lineHeight": 24,
+                    "fontSize": 15,
+                    "lineHeight": 19.5,
                   },
                   undefined,
                   {
@@ -28068,60 +28084,43 @@ exports[`light theme Sheet › Bottom sheet 1`] = `
             >
               Fake profile
             </Text>
-            <RNSVGSvgView
-              align="xMidYMid"
-              bbHeight={20}
-              bbWidth={20}
-              className="caret-right-undefined__svg-icon-phosphor"
-              color="#886363"
-              fill="currentColor"
-              focusable={false}
-              height={20}
-              meetOrSlice={0}
-              minX={0}
-              minY={0}
+            <View
               style={
-                [
-                  {
-                    "backgroundColor": "transparent",
-                    "borderWidth": 0,
-                  },
-                  [
-                    undefined,
-                    undefined,
-                    {},
-                  ],
-                  {
-                    "flex": 0,
-                    "height": 20,
-                    "width": 20,
-                  },
-                ]
-              }
-              testID="phosphor-react-native-caret-right-undefined"
-              vbHeight={256}
-              vbWidth={256}
-              width={20}
-            >
-              <RNSVGGroup
-                fill={
-                  {
-                    "type": 2,
-                  }
+                {
+                  "opacity": 0.7,
                 }
-                propList={
+              }
+            >
+              <RNSVGSvgView
+                accessible={false}
+                align="xMidYMid"
+                bbHeight={16}
+                bbWidth={16}
+                fill="none"
+                focusable={false}
+                height={16}
+                meetOrSlice={0}
+                minX={0}
+                minY={0}
+                style={
                   [
-                    "fill",
+                    {
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
+                    },
+                    {
+                      "flex": 0,
+                      "height": 16,
+                      "width": 16,
+                    },
                   ]
                 }
+                vbHeight={24}
+                vbWidth={24}
+                width={16}
               >
                 <RNSVGGroup
-                  fill={
-                    {
-                      "payload": 4287128419,
-                      "type": 0,
-                    }
-                  }
+                  fill={null}
                   propList={
                     [
                       "fill",
@@ -28129,24 +28128,41 @@ exports[`light theme Sheet › Bottom sheet 1`] = `
                   }
                 >
                   <RNSVGPath
-                    d="m181.66 133.66-80 80a8 8 0 0 1-11.32-11.32L164.69 128 90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"
+                    d="m9.5 5.5 7 6.5-7 6.5"
                     fill={
                       {
                         "payload": 4278190080,
                         "type": 0,
                       }
                     }
+                    propList={
+                      [
+                        "stroke",
+                        "strokeWidth",
+                        "strokeLinecap",
+                        "strokeLinejoin",
+                      ]
+                    }
+                    stroke={
+                      {
+                        "payload": 4287128419,
+                        "type": 0,
+                      }
+                    }
+                    strokeLinecap={1}
+                    strokeLinejoin={1}
+                    strokeWidth={2}
                   />
                 </RNSVGGroup>
-              </RNSVGGroup>
-            </RNSVGSvgView>
+              </RNSVGSvgView>
+            </View>
             <View
               style={
                 [
                   {
                     "bottom": 0,
                     "height": 1,
-                    "left": 16,
+                    "left": 0,
                     "position": "absolute",
                     "right": 0,
                   },
@@ -28194,7 +28210,7 @@ exports[`light theme Sheet › Bottom sheet 1`] = `
                 {
                   "alignItems": "center",
                   "flexDirection": "row",
-                  "gap": 16,
+                  "gap": 14,
                   "minHeight": 56,
                   "paddingHorizontal": 16,
                 },
@@ -28209,8 +28225,8 @@ exports[`light theme Sheet › Bottom sheet 1`] = `
                 [
                   {
                     "fontFamily": "Outfit_400Regular",
-                    "fontSize": 16,
-                    "lineHeight": 24,
+                    "fontSize": 15,
+                    "lineHeight": 19.5,
                   },
                   undefined,
                   {
@@ -28224,60 +28240,43 @@ exports[`light theme Sheet › Bottom sheet 1`] = `
             >
               Inappropriate photos
             </Text>
-            <RNSVGSvgView
-              align="xMidYMid"
-              bbHeight={20}
-              bbWidth={20}
-              className="caret-right-undefined__svg-icon-phosphor"
-              color="#886363"
-              fill="currentColor"
-              focusable={false}
-              height={20}
-              meetOrSlice={0}
-              minX={0}
-              minY={0}
+            <View
               style={
-                [
-                  {
-                    "backgroundColor": "transparent",
-                    "borderWidth": 0,
-                  },
-                  [
-                    undefined,
-                    undefined,
-                    {},
-                  ],
-                  {
-                    "flex": 0,
-                    "height": 20,
-                    "width": 20,
-                  },
-                ]
-              }
-              testID="phosphor-react-native-caret-right-undefined"
-              vbHeight={256}
-              vbWidth={256}
-              width={20}
-            >
-              <RNSVGGroup
-                fill={
-                  {
-                    "type": 2,
-                  }
+                {
+                  "opacity": 0.7,
                 }
-                propList={
+              }
+            >
+              <RNSVGSvgView
+                accessible={false}
+                align="xMidYMid"
+                bbHeight={16}
+                bbWidth={16}
+                fill="none"
+                focusable={false}
+                height={16}
+                meetOrSlice={0}
+                minX={0}
+                minY={0}
+                style={
                   [
-                    "fill",
+                    {
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
+                    },
+                    {
+                      "flex": 0,
+                      "height": 16,
+                      "width": 16,
+                    },
                   ]
                 }
+                vbHeight={24}
+                vbWidth={24}
+                width={16}
               >
                 <RNSVGGroup
-                  fill={
-                    {
-                      "payload": 4287128419,
-                      "type": 0,
-                    }
-                  }
+                  fill={null}
                   propList={
                     [
                       "fill",
@@ -28285,17 +28284,34 @@ exports[`light theme Sheet › Bottom sheet 1`] = `
                   }
                 >
                   <RNSVGPath
-                    d="m181.66 133.66-80 80a8 8 0 0 1-11.32-11.32L164.69 128 90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32"
+                    d="m9.5 5.5 7 6.5-7 6.5"
                     fill={
                       {
                         "payload": 4278190080,
                         "type": 0,
                       }
                     }
+                    propList={
+                      [
+                        "stroke",
+                        "strokeWidth",
+                        "strokeLinecap",
+                        "strokeLinejoin",
+                      ]
+                    }
+                    stroke={
+                      {
+                        "payload": 4287128419,
+                        "type": 0,
+                      }
+                    }
+                    strokeLinecap={1}
+                    strokeLinejoin={1}
+                    strokeWidth={2}
                   />
                 </RNSVGGroup>
-              </RNSVGGroup>
-            </RNSVGSvgView>
+              </RNSVGSvgView>
+            </View>
           </View>
         </View>
       </View>
@@ -28819,43 +28835,52 @@ exports[`light theme Switches › Disabled 1`] = `
         [
           {
             "alignItems": "center",
-            "borderRadius": 12,
             "flexDirection": "row",
-            "gap": 16,
-            "minHeight": 56,
+            "gap": 14,
             "paddingHorizontal": 16,
+            "paddingVertical": 10,
           },
+          {
+            "minHeight": 56,
+          },
+          false,
           false,
         ]
       }
     >
-      <Text
-        lineBreakStrategyIOS="push-out"
-        maxFontSizeMultiplier={1.4}
+      <View
         style={
           [
             {
-              "fontFamily": "Outfit_400Regular",
-              "fontSize": 16,
-              "lineHeight": 24,
+              "flex": 1,
             },
-            undefined,
             {
-              "color": "#886363",
+              "opacity": 0.6,
             },
-            [
-              {
-                "flex": 1,
-              },
-              {
-                "opacity": 0.6,
-              },
-            ],
           ]
         }
       >
-        Show me in Discovery
-      </Text>
+        <Text
+          lineBreakStrategyIOS="push-out"
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_400Regular",
+                "fontSize": 15,
+                "lineHeight": 19.5,
+              },
+              undefined,
+              {
+                "color": "#886363",
+              },
+              undefined,
+            ]
+          }
+        >
+          Show me in Discovery
+        </Text>
+      </View>
       <View
         style={
           [
@@ -28865,7 +28890,7 @@ exports[`light theme Switches › Disabled 1`] = `
               "width": 52,
             },
             {
-              "backgroundColor": "#A62625",
+              "backgroundColor": "#2F9E44",
             },
             {
               "opacity": 0.6,
@@ -28878,16 +28903,16 @@ exports[`light theme Switches › Disabled 1`] = `
             [
               {
                 "borderRadius": 999,
-                "height": 28,
-                "left": 2,
+                "height": 26,
+                "left": 3,
                 "position": "absolute",
-                "top": 2,
-                "width": 28,
+                "top": 3,
+                "width": 26,
               },
               {
-                "backgroundColor": "#FFFFFF",
+                "backgroundColor": "#FBF4F4",
+                "boxShadow": "0 1px 3px rgba(0,0,0,.28)",
               },
-              false,
               {
                 "transform": [
                   {
@@ -28959,41 +28984,50 @@ exports[`light theme Switches › Off 1`] = `
         [
           {
             "alignItems": "center",
-            "borderRadius": 12,
             "flexDirection": "row",
-            "gap": 16,
-            "minHeight": 56,
+            "gap": 14,
             "paddingHorizontal": 16,
+            "paddingVertical": 10,
           },
+          {
+            "minHeight": 56,
+          },
+          false,
           false,
         ]
       }
     >
-      <Text
-        lineBreakStrategyIOS="push-out"
-        maxFontSizeMultiplier={1.4}
+      <View
         style={
           [
             {
-              "fontFamily": "Outfit_400Regular",
-              "fontSize": 16,
-              "lineHeight": 24,
+              "flex": 1,
             },
-            undefined,
-            {
-              "color": "#361616",
-            },
-            [
-              {
-                "flex": 1,
-              },
-              false,
-            ],
+            false,
           ]
         }
       >
-        Show me in Discovery
-      </Text>
+        <Text
+          lineBreakStrategyIOS="push-out"
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_400Regular",
+                "fontSize": 15,
+                "lineHeight": 19.5,
+              },
+              undefined,
+              {
+                "color": "#361616",
+              },
+              undefined,
+            ]
+          }
+        >
+          Show me in Discovery
+        </Text>
+      </View>
       <View
         style={
           [
@@ -29003,7 +29037,7 @@ exports[`light theme Switches › Off 1`] = `
               "width": 52,
             },
             {
-              "backgroundColor": "#886363",
+              "backgroundColor": "#E9D2D2",
             },
             false,
           ]
@@ -29014,16 +29048,16 @@ exports[`light theme Switches › Off 1`] = `
             [
               {
                 "borderRadius": 999,
-                "height": 28,
-                "left": 2,
+                "height": 26,
+                "left": 3,
                 "position": "absolute",
-                "top": 2,
-                "width": 28,
+                "top": 3,
+                "width": 26,
               },
               {
-                "backgroundColor": "#FFFFFF",
+                "backgroundColor": "#FBF4F4",
+                "boxShadow": "0 1px 3px rgba(0,0,0,.28)",
               },
-              false,
               {
                 "transform": [
                   {
@@ -29095,41 +29129,50 @@ exports[`light theme Switches › On 1`] = `
         [
           {
             "alignItems": "center",
-            "borderRadius": 12,
             "flexDirection": "row",
-            "gap": 16,
-            "minHeight": 56,
+            "gap": 14,
             "paddingHorizontal": 16,
+            "paddingVertical": 10,
           },
+          {
+            "minHeight": 56,
+          },
+          false,
           false,
         ]
       }
     >
-      <Text
-        lineBreakStrategyIOS="push-out"
-        maxFontSizeMultiplier={1.4}
+      <View
         style={
           [
             {
-              "fontFamily": "Outfit_400Regular",
-              "fontSize": 16,
-              "lineHeight": 24,
+              "flex": 1,
             },
-            undefined,
-            {
-              "color": "#361616",
-            },
-            [
-              {
-                "flex": 1,
-              },
-              false,
-            ],
+            false,
           ]
         }
       >
-        Show me in Discovery
-      </Text>
+        <Text
+          lineBreakStrategyIOS="push-out"
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_400Regular",
+                "fontSize": 15,
+                "lineHeight": 19.5,
+              },
+              undefined,
+              {
+                "color": "#361616",
+              },
+              undefined,
+            ]
+          }
+        >
+          Show me in Discovery
+        </Text>
+      </View>
       <View
         style={
           [
@@ -29139,7 +29182,7 @@ exports[`light theme Switches › On 1`] = `
               "width": 52,
             },
             {
-              "backgroundColor": "#A62625",
+              "backgroundColor": "#2F9E44",
             },
             false,
           ]
@@ -29150,16 +29193,16 @@ exports[`light theme Switches › On 1`] = `
             [
               {
                 "borderRadius": 999,
-                "height": 28,
-                "left": 2,
+                "height": 26,
+                "left": 3,
                 "position": "absolute",
-                "top": 2,
-                "width": 28,
+                "top": 3,
+                "width": 26,
               },
               {
-                "backgroundColor": "#FFFFFF",
+                "backgroundColor": "#FBF4F4",
+                "boxShadow": "0 1px 3px rgba(0,0,0,.28)",
               },
-              false,
               {
                 "transform": [
                   {

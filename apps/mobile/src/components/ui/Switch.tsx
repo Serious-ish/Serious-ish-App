@@ -1,4 +1,4 @@
-import { border, radius, space } from '@serious-ish/design-tokens';
+import { border, deckSpace, depth, radius, space } from '@serious-ish/design-tokens';
 import { useEffect } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
@@ -14,23 +14,38 @@ import { DISABLED_OPACITY, motion } from './constants';
 import { FocusRing, useFocusRing } from './focus';
 import { Text } from './Text';
 
-// 5.4: track 52 by 32, thumb 28; the row is a settings row, at least 56 high (5.7).
+// The deck's switch: a 52 by 32 track, green once on, with a white 26-point knob. The row is a
+// settings row, at least 56 high, or 84 with a line under the label (the deck adds its padding to 64).
 const TRACK = { width: 52, height: 32 };
-const THUMB = 28;
+const THUMB = 26;
 const INSET = (TRACK.height - THUMB) / 2;
 const TRAVEL = TRACK.width - THUMB - 2 * INSET;
 const ROW = 56;
+const ROW_DETAIL = 84;
 
 type Props = {
   label: string;
   value: boolean;
   onValueChange: (value: boolean) => void;
   disabled?: boolean;
+  // A smaller line under the label.
+  detail?: string;
+  // What turning it on does, for the screen reader.
+  hint?: string;
+  divider?: boolean;
 };
 
 // Label on the left, switch on the right, the whole row tappable.
-export function Switch({ label, value, onValueChange, disabled = false }: Props) {
-  const { c, mode } = useTheme();
+export function Switch({
+  label,
+  value,
+  onValueChange,
+  disabled = false,
+  detail,
+  hint,
+  divider = false,
+}: Props) {
+  const { c } = useTheme();
   const reduce = useReducedMotion();
   const { focused, focusProps } = useFocusRing();
   const x = useSharedValue(value ? TRAVEL : 0);
@@ -44,46 +59,52 @@ export function Switch({ label, value, onValueChange, disabled = false }: Props)
   return (
     <Pressable
       accessibilityRole="switch"
-      accessibilityLabel={label}
+      accessibilityLabel={detail ? `${label}, ${detail}` : label}
+      accessibilityHint={hint}
       accessibilityState={{ checked: value, disabled }}
       disabled={disabled}
       onPress={() => onValueChange(!value)}
-      style={({ pressed }) => [styles.row, pressed && { backgroundColor: c.sheen }]}
+      style={({ pressed }) => [
+        styles.row,
+        { minHeight: (detail === undefined ? ROW : ROW_DETAIL) + (divider ? border.divider : 0) },
+        divider && { borderBottomWidth: border.divider, borderBottomColor: c.line },
+        pressed && { backgroundColor: c.sheen },
+      ]}
       {...focusProps}
     >
-      <Text style={[styles.label, disabled && styles.off]} color={disabled ? 'muted' : 'ink'}>
-        {label}
-      </Text>
+      <View style={[styles.label, disabled && styles.off]}>
+        <Text variant="setting" color={disabled ? 'muted' : 'ink'}>
+          {label}
+        </Text>
+        {detail !== undefined && (
+          <Text variant="settingNote" color="muted">
+            {detail}
+          </Text>
+        )}
+      </View>
       <View
-        style={[
-          styles.track,
-          { backgroundColor: value ? c.brand : c.muted },
-          disabled && styles.off,
-        ]}
+        style={[styles.track, { backgroundColor: value ? c.ok : c.line }, disabled && styles.off]}
       >
         <Animated.View
           style={[
             styles.thumb,
-            { backgroundColor: c.raise },
-            // The thumb is white in light; in dark it is --raise with a --glassline edge.
-            mode === 'dark' && { borderWidth: border.divider, borderColor: c.glassline },
+            { backgroundColor: c.onbrand, boxShadow: depth(c).knob },
             thumbStyle,
           ]}
         />
       </View>
-      {focused && <FocusRing radius={radius.md} inside />}
+      {focused && <FocusRing radius={0} inside />}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   row: {
-    minHeight: ROW,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: space.md,
+    gap: deckSpace.row,
     paddingHorizontal: space.md,
-    borderRadius: radius.md,
+    paddingVertical: deckSpace.inline,
   },
   label: { flex: 1 },
   off: { opacity: DISABLED_OPACITY },
