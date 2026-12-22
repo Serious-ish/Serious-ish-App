@@ -76,6 +76,12 @@ export default function Page() {
               leading={<LineIcon name="edit" size={icon.sm} color={c.ink} />}
               label={en.edit.row}
               onPress={openEdit}
+              divider
+            />
+            <ListRow
+              leading={<LineIcon name="filters" size={icon.sm} color={c.ink} />}
+              label={en.filters.row}
+              onPress={() => router.push('/filters')}
             />
           </SettingsGroup>
         </View>

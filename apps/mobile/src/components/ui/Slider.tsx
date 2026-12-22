@@ -1,156 +1,114 @@
-import { border, radius, space } from '@serious-ish/design-tokens';
+import { border, radius, sliderTrack, space } from '@serious-ish/design-tokens';
 import { useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 
-import { en } from '@/i18n/en';
 import { useTheme } from '@/theme/useTheme';
 
 import { TOUCH } from './constants';
 import { Text } from './Text';
 
-// 5.4: track 4 high in --line, filled part --brand, thumb 28 with a 48-point touch area.
-const TRACK = 4;
-const THUMB = 28;
-const SLOP = (TOUCH - THUMB) / 2;
+// The deck's slider, from Filters: a small word, then an outlined 8-point track filled to a 16-point
+// dot. Dragging anywhere along the track moves the dot, so nobody has to hit it.
+const ROW = 20;
+const NAME = 58;
+const TRACK = 8;
+const THUMB = 16;
+const SIDE = 2; // the deck's space at each end of the track
+const NEAR = 6; // half the gap to the next slider
+const SLOP = TOUCH - ROW;
+// Sideways before it moves, so a scroll that starts here still scrolls.
+const START = 4;
 
-type Value = number | [number, number];
-
-type Props<V extends Value> = {
+type Props = {
+  // The word before the track, and the whole name for the screen reader.
+  name: string;
   label: string;
   min: number;
   max: number;
-  step?: number;
-  // One number for distance, a [low, high] pair for the age range.
-  value: V;
-  onChange: (value: V) => void;
-  // The value shown above the track, e.g. "50 km".
-  format?: (n: number) => string;
+  value: number;
+  onChange: (value: number) => void;
+  // The value in words, e.g. "50 km".
+  text: string;
+  // One of two close together: its 48-point touch area grows away from the other.
+  pair?: 'upper' | 'lower';
 };
 
-export function Slider<V extends Value>({
-  label,
-  min,
-  max,
-  step = 1,
-  value,
-  onChange,
-  format = String,
-}: Props<V>) {
-  const { c } = useTheme();
+export function Slider({ name, label, min, max, value, onChange, text, pair }: Props) {
+  const { c, mode } = useTheme();
+  const above = pair === 'upper' ? SLOP - NEAR : pair === 'lower' ? NEAR : SLOP / 2;
+  const track = sliderTrack[mode];
   const [width, setWidth] = useState(0);
-  const range = Array.isArray(value);
-  const [low, high] = range ? value : [min, value as number];
+  const start = useRef(value);
+  const travel = width - THUMB;
+  const x = travel > 0 ? ((value - min) / (max - min)) * travel : 0;
 
-  const snap = (n: number) =>
-    Math.min(max, Math.max(min, min + Math.round((n - min) / step) * step));
-  const toX = (n: number) => ((n - min) / (max - min)) * width;
-
-  // The two thumbs of a range never cross.
-  const move = (thumb: 'low' | 'high', n: number) => {
-    const v = snap(n);
-    if (!range) return onChange(v as V);
-    onChange((thumb === 'low' ? [Math.min(v, high), high] : [low, Math.max(v, low)]) as V);
+  const move = (to: number) => {
+    const next = Math.min(max, Math.max(min, Math.round(to)));
+    if (next !== value) onChange(next);
   };
-
-  const thumb = (which: 'low' | 'high', n: number) => (
-    <Thumb
-      key={which}
-      x={toX(n)}
-      value={n}
-      perPoint={width > 0 ? (max - min) / width : 0}
-      onMove={(to) => move(which, to)}
-      step={step}
-      min={min}
-      max={max}
-      label={range ? `${label}, ${which === 'low' ? en.ui.minimum : en.ui.maximum}` : label}
-      text={format(n)}
-    />
-  );
+  const pan = usePanGesture({
+    runOnJS: true,
+    activeOffsetX: [-START, START],
+    onBegin: () => {
+      start.current = value;
+    },
+    onUpdate: (e) => {
+      if (travel > 0) move(start.current + (e.translationX * (max - min)) / travel);
+    },
+  });
 
   return (
-    <View style={styles.field}>
-      <Text variant="label" control accessibilityElementsHidden importantForAccessibility="no">
-        {range ? `${format(low)} – ${format(high)}` : format(high)}
-      </Text>
-      <View
-        style={styles.area}
-        onLayout={(e) => setWidth(Math.max(0, e.nativeEvent.layout.width - THUMB))}
+    <View style={styles.row}>
+      <Text
+        variant="fieldLabel"
+        color="muted"
+        style={styles.name}
+        accessibilityElementsHidden
+        importantForAccessibility="no"
       >
-        <View style={[styles.track, { backgroundColor: c.line }]}>
+        {name}
+      </Text>
+      <GestureDetector gesture={pan}>
+        <View
+          accessible
+          accessibilityRole="adjustable"
+          accessibilityLabel={label}
+          accessibilityValue={{ min, max, now: value, text }}
+          accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
+          onAccessibilityAction={(e) =>
+            move(value + (e.nativeEvent.actionName === 'increment' ? 1 : -1))
+          }
+          hitSlop={{ top: above, bottom: SLOP - above }}
+          onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
+          style={styles.area}
+        >
+          <View style={[styles.track, { backgroundColor: track.empty, borderColor: track.edge }]} />
           <View
             style={[
-              styles.fill,
-              {
-                backgroundColor: c.brand,
-                left: range ? toX(low) : 0,
-                width: toX(high) - (range ? toX(low) : 0),
-              },
+              styles.track,
+              styles.filled,
+              { width: x + THUMB / 2, backgroundColor: c.ink, borderColor: track.filledEdge },
             ]}
           />
+          <View style={[styles.thumb, { left: x, backgroundColor: c.ink }]} />
         </View>
-        {range && thumb('low', low)}
-        {thumb('high', high)}
-      </View>
+      </GestureDetector>
     </View>
   );
 }
 
-type ThumbProps = {
-  x: number;
-  value: number;
-  perPoint: number;
-  onMove: (to: number) => void;
-  step: number;
-  min: number;
-  max: number;
-  label: string;
-  text: string;
-};
-
-function Thumb({ x, value, perPoint, onMove, step, min, max, label, text }: ThumbProps) {
-  const { c } = useTheme();
-  const start = useRef(value);
-  const pan = usePanGesture({
-    runOnJS: true,
-    onBegin: () => {
-      start.current = value;
-    },
-    onUpdate: (e) => onMove(start.current + e.translationX * perPoint),
-  });
-
-  return (
-    <GestureDetector gesture={pan}>
-      <View
-        accessible
-        accessibilityRole="adjustable"
-        accessibilityLabel={label}
-        accessibilityValue={{ min, max, now: value, text }}
-        accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
-        onAccessibilityAction={(e) =>
-          onMove(value + (e.nativeEvent.actionName === 'increment' ? step : -step))
-        }
-        hitSlop={SLOP}
-        style={[styles.thumb, { left: x, backgroundColor: c.raise, borderColor: c.brand }]}
-      />
-    </GestureDetector>
-  );
-}
-
 const styles = StyleSheet.create({
-  field: { gap: space.xs },
-  area: { height: TOUCH, justifyContent: 'center' },
-  track: {
-    height: TRACK,
-    marginHorizontal: THUMB / 2,
-    borderRadius: radius.pill,
-  },
-  fill: { position: 'absolute', top: 0, bottom: 0, borderRadius: radius.pill },
-  thumb: {
+  row: { height: ROW, flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  name: { width: NAME },
+  area: { flex: 1, height: ROW, marginHorizontal: SIDE, justifyContent: 'center' },
+  track: { height: TRACK, borderWidth: border.divider, borderRadius: radius.pill },
+  filled: {
     position: 'absolute',
-    width: THUMB,
-    height: THUMB,
-    borderRadius: radius.pill,
-    borderWidth: border.control,
+    left: 0,
+    borderRightWidth: 0,
+    borderTopRightRadius: 0,
+    borderBottomRightRadius: 0,
   },
+  thumb: { position: 'absolute', width: THUMB, height: THUMB, borderRadius: radius.pill },
 });

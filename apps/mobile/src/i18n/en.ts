@@ -14,8 +14,6 @@ export const en = {
     counter: (length: number, max: number) => `${length} / ${max}`,
     countryCode: '+1',
     country: { CA: 'Canada, +1', US: 'United States, +1' },
-    minimum: 'minimum',
-    maximum: 'maximum',
     tryAgain: 'Try again',
     // Under G08 on the crash screen (Frontend Specification 9.17), so support can find the report.
     reference: (code: string) => `Reference ${code}`,
@@ -389,6 +387,33 @@ export const en = {
   },
 
   // Discover, the Home tab (FT-029). The deck's words, with the distance as a band.
+  // Filters (FT-032), as the deck has it. Its Advanced part is FT-037, and the number of people on
+  // the button FT-041.
+  filters: {
+    title: 'Filters',
+    row: 'Matchmaking preferences',
+    reset: 'Reset',
+    resetDone: 'Filters reset',
+    basics: 'Basics',
+    showMe: 'Show me',
+    age: 'Age range',
+    ages: (min: number, max: string) => `${min} – ${max}`,
+    andOver: (age: number) => `${age}+`,
+    youngest: 'Youngest',
+    oldest: 'Oldest',
+    distance: 'Maximum distance',
+    radius: 'Radius',
+    km: (n: number) => `${n} km`,
+    goFurther: 'Go further if I run out',
+    goFurtherNote: 'Shows people just outside your limits',
+    trust: 'Trust & activity',
+    active: 'Active this week',
+    activeNote: 'Opened the app in the last 7 days',
+    complete: 'Complete profiles',
+    completeNote: 'A bio and at least three photos',
+    apply: 'Show people',
+  },
+
   discover: {
     wordmark: 'Serious-ish',
     rewind: 'Rewind',

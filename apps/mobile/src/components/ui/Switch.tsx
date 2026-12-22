@@ -1,4 +1,4 @@
-import { border, deckSpace, depth, radius, space } from '@serious-ish/design-tokens';
+import { border, deckSpace, depth, onPhotoWhite, radius, space } from '@serious-ish/design-tokens';
 import { useEffect } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
@@ -20,6 +20,8 @@ const TRACK = { width: 52, height: 32 };
 const THUMB = 26;
 const INSET = (TRACK.height - THUMB) / 2;
 const TRAVEL = TRACK.width - THUMB - 2 * INSET;
+// On Filters the deck draws it a point smaller, red once on, in a row of 80 with 15 at the sides.
+const FILTER = { track: { width: 51, height: 31 }, thumb: 27, inset: 2, row: 80 };
 const ROW = 56;
 const ROW_DETAIL = 84;
 
@@ -33,6 +35,7 @@ type Props = {
   // What turning it on does, for the screen reader.
   hint?: string;
   divider?: boolean;
+  filter?: boolean;
 };
 
 // Label on the left, switch on the right, the whole row tappable.
@@ -44,17 +47,19 @@ export function Switch({
   detail,
   hint,
   divider = false,
+  filter = false,
 }: Props) {
   const { c } = useTheme();
   const reduce = useReducedMotion();
   const { focused, focusProps } = useFocusRing();
-  const x = useSharedValue(value ? TRAVEL : 0);
+  const travel = filter ? FILTER.track.width - FILTER.thumb - 2 * FILTER.inset : TRAVEL;
+  const x = useSharedValue(value ? travel : 0);
   const thumbStyle = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
 
   useEffect(() => {
-    const to = value ? TRAVEL : 0;
+    const to = value ? travel : 0;
     x.set(reduce ? to : withTiming(to, { duration: motion.press }));
-  }, [value, reduce, x]);
+  }, [value, reduce, travel, x]);
 
   return (
     <Pressable
@@ -66,7 +71,12 @@ export function Switch({
       onPress={() => onValueChange(!value)}
       style={({ pressed }) => [
         styles.row,
-        { minHeight: (detail === undefined ? ROW : ROW_DETAIL) + (divider ? border.divider : 0) },
+        filter && styles.filterRow,
+        {
+          minHeight:
+            (filter ? FILTER.row : detail === undefined ? ROW : ROW_DETAIL) +
+            (divider ? border.divider : 0),
+        },
         divider && { borderBottomWidth: border.divider, borderBottomColor: c.line },
         pressed && { backgroundColor: c.sheen },
       ]}
@@ -83,12 +93,18 @@ export function Switch({
         )}
       </View>
       <View
-        style={[styles.track, { backgroundColor: value ? c.ok : c.line }, disabled && styles.off]}
+        style={[
+          styles.track,
+          filter && FILTER.track,
+          { backgroundColor: filter ? (value ? c.brand : c.surf) : value ? c.ok : c.line },
+          disabled && styles.off,
+        ]}
       >
         <Animated.View
           style={[
             styles.thumb,
-            { backgroundColor: c.onbrand, boxShadow: depth(c).knob },
+            filter && styles.filterThumb,
+            { backgroundColor: filter ? onPhotoWhite : c.onbrand, boxShadow: depth(c).knob },
             thumbStyle,
           ]}
         />
@@ -106,6 +122,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.md,
     paddingVertical: deckSpace.inline,
   },
+  filterRow: { gap: space.sm, paddingHorizontal: deckSpace.pill, paddingVertical: space.sm },
   label: { flex: 1 },
   off: { opacity: DISABLED_OPACITY },
   track: { ...TRACK, borderRadius: radius.pill },
@@ -116,5 +133,11 @@ const styles = StyleSheet.create({
     width: THUMB,
     height: THUMB,
     borderRadius: radius.pill,
+  },
+  filterThumb: {
+    top: FILTER.inset,
+    left: FILTER.inset,
+    width: FILTER.thumb,
+    height: FILTER.thumb,
   },
 });

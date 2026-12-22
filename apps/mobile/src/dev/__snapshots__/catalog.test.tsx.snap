@@ -8193,7 +8193,7 @@ exports[`dark theme Glass › Frosted sheet 1`] = `
           <View
             handlerTags={
               [
-                10,
+                6,
               ]
             }
             onGestureHandlerEvent={[Function]}
@@ -12499,7 +12499,7 @@ exports[`dark theme Sheet › Bottom sheet 1`] = `
           <View
             handlerTags={
               [
-                9,
+                5,
               ]
             }
             onGestureHandlerEvent={[Function]}
@@ -13097,219 +13097,6 @@ exports[`dark theme Skeletons › Row 1`] = `
 </View>
 `;
 
-exports[`dark theme Sliders › Range 1`] = `
-<View
-  style={
-    {
-      "flex": 1,
-    }
-  }
->
-  <RNCSafeAreaProvider
-    onInsetsChange={[Function]}
-    style={
-      [
-        {
-          "flex": 1,
-        },
-        undefined,
-      ]
-    }
-  >
-    <View
-      style={
-        {
-          "gap": 8,
-        }
-      }
-    >
-      <Text
-        accessibilityElementsHidden={true}
-        importantForAccessibility="no"
-        lineBreakStrategyIOS="push-out"
-        maxFontSizeMultiplier={1.2}
-        style={
-          [
-            {
-              "fontFamily": "Outfit_500Medium",
-              "fontSize": 14,
-              "lineHeight": 18,
-            },
-            undefined,
-            {
-              "color": "#F3F1F1",
-            },
-            undefined,
-          ]
-        }
-      >
-        24 – 35
-      </Text>
-      <View
-        onLayout={[Function]}
-        style={
-          {
-            "height": 48,
-            "justifyContent": "center",
-          }
-        }
-      >
-        <View
-          style={
-            [
-              {
-                "borderRadius": 999,
-                "height": 4,
-                "marginHorizontal": 14,
-              },
-              {
-                "backgroundColor": "#3D3333",
-              },
-            ]
-          }
-        >
-          <View
-            style={
-              [
-                {
-                  "borderRadius": 999,
-                  "bottom": 0,
-                  "position": "absolute",
-                  "top": 0,
-                },
-                {
-                  "backgroundColor": "#CE4746",
-                  "left": 0,
-                  "width": 0,
-                },
-              ]
-            }
-          />
-        </View>
-        <View
-          handlerTags={
-            [
-              7,
-            ]
-          }
-          onGestureHandlerEvent={[Function]}
-          onGestureHandlerStateChange={[Function]}
-          onGestureHandlerTouchEvent={[Function]}
-          onStartShouldSetResponder={[Function]}
-          pointerEvents="box-none"
-          style={
-            {
-              "display": "contents",
-            }
-          }
-        >
-          <View
-            accessibilityActions={
-              [
-                {
-                  "name": "increment",
-                },
-                {
-                  "name": "decrement",
-                },
-              ]
-            }
-            accessibilityLabel="Age range, minimum"
-            accessibilityRole="adjustable"
-            accessibilityValue={
-              {
-                "max": 80,
-                "min": 18,
-                "now": 24,
-                "text": "24",
-              }
-            }
-            accessible={true}
-            hitSlop={10}
-            onAccessibilityAction={[Function]}
-            style={
-              [
-                {
-                  "borderRadius": 999,
-                  "borderWidth": 1.5,
-                  "height": 28,
-                  "position": "absolute",
-                  "width": 28,
-                },
-                {
-                  "backgroundColor": "#2B2121",
-                  "borderColor": "#CE4746",
-                  "left": 0,
-                },
-              ]
-            }
-          />
-        </View>
-        <View
-          handlerTags={
-            [
-              8,
-            ]
-          }
-          onGestureHandlerEvent={[Function]}
-          onGestureHandlerStateChange={[Function]}
-          onGestureHandlerTouchEvent={[Function]}
-          onStartShouldSetResponder={[Function]}
-          pointerEvents="box-none"
-          style={
-            {
-              "display": "contents",
-            }
-          }
-        >
-          <View
-            accessibilityActions={
-              [
-                {
-                  "name": "increment",
-                },
-                {
-                  "name": "decrement",
-                },
-              ]
-            }
-            accessibilityLabel="Age range, maximum"
-            accessibilityRole="adjustable"
-            accessibilityValue={
-              {
-                "max": 80,
-                "min": 18,
-                "now": 35,
-                "text": "35",
-              }
-            }
-            accessible={true}
-            hitSlop={10}
-            onAccessibilityAction={[Function]}
-            style={
-              [
-                {
-                  "borderRadius": 999,
-                  "borderWidth": 1.5,
-                  "height": 28,
-                  "position": "absolute",
-                  "width": 28,
-                },
-                {
-                  "backgroundColor": "#2B2121",
-                  "borderColor": "#CE4746",
-                  "left": 0,
-                },
-              ]
-            }
-          />
-        </View>
-      </View>
-    </View>
-  </RNCSafeAreaProvider>
-</View>
-`;
-
 exports[`dark theme Sliders › Single value 1`] = `
 <View
   style={
@@ -13332,7 +13119,10 @@ exports[`dark theme Sliders › Single value 1`] = `
     <View
       style={
         {
-          "gap": 8,
+          "alignItems": "center",
+          "flexDirection": "row",
+          "gap": 12,
+          "height": 20,
         }
       }
     >
@@ -13340,45 +13130,81 @@ exports[`dark theme Sliders › Single value 1`] = `
         accessibilityElementsHidden={true}
         importantForAccessibility="no"
         lineBreakStrategyIOS="push-out"
-        maxFontSizeMultiplier={1.2}
+        maxFontSizeMultiplier={1.4}
         style={
           [
             {
-              "fontFamily": "Outfit_500Medium",
-              "fontSize": 14,
-              "lineHeight": 18,
+              "fontFamily": "Outfit_400Regular",
+              "fontSize": 12.5,
+              "lineHeight": 16,
+              "marginVertical": -2,
             },
             undefined,
             {
-              "color": "#F3F1F1",
+              "color": "#A59797",
             },
-            undefined,
+            {
+              "width": 58,
+            },
           ]
         }
       >
-        50 km
+        Radius
       </Text>
       <View
-        onLayout={[Function]}
+        handlerTags={
+          [
+            4,
+          ]
+        }
+        onGestureHandlerEvent={[Function]}
+        onGestureHandlerStateChange={[Function]}
+        onGestureHandlerTouchEvent={[Function]}
+        onStartShouldSetResponder={[Function]}
+        pointerEvents="box-none"
         style={
           {
-            "height": 48,
-            "justifyContent": "center",
+            "display": "contents",
           }
         }
       >
         <View
-          style={
+          accessibilityActions={
             [
               {
-                "borderRadius": 999,
-                "height": 4,
-                "marginHorizontal": 14,
+                "name": "increment",
               },
               {
-                "backgroundColor": "#3D3333",
+                "name": "decrement",
               },
             ]
+          }
+          accessibilityLabel="Maximum distance"
+          accessibilityRole="adjustable"
+          accessibilityValue={
+            {
+              "max": 150,
+              "min": 1,
+              "now": 50,
+              "text": "50 km",
+            }
+          }
+          accessible={true}
+          hitSlop={
+            {
+              "bottom": 14,
+              "top": 14,
+            }
+          }
+          onAccessibilityAction={[Function]}
+          onLayout={[Function]}
+          style={
+            {
+              "flex": 1,
+              "height": 20,
+              "justifyContent": "center",
+              "marginHorizontal": 2,
+            }
           }
         >
           <View
@@ -13386,72 +13212,50 @@ exports[`dark theme Sliders › Single value 1`] = `
               [
                 {
                   "borderRadius": 999,
-                  "bottom": 0,
-                  "position": "absolute",
-                  "top": 0,
+                  "borderWidth": 1,
+                  "height": 8,
                 },
                 {
-                  "backgroundColor": "#CE4746",
-                  "left": 0,
-                  "width": 0,
+                  "backgroundColor": "#3B3B3B",
+                  "borderColor": "#858585",
                 },
               ]
             }
           />
-        </View>
-        <View
-          handlerTags={
-            [
-              6,
-            ]
-          }
-          onGestureHandlerEvent={[Function]}
-          onGestureHandlerStateChange={[Function]}
-          onGestureHandlerTouchEvent={[Function]}
-          onStartShouldSetResponder={[Function]}
-          pointerEvents="box-none"
-          style={
-            {
-              "display": "contents",
-            }
-          }
-        >
           <View
-            accessibilityActions={
-              [
-                {
-                  "name": "increment",
-                },
-                {
-                  "name": "decrement",
-                },
-              ]
-            }
-            accessibilityLabel="Maximum distance"
-            accessibilityRole="adjustable"
-            accessibilityValue={
-              {
-                "max": 160,
-                "min": 1,
-                "now": 50,
-                "text": "50 km",
-              }
-            }
-            accessible={true}
-            hitSlop={10}
-            onAccessibilityAction={[Function]}
             style={
               [
                 {
                   "borderRadius": 999,
-                  "borderWidth": 1.5,
-                  "height": 28,
-                  "position": "absolute",
-                  "width": 28,
+                  "borderWidth": 1,
+                  "height": 8,
                 },
                 {
-                  "backgroundColor": "#2B2121",
-                  "borderColor": "#CE4746",
+                  "borderBottomRightRadius": 0,
+                  "borderRightWidth": 0,
+                  "borderTopRightRadius": 0,
+                  "left": 0,
+                  "position": "absolute",
+                },
+                {
+                  "backgroundColor": "#F3F1F1",
+                  "borderColor": "#858585",
+                  "width": 8,
+                },
+              ]
+            }
+          />
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 999,
+                  "height": 16,
+                  "position": "absolute",
+                  "width": 16,
+                },
+                {
+                  "backgroundColor": "#F3F1F1",
                   "left": 0,
                 },
               ]
@@ -13524,6 +13328,7 @@ exports[`dark theme Switches › Disabled 1`] = `
             "paddingHorizontal": 16,
             "paddingVertical": 10,
           },
+          false,
           {
             "minHeight": 56,
           },
@@ -13573,6 +13378,7 @@ exports[`dark theme Switches › Disabled 1`] = `
               "height": 32,
               "width": 52,
             },
+            false,
             {
               "backgroundColor": "#46C15D",
             },
@@ -13593,6 +13399,7 @@ exports[`dark theme Switches › Disabled 1`] = `
                 "top": 3,
                 "width": 26,
               },
+              false,
               {
                 "backgroundColor": "#FFFFFF",
                 "boxShadow": "0 1px 3px rgba(0,0,0,.28)",
@@ -13673,6 +13480,7 @@ exports[`dark theme Switches › Off 1`] = `
             "paddingHorizontal": 16,
             "paddingVertical": 10,
           },
+          false,
           {
             "minHeight": 56,
           },
@@ -13720,6 +13528,7 @@ exports[`dark theme Switches › Off 1`] = `
               "height": 32,
               "width": 52,
             },
+            false,
             {
               "backgroundColor": "#3D3333",
             },
@@ -13738,6 +13547,7 @@ exports[`dark theme Switches › Off 1`] = `
                 "top": 3,
                 "width": 26,
               },
+              false,
               {
                 "backgroundColor": "#FFFFFF",
                 "boxShadow": "0 1px 3px rgba(0,0,0,.28)",
@@ -13818,6 +13628,7 @@ exports[`dark theme Switches › On 1`] = `
             "paddingHorizontal": 16,
             "paddingVertical": 10,
           },
+          false,
           {
             "minHeight": 56,
           },
@@ -13865,6 +13676,7 @@ exports[`dark theme Switches › On 1`] = `
               "height": 32,
               "width": 52,
             },
+            false,
             {
               "backgroundColor": "#46C15D",
             },
@@ -13883,6 +13695,7 @@ exports[`dark theme Switches › On 1`] = `
                 "top": 3,
                 "width": 26,
               },
+              false,
               {
                 "backgroundColor": "#FFFFFF",
                 "boxShadow": "0 1px 3px rgba(0,0,0,.28)",
@@ -23569,7 +23382,7 @@ exports[`light theme Glass › Frosted sheet 1`] = `
           <View
             handlerTags={
               [
-                5,
+                3,
               ]
             }
             onGestureHandlerEvent={[Function]}
@@ -27875,7 +27688,7 @@ exports[`light theme Sheet › Bottom sheet 1`] = `
           <View
             handlerTags={
               [
-                4,
+                2,
               ]
             }
             onGestureHandlerEvent={[Function]}
@@ -28473,219 +28286,6 @@ exports[`light theme Skeletons › Row 1`] = `
 </View>
 `;
 
-exports[`light theme Sliders › Range 1`] = `
-<View
-  style={
-    {
-      "flex": 1,
-    }
-  }
->
-  <RNCSafeAreaProvider
-    onInsetsChange={[Function]}
-    style={
-      [
-        {
-          "flex": 1,
-        },
-        undefined,
-      ]
-    }
-  >
-    <View
-      style={
-        {
-          "gap": 8,
-        }
-      }
-    >
-      <Text
-        accessibilityElementsHidden={true}
-        importantForAccessibility="no"
-        lineBreakStrategyIOS="push-out"
-        maxFontSizeMultiplier={1.2}
-        style={
-          [
-            {
-              "fontFamily": "Outfit_500Medium",
-              "fontSize": 14,
-              "lineHeight": 18,
-            },
-            undefined,
-            {
-              "color": "#361616",
-            },
-            undefined,
-          ]
-        }
-      >
-        24 – 35
-      </Text>
-      <View
-        onLayout={[Function]}
-        style={
-          {
-            "height": 48,
-            "justifyContent": "center",
-          }
-        }
-      >
-        <View
-          style={
-            [
-              {
-                "borderRadius": 999,
-                "height": 4,
-                "marginHorizontal": 14,
-              },
-              {
-                "backgroundColor": "#E9D2D2",
-              },
-            ]
-          }
-        >
-          <View
-            style={
-              [
-                {
-                  "borderRadius": 999,
-                  "bottom": 0,
-                  "position": "absolute",
-                  "top": 0,
-                },
-                {
-                  "backgroundColor": "#A62625",
-                  "left": 0,
-                  "width": 0,
-                },
-              ]
-            }
-          />
-        </View>
-        <View
-          handlerTags={
-            [
-              2,
-            ]
-          }
-          onGestureHandlerEvent={[Function]}
-          onGestureHandlerStateChange={[Function]}
-          onGestureHandlerTouchEvent={[Function]}
-          onStartShouldSetResponder={[Function]}
-          pointerEvents="box-none"
-          style={
-            {
-              "display": "contents",
-            }
-          }
-        >
-          <View
-            accessibilityActions={
-              [
-                {
-                  "name": "increment",
-                },
-                {
-                  "name": "decrement",
-                },
-              ]
-            }
-            accessibilityLabel="Age range, minimum"
-            accessibilityRole="adjustable"
-            accessibilityValue={
-              {
-                "max": 80,
-                "min": 18,
-                "now": 24,
-                "text": "24",
-              }
-            }
-            accessible={true}
-            hitSlop={10}
-            onAccessibilityAction={[Function]}
-            style={
-              [
-                {
-                  "borderRadius": 999,
-                  "borderWidth": 1.5,
-                  "height": 28,
-                  "position": "absolute",
-                  "width": 28,
-                },
-                {
-                  "backgroundColor": "#FFFFFF",
-                  "borderColor": "#A62625",
-                  "left": 0,
-                },
-              ]
-            }
-          />
-        </View>
-        <View
-          handlerTags={
-            [
-              3,
-            ]
-          }
-          onGestureHandlerEvent={[Function]}
-          onGestureHandlerStateChange={[Function]}
-          onGestureHandlerTouchEvent={[Function]}
-          onStartShouldSetResponder={[Function]}
-          pointerEvents="box-none"
-          style={
-            {
-              "display": "contents",
-            }
-          }
-        >
-          <View
-            accessibilityActions={
-              [
-                {
-                  "name": "increment",
-                },
-                {
-                  "name": "decrement",
-                },
-              ]
-            }
-            accessibilityLabel="Age range, maximum"
-            accessibilityRole="adjustable"
-            accessibilityValue={
-              {
-                "max": 80,
-                "min": 18,
-                "now": 35,
-                "text": "35",
-              }
-            }
-            accessible={true}
-            hitSlop={10}
-            onAccessibilityAction={[Function]}
-            style={
-              [
-                {
-                  "borderRadius": 999,
-                  "borderWidth": 1.5,
-                  "height": 28,
-                  "position": "absolute",
-                  "width": 28,
-                },
-                {
-                  "backgroundColor": "#FFFFFF",
-                  "borderColor": "#A62625",
-                  "left": 0,
-                },
-              ]
-            }
-          />
-        </View>
-      </View>
-    </View>
-  </RNCSafeAreaProvider>
-</View>
-`;
-
 exports[`light theme Sliders › Single value 1`] = `
 <View
   style={
@@ -28708,7 +28308,10 @@ exports[`light theme Sliders › Single value 1`] = `
     <View
       style={
         {
-          "gap": 8,
+          "alignItems": "center",
+          "flexDirection": "row",
+          "gap": 12,
+          "height": 20,
         }
       }
     >
@@ -28716,45 +28319,81 @@ exports[`light theme Sliders › Single value 1`] = `
         accessibilityElementsHidden={true}
         importantForAccessibility="no"
         lineBreakStrategyIOS="push-out"
-        maxFontSizeMultiplier={1.2}
+        maxFontSizeMultiplier={1.4}
         style={
           [
             {
-              "fontFamily": "Outfit_500Medium",
-              "fontSize": 14,
-              "lineHeight": 18,
+              "fontFamily": "Outfit_400Regular",
+              "fontSize": 12.5,
+              "lineHeight": 16,
+              "marginVertical": -2,
             },
             undefined,
             {
-              "color": "#361616",
+              "color": "#886363",
             },
-            undefined,
+            {
+              "width": 58,
+            },
           ]
         }
       >
-        50 km
+        Radius
       </Text>
       <View
-        onLayout={[Function]}
+        handlerTags={
+          [
+            1,
+          ]
+        }
+        onGestureHandlerEvent={[Function]}
+        onGestureHandlerStateChange={[Function]}
+        onGestureHandlerTouchEvent={[Function]}
+        onStartShouldSetResponder={[Function]}
+        pointerEvents="box-none"
         style={
           {
-            "height": 48,
-            "justifyContent": "center",
+            "display": "contents",
           }
         }
       >
         <View
-          style={
+          accessibilityActions={
             [
               {
-                "borderRadius": 999,
-                "height": 4,
-                "marginHorizontal": 14,
+                "name": "increment",
               },
               {
-                "backgroundColor": "#E9D2D2",
+                "name": "decrement",
               },
             ]
+          }
+          accessibilityLabel="Maximum distance"
+          accessibilityRole="adjustable"
+          accessibilityValue={
+            {
+              "max": 150,
+              "min": 1,
+              "now": 50,
+              "text": "50 km",
+            }
+          }
+          accessible={true}
+          hitSlop={
+            {
+              "bottom": 14,
+              "top": 14,
+            }
+          }
+          onAccessibilityAction={[Function]}
+          onLayout={[Function]}
+          style={
+            {
+              "flex": 1,
+              "height": 20,
+              "justifyContent": "center",
+              "marginHorizontal": 2,
+            }
           }
         >
           <View
@@ -28762,72 +28401,50 @@ exports[`light theme Sliders › Single value 1`] = `
               [
                 {
                   "borderRadius": 999,
-                  "bottom": 0,
-                  "position": "absolute",
-                  "top": 0,
+                  "borderWidth": 1,
+                  "height": 8,
                 },
                 {
-                  "backgroundColor": "#A62625",
-                  "left": 0,
-                  "width": 0,
+                  "backgroundColor": "#EFEFEF",
+                  "borderColor": "#B2B2B2",
                 },
               ]
             }
           />
-        </View>
-        <View
-          handlerTags={
-            [
-              1,
-            ]
-          }
-          onGestureHandlerEvent={[Function]}
-          onGestureHandlerStateChange={[Function]}
-          onGestureHandlerTouchEvent={[Function]}
-          onStartShouldSetResponder={[Function]}
-          pointerEvents="box-none"
-          style={
-            {
-              "display": "contents",
-            }
-          }
-        >
           <View
-            accessibilityActions={
-              [
-                {
-                  "name": "increment",
-                },
-                {
-                  "name": "decrement",
-                },
-              ]
-            }
-            accessibilityLabel="Maximum distance"
-            accessibilityRole="adjustable"
-            accessibilityValue={
-              {
-                "max": 160,
-                "min": 1,
-                "now": 50,
-                "text": "50 km",
-              }
-            }
-            accessible={true}
-            hitSlop={10}
-            onAccessibilityAction={[Function]}
             style={
               [
                 {
                   "borderRadius": 999,
-                  "borderWidth": 1.5,
-                  "height": 28,
-                  "position": "absolute",
-                  "width": 28,
+                  "borderWidth": 1,
+                  "height": 8,
                 },
                 {
-                  "backgroundColor": "#FFFFFF",
-                  "borderColor": "#A62625",
+                  "borderBottomRightRadius": 0,
+                  "borderRightWidth": 0,
+                  "borderTopRightRadius": 0,
+                  "left": 0,
+                  "position": "absolute",
+                },
+                {
+                  "backgroundColor": "#361616",
+                  "borderColor": "#564646",
+                  "width": 8,
+                },
+              ]
+            }
+          />
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 999,
+                  "height": 16,
+                  "position": "absolute",
+                  "width": 16,
+                },
+                {
+                  "backgroundColor": "#361616",
                   "left": 0,
                 },
               ]
@@ -28900,6 +28517,7 @@ exports[`light theme Switches › Disabled 1`] = `
             "paddingHorizontal": 16,
             "paddingVertical": 10,
           },
+          false,
           {
             "minHeight": 56,
           },
@@ -28949,6 +28567,7 @@ exports[`light theme Switches › Disabled 1`] = `
               "height": 32,
               "width": 52,
             },
+            false,
             {
               "backgroundColor": "#2F9E44",
             },
@@ -28969,6 +28588,7 @@ exports[`light theme Switches › Disabled 1`] = `
                 "top": 3,
                 "width": 26,
               },
+              false,
               {
                 "backgroundColor": "#FBF4F4",
                 "boxShadow": "0 1px 3px rgba(0,0,0,.28)",
@@ -29049,6 +28669,7 @@ exports[`light theme Switches › Off 1`] = `
             "paddingHorizontal": 16,
             "paddingVertical": 10,
           },
+          false,
           {
             "minHeight": 56,
           },
@@ -29096,6 +28717,7 @@ exports[`light theme Switches › Off 1`] = `
               "height": 32,
               "width": 52,
             },
+            false,
             {
               "backgroundColor": "#E9D2D2",
             },
@@ -29114,6 +28736,7 @@ exports[`light theme Switches › Off 1`] = `
                 "top": 3,
                 "width": 26,
               },
+              false,
               {
                 "backgroundColor": "#FBF4F4",
                 "boxShadow": "0 1px 3px rgba(0,0,0,.28)",
@@ -29194,6 +28817,7 @@ exports[`light theme Switches › On 1`] = `
             "paddingHorizontal": 16,
             "paddingVertical": 10,
           },
+          false,
           {
             "minHeight": 56,
           },
@@ -29241,6 +28865,7 @@ exports[`light theme Switches › On 1`] = `
               "height": 32,
               "width": 52,
             },
+            false,
             {
               "backgroundColor": "#2F9E44",
             },
@@ -29259,6 +28884,7 @@ exports[`light theme Switches › On 1`] = `
                 "top": 3,
                 "width": 26,
               },
+              false,
               {
                 "backgroundColor": "#FBF4F4",
                 "boxShadow": "0 1px 3px rgba(0,0,0,.28)",

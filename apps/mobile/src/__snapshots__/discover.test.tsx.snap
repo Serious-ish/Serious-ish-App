@@ -113,6 +113,7 @@ exports[`Discover (B01) looks like the deck in dark 1`] = `
           accessible={true}
           collapsable={false}
           focusable={true}
+          hitSlop={2}
           onBlur={[Function]}
           onClick={[Function]}
           onFocus={[Function]}
@@ -254,7 +255,7 @@ exports[`Discover (B01) looks like the deck in dark 1`] = `
             {
               "busy": undefined,
               "checked": undefined,
-              "disabled": true,
+              "disabled": false,
               "expanded": undefined,
               "selected": undefined,
             }
@@ -270,6 +271,7 @@ exports[`Discover (B01) looks like the deck in dark 1`] = `
           accessible={true}
           collapsable={false}
           focusable={true}
+          hitSlop={2}
           onBlur={[Function]}
           onClick={[Function]}
           onFocus={[Function]}
@@ -2473,6 +2475,7 @@ exports[`Discover (B01) looks like the deck in light 1`] = `
           accessible={true}
           collapsable={false}
           focusable={true}
+          hitSlop={2}
           onBlur={[Function]}
           onClick={[Function]}
           onFocus={[Function]}
@@ -2614,7 +2617,7 @@ exports[`Discover (B01) looks like the deck in light 1`] = `
             {
               "busy": undefined,
               "checked": undefined,
-              "disabled": true,
+              "disabled": false,
               "expanded": undefined,
               "selected": undefined,
             }
@@ -2630,6 +2633,7 @@ exports[`Discover (B01) looks like the deck in light 1`] = `
           accessible={true}
           collapsable={false}
           focusable={true}
+          hitSlop={2}
           onBlur={[Function]}
           onClick={[Function]}
           onFocus={[Function]}

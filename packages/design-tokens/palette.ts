@@ -246,6 +246,12 @@ export const profileGlow = (surf: string, clear: string) =>
   `radial-gradient(130% 40% at 50% 62%, ${surf} 0%, ${clear} 70%)`;
 
 // Behind Edit profile's Save button, over the answers as they scroll by.
+// Filters: a slider's track. It takes the deck's picture, where the empty part is a neutral grey.
+export const sliderTrack = {
+  light: { empty: '#EFEFEF', edge: '#B2B2B2', filledEdge: '#564646' },
+  dark: { empty: '#3B3B3B', edge: '#858585', filledEdge: '#858585' },
+} as const;
+
 export const footerFade = (bg: string) => `linear-gradient(to top, ${bg} 55%, ${bg}00)`;
 
 // The soft light behind the illustration on Welcome (deck 01).
@@ -332,6 +338,13 @@ export const typography = {
   row: { fontFamily: font.body, fontSize: 14.5, lineHeight: 19.575 },
   setting: { fontFamily: font.body, fontSize: 15, lineHeight: 19.5 },
   settingNote: { fontFamily: font.body, fontSize: 12.5, lineHeight: 16.875, marginTop: 2 },
+  settingValue: {
+    fontFamily: font.headMedium,
+    fontSize: 15,
+    lineHeight: 19.5,
+    marginVertical: -2,
+    letterSpacing: -0.15,
+  },
   rowStrong: { fontFamily: font.bodyMedium, fontSize: 15, lineHeight: 19.5 },
   promptQuestion: { fontFamily: font.body, fontSize: 12.5, lineHeight: 16.25 },
   promptAnswer: {

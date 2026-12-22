@@ -178,28 +178,29 @@ describe('CodeInput (5.4)', () => {
   });
 });
 
-describe('Slider (5.4)', () => {
-  const step = async (name: string, action: 'increment' | 'decrement') =>
-    fireEvent(screen.getByLabelText(name), 'accessibilityAction', {
+describe('Slider', () => {
+  const step = async (action: 'increment' | 'decrement') =>
+    fireEvent(screen.getByLabelText('Maximum distance'), 'accessibilityAction', {
       nativeEvent: { actionName: action },
     });
 
   it('steps with the screen reader and stays within its limits', async () => {
     const onChange = jest.fn();
-    await show(<Slider label="Distance" min={1} max={160} value={160} onChange={onChange} />);
-    await step('Distance', 'increment');
-    expect(onChange).toHaveBeenLastCalledWith(160);
-    await step('Distance', 'decrement');
-    expect(onChange).toHaveBeenLastCalledWith(159);
-  });
-
-  it('never lets the two ends of a range cross', async () => {
-    const onChange = jest.fn();
-    await show(<Slider label="Age" min={18} max={80} value={[30, 30]} onChange={onChange} />);
-    await step('Age, minimum', 'increment');
-    expect(onChange).toHaveBeenLastCalledWith([30, 30]);
-    await step('Age, maximum', 'decrement');
-    expect(onChange).toHaveBeenLastCalledWith([30, 30]);
+    await show(
+      <Slider
+        name="Radius"
+        label="Maximum distance"
+        min={1}
+        max={150}
+        value={150}
+        onChange={onChange}
+        text="150 km"
+      />,
+    );
+    await step('increment');
+    expect(onChange).not.toHaveBeenCalled();
+    await step('decrement');
+    expect(onChange).toHaveBeenLastCalledWith(149);
   });
 });
 
