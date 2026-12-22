@@ -4139,6 +4139,7 @@ exports[`dark theme Cards › Prompt 1`] = `
             "borderRadius": 22,
             "padding": 18,
           },
+          false,
           {
             "backgroundColor": "rgba(48,34,33,.62)",
             "boxShadow": "inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,0.275), 0 10px 28px rgba(0,0,0,0.385)",
@@ -4150,9 +4151,12 @@ exports[`dark theme Cards › Prompt 1`] = `
         accessibilityLabel="My simple pleasures. Coffee before anyone else is up."
         accessible={true}
         style={
-          {
-            "gap": 8,
-          }
+          [
+            {
+              "gap": 8,
+            },
+            false,
+          ]
         }
       >
         <Text
@@ -4228,6 +4232,7 @@ exports[`dark theme Cards › Prompt, own 1`] = `
             "borderRadius": 22,
             "padding": 18,
           },
+          false,
           {
             "backgroundColor": "rgba(48,34,33,.62)",
             "boxShadow": "inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,0.275), 0 10px 28px rgba(0,0,0,0.385)",
@@ -4239,9 +4244,12 @@ exports[`dark theme Cards › Prompt, own 1`] = `
         accessibilityLabel="My simple pleasures. Coffee before anyone else is up."
         accessible={true}
         style={
-          {
-            "gap": 8,
-          }
+          [
+            {
+              "gap": 8,
+            },
+            false,
+          ]
         }
       >
         <Text
@@ -19469,6 +19477,7 @@ exports[`light theme Cards › Prompt 1`] = `
             "borderRadius": 22,
             "padding": 18,
           },
+          false,
           {
             "backgroundColor": "rgba(251,244,244,.86)",
             "boxShadow": "0 1px 2px rgba(54,22,22,0.05), 0 10px 28px rgba(54,22,22,0.07)",
@@ -19480,9 +19489,12 @@ exports[`light theme Cards › Prompt 1`] = `
         accessibilityLabel="My simple pleasures. Coffee before anyone else is up."
         accessible={true}
         style={
-          {
-            "gap": 8,
-          }
+          [
+            {
+              "gap": 8,
+            },
+            false,
+          ]
         }
       >
         <Text
@@ -19558,6 +19570,7 @@ exports[`light theme Cards › Prompt, own 1`] = `
             "borderRadius": 22,
             "padding": 18,
           },
+          false,
           {
             "backgroundColor": "rgba(251,244,244,.86)",
             "boxShadow": "0 1px 2px rgba(54,22,22,0.05), 0 10px 28px rgba(54,22,22,0.07)",
@@ -19569,9 +19582,12 @@ exports[`light theme Cards › Prompt, own 1`] = `
         accessibilityLabel="My simple pleasures. Coffee before anyone else is up."
         accessible={true}
         style={
-          {
-            "gap": 8,
-          }
+          [
+            {
+              "gap": 8,
+            },
+            false,
+          ]
         }
       >
         <Text

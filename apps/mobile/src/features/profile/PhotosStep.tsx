@@ -15,23 +15,23 @@ import { en } from '@/i18n/en';
 import { ApiError } from '@/lib/api';
 import { describeError } from '@/lib/errorCatalog';
 import { useTheme } from '@/theme/useTheme';
-import { serverNow } from '@/lib/serverClock';
 
 import { PhotoGrid } from './PhotoGrid';
 import {
   addPhoto,
   askForReview,
   getUploads,
-  LINK_REFRESH_MS,
+  beingChecked,
+  checkAgain,
   movePhoto,
   photoKeys,
   PHOTOS_MAX,
   PHOTOS_MIN,
-  readPhotoLinks,
   readPhotos,
   removePhoto,
   resumeUpload,
   startUpload,
+  usePhotoLinks,
   type Photo,
   type Upload,
 } from './photos';
@@ -39,19 +39,6 @@ import { StepFrame, useStepSave } from './StepFrame';
 
 // P10 (FT-024): two to six photos, the first is the card. Continue opens once two are approved.
 const t = en.profile.photos;
-
-// A photo is normally checked within seconds: look every 3 seconds for the first minute, then
-// less often (9.5).
-const CHECK_MS = 3_000;
-const SLOW_CHECK_MS = 15_000;
-const beingChecked = (p: Photo) =>
-  p.moderation_status === 'scanning' || (p.moderation_status === 'uploaded' && !p.lost);
-const checkAgain = (photos: Photo[] | undefined) => {
-  const waiting = photos?.filter(beingChecked) ?? [];
-  if (waiting.length === 0) return false;
-  const newest = Math.max(...waiting.map((p) => Date.parse(p.created_at)));
-  return serverNow() - newest < 60_000 ? CHECK_MS : SLOW_CHECK_MS;
-};
 
 type SheetView =
   | { kind: 'add'; replaces?: string }
@@ -94,14 +81,7 @@ export function PhotosStep() {
   });
   const photos = list.data ?? [];
   const approvedIds = photos.filter((p) => p.moderation_status === 'approved').map((p) => p.id);
-  const links = useQuery({
-    queryKey: photoKeys.links([...approvedIds].sort()),
-    queryFn: () => readPhotoLinks(approvedIds),
-    enabled: approvedIds.length > 0,
-    staleTime: LINK_REFRESH_MS,
-    refetchInterval: LINK_REFRESH_MS,
-    placeholderData: (previous) => previous,
-  });
+  const links = usePhotoLinks(approvedIds);
 
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<SheetView>({ kind: 'add' });

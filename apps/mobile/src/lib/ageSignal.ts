@@ -130,12 +130,7 @@ export function checkAgeSignal(memberId: string): Promise<AgeSignalOutcome | nul
 
 // Places a member reaches only after an adult date of birth was saved (the profile row exists),
 // while still signing up.
-const AFTER_DATE_OF_BIRTH = new Set<Place['to']>([
-  'profile-step',
-  'age-check',
-  'review',
-  'go-live',
-]);
+const AFTER_DATE_OF_BIRTH = new Set<Place['to']>(['profile-step', 'preview', 'review', 'go-live']);
 
 // On launch: if the report at the date-of-birth step never reached the server (the app closed, or
 // there was no connection), it is tried again. Once done, nothing more is asked.

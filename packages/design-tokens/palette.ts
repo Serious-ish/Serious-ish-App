@@ -88,6 +88,55 @@ export const photo = {
   splashRed: '#A62625',
 } as const;
 
+// The deck's words on a photo card, and its shadows there: the same in both themes.
+export const onPhotoWhite = '#FFFFFF';
+export const photoDepth = {
+  card: '0 20px 44px rgba(16,8,6,.3)',
+  tag: 'inset 0 1px 0 rgba(255,255,255,.22)',
+  round: '0 6px 16px rgba(16,8,6,.18)',
+} as const;
+
+// The deck's frosted band over the bottom of a photo card, under the words. blur in points, height
+// as a part of the card; tint is [position, alpha] of a colour taken from the photo itself, and mask
+// is how the band fades in. dark is the colour until the photo is read.
+export const photoBand = {
+  height: 0.34,
+  mask: [
+    [0, 0],
+    [0.12, 0.35],
+    [0.34, 1],
+  ],
+  dark: [38, 20, 19],
+  card: {
+    blur: 22,
+    saturate: 1.5,
+    tint: [
+      [0, 0],
+      [0.34, 0.24],
+      [1, 0.58],
+    ],
+  },
+  profile: {
+    blur: 24,
+    saturate: 1.45,
+    tint: [
+      [0, 0],
+      [0.3, 0.52],
+      [1, 0.86],
+    ],
+  },
+  // Over a review tile, which has no photo to darken it.
+  tile: {
+    blur: 0,
+    saturate: 1,
+    tint: [
+      [0, 0],
+      [0.34, 0.5],
+      [1, 0.86],
+    ],
+  },
+} as const;
+
 // The deck's red glow under brand buttons, selected chips and plus badges, the same in both themes.
 const redGlow = (alpha: number) => `rgba(166,38,37,${alpha})`;
 
@@ -123,6 +172,10 @@ export const gradient = {
 export const screenGlow = (surf: string, clear = 'rgba(245,216,213,0)') =>
   `radial-gradient(130% 42% at 50% -4%, ${surf} 0%, ${clear} 72%)`;
 
+// On a full profile it lies behind the words instead.
+export const profileGlow = (surf: string, clear: string) =>
+  `radial-gradient(130% 40% at 50% 62%, ${surf} 0%, ${clear} 70%)`;
+
 // The soft light behind the illustration on Welcome (deck 01).
 export const screenHalo = (surf: string, clear: string) =>
   `radial-gradient(circle, ${surf} 0%, ${clear} 68%)`;
@@ -147,6 +200,10 @@ export const depth = (t: Theme) => {
     pill: `${edge}${drop(1, 2, 0.06)}, ${drop(8, 20, 0.08)}`,
     glass: `${edge}${drop(1, 2, 0.05)}, ${drop(10, 28, 0.07)}`,
     photo: `${edge}${drop(1, 2, 0.06)}, ${drop(10, 24, 0.14)}`,
+    hero: `${edge}${drop(2, 4, 0.06)}, ${drop(20, 44, 0.16)}`,
+    picture: `${edge}${drop(2, 4, 0.05)}, ${drop(16, 36, 0.12)}`,
+    section: `${edge}${drop(1, 2, 0.05)}, ${drop(10, 28, 0.06)}`,
+    tag: `${edge}${drop(1, 2, 0.06)}, ${drop(4, 12, 0.06)}`,
     lifted: `${edge}${drop(18, 36, 0.28)}`,
     digit: `${drop(1, 2, 0.06)}, ${drop(8, 20, 0.1)}`,
     field: outline(1, t.line),
@@ -164,6 +221,8 @@ export const font = {
   display: 'Prata_400Regular',
   head: 'Sora_600SemiBold',
   headMedium: 'Sora_500Medium',
+  headRegular: 'Sora_400Regular',
+  bodyLight: 'Outfit_300Light',
   body: 'Outfit_400Regular',
   bodyMedium: 'Outfit_500Medium',
   bodyBold: 'Outfit_600SemiBold',
@@ -199,6 +258,30 @@ export const typography = {
     fontSize: 18,
     lineHeight: 24.1,
     letterSpacing: -0.36,
+  },
+  // The card preview and the full profile.
+  // On the deck's 27.54 line; the margins give the rest back, as for the age beside it, so both sit where the deck has them.
+  cardTitle: {
+    fontFamily: font.head,
+    fontSize: 27,
+    lineHeight: 34.02,
+    marginVertical: -3.24,
+    letterSpacing: -0.945,
+  },
+  cardAge: { fontFamily: font.bodyLight, fontSize: 24, lineHeight: 30.24, marginVertical: -2.88 },
+  cardLine: { fontFamily: font.body, fontSize: 13.5, lineHeight: 18.225 },
+  cardTag: { fontFamily: font.body, fontSize: 12, lineHeight: 16 },
+  heroName: { fontFamily: font.headMedium, fontSize: 34, lineHeight: 34.68, letterSpacing: -1.36 },
+  heroAge: { fontFamily: font.headRegular },
+  heroLine: { fontFamily: font.body, fontSize: 14, lineHeight: 19.6 },
+  sectionLabel: { fontFamily: font.body, fontSize: 12.5, lineHeight: 15 },
+  about: { fontFamily: font.body, fontSize: 15.5, lineHeight: 24.025 },
+  profileTag: { fontFamily: font.body, fontSize: 13, lineHeight: 17 },
+  profileAnswer: {
+    fontFamily: font.headMedium,
+    fontSize: 21,
+    lineHeight: 27.72,
+    letterSpacing: -0.525,
   },
   counter: { fontFamily: font.bodyMedium, fontSize: 12, lineHeight: 16 },
   photoTag: { fontFamily: font.bodyMedium, fontSize: 11, lineHeight: 14 },
@@ -243,6 +326,9 @@ export const deckSpace = {
   inline: 10,
   tight: 5,
   row: 14,
+  onCard: 7,
+  section: 9,
+  area: 13,
   card: 18,
   pill: 15,
 } as const;

@@ -1,3 +1,4 @@
+import { useQuery } from '@tanstack/react-query';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import type { ImagePickerAsset } from 'expo-image-picker';
 import { File } from 'expo-file-system';
@@ -64,9 +65,22 @@ export async function readPhotos(): Promise<Photo[]> {
 const refreshPhotos = () =>
   queryClient.fetchQuery({ queryKey: photoKeys.all, queryFn: readPhotos, staleTime: 0 });
 
-// Ten-minute links to the member's own approved photos.
-export const LINK_REFRESH_MS = 9 * 60_000;
-export async function readPhotoLinks(ids: string[]): Promise<Record<string, string>> {
+// A photo is normally checked within seconds: look every 3 seconds for the first minute, then
+// less often (9.5).
+const CHECK_MS = 3_000;
+const SLOW_CHECK_MS = 15_000;
+export const beingChecked = (p: Photo) =>
+  p.moderation_status === 'scanning' || (p.moderation_status === 'uploaded' && !p.lost);
+export const checkAgain = (photos: Photo[] | undefined) => {
+  const waiting = photos?.filter(beingChecked) ?? [];
+  if (waiting.length === 0) return false;
+  const newest = Math.max(...waiting.map((p) => Date.parse(p.created_at)));
+  return serverNow() - newest < 60_000 ? CHECK_MS : SLOW_CHECK_MS;
+};
+
+// Ten-minute links to approved photos the member may see.
+const LINK_REFRESH_MS = 9 * 60_000;
+async function readPhotoLinks(ids: string[]): Promise<Record<string, string>> {
   const { links } = await edge(
     'photo-links',
     { photo_ids: ids },
@@ -77,6 +91,16 @@ export async function readPhotoLinks(ids: string[]): Promise<Record<string, stri
   );
   return Object.fromEntries(links.map((l) => [l.photo_id, l.url]));
 }
+
+export const usePhotoLinks = (ids: string[]) =>
+  useQuery({
+    queryKey: photoKeys.links([...ids].sort()),
+    queryFn: () => readPhotoLinks(ids),
+    enabled: ids.length > 0,
+    staleTime: LINK_REFRESH_MS,
+    refetchInterval: LINK_REFRESH_MS,
+    placeholderData: (previous) => previous,
+  });
 
 // Making a photo ready --------------------------------------------------------------------------
 // Resized and re-encoded, then every metadata block is cut out, so its location never leaves the

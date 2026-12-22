@@ -137,7 +137,7 @@ describe('the step guard', () => {
   it.each<[Place, number]>([
     [{ to: 'details' }, 1],
     [{ to: 'profile-step', step: 4 }, 4],
-    [{ to: 'age-check' }, 11],
+    [{ to: 'preview' }, 11],
   ])('%o may open up to step %i', (p, step) => expect(furthestStep(p)).toBe(step));
 
   it('sends a later step back to the first unfinished one', async () => {
