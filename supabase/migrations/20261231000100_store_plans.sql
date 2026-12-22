@@ -22,10 +22,15 @@
 -- finish out of order cannot put an older plan back. Returns the plan now in force ('free',
 -- 'spark' or 'elite'), or null if there is no such member.
 --
+-- p_event is RevenueCat's ID for the webhook event that led to this check, or null when the
+-- member's app asked (sync-plan). It is kept on the purchases it touched
+-- (subscriptions.last_webhook_event_id) and in the plan.changed audit entry, so every change can
+-- be traced to the event that caused it (FT-058).
+--
 -- RevenueCat's subscriber reply has no original transaction ID, so a purchase is keyed by member
 -- and product ('rc:<member>:<product>'): a renewal updates the same row, and a product that no
 -- longer appears (it expired long ago, or was transferred away) is marked expired.
-create function public.apply_store_state(p_member uuid, p_state jsonb)
+create function public.apply_store_state(p_member uuid, p_state jsonb, p_event text default null)
 returns text
 language plpgsql
 volatile
@@ -42,6 +47,7 @@ declare
   v_sub jsonb;
   v_key text;
   v_source uuid;
+  v_event uuid;
 begin
   if p_member is null or jsonb_typeof(p_state) is distinct from 'object'
      or jsonb_typeof(p_state -> 'subscriptions') is distinct from 'array'
@@ -67,6 +73,11 @@ begin
 
   perform pg_advisory_xact_lock(hashtextextended('store-plan:' || p_member::text, 0));
 
+  if p_event is not null then
+    select w.id into v_event from public.webhook_events w
+     where w.provider = 'revenuecat' and w.provider_event_id = p_event;
+  end if;
+
   select e.last_synced_at, e.tier into v_last, v_before
     from public.entitlements e where e.member_id = p_member;
   if found and v_checked < v_last then
@@ -79,17 +90,18 @@ begin
     begin
       insert into public.subscriptions as s
         (member_id, product_id, tier, term, store, original_transaction_id, status,
-         period_start, current_period_end, will_renew)
+         period_start, current_period_end, will_renew, last_webhook_event_id)
       values (p_member, v_sub ->> 'product_id', (v_sub ->> 'tier')::public.plan_tier,
               v_sub ->> 'term', (v_sub ->> 'store')::public.store_kind, v_key,
               (v_sub ->> 'status')::public.subscription_status,
               (v_sub ->> 'period_start')::timestamptz, (v_sub ->> 'current_period_end')::timestamptz,
-              (v_sub ->> 'will_renew')::boolean)
+              (v_sub ->> 'will_renew')::boolean, v_event)
       on conflict (store, original_transaction_id) do update
         set tier = excluded.tier, term = excluded.term, status = excluded.status,
             period_start = excluded.period_start,
             current_period_end = excluded.current_period_end,
-            will_renew = excluded.will_renew;
+            will_renew = excluded.will_renew,
+            last_webhook_event_id = coalesce(excluded.last_webhook_event_id, s.last_webhook_event_id);
     exception
       when check_violation or not_null_violation or invalid_text_representation
            or invalid_datetime_format or datetime_field_overflow then
@@ -99,7 +111,8 @@ begin
   end loop;
 
   update public.subscriptions s
-     set status = 'expired', will_renew = false
+     set status = 'expired', will_renew = false,
+         last_webhook_event_id = coalesce(v_event, s.last_webhook_event_id)
    where s.member_id = p_member
      and not (s.original_transaction_id = any (v_keys))
      and s.status in ('active', 'grace', 'canceled_but_active');
@@ -132,11 +145,43 @@ begin
 
   if v_tier is distinct from coalesce(v_before, 'free') then
     perform private.write_service_audit('store:revenuecat', 'plan.changed', 'member', p_member,
-      jsonb_build_object('from', coalesce(v_before, 'free'), 'to', v_tier));
+      jsonb_build_object('from', coalesce(v_before, 'free'), 'to', v_tier,
+                         'webhook_event_id', v_event,
+                         'source', case when p_event is null then 'app' else 'webhook' end));
   end if;
   return private.member_tier(p_member)::text;
 end;
 $$;
-revoke all on function public.apply_store_state(uuid, jsonb) from public, anon, authenticated;
-grant execute on function public.apply_store_state(uuid, jsonb) to service_role;
+revoke all on function public.apply_store_state(uuid, jsonb, text) from public, anon, authenticated;
+grant execute on function public.apply_store_state(uuid, jsonb, text) to service_role;
+
+-- 2. When RevenueCat cannot be reached ------------------------------------------------------
+-- The webhook answers 500 so RevenueCat delivers the event again, but RevenueCat stops after about
+-- 80 minutes and the event itself is already recorded as processed. So each member whose plan
+-- could not be fetched also gets a state check, which FT-058's job works through.
+alter table private.webhook_reconcile_requests
+  drop constraint webhook_reconcile_requests_reason_check,
+  add constraint webhook_reconcile_requests_reason_check
+    check (reason in ('out_of_order', 'stale', 'transfer', 'apply_failed', 'lookup_failed'));
+
+create function public.request_store_check(p_members text[])
+returns void
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+begin
+  if p_members is null or cardinality(p_members) > 21
+     or exists (select 1 from unnest(p_members) m where coalesce(btrim(m), '') = '' or char_length(m) > 200) then
+    raise exception 'INVALID_REQUEST' using errcode = 'PT422';
+  end if;
+  insert into private.webhook_reconcile_requests (provider, subject, reason)
+  select 'revenuecat', m, 'lookup_failed' from unnest(p_members) m group by m
+  on conflict (provider, subject) do update
+    set reason = excluded.reason, requested_at = now();
+end;
+$$;
+revoke all on function public.request_store_check(text[]) from public, anon, authenticated;
+grant execute on function public.request_store_check(text[]) to service_role;
 

@@ -15,6 +15,7 @@ import postgres from 'postgres';
 
 import {
   createSyncPlanHandler,
+  databaseCheckRequester,
   databasePlanWriter,
   fetchStoreState,
   productFor,
@@ -287,6 +288,7 @@ describe("reading RevenueCat's answer", () => {
     await fetchStoreState(member, 'sk_example', {
       fetch: async (url, init) => {
         seen.push({ url, auth: new Headers(init.headers).get('authorization') ?? '' });
+        assert.ok(init.signal instanceof AbortSignal, 'the lookup has a time limit');
         return new Response(JSON.stringify(nothing));
       },
     });
@@ -299,10 +301,14 @@ describe("reading RevenueCat's answer", () => {
 describe('saving the plan', () => {
   it('only the server can save a plan; members and signed-out requests cannot', async () => {
     const [row] = await db`
-      select has_function_privilege('authenticated', 'public.apply_store_state(uuid, jsonb)', 'EXECUTE') as member,
-             has_function_privilege('anon', 'public.apply_store_state(uuid, jsonb)', 'EXECUTE') as anon,
-             has_function_privilege('service_role', 'public.apply_store_state(uuid, jsonb)', 'EXECUTE') as server`;
+      select has_function_privilege('authenticated', 'public.apply_store_state(uuid, jsonb, text)', 'EXECUTE') as member,
+             has_function_privilege('anon', 'public.apply_store_state(uuid, jsonb, text)', 'EXECUTE') as anon,
+             has_function_privilege('service_role', 'public.apply_store_state(uuid, jsonb, text)', 'EXECUTE') as server`;
     assert.deepEqual({ ...row }, { member: false, anon: false, server: true });
+    const [check] = await db`
+      select has_function_privilege('authenticated', 'public.request_store_check(text[])', 'EXECUTE') as member,
+             has_function_privilege('service_role', 'public.request_store_check(text[])', 'EXECUTE') as server`;
+    assert.deepEqual({ ...check }, { member: false, server: true });
     const asApp = createClient(local.API_URL!, PUBLISHABLE_KEY, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
@@ -379,10 +385,10 @@ describe('saving the plan', () => {
 });
 
 describe('the RevenueCat webhook', () => {
-  const sync = storeSync({ fetchState, save });
+  const sync = storeSync({ fetchState, save, requestCheck: databaseCheckRequester(server) });
   const handler = createWebhookHandler(revenueCat(RC_AUTH), {
     record: databaseRecorder(server),
-    afterRecord: (event) => sync([event.subject, ...(event.alsoAffects ?? [])]),
+    afterRecord: (event) => sync([event.subject, ...(event.alsoAffects ?? [])], event.id),
     log: () => {},
   });
   const deliver = (body: unknown, auth = RC_AUTH) =>
@@ -420,6 +426,23 @@ describe('the RevenueCat webhook', () => {
     assert.equal((await plan(member)).tier, 'spark');
   });
 
+  it('each plan change can be traced to the event that caused it', async () => {
+    const member = await addMember();
+    const id = randomUUID();
+    replies.set(member, eliteMonth);
+    assert.equal((await deliver(purchase(member, id))).status, 200);
+    const [row] = await db`
+      select w.id as event,
+             (select s.last_webhook_event_id from public.subscriptions s where s.member_id = ${member}) as purchase,
+             (select a.metadata from public.audit_log a
+               where a.subject_id = ${member} and a.action = 'plan.changed') as audit
+        from public.webhook_events w
+       where w.provider = 'revenuecat' and w.provider_event_id = ${id}`;
+    assert.equal(row!.purchase, row!.event);
+    assert.equal(row!.audit.webhook_event_id, row!.event);
+    assert.equal(row!.audit.source, 'webhook');
+  });
+
   it('a wrong secret is refused before RevenueCat is even asked', async () => {
     const member = await addMember();
     replies.set(member, eliteMonth);
@@ -433,10 +456,18 @@ describe('the RevenueCat webhook', () => {
     replies.delete(member);
     assert.equal((await deliver(purchase(member, id))).status, 500);
     assert.equal((await plan(member)).tier, 'free');
+    // In case RevenueCat gives up resending first, FT-058's job gets a state check.
+    const [check] = await db`select reason from private.webhook_reconcile_requests
+                              where provider = 'revenuecat' and subject = ${member}`;
+    assert.equal(check?.reason, 'lookup_failed');
     replies.set(member, eliteMonth);
     // The same delivery again: a duplicate to the database, but the plan is fetched and saved.
     assert.equal((await deliver(purchase(member, id))).status, 200);
     assert.equal((await plan(member)).tier, 'elite');
+    // Saving the current state closes that check.
+    const [left] = await db`select count(*)::int as n from private.webhook_reconcile_requests
+                             where provider = 'revenuecat' and subject = ${member}`;
+    assert.equal(left!.n, 0);
     const [row] = await db`select count(*)::int as n from public.webhook_events
                             where provider = 'revenuecat' and subject = ${member}`;
     assert.equal(row!.n, 1);
@@ -503,6 +534,9 @@ describe('sync-plan, called by the app after a purchase or restore', () => {
     assert.equal(res.status, 200);
     assert.deepEqual(await res.json(), { tier: 'elite' });
     assert.equal((await plan(member)).tier, 'elite');
+    const [audit] = await db`select metadata from public.audit_log
+                              where subject_id = ${member} and action = 'plan.changed'`;
+    assert.equal(audit!.metadata.source, 'app');
   });
 
   it('refuses a missing or unknown token, and anything but POST', async () => {

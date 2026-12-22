@@ -137,6 +137,11 @@ jest.mock('react-native-purchases', () => ({
     getOfferings: jest.fn(async () => ({ current: null, all: {} })),
     purchasePackage: jest.fn(),
     restorePurchases: jest.fn(async () => ({})),
+    getCustomerInfo: jest.fn(async () => ({ entitlements: { active: {} } })),
   },
-  PURCHASES_ERROR_CODE: { PURCHASE_CANCELLED_ERROR: '1', PAYMENT_PENDING_ERROR: '20' },
+  PURCHASES_ERROR_CODE: {
+    PURCHASE_CANCELLED_ERROR: '1',
+    STORE_PROBLEM_ERROR: '2',
+    PAYMENT_PENDING_ERROR: '20',
+  },
 }));

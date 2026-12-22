@@ -284,6 +284,24 @@ entitlements, `spark` and `elite`:
 Google products set up after February 2023 arrive as `<product>:<base plan>`; the part before the
 colon is what counts. Put all six in one RevenueCat offering marked current.
 
+Changing plan or term must replace the old subscription, not add a second one:
+
+- App Store: put all six products in **one subscription group**, Elite above Spark, so the store
+  swaps one for the other itself.
+- Google Play: the app passes the member's current product as `oldProductIdentifier`
+  (`buyPlan` in `src/lib/purchases.ts`).
+
+Two RevenueCat project settings still need a decision before launch (open with Parveen):
+
+- **Sandbox testing access.** By default a sandbox purchase unlocks a plan like a real one.
+  Only TestFlight, development builds and App Review can make sandbox purchases, never a store
+  build bought by the public. App Review needs it to work, so the suggestion is to leave it open
+  and accept that testers get plans for free.
+- **Restore behaviour.** By default a restore moves the purchase to whoever is signed in, so two
+  members sharing a store account could take each other's plan. The suggestion is to move it
+  only when the store account has no active subscription. The server follows whatever RevenueCat
+  decides, through the TRANSFER event, so this is a settings choice, not a code change.
+
 To set up an environment:
 
 1. In RevenueCat, add the products and entitlements above, and a webhook to

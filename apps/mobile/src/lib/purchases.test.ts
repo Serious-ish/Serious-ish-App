@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import Purchases from 'react-native-purchases';
 
 import { ApiError, edge } from './api';
@@ -106,9 +107,70 @@ describe('buying a plan', () => {
     expect(edge).not.toHaveBeenCalled();
   });
 
-  it('a store error is a failure the screen can show', async () => {
+  it('a store problem part-way is checked with the server, never reported as not charged', async () => {
     jest.mocked(Purchases.purchasePackage).mockRejectedValue({ code: '2' });
+    serverSays('elite');
+    await expect(buyPlan(elite)).resolves.toEqual({ kind: 'confirmed', tier: 'elite' });
+    serverSays('free');
+    await expect(buyPlan(elite)).resolves.toEqual({ kind: 'waiting' });
+    jest.mocked(edge).mockRejectedValue(new ApiError('OFFLINE', null));
+    await expect(buyPlan(elite)).resolves.toEqual({ kind: 'waiting' });
+  });
+
+  it('any other store error is a failure the screen can show', async () => {
+    jest.mocked(Purchases.purchasePackage).mockRejectedValue({ code: '5' });
     await expect(buyPlan(elite)).resolves.toMatchObject({ kind: 'failed' });
+    expect(edge).not.toHaveBeenCalled();
+  });
+});
+
+describe('changing plan on Google Play', () => {
+  const asAndroid = () => jest.replaceProperty(Platform, 'OS', 'android');
+  const current = (productIdentifier: string, store = 'PLAY_STORE') =>
+    jest.mocked(Purchases.getCustomerInfo).mockResolvedValue({
+      entitlements: { active: { spark: { productIdentifier, store } } },
+    } as never);
+
+  beforeEach(() => {
+    jest.mocked(Purchases.purchasePackage).mockResolvedValue({} as never);
+    serverSays('elite');
+  });
+  afterEach(() => jest.restoreAllMocks());
+
+  it('names the subscription it replaces, so the member is not charged for two', async () => {
+    asAndroid();
+    current('spark_month:monthly');
+    await buyPlan(elite);
+    expect(Purchases.purchasePackage).toHaveBeenCalledWith(elite.pkg, null, {
+      oldProductIdentifier: 'spark_month',
+    });
+  });
+
+  it('a first purchase, or the App Store, names nothing', async () => {
+    jest
+      .mocked(Purchases.getCustomerInfo)
+      .mockResolvedValue({ entitlements: { active: {} } } as never);
+    const android = asAndroid();
+    await buyPlan(elite);
+    expect(Purchases.purchasePackage).toHaveBeenLastCalledWith(elite.pkg, null, null);
+    android.restore();
+    jest.mocked(Purchases.getCustomerInfo).mockClear();
+    current('spark_month');
+    await buyPlan(elite);
+    expect(Purchases.getCustomerInfo).not.toHaveBeenCalled();
+    expect(Purchases.purchasePackage).toHaveBeenLastCalledWith(elite.pkg, null, null);
+  });
+});
+
+describe('a RevenueCat log-in that failed', () => {
+  it('is tried again before the next purchase call', async () => {
+    const next = '00000000-0000-4000-8000-000000000003';
+    jest.mocked(Purchases.logIn).mockRejectedValueOnce(new Error('offline'));
+    await expect(startPurchases(next)).rejects.toThrow('offline');
+    jest.mocked(Purchases.getOfferings).mockResolvedValue({ current: null } as never);
+    await loadPlanOptions();
+    expect(Purchases.logIn).toHaveBeenLastCalledWith(next);
+    expect(Purchases.logIn).toHaveBeenCalledTimes(2);
   });
 });
 

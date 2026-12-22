@@ -54,11 +54,15 @@ export type PurchaseOutcome =
 
 const publicKey = () => (Platform.OS === 'ios' ? env.revenueCatIosKey : env.revenueCatAndroidKey);
 
+// Who RevenueCat is logged in as, and who it should be. They differ when a log-in failed (say the
+// phone was offline while switching members); every purchase call tries again first.
 let configuredFor: string | null = null;
+let wanted: string | null = null;
 
 // Logs in to RevenueCat as the member, so every purchase is tied to their member ID and the
 // server can look it up. Call when a member signs in; safe to call again.
 export async function startPurchases(memberId: string): Promise<boolean> {
+  wanted = memberId;
   const apiKey = publicKey();
   if (!apiKey) return false;
   if (configuredFor === memberId) return true;
@@ -71,8 +75,16 @@ export async function startPurchases(memberId: string): Promise<boolean> {
   return true;
 }
 
+// Logged in as the signed-in member, retrying a log-in that failed earlier.
+async function ready(): Promise<boolean> {
+  if (wanted === null) return false;
+  if (configuredFor === wanted) return true;
+  return startPurchases(wanted).catch(() => false);
+}
+
 // On sign-out, so the next person on this phone cannot use or see the last member's purchases.
 export async function stopPurchases(): Promise<void> {
+  wanted = null;
   if (configuredFor === null) return;
   configuredFor = null;
   if (!(await Purchases.isAnonymous().catch(() => true))) {
@@ -82,7 +94,7 @@ export async function stopPurchases(): Promise<void> {
 
 // What is on sale now, from the store, for the plans screen (FT-059).
 export async function loadPlanOptions(): Promise<PlanOption[]> {
-  if (configuredFor === null) return [];
+  if (!(await ready())) return [];
   const offerings = await Purchases.getOfferings();
   return (offerings.current?.availablePackages ?? []).flatMap((pkg) => {
     const product = PRODUCTS[pkg.product.identifier.split(':')[0] ?? ''];
@@ -108,22 +120,50 @@ async function confirmWithServer(): Promise<Tier | null> {
 export const planKeys = { mine: ['my-plan'] } as const;
 
 export async function buyPlan(option: PlanOption): Promise<PurchaseOutcome> {
-  if (configuredFor === null) return { kind: 'unavailable' };
+  if (!(await ready())) return { kind: 'unavailable' };
   try {
-    await Purchases.purchasePackage(option.pkg);
+    // Google Play treats a new product as a second subscription unless told which one it
+    // replaces, so a change of plan or term names the member's current one. On the App Store all
+    // six products are one subscription group, so the store replaces it itself.
+    const replaces = Platform.OS === 'android' ? await currentGoogleProduct() : null;
+    await Purchases.purchasePackage(
+      option.pkg,
+      null,
+      replaces && replaces !== baseId(option.pkg.product.identifier)
+        ? { oldProductIdentifier: replaces }
+        : null,
+    );
   } catch (error) {
     const code = (error as { code?: string }).code;
     if (code === PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR) return { kind: 'cancelled' };
     if (code === PURCHASES_ERROR_CODE.PAYMENT_PENDING_ERROR) return { kind: 'waiting' };
+    // The store had a problem part-way: the member may or may not have been charged. Ask the
+    // server before saying it failed.
+    if (code === PURCHASES_ERROR_CODE.STORE_PROBLEM_ERROR) {
+      const outcome = await settle(option.tier);
+      return outcome.kind === 'confirmed' ? outcome : { kind: 'waiting' };
+    }
     return { kind: 'failed', error };
   }
   return settle(option.tier);
 }
 
+const baseId = (storeProductId: string) => storeProductId.split(':')[0] ?? storeProductId;
+
+// The member's current Google Play subscription among the six, as Google names it (without the
+// base plan), or null for none.
+async function currentGoogleProduct(): Promise<string | null> {
+  const info = await Purchases.getCustomerInfo();
+  const active = Object.values(info.entitlements.active).find(
+    (e) => e.store === 'PLAY_STORE' && baseId(e.productIdentifier) in PRODUCTS,
+  );
+  return active ? baseId(active.productIdentifier) : null;
+}
+
 // Restores the store account's purchases to this member, then asks the server for the result.
 // The restore screen and its messages are FT-060.
 export async function restorePlans(): Promise<PurchaseOutcome> {
-  if (configuredFor === null) return { kind: 'unavailable' };
+  if (!(await ready())) return { kind: 'unavailable' };
   try {
     await Purchases.restorePurchases();
   } catch (error) {

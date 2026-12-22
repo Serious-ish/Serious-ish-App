@@ -16,7 +16,12 @@ import { createClient } from 'npm:@supabase/supabase-js@2.119.0';
 
 import { createWebhookHandler, databaseRecorder } from '../_shared/webhook.ts';
 import { revenueCat } from '../_shared/webhook-providers.ts';
-import { databasePlanWriter, fetchStoreState, storeSync } from '../_shared/store-plan.ts';
+import {
+  databaseCheckRequester,
+  databasePlanWriter,
+  fetchStoreState,
+  storeSync,
+} from '../_shared/store-plan.ts';
 
 const server = createClient(required('SUPABASE_URL'), required('SUPABASE_SERVICE_ROLE_KEY'), {
   auth: { persistSession: false, autoRefreshToken: false },
@@ -25,12 +30,13 @@ const secretKey = required('REVENUECAT_SECRET_API_KEY');
 const sync = storeSync({
   fetchState: (member) => fetchStoreState(member, secretKey),
   save: databasePlanWriter(server),
+  requestCheck: databaseCheckRequester(server),
 });
 
 Deno.serve(
   createWebhookHandler(revenueCat(Deno.env.get('REVENUECAT_WEBHOOK_AUTH')), {
     record: databaseRecorder(server),
-    afterRecord: (event) => sync([event.subject, ...(event.alsoAffects ?? [])]),
+    afterRecord: (event) => sync([event.subject, ...(event.alsoAffects ?? [])], event.id),
   }),
 );
 

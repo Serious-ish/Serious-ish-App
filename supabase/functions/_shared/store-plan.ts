@@ -146,6 +146,8 @@ export type FetchLike = (url: string, init: RequestInit) => Promise<Response>;
 
 export class StoreUnavailableError extends Error {}
 
+export const LOOKUP_TIMEOUT_MS = 10_000;
+
 // Fetches one member's current state from RevenueCat. Throws StoreUnavailableError if RevenueCat
 // cannot be reached or does not answer with a subscriber, so the caller can try again.
 export async function fetchStoreState(
@@ -158,7 +160,12 @@ export async function fetchStoreState(
   try {
     res = await doFetch(
       `https://api.revenuecat.com/v1/subscribers/${encodeURIComponent(memberId)}`,
-      { headers: { Authorization: `Bearer ${secretKey}`, Accept: 'application/json' } },
+      {
+        headers: { Authorization: `Bearer ${secretKey}`, Accept: 'application/json' },
+        // RevenueCat gives up on a webhook after 60 seconds, and a transfer looks up several
+        // members in a row, so one slow answer must not use it all.
+        signal: AbortSignal.timeout(LOOKUP_TIMEOUT_MS),
+      },
     );
   } catch {
     throw new StoreUnavailableError('unreachable');
@@ -171,11 +178,18 @@ export async function fetchStoreState(
 
 // Saves a state with the server key. Returns the plan now in force, or null if the member does
 // not exist (an app user RevenueCat knows that is not, or no longer, a member).
+// eventId is RevenueCat's ID for the webhook event that led to this check, so every plan change can
+// be traced to it (FT-058); null when the member's app asked (sync-plan).
 export function databasePlanWriter(client: RpcClient) {
-  return async (memberId: string, state: StoreState): Promise<Tier | 'free' | null> => {
+  return async (
+    memberId: string,
+    state: StoreState,
+    eventId: string | null = null,
+  ): Promise<Tier | 'free' | null> => {
     const { data, error } = await client.rpc('apply_store_state', {
       p_member: memberId,
       p_state: state,
+      p_event: eventId,
     });
     if (error) throw new Error('apply_store_state failed');
     return data as Tier | 'free' | null;
@@ -184,14 +198,37 @@ export function databasePlanWriter(client: RpcClient) {
 
 // Fetch and save, for each member named. Anonymous RevenueCat users are skipped: they are not
 // members and have no plan here.
+//
+// If a lookup fails, every member not yet saved gets a state check (FT-058) before the error goes
+// back to the webhook, which answers 500 so RevenueCat delivers it again. RevenueCat stops after
+// about 80 minutes; the state check means a renewal is not lost if it is still failing then.
 export function storeSync(deps: {
   fetchState: (memberId: string) => Promise<StoreState>;
-  save: (memberId: string, state: StoreState) => Promise<Tier | 'free' | null>;
+  save: (
+    memberId: string,
+    state: StoreState,
+    eventId?: string | null,
+  ) => Promise<Tier | 'free' | null>;
+  requestCheck?: (memberIds: string[]) => Promise<void>;
 }) {
-  return async (memberIds: string[]): Promise<void> => {
-    for (const id of [...new Set(memberIds)].filter((m) => MEMBER_ID.test(m))) {
-      await deps.save(id.toLowerCase(), await deps.fetchState(id));
+  return async (memberIds: string[], eventId: string | null = null): Promise<void> => {
+    const members = [...new Set(memberIds)].filter((m) => MEMBER_ID.test(m));
+    for (const [i, id] of members.entries()) {
+      try {
+        await deps.save(id.toLowerCase(), await deps.fetchState(id), eventId);
+      } catch (error) {
+        await deps.requestCheck?.(members.slice(i).map((m) => m.toLowerCase())).catch(() => {});
+        throw error;
+      }
     }
+  };
+}
+
+// Queues a state check for members whose plan could not be fetched.
+export function databaseCheckRequester(client: RpcClient) {
+  return async (memberIds: string[]): Promise<void> => {
+    const { error } = await client.rpc('request_store_check', { p_members: memberIds });
+    if (error) throw new Error('request_store_check failed');
   };
 }
 
