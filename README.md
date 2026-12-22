@@ -232,8 +232,9 @@ sign-in check is off for both functions, so a member's token never counts as pro
 never logged or stored; the database keeps a SHA-256 fingerprint.
 
 The vendor's signature format is a placeholder until the vendor contract (FD-002) confirms it;
-only `_shared/webhook-providers.ts` changes then. What each event changes arrives with plans
-(FT-056) and the age check (FT-019) in `private.apply_webhook_event`.
+only `_shared/webhook-providers.ts` changes then. What an age-check event changes arrives with
+the age check (FT-019) in `private.apply_webhook_event`. A RevenueCat event never sets a plan
+itself: see [Plans](#plans).
 
 To deploy, in this order:
 
@@ -243,6 +244,77 @@ To deploy, in this order:
 3. `pnpm exec supabase functions deploy revenuecat-webhook verification-webhook --remote=<ref>`.
 
 Locally, `supabase/functions/.env` needs test values for both.
+
+### Plans
+
+Spark and Elite are sold through the App Store and Google Play with RevenueCat (FT-056). The
+store takes the payment; the server alone decides the plan, and only from RevenueCat's current
+state:
+
+1. The app logs in to RevenueCat with the member's ID (`src/lib/purchases.ts`, started from the
+   session) using only the public SDK key.
+2. After a verified webhook, `revenuecat-webhook` records the event as above, then fetches the
+   current state of every member it names from RevenueCat's `GET /v1/subscribers/{id}` with
+   `REVENUECAT_SECRET_API_KEY`, and saves it with `public.apply_store_state`
+   (`supabase/functions/_shared/store-plan.ts`). If RevenueCat cannot be reached the webhook
+   answers 500 and RevenueCat delivers it again; the retry is a duplicate to the database but
+   the plan is fetched again.
+3. After a purchase or restore the app calls `sync-plan`, which does the same check for the
+   signed-in member only, so the plan unlocks without waiting for the webhook. Until the server
+   confirms it the purchase shows as waiting.
+
+`apply_store_state` keeps one entitlement per member (what every feature reads, through
+`private.member_tier`) and the purchase history in `subscriptions`. An answer older than the
+last one saved is ignored, a product that no longer appears is marked expired, and a refund ends
+access only when the store ends the entitlement. Duplicates, late or out-of-order events and
+transfers therefore all end in RevenueCat's current answer.
+
+The six products use the same IDs in App Store Connect, Google Play and RevenueCat, with two
+entitlements, `spark` and `elite`:
+
+| Product         | Entitlement | Term     |
+| --------------- | ----------- | -------- |
+| `spark_week`    | `spark`     | 1 week   |
+| `spark_month`   | `spark`     | 1 month  |
+| `spark_quarter` | `spark`     | 3 months |
+| `elite_week`    | `elite`     | 1 week   |
+| `elite_month`   | `elite`     | 1 month  |
+| `elite_quarter` | `elite`     | 3 months |
+
+Google products set up after February 2023 arrive as `<product>:<base plan>`; the part before the
+colon is what counts. Put all six in one RevenueCat offering marked current.
+
+Changing plan or term must replace the old subscription, not add a second one:
+
+- App Store: put all six products in **one subscription group**, Elite above Spark, so the store
+  swaps one for the other itself.
+- Google Play: the app passes the member's current product as `oldProductIdentifier`
+  (`buyPlan` in `src/lib/purchases.ts`).
+
+Two RevenueCat project settings, decided 22 December 2026:
+
+- **Sandbox testing access: open to everyone.** A sandbox purchase unlocks a plan like a real
+  one. Only TestFlight, development builds and App Review can make sandbox purchases, never a
+  store build bought by the public, and App Review needs it to work. Testers get plans for free.
+- **Restore behaviour: transfer only if there are no active subscriptions.** A restore moves a
+  purchase to the member signed in only when its current owner has no active plan, so two members
+  sharing a store account cannot take each other's live plan. The server follows whatever
+  RevenueCat decides, through the TRANSFER event, so changing this later is a setting, not code.
+
+To set up an environment:
+
+1. In RevenueCat, add the products and entitlements above, and a webhook to
+   `https://<ref>.supabase.co/functions/v1/revenuecat-webhook` with the Authorization header set
+   to the `REVENUECAT_WEBHOOK_AUTH` value.
+2. Set `REVENUECAT_WEBHOOK_AUTH` and `REVENUECAT_SECRET_API_KEY` with
+   `pnpm exec supabase secrets set --remote=<ref>`.
+3. `pnpm exec supabase functions deploy revenuecat-webhook sync-plan --remote=<ref>`.
+4. Put the public SDK keys in `EXPO_PUBLIC_REVENUECAT_IOS_KEY` and
+   `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` for the build. `react-native-purchases` is a native
+   module, so purchases need a development build, not Expo Go.
+
+The tests never call RevenueCat: `supabase/tests/api/store-plans.test.ts` gives the code replies
+shaped like RevenueCat's and runs the rest against the local database.
 
 ### Staff access and alerts
 
@@ -876,7 +948,7 @@ Supabase's servers.
 | `VERIFICATION_WEBHOOK_SECRET`  | Secret                      | Adi     | `verification-webhook`                         | Proves a result really came from the vendor       |
 | `VERIFICATION_TEMPLATE_ID`     | Secret                      | Adi     | `start-verification`                           | The vendor's selfie-age and ID-fallback flow      |
 | `REVENUECAT_WEBHOOK_AUTH`      | Secret                      | Adi     | `revenuecat-webhook`                           | Long random value RevenueCat sends in a header    |
-| `REVENUECAT_SECRET_API_KEY`    | Secret                      | Adi     | `revenuecat-webhook`                           | Server key for subscriber lookups                 |
+| `REVENUECAT_SECRET_API_KEY`    | Secret                      | Adi     | `revenuecat-webhook`, `sync-plan`              | Server key for subscriber lookups                 |
 | `AWS_ACCESS_KEY_ID`            | Secret                      | Adi     | `screen-photo`                                 | Narrow AWS user: Rekognition only                 |
 | `AWS_SECRET_ACCESS_KEY`        | Secret                      | Adi     | `screen-photo`                                 | Its secret                                        |
 | `AWS_REGION`                   | Secret store, not sensitive | Adi     | `screen-photo`                                 | `ca-central-1`                                    |

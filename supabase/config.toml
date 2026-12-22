@@ -391,6 +391,11 @@ verify_jwt = false
 [functions.purge-files]
 verify_jwt = false
 
+# Plan check after a purchase or restore (FT-056). Only a signed-in member may call it, and only
+# for their own plan, so Supabase's sign-in check stays on.
+[functions.sync-plan]
+verify_jwt = true
+
 [analytics]
 enabled = true
 port = 54327
