@@ -499,14 +499,14 @@ isOneToOne: true
                   ]
                 },"photos": {
                   Row: {
-                    "created_at": string,"height_px": number | null,"id": string,"member_id": string,"moderation_status": Database["public"]['Enums']["photo_status"],"position": number,"rejection_reason": string | null,"replaces": string | null,"screening_labels": Json | null,"screening_provider": string | null,"storage_path": string,"updated_at": string,"width_px": number | null
+                    "created_at": string,"height_px": number | null,"id": string,"member_id": string,"moderation_changed_at": string,"moderation_status": Database["public"]['Enums']["photo_status"],"position": number,"rejection_reason": string | null,"replaces": string | null,"screening_labels": Json | null,"screening_provider": string | null,"storage_path": string,"updated_at": string,"width_px": number | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"height_px"?: number | null,"id"?: string,"member_id": string,"moderation_status"?: Database["public"]['Enums']["photo_status"],"position": number,"rejection_reason"?: string | null,"replaces"?: string | null,"screening_labels"?: Json | null,"screening_provider"?: string | null,"storage_path": string,"updated_at"?: string,"width_px"?: number | null
+                    "created_at"?: string,"height_px"?: number | null,"id"?: string,"member_id": string,"moderation_changed_at"?: string,"moderation_status"?: Database["public"]['Enums']["photo_status"],"position": number,"rejection_reason"?: string | null,"replaces"?: string | null,"screening_labels"?: Json | null,"screening_provider"?: string | null,"storage_path": string,"updated_at"?: string,"width_px"?: number | null
                   }
                   Update: {
-                    "created_at"?: string,"height_px"?: number | null,"id"?: string,"member_id"?: string,"moderation_status"?: Database["public"]['Enums']["photo_status"],"position"?: number,"rejection_reason"?: string | null,"replaces"?: string | null,"screening_labels"?: Json | null,"screening_provider"?: string | null,"storage_path"?: string,"updated_at"?: string,"width_px"?: number | null
+                    "created_at"?: string,"height_px"?: number | null,"id"?: string,"member_id"?: string,"moderation_changed_at"?: string,"moderation_status"?: Database["public"]['Enums']["photo_status"],"position"?: number,"rejection_reason"?: string | null,"replaces"?: string | null,"screening_labels"?: Json | null,"screening_provider"?: string | null,"storage_path"?: string,"updated_at"?: string,"width_px"?: number | null
                   }
                   Relationships: [
                     {
@@ -897,7 +897,15 @@ isOneToOne: false
               "min_label_confidence": number,"photo_id": string,"position": number,"storage_path": string
             }[]
                            },
+"claim_retention_files":
+{ Args: { "p_limit"?: number }; Returns: {
+              "attempts": number,"bucket": string,"id": string,"path": string
+            }[]
+                           },
 "complete_ops_alert":
+{ Args: { "p_error"?: string,"p_id": string }; Returns: undefined
+                           },
+"complete_retention_file":
 { Args: { "p_error"?: string,"p_id": string }; Returns: undefined
                            },
 "create_photo_slot":
@@ -987,6 +995,14 @@ isOneToOne: false
                            },
 "request_support":
 { Args: { "p_details": string,"p_type": string }; Returns: string
+                           },
+"retention_failures":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "attempts": number,"first_failed_at": string,"id": string,"last_error": string,"last_failed_at": string,"step": string,"subject_id": string
+            }[]
+                           },
+"retry_retention_failure":
+{ Args: { "p_failure": string }; Returns: boolean
                            },
 "save_my_date_of_birth":
 { Args: { "p_date": string }; Returns: string

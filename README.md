@@ -334,6 +334,62 @@ How long it is kept, with the approved starting values in `app_config.evidence_r
   count, or with a short code if it failed; a failed run deletes nothing and is retried the
   next day.
 
+### Retention and deletion
+
+The retention worker (FT-067, migration `20261228000100_retention_worker.sql`) erases data on
+the approved schedule in Security & Access 8.1. The values live in `app_config.retention_days`:
+
+| Data                      | Kept for                                                         |
+| ------------------------- | ---------------------------------------------------------------- |
+| A deleted account         | Hidden at once, erased within 30 days                            |
+| Rejected or removed photo | 30 days from the decision, unless a person is still reviewing it |
+| Chat after an unmatch     | 30 days, unless an open case points at one of its messages       |
+| Private export file       | 7 days after it is provided; then the link stops working         |
+| Report evidence           | Its own schedule and legal holds (above)                         |
+| Backups                   | Roll off about 35 days after that, as the privacy notice says    |
+
+How an account goes:
+
+1. **Hidden at once.** `private.begin_account_deletion(member)` sets the account to `deleted`,
+   signs it out everywhere, drops its push tokens, ends live matches and opens a
+   `deletion_requests` row whose `purge_after` deadline is 30 days away. Delete account (FT-070)
+   calls it after fresh proof.
+2. **Erased when due.** `run-retention-purge` runs daily at 04:37 UTC and starts on a request two
+   days before its deadline, so the files have time to go too. It erases the profile,
+   photos, prompts, identity, location, likes, matches, chats, blocks, consents, age-check
+   results, support requests, appeals and exports, and strips the sign-in record of its phone,
+   email, password, name and every way to sign in. What stays is the bare account ID, so case
+   and billing records still join; billing records are kept 6 years.
+3. **Open cases wait.** If the member is reported in a case that is not resolved (by name, or
+   through a message they sent), the request waits as `pending_hold` with the reason
+   `open_case`, and goes on the first run after the case is resolved. A chat that an open case
+   points at is kept, whoever is deleting. A message a report points at keeps its row, because
+   the report needs it, with the text replaced by "Message erased"; the case's own copy is the
+   sealed evidence.
+4. **Files last.** Supabase blocks deleting a file from SQL, so photo and export files are
+   queued and the `purge-files` function deletes them through the Storage API. The request says
+   `purging` until the last file is gone, and only then `completed` with `purged_at`. It never
+   claims an account is erased early.
+
+When something fails, the step is rolled back and retried (accounts on the next daily run,
+files with growing gaps, up to 8 tries). The first failure opens a staff task in
+`private.retention_failures` and emails the owner once (`retention_failed`). All failing files
+share one task, so a storage outage sends one email. The daily run also opens that task when a
+file has used its 8 tries or has waited over a day (a crashed function or a missing secret),
+so an account never sits in `purging` unnoticed. An admin lists
+open tasks with `select * from retention_failures();` and retries one with
+`select retry_retention_failure('<task id>');`, which is audited. Tasks, runs
+(`private.retention_purge_runs`) and alerts hold IDs, counts and short codes only.
+
+Setting it up on staging or production (once per environment, after the migration):
+
+1. **Function secret:** `pnpm exec supabase secrets set --remote=<ref> RETENTION_PURGE_SECRET=<value>`,
+   at least 32 random characters.
+2. **Deploy:** `pnpm exec supabase functions deploy purge-files --remote=<ref>`.
+3. **Vault:** in the SQL editor, store the same value as `retention_purge_secret` with
+   `select vault.create_secret('<value>', 'retention_purge_secret');`. `project_url` is already
+   there. Until both exist, files wait in the queue and their accounts stay `purging`.
+
 Rules for database changes (TRD 3.2, Security 4):
 
 - Never edit a migration that has been applied; add a new dated file.
@@ -832,6 +888,7 @@ Supabase's servers.
 | `MODERATION_BASE_URL`          | Secret store, not sensitive | Adi     | `notify-report`, `daily-summary`, `ops-alerts` | Moderation page address for email links           |
 | `OPS_ALERT_EMAILS`             | Secret                      | Parveen | `ops-alerts`                                   | Owner addresses for break-glass alerts            |
 | `OPS_ALERTS_SECRET`            | Secret                      | Adi     | `ops-alerts`                                   | Proves the caller is the database's alert job     |
+| `RETENTION_PURGE_SECRET`       | Secret                      | Adi     | `purge-files`                                  | Proves the caller is the database's purge job     |
 | `SEND_SMS_HOOK_SECRET`         | Secret                      | Adi     | `send-sms`                                     | Proves the caller is Supabase Auth's SMS hook     |
 | `PHONE_CODE_KEY`               | Secret                      | Adi     | `send-sms`, `verify-phone-code`                | Hashes our codes and seals Supabase's             |
 | `PHONE_TEST_NUMBERS`           | Local and staging only      | Adi     | `verify-phone-code`                            | Supabase test numbers; never set in production    |
