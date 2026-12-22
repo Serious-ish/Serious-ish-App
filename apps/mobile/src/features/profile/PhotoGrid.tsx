@@ -1,12 +1,21 @@
-import { border, icon, radius, space } from '@serious-ish/design-tokens';
+import {
+  deckSpace,
+  depth,
+  gutter,
+  palette,
+  photo as onPhoto,
+  radius,
+  space,
+} from '@serious-ish/design-tokens';
 import { Image } from 'expo-image';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { runOnJS, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 
 import { StatusBadge } from '@/components/ui/Badge';
-import { PlusIcon } from '@/components/ui/icons';
+import { Frost } from '@/components/ui/Frost';
+import { PlusBadge } from '@/components/ui/PlusBadge';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { Text } from '@/components/ui/Text';
 import { en } from '@/i18n/en';
@@ -14,10 +23,12 @@ import { useTheme } from '@/theme/useTheme';
 
 import { PHOTOS_MAX, type Photo, type Upload } from './photos';
 
-// The photo grid (Frontend Specification 7.5): 3 columns, 8 apart, 3:4 tiles. Hold a photo to
+// The photo grid, as the deck draws it: 3 columns, 10 apart, 3:4 tiles with corners of 20. Hold a photo to
 // lift it and drop it on another place; tapping it offers the same moves as buttons.
 const COLUMNS = 3;
-const GAP = space.xs;
+const GAP = deckSpace.inline;
+const CORNER = 20;
+const TAG = 7; // from the tile's edges to a tag on it
 const LIFT_MS = 250;
 
 const t = en.profile.photos;
@@ -56,8 +67,9 @@ export function PhotoGrid({
   onDrop: (photo: Photo, place: number) => void;
 }) {
   const { width: screen } = useWindowDimensions();
-  const width = Math.floor((screen - 2 * space.lg - (COLUMNS - 1) * GAP) / COLUMNS);
-  const size = { width, height: Math.round((width * 4) / 3) };
+  // Rounded down a hair, so three always fit on a line.
+  const width = Math.floor(((screen - 2 * gutter - (COLUMNS - 1) * GAP) / COLUMNS) * 100) / 100;
+  const size = { width, height: (width * 4) / 3 };
   // Uploads that have no place yet take the free ones, in the order they were chosen.
   const unplaced = uploads.filter((u) => !photos.some((p) => p.id === u.photo?.id));
   return (
@@ -117,6 +129,7 @@ function PhotoTile({
   const x = useSharedValue(0);
   const y = useSharedValue(0);
   const lifted = useSharedValue(false);
+  const [dragging, setDragging] = useState(false);
   const drop = (dx: number, dy: number) => {
     const place = placeAt(photo.position, dx, dy, size);
     if (place !== null && place !== photo.position) onDrop(photo, place);
@@ -126,6 +139,7 @@ function PhotoTile({
     onActivate: () => {
       'worklet';
       lifted.set(true);
+      runOnJS(setDragging)(true);
     },
     onUpdate: (e) => {
       'worklet';
@@ -144,6 +158,7 @@ function PhotoTile({
       x.set(0);
       y.set(0);
       lifted.set(false);
+      runOnJS(setDragging)(false);
     },
   });
   const lift = useAnimatedStyle(() => ({
@@ -151,7 +166,8 @@ function PhotoTile({
     transform: [
       { translateX: x.value },
       { translateY: y.value },
-      { scale: lifted.value ? 1.05 : 1 },
+      { rotate: lifted.value ? '3deg' : '0deg' },
+      { scale: lifted.value ? 1.04 : 1 },
     ],
   }));
 
@@ -163,6 +179,7 @@ function PhotoTile({
       <Animated.View style={lift}>
         <Tile
           size={size}
+          lifted={dragging}
           label={t.describe(photo.position, count, isCard ? `${t.card}, ${status}` : status)}
           onPress={() => onOpen(photo)}
         >
@@ -176,14 +193,28 @@ function PhotoTile({
             />
           )}
           {isCard && (
-            <View style={styles.card}>
-              <StatusBadge label={t.card} />
+            <View style={[styles.main, { backgroundColor: onPhoto.tag }]}>
+              {/* Tags on a photo look the same in both themes. */}
+              <Text variant="photoTag" control style={{ color: palette.light.ink }}>
+                {t.card}
+              </Text>
             </View>
           )}
+          {/* An approved photo speaks for itself, as in the deck. */}
           {paused || upload ? (
             <Progress upload={upload ?? { progress: 0, paused: true }} />
           ) : (
-            <StatusBadge kind={kinds[photo.moderation_status]} label={status} />
+            photo.moderation_status !== 'approved' && (
+              <StatusBadge kind={kinds[photo.moderation_status]} label={status} />
+            )
+          )}
+          {dragging && (
+            <View style={styles.dragging}>
+              <Frost kind="chip" style={styles.round} />
+              <Text variant="dragTag" control style={{ color: onPhoto.offWhite }}>
+                {t.dragging}
+              </Text>
+            </View>
           )}
         </Tile>
       </Animated.View>
@@ -193,10 +224,10 @@ function PhotoTile({
 
 function Progress({ upload }: { upload: Pick<Upload, 'progress' | 'paused'> }) {
   return upload.paused ? (
-    <Text variant="caption">{en.errors.P05}</Text>
+    <Text variant="hint">{en.errors.P05}</Text>
   ) : (
     <View style={styles.progress}>
-      <Text variant="caption">{t.uploading}</Text>
+      <Text variant="hint">{t.uploading}</Text>
       <ProgressBar label={t.uploading} progress={upload.progress} />
     </View>
   );
@@ -204,11 +235,13 @@ function Progress({ upload }: { upload: Pick<Upload, 'progress' | 'paused'> }) {
 
 function Tile({
   size,
+  lifted = false,
   label,
   onPress,
   children,
 }: {
   size: Size;
+  lifted?: boolean;
   label: string;
   onPress?: () => void;
   children: ReactNode;
@@ -219,7 +252,11 @@ function Tile({
       accessibilityRole={onPress ? 'button' : 'text'}
       accessibilityLabel={label}
       onPress={onPress}
-      style={[styles.tile, size, { backgroundColor: c.surf }]}
+      style={[
+        styles.tile,
+        size,
+        { backgroundColor: c.surf, boxShadow: lifted ? depth(c).lifted : depth(c).photo },
+      ]}
     >
       {children}
     </Pressable>
@@ -233,9 +270,14 @@ function AddTile({ size, onPress }: { size: Size; onPress: () => void }) {
       accessibilityRole="button"
       accessibilityLabel={t.add}
       onPress={onPress}
-      style={[styles.tile, styles.empty, size, { borderColor: c.muted }]}
+      style={[
+        styles.tile,
+        styles.empty,
+        size,
+        { backgroundColor: c.glass, boxShadow: depth(c).glass },
+      ]}
     >
-      <PlusIcon size={icon.md} color={c.ink} />
+      <PlusBadge />
     </Pressable>
   );
 }
@@ -243,17 +285,22 @@ function AddTile({ size, onPress }: { size: Size; onPress: () => void }) {
 const styles = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP },
   tile: {
-    borderRadius: radius.md,
+    borderRadius: CORNER,
     overflow: 'hidden',
     justifyContent: 'flex-end',
-    padding: space.xxs,
+    padding: TAG,
   },
-  empty: {
-    alignItems: 'center',
+  empty: { alignItems: 'center', justifyContent: 'center' },
+  main: {
+    position: 'absolute',
+    top: TAG,
+    left: TAG,
+    height: 24,
     justifyContent: 'center',
-    borderWidth: border.divider,
-    borderStyle: 'dashed',
+    paddingHorizontal: deckSpace.inline,
+    borderRadius: radius.pill,
   },
-  card: { position: 'absolute', top: space.xxs, left: space.xxs },
+  dragging: { height: 22, alignItems: 'center', justifyContent: 'center' },
+  round: { borderRadius: radius.pill },
   progress: { gap: space.xxs },
 });

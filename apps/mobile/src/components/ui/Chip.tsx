@@ -1,4 +1,4 @@
-import { border, icon, photo, radius, space } from '@serious-ish/design-tokens';
+import { depth, photo, radius, space } from '@serious-ish/design-tokens';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useTheme } from '@/theme/useTheme';
@@ -6,18 +6,17 @@ import { useTheme } from '@/theme/useTheme';
 import { TOUCH } from './constants';
 import { FocusRing, useFocusRing } from './focus';
 import { Frost } from './Frost';
-import { CheckIcon } from './icons';
 import { Text } from './Text';
 
-// 5.4 and 5.7: a selectable chip is 40 high (padded to a 48 touch area); a read-only chip is 32.
-const HEIGHT = 40;
+// The deck: a selectable chip is 38 high (padded to a 48 touch area), white with a soft shadow, and
+// red with a red glow once chosen. 5.7: a read-only chip is 32.
+const HEIGHT = 38;
 const READ_ONLY_HEIGHT = 32;
 const slop = (TOUCH - HEIGHT) / 2;
 
 type Props = { label: string; selected?: boolean; onPress?: () => void; onPhoto?: boolean };
 
-// Without onPress the chip is read-only. Selected chips have a check, so colour is never the
-// only signal (6.2). The "up to five" rule belongs to the screen that uses them.
+// Without onPress the chip is read-only. The screen reader hears checked or not. The "up to five" rule belongs to the screen that uses them.
 // onPhoto (read-only only): a frosted tag over a photo, the same in both themes (2.5).
 export function Chip({ label, selected = false, onPress, onPhoto = false }: Props) {
   const { c, mode } = useTheme();
@@ -44,8 +43,8 @@ export function Chip({ label, selected = false, onPress, onPhoto = false }: Prop
       style={({ pressed }) => [
         styles.chip,
         selected
-          ? { backgroundColor: pressed ? c.brandh : c.brand, borderColor: c.brand }
-          : { backgroundColor: pressed ? c.surf : c.raise, borderColor: c.line },
+          ? { backgroundColor: pressed ? c.brandh : c.brand, boxShadow: depth(c).small }
+          : { backgroundColor: pressed ? c.surf : c.raise, boxShadow: depth(c).chip },
       ]}
       {...focusProps}
     >
@@ -54,8 +53,7 @@ export function Chip({ label, selected = false, onPress, onPhoto = false }: Prop
         const tone = selected ? (pressed && mode === 'dark' ? 'bg' : 'onbrand') : 'ink';
         return (
           <>
-            {selected && <CheckIcon size={icon.sm} color={c[tone]} />}
-            <Text variant="label" control color={tone}>
+            <Text variant="chip" control color={tone}>
               {label}
             </Text>
             {focused && <FocusRing radius={radius.pill} />}
@@ -73,10 +71,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: space.xxs,
     paddingHorizontal: space.md,
     borderRadius: radius.pill,
-    borderWidth: border.divider,
   },
   round: { borderRadius: radius.pill },
   readOnly: {

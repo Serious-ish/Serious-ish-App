@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/Button';
+import { Glow } from '@/components/ui/Glow';
 import { WarningCircleIcon } from '@/components/ui/icons';
 import { Text } from '@/components/ui/Text';
 import { en } from '@/i18n/en';
@@ -33,6 +34,7 @@ export function Notice({ message, body, appeal = false, signOut: canSignOut = fa
         { backgroundColor: c.bg, paddingTop: insets.top, paddingBottom: space.lg + insets.bottom },
       ]}
     >
+      <Glow />
       <View style={styles.content}>
         <WarningCircleIcon size={icon.empty} color={c.err} />
         <Text variant="h3" accessibilityRole="header" style={styles.center}>

@@ -1,34 +1,22 @@
 import { space } from '@serious-ish/design-tokens';
-import { useQuery } from '@tanstack/react-query';
 import * as Location from 'expo-location';
 import { useState } from 'react';
-import { Linking, Modal, Platform, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Linking, Modal, Platform, StyleSheet, View } from 'react-native';
 import MapView, { type Region } from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/Button';
-import { Chip } from '@/components/ui/Chip';
 import { Dialog } from '@/components/ui/Dialog';
 import { Header } from '@/components/ui/Header';
 import { MapPinIcon } from '@/components/ui/icons';
 import { Text } from '@/components/ui/Text';
-import { FieldError, TextField } from '@/components/ui/TextField';
+import { ValueField } from '@/components/ui/TextField';
 import { en } from '@/i18n/en';
 import { useTheme } from '@/theme/useTheme';
 
-import {
-  feetAndInches,
-  HEIGHT_CM,
-  HOMETOWN_MAX,
-  profileKeys,
-  readProfileDraft,
-  type ProfileDraft,
-} from './profileSteps';
-import { StepFrame, useStepSave } from './StepFrame';
-
 // 'kept': saved before and not changed (the stored point is never readable, only its name);
 // 'point': chosen on the map; 'none': no location access, so the wider Toronto area (10.2b).
-type Place =
+export type Place =
   | { kind: 'unset' }
   | { kind: 'kept'; label: string }
   | { kind: 'point'; lat: number; lng: number }
@@ -37,84 +25,9 @@ type Place =
 // Two decimal places, about 1 km, before anything leaves the phone. The server rounds again.
 const round = (n: number) => Math.round(n * 100) / 100;
 
-export function BasicsForm({ age }: { age: number }) {
-  const draft = useQuery({ queryKey: profileKeys.draft, queryFn: readProfileDraft });
-  if (draft.isPending) return null;
-  return <Form age={age} draft={draft.data ?? null} />;
-}
-
-function Form({ age, draft }: { age: number; draft: ProfileDraft | null }) {
-  const { saving, error, save } = useStepSave(1);
-  const [place, setPlace] = useState<Place>(
-    draft ? { kind: 'kept', label: draft.area_label } : { kind: 'unset' },
-  );
-  const [hometown, setHometown] = useState(draft?.hometown ?? '');
-  const [height, setHeight] = useState(draft?.height_cm ? String(draft.height_cm) : '');
-  const [checked, setChecked] = useState(false);
-
-  const cm = height === '' ? null : Number(height);
-  const heightBad = cm !== null && (cm < HEIGHT_CM.min || cm > HEIGHT_CM.max);
-  const heightHelper =
-    cm !== null && !heightBad
-      ? en.basics.heightHelper(feetAndInches(cm).feet, feetAndInches(cm).inches)
-      : undefined;
-
-  const onContinue = () => {
-    setChecked(true);
-    if (place.kind === 'unset' || heightBad) return;
-    const answers: Record<string, unknown> = { hometown, height_cm: cm };
-    if (place.kind === 'point') answers.location = { lat: place.lat, lng: place.lng };
-    if (place.kind === 'none') answers.location = null;
-    void save(answers);
-  };
-
-  return (
-    <StepFrame
-      step={1}
-      title={en.basics.title}
-      intro={en.basics.intro}
-      onContinue={onContinue}
-      saving={saving}
-      error={error?.message}
-    >
-      <View style={styles.group}>
-        <Text variant="label">{en.basics.dateOfBirth}</Text>
-        <View style={styles.row}>
-          <Chip label={en.basics.age(age)} selected />
-        </View>
-        <Text variant="caption" color="muted">
-          {en.basics.saved}
-        </Text>
-      </View>
-      <LocationField
-        place={place}
-        onChange={setPlace}
-        error={checked && place.kind === 'unset' ? en.errors.P02! : undefined}
-      />
-      <TextField
-        label={en.basics.hometown}
-        value={hometown}
-        onChangeText={setHometown}
-        maxLength={HOMETOWN_MAX}
-        optional
-        autoCapitalize="words"
-      />
-      <TextField
-        label={en.basics.height}
-        value={height}
-        onChangeText={(text) => setHeight(text.replace(/\D/g, '').slice(0, 3))}
-        keyboardType="number-pad"
-        optional
-        helper={heightHelper}
-        error={checked && heightBad ? en.errors.P03! : undefined}
-      />
-    </StepFrame>
-  );
-}
-
 // Location (10.2b): why we ask, the phone's own prompt, then a small map to zoom to the
 // neighbourhood. Denied: an alert that results may be less relevant, with Settings or Continue.
-function LocationField({
+export function LocationField({
   place,
   onChange,
   error,
@@ -123,11 +36,13 @@ function LocationField({
   onChange: (place: Place) => void;
   error?: string;
 }) {
+  const { c } = useTheme();
   const [denied, setDenied] = useState(false);
   const [map, setMap] = useState<Region | null>(null);
   const [asking, setAsking] = useState(false);
 
   const choose = async () => {
+    if (asking) return;
     setAsking(true);
     try {
       const permission = await Location.requestForegroundPermissionsAsync();
@@ -155,16 +70,16 @@ function LocationField({
           : null;
 
   return (
-    <View style={styles.group}>
-      <Text variant="label">{en.basics.location}</Text>
-      {status ? <Text>{status}</Text> : <Text color="muted">{en.basics.locationWhy}</Text>}
-      <Button
-        label={status ? en.basics.changeLocation : en.basics.useLocation}
-        variant="secondary"
+    <>
+      <ValueField
+        label={en.basics.location}
+        value={status}
+        placeholder={en.basics.useLocation}
+        helper={status ? undefined : en.basics.locationWhy}
+        error={error}
+        suffix={asking && <ActivityIndicator color={c.ink} />}
         onPress={() => void choose()}
-        loading={asking}
       />
-      {error && <FieldError message={error} />}
       <Dialog
         visible={denied}
         title={en.basics.deniedTitle}
@@ -195,7 +110,7 @@ function LocationField({
           }}
         />
       )}
-    </View>
+    </>
   );
 }
 
@@ -247,8 +162,6 @@ function NeighbourhoodMap({
 }
 
 const styles = StyleSheet.create({
-  group: { gap: space.sm },
-  row: { flexDirection: 'row' },
   sheet: { flex: 1 },
   hint: { paddingHorizontal: space.lg, paddingBottom: space.md },
   map: { flex: 1 },

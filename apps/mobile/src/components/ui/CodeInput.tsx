@@ -1,4 +1,4 @@
-import { border, radius, space } from '@serious-ish/design-tokens';
+import { depth, space } from '@serious-ish/design-tokens';
 import { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
@@ -7,9 +7,11 @@ import { useTheme } from '@/theme/useTheme';
 import { FieldError } from './TextField';
 import { Text } from './Text';
 
-// 5.4: six boxes, each 46 wide and 56 high, 8 apart, digits in Sora 600 24 (FE-12).
+// Six boxes (FE-12) across the whole width, drawn as the deck's: 62 high, corners 18, 10 apart,
+// raised with no outline whether or not the digit is in. A red cursor marks the box being filled.
 const LENGTH = 6;
-const BOX = { width: 46, height: 56 };
+const BOX = { flex: 1, height: 62, borderRadius: 18 };
+const GAP = 10;
 
 type Props = {
   // Read by the screen reader; the screen's title says what the code is for.
@@ -26,6 +28,7 @@ type Props = {
 export function CodeInput({ label, value, onChangeText, onComplete, error, autoFocus }: Props) {
   const { c } = useTheme();
   const [focused, setFocused] = useState(false);
+  const shadows = depth(c);
 
   const update = (raw: string) => {
     const code = raw.replace(/\D/g, '').slice(0, LENGTH);
@@ -35,30 +38,32 @@ export function CodeInput({ label, value, onChangeText, onComplete, error, autoF
 
   return (
     <View style={styles.field}>
-      <View style={styles.row}>
+      <View>
         <View
           style={styles.boxes}
           accessibilityElementsHidden
           importantForAccessibility="no-hide-descendants"
         >
           {Array.from({ length: LENGTH }, (_, i) => {
-            const active = focused && i === Math.min(value.length, LENGTH - 1);
+            const active = focused && i === value.length;
             return (
               <View
                 key={i}
                 style={[
                   styles.box,
-                  { backgroundColor: c.raise },
-                  error
-                    ? { borderColor: c.err, borderWidth: border.focus }
-                    : active
-                      ? { borderColor: c.brand, borderWidth: border.focus }
-                      : { borderColor: c.muted, borderWidth: border.control },
+                  {
+                    backgroundColor: c.raise,
+                    boxShadow: error ? shadows.error : shadows.digit,
+                  },
                 ]}
               >
-                <Text variant="codeDigit" control>
-                  {value[i] ?? ''}
-                </Text>
+                {active ? (
+                  <View style={[styles.cursor, { backgroundColor: c.brand }]} />
+                ) : (
+                  <Text variant="codeDigit" control>
+                    {value[i] ?? ''}
+                  </Text>
+                )}
               </View>
             );
           })}
@@ -86,8 +91,8 @@ export function CodeInput({ label, value, onChangeText, onComplete, error, autoF
 
 const styles = StyleSheet.create({
   field: { gap: space.xs },
-  row: { alignSelf: 'flex-start' },
-  boxes: { flexDirection: 'row', gap: space.xs },
-  box: { ...BOX, borderRadius: radius.lg, alignItems: 'center', justifyContent: 'center' },
+  boxes: { flexDirection: 'row', gap: GAP },
+  box: { ...BOX, alignItems: 'center', justifyContent: 'center' },
+  cursor: { width: 2, height: 24, borderRadius: 1 },
   hidden: { color: 'transparent', backgroundColor: 'transparent' },
 });

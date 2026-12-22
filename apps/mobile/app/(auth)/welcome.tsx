@@ -1,129 +1,134 @@
-import { space } from '@serious-ish/design-tokens';
-import * as AppleAuthentication from 'expo-apple-authentication';
+import { artShadow, deckSpace, gutter, screenHalo } from '@serious-ish/design-tokens';
+import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Banner } from '@/components/ui/Banner';
+import { bottomSpace } from '@/components/patterns/StepScreen';
 import { Button } from '@/components/ui/Button';
+import { Glow } from '@/components/ui/Glow';
 import { Text } from '@/components/ui/Text';
-import { GoogleButton, SOCIAL_HEIGHT } from '@/features/auth/GoogleButton';
-import type { AuthProblem } from '@/features/auth/phoneAuth';
-import {
-  appleAvailable,
-  googleAvailable,
-  signInWith,
-  type Provider,
-} from '@/features/auth/socialAuth';
 import { en } from '@/i18n/en';
-import { openLegal } from '@/lib/legal';
 import { useTheme } from '@/theme/useTheme';
 
-// A02 Welcome (FT-013, FT-015): the wordmark and a one-line headline, centred (Frontend
-// Specification 3.4), with "Continue with phone", Apple (iPhone only) and Google, and links to the
-// Terms and Privacy Policy. Closing the Apple or Google sheet shows nothing (A12); a failure shows
-// A13 above the buttons. Once signed in, the status gate opens the next screen.
+const phoneArt = require('../../assets/images/welcome-phone.png');
+const heartArt = require('../../assets/images/welcome-heart.png');
+
+// The deck's measurements (screen 01). The illustration is drawn for a 349 by 340 box and stands on
+// the button; a phone with less room than the deck's 852 shrinks it.
+const TOP = 60; // the empty bar above the title
+const ART = 340;
+const HALO = 300;
+const ROOM = 450;
+
+// A02 Welcome (FT-013), as the deck draws it: the headline, the illustration, "Create an account" and
+// "I already have an account". Google and Apple are on the next screen, under the number.
 export default function Welcome() {
-  const { c, mode } = useTheme();
+  const { c } = useTheme();
   const insets = useSafeAreaInsets();
-  const [apple, setApple] = useState(false);
-  const [busy, setBusy] = useState<Provider | null>(null);
-  const [problem, setProblem] = useState<AuthProblem | null>(null);
-
-  useEffect(() => {
-    void appleAvailable().then(setApple);
-  }, []);
-
-  const signIn = async (provider: Provider) => {
-    if (busy) return;
-    setBusy(provider);
-    setProblem(null);
-    setProblem(await signInWith(provider));
-    setBusy(null);
-  };
+  const { height } = useWindowDimensions();
+  const bottom = bottomSpace(insets.bottom);
+  // What is left between the tagline and the button: the deck's 852 leaves 450.
+  const room = ROOM + (height - 852) - (insets.top - 54) - (bottom - 32);
+  const scale = Math.max(0.4, Math.min(1, room / ROOM));
 
   return (
-    <View
-      style={[
-        styles.screen,
-        {
-          backgroundColor: c.bg,
-          paddingTop: insets.top + space['5xl'],
-          paddingBottom: insets.bottom + space.lg,
-        },
-      ]}
-    >
-      <View style={styles.headline}>
-        <Text variant="displayL" accessibilityRole="header" style={styles.centred}>
-          {en.auth.wordmark}
-        </Text>
-        <Text variant="bodyL" color="muted" style={styles.centred}>
-          {en.auth.tagline}
-        </Text>
-      </View>
-      <View style={styles.actions}>
-        {problem && <Banner kind="error" message={problem.message} />}
-        <Button label={en.auth.continueWithPhone} onPress={() => router.push('/phone')} />
-        {apple && (
-          <AppleAuthentication.AppleAuthenticationButton
-            // Apple's rules: black on light screens, white on dark. A new key redraws it when the
-            // theme changes, which the native button doesn't do by itself.
-            key={mode}
-            buttonType={AppleAuthentication.AppleAuthenticationButtonType.CONTINUE}
-            buttonStyle={
-              mode === 'dark'
-                ? AppleAuthentication.AppleAuthenticationButtonStyle.WHITE
-                : AppleAuthentication.AppleAuthenticationButtonStyle.BLACK
-            }
-            cornerRadius={SOCIAL_HEIGHT / 2}
-            style={styles.apple}
-            onPress={() => signIn('apple')}
-          />
-        )}
-        {googleAvailable() && (
-          <GoogleButton busy={busy === 'google'} onPress={() => signIn('google')} />
-        )}
-        <Text variant="caption" color="muted" style={styles.centred}>
-          {en.auth.agreement(
-            <Text
-              key="terms"
-              variant="caption"
-              style={styles.link}
-              accessibilityRole="link"
-              onPress={() => openLegal('terms')}
-            >
-              {en.auth.terms}
-            </Text>,
-            <Text
-              key="privacy"
-              variant="caption"
-              style={styles.link}
-              accessibilityRole="link"
-              onPress={() => openLegal('privacy')}
-            >
-              {en.auth.privacy}
-            </Text>,
-          )}
-        </Text>
-        {__DEV__ && (
+    <View style={[styles.screen, { backgroundColor: c.bg }]}>
+      <Glow />
+      <ScrollView
+        contentContainerStyle={[
+          styles.body,
+          { paddingTop: insets.top + TOP, paddingBottom: bottom },
+        ]}
+      >
+        <View style={styles.headline}>
+          <Text
+            variant="displayL"
+            accessibilityRole="header"
+            // The component gallery, in development builds only.
+            onLongPress={__DEV__ ? () => router.push('/gallery') : undefined}
+          >
+            {en.auth.headline}
+          </Text>
+          <Text variant="intro" color="muted">
+            {en.auth.tagline}
+          </Text>
+        </View>
+        <View
+          style={[styles.art, { minHeight: ART * scale }]}
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+        >
+          <View style={[styles.frame, { transform: [{ scale }] }]}>
+            <View
+              style={[
+                styles.halo,
+                { experimental_backgroundImage: screenHalo(c.surf, `${c.surf}00`) },
+              ]}
+            />
+            <View style={[styles.phoneArt, { shadowColor: artShadow.phone }]}>
+              <Image source={phoneArt} style={styles.fill} contentFit="contain" />
+            </View>
+            <View style={[styles.heartArt, { shadowColor: artShadow.heart }]}>
+              <Image source={heartArt} style={styles.fill} contentFit="contain" />
+            </View>
+          </View>
+        </View>
+        <View style={styles.footer}>
+          <Button label={en.auth.createAccount} onPress={() => router.push('/phone')} />
           <Button
-            label="Component gallery"
-            variant="secondary"
-            size="medium"
-            onPress={() => router.push('/gallery')}
+            label={en.auth.haveAccount}
+            variant="text"
+            onPress={() => router.push({ pathname: '/phone', params: { returning: '1' } })}
           />
-        )}
-      </View>
+        </View>
+      </ScrollView>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, paddingHorizontal: space.lg, justifyContent: 'space-between' },
-  headline: { gap: space.sm },
-  actions: { gap: space.md },
-  apple: { height: SOCIAL_HEIGHT },
-  centred: { textAlign: 'center' },
-  link: { textDecorationLine: 'underline' },
+  screen: { flex: 1 },
+  body: { flexGrow: 1, paddingHorizontal: gutter },
+  headline: { gap: deckSpace.footer.gap },
+  art: { flex: 1, justifyContent: 'flex-end' },
+  // 6 wider than the text on each side.
+  frame: {
+    height: ART,
+    marginHorizontal: -6,
+    marginBottom: deckSpace.inline,
+    transformOrigin: 'bottom',
+  },
+  halo: {
+    position: 'absolute',
+    alignSelf: 'center',
+    top: (ART - HALO) / 2,
+    width: HALO,
+    height: HALO,
+    opacity: 0.9,
+  },
+  phoneArt: {
+    position: 'absolute',
+    right: 4,
+    top: 28,
+    width: 290,
+    height: 290,
+    transform: [{ rotate: '7deg' }],
+    shadowOffset: { width: 0, height: 22 },
+    shadowOpacity: 0.22,
+    shadowRadius: 30,
+  },
+  heartArt: {
+    position: 'absolute',
+    left: 6,
+    top: -83,
+    width: 200,
+    height: 200,
+    transform: [{ rotate: '-10deg' }],
+    shadowOffset: { width: 0, height: 16 },
+    shadowOpacity: 0.25,
+    shadowRadius: 22,
+  },
+  fill: { flex: 1 },
+  footer: { paddingTop: deckSpace.footer.top, gap: deckSpace.footer.gap },
 });

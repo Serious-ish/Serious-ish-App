@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Banner } from '@/components/ui/Banner';
 import { Button } from '@/components/ui/Button';
 import { ErrorState } from '@/components/ui/ErrorState';
+import { Glow } from '@/components/ui/Glow';
 import { Header } from '@/components/ui/Header';
 import { Text } from '@/components/ui/Text';
 import { TextField } from '@/components/ui/TextField';
@@ -44,6 +45,7 @@ export function MessageForm({ title, intro, label, sendLabel, send }: Props) {
 
   return (
     <View style={[styles.screen, { backgroundColor: c.bg }]}>
+      <Glow />
       <Header title={title} onBack={() => router.back()} />
       <ScrollView
         contentContainerStyle={[styles.body, { paddingBottom: space.lg + insets.bottom }]}

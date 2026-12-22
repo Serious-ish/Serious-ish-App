@@ -1,20 +1,22 @@
-import { space } from '@serious-ish/design-tokens';
+import { deckSpace, depth, space } from '@serious-ish/design-tokens';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { PromptCard } from '@/components/patterns/PromptCard';
 import { Banner } from '@/components/ui/Banner';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { PlusIcon } from '@/components/ui/icons';
+import { LineIcon } from '@/components/ui/LineIcon';
 import { ListRow } from '@/components/ui/ListRow';
+import { PlusBadge } from '@/components/ui/PlusBadge';
 import { Sheet } from '@/components/ui/Sheet';
 import { Text } from '@/components/ui/Text';
 import { TextField } from '@/components/ui/TextField';
 import { en } from '@/i18n/en';
 import { ApiError } from '@/lib/api';
 import { describeError } from '@/lib/errorCatalog';
+import { useTheme } from '@/theme/useTheme';
 
 import type { ProfileDraft } from './profileSteps';
 import {
@@ -43,12 +45,17 @@ export function PromptsStep({ draft }: { draft: ProfileDraft }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<{ at: 'answer' | 'bio'; message: string } | null>(null);
 
+  const { c } = useTheme();
   const answers = draft.prompts;
   const savedBio = draft.bio ?? '';
   const questions = library.data ?? [];
   const questionOf = (id: string) => questions.find((q) => q.id === id)?.question ?? '';
   const left = questions.filter(
     (q) => q.id !== editing?.id && !answers.some((a) => a.prompt_id === q.id),
+  );
+
+  const suggested = [...left].sort(
+    (a, b) => Number(t.suggested.includes(b.question)) - Number(t.suggested.includes(a.question)),
   );
 
   const store = async (at: 'answer' | 'bio', next: PromptAnswer[], nextBio: string) => {
@@ -97,8 +104,9 @@ export function PromptsStep({ draft }: { draft: ProfileDraft }) {
     if (await store('answer', rest, savedBio)) setEditing(null);
   };
 
-  // Continue keeps whatever is still open or typed; Skip leaves it.
-  const onContinue = async () => {
+  // Finish waits for three prompts, as in the deck; Skip moves on with fewer. Both keep whatever is
+  // still open or typed.
+  const leave = async () => {
     const next = withEdit();
     const changed = JSON.stringify(next) !== JSON.stringify(answers);
     if (changed && !(await saveAnswer())) return;
@@ -106,6 +114,7 @@ export function PromptsStep({ draft }: { draft: ProfileDraft }) {
     await finish({});
   };
 
+  const answered = withEdit().length;
   const editor = editing && (
     <Card key="editor">
       <View style={styles.editor}>
@@ -151,8 +160,10 @@ export function PromptsStep({ draft }: { draft: ProfileDraft }) {
       step={11}
       title={t.title}
       intro={t.intro[answers.length]}
-      onContinue={() => void onContinue()}
-      onSkip={() => void finish({})}
+      onContinue={() => void leave()}
+      onSkip={() => void leave()}
+      cta={t.finish[answered]}
+      ctaOff={answered < PROMPTS_MAX}
       saving={saving || moving}
       error={stepError?.message}
     >
@@ -168,7 +179,7 @@ export function PromptsStep({ draft }: { draft: ProfileDraft }) {
         </>
       )}
       {library.data && (
-        <>
+        <View style={styles.cards}>
           {answers.map((a) =>
             a.prompt_id === editing?.id ? (
               editor
@@ -184,34 +195,42 @@ export function PromptsStep({ draft }: { draft: ProfileDraft }) {
           {isNew && editor}
           {!editing && answers.length < PROMPTS_MAX && left.length > 0 && (
             <>
-              <Card padded={false}>
-                <ListRow
-                  icon={PlusIcon}
-                  label={t.pick[answers.length]!}
-                  onPress={() => setPicking(true)}
-                />
-              </Card>
-              <Text variant="label" accessibilityRole="header">
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={t.pick[answers.length]}
+                onPress={() => setPicking(true)}
+                style={[styles.pick, { backgroundColor: c.bg, boxShadow: depth(c).field }]}
+              >
+                <PlusBadge size={34} />
+                <Text variant="rowStrong" style={styles.words}>
+                  {t.pick[answers.length]}
+                </Text>
+              </Pressable>
+              <Text variant="h3" accessibilityRole="header" style={styles.library}>
                 {t.library}
               </Text>
-              <Card padded={false}>
-                {left.slice(0, SUGGESTED).map((q, i) => (
-                  <ListRow
+              <View style={styles.suggested}>
+                {suggested.slice(0, SUGGESTED).map((q) => (
+                  <Pressable
                     key={q.id}
-                    label={q.question}
+                    accessibilityRole="button"
+                    accessibilityLabel={q.question}
                     onPress={() => open(q.id)}
-                    divider={i < SUGGESTED - 1}
-                  />
+                    style={[
+                      styles.question,
+                      { backgroundColor: c.glass, boxShadow: depth(c).glass },
+                    ]}
+                  >
+                    <Text variant="row" style={styles.words}>
+                      {q.question}
+                    </Text>
+                    <LineIcon name="next" size={16} color={c.muted} />
+                  </Pressable>
                 ))}
-              </Card>
+              </View>
             </>
           )}
-          {!editing && answers.length === PROMPTS_MAX && (
-            <Text variant="caption" color="muted">
-              {t.full}
-            </Text>
-          )}
-        </>
+        </View>
       )}
       <TextField
         label={t.bio}
@@ -221,7 +240,6 @@ export function PromptsStep({ draft }: { draft: ProfileDraft }) {
         maxLength={BIO_MAX}
         helper={t.bioHelper}
         error={error?.at === 'bio' ? error.message : undefined}
-        optional
       />
       <Sheet visible={picking} onClose={() => setPicking(false)} title={t.library}>
         <ScrollView style={styles.list}>
@@ -236,5 +254,26 @@ export function PromptsStep({ draft }: { draft: ProfileDraft }) {
 
 const styles = StyleSheet.create({
   editor: { gap: space.sm },
+  // The deck's measurements.
+  cards: { gap: deckSpace.cards },
+  pick: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.sm,
+    borderRadius: 22,
+    paddingVertical: deckSpace.row,
+    paddingHorizontal: deckSpace.card,
+  },
+  words: { flex: 1 },
+  library: { marginTop: space.xs },
+  suggested: { gap: space.xs },
+  question: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: deckSpace.inline,
+    borderRadius: 20,
+    paddingVertical: deckSpace.row,
+    paddingHorizontal: space.md,
+  },
   list: { flexShrink: 1 },
 });

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Banner } from '@/components/ui/Banner';
+import { Glow } from '@/components/ui/Glow';
 import { Header } from '@/components/ui/Header';
 import { en } from '@/i18n/en';
 import { useGate } from '@/lib/gate';
@@ -16,6 +17,7 @@ export function Screen({ title, children }: { title: string; children?: ReactNod
   const { place } = useGate();
   return (
     <View style={[styles.screen, { backgroundColor: c.bg }]}>
+      <Glow />
       <Header title={title} />
       {place.to === 'tabs' && place.paused && (
         <View style={styles.banner}>

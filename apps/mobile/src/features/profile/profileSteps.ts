@@ -7,30 +7,28 @@ import { queryClient } from '@/lib/queryClient';
 // The profile builder (FT-022; PRD 4.2 P01 to P11). Each step saves through
 // save_my_profile_step, which checks every answer against the same lists as below and moves the
 // member's onboarding_step on, so a member who quits resumes at the first unfinished step.
-// The lists are the deck's (Frontend Specification 7.5), less networking (FE-18) and "Other
-// drugs" (FE-20). Their wording is in en.ts.
+// The lists are the deck's, in its order, less networking (FE-18) and "Other drugs" (FE-20). The
+// more… lists are the answers the deck doesn't draw: they wait behind "More options". Their wording
+// is in en.ts.
 
 export const choices = {
   gender: ['woman', 'man', 'non_binary'],
   moreGenders: ['trans_woman', 'trans_man', 'genderqueer', 'genderfluid', 'agender', 'two_spirit'],
   pronouns: ['she/her', 'he/him', 'they/them'],
-  sexuality: ['straight', 'gay', 'lesbian', 'bisexual', 'queer', 'pansexual', 'asexual'],
-  ethnicity: [
-    'black',
-    'east_asian',
-    'south_asian',
+  sexuality: ['straight', 'gay', 'bisexual', 'queer', 'asexual'],
+  moreSexualities: ['lesbian', 'pansexual'],
+  ethnicity: ['black', 'east_asian', 'south_asian', 'white', 'prefer_not_to_say'],
+  moreEthnicities: [
     'southeast_asian',
     'middle_eastern',
     'latin_american',
     'indigenous',
-    'white',
     'mixed',
     'other',
-    'prefer_not_to_say',
   ],
   seeking: ['everyone', 'women', 'men', 'non_binary_people', 'trans_women', 'trans_men'],
   intent: ['Serious', 'Serious-ish', 'Casual', 'Still figuring out'],
-  education: ['high_school', 'trade_or_college', 'undergraduate', 'postgraduate', 'doctorate'],
+  education: ['high_school', 'undergraduate', 'postgraduate', 'doctorate', 'trade_or_college'],
   has_children: ['no', 'yes_live_with_me', 'yes_live_away', 'prefer_not_to_say'],
   wants_children: ['yes', 'open', 'no', 'not_sure'],
   religion: [
@@ -56,7 +54,7 @@ export const choices = {
   ],
   drinking: ['socially', 'often', 'rarely', 'never'],
   smoking: ['never', 'socially', 'regularly'],
-  cannabis: ['never', 'socially', 'regularly'],
+  cannabis: ['socially', 'regularly', 'never'],
 } as const;
 
 export const INTERESTS_MAX = 5;

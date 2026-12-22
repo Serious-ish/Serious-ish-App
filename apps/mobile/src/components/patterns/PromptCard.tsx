@@ -1,14 +1,19 @@
-import { radius, space } from '@serious-ish/design-tokens';
-import { StyleSheet, View } from 'react-native';
+import { depth, radius, space } from '@serious-ish/design-tokens';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { Button } from '@/components/ui/Button';
+import { TOUCH } from '@/components/ui/constants';
+import { FocusRing, useFocusRing } from '@/components/ui/focus';
+import { LinkText } from '@/components/ui/LinkText';
 import { Text } from '@/components/ui/Text';
 import { en } from '@/i18n/en';
 import { useTheme } from '@/theme/useTheme';
 
-// 5.5 Prompt card: --surf, radius 16, padding 16; the question as an overline at 70%, the answer in
-// body large. Words are --ink in both themes (2.7). Used on the prompts step, the card preview
-// (FT-027) and the full profile (FT-031); only the member's own cards have Edit.
+// The deck's prompt card: a tinted card, the question small and grey, the answer in Sora. Used on the prompts step, the card preview
+// (FT-027) and the full profile (FT-031); only the member's own cards have Edit, at the top right as
+// in the deck.
+const CORNER = 22;
+const PADDING = 18;
+
 export function PromptCard({
   question,
   answer,
@@ -19,32 +24,45 @@ export function PromptCard({
   onEdit?: () => void;
 }) {
   const { c } = useTheme();
+  const { focused, focusProps } = useFocusRing();
   return (
-    <View style={[styles.card, { backgroundColor: c.surf }]}>
+    <View style={[styles.card, { backgroundColor: c.glass, boxShadow: depth(c).glass }]}>
       <View style={styles.words} accessible accessibilityLabel={`${question}. ${answer}`}>
-        <Text variant="overline" style={styles.question}>
+        <Text variant="promptQuestion" color="muted" style={onEdit && styles.besideEdit}>
           {question}
         </Text>
-        <Text variant="bodyL">{answer}</Text>
+        <Text variant="promptAnswer">{answer}</Text>
       </View>
       {onEdit && (
-        <View style={styles.edit}>
-          <Button
-            label={en.ui.edit}
-            variant="text"
-            size="small"
-            onPress={onEdit}
-            accessibilityHint={question}
-          />
-        </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={en.ui.edit}
+          accessibilityHint={question}
+          onPress={onEdit}
+          style={styles.edit}
+          {...focusProps}
+        >
+          <LinkText small>{en.ui.edit}</LinkText>
+          {focused && <FocusRing radius={radius.sm} />}
+        </Pressable>
       )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: radius.lg, padding: space.md, gap: space.xs },
+  card: { borderRadius: CORNER, padding: PADDING },
   words: { gap: space.xs },
-  question: { opacity: 0.7 },
-  edit: { alignSelf: 'flex-end' },
+  besideEdit: { paddingRight: TOUCH },
+  // A full touch area in the card's corner, with the word level with the question.
+  edit: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    minWidth: TOUCH + space.xs,
+    minHeight: TOUCH,
+    alignItems: 'flex-end',
+    paddingTop: PADDING - 1,
+    paddingRight: PADDING,
+  },
 });

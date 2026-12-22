@@ -18,6 +18,9 @@ import { setPendingLink } from './socialAuth';
 // code and then has Supabase Auth start the session (FT-016). The app never holds a Twilio
 // credential.
 
+// Phone, its code, name, email, its code: the deck's "1 of 5".
+export const SIGN_UP_STEPS = 5;
+
 // Security & Access 2.4: codes last 5 minutes; a new one can be asked for after 60 seconds.
 export const CODE_LIFETIME_MS = 5 * 60 * 1000;
 export const RESEND_GAP_S = 60;

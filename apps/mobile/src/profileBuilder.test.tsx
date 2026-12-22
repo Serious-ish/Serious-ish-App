@@ -167,8 +167,8 @@ describe('P01 The basics', () => {
         granted: false,
       } as never);
       await openStep(1, mode);
-      expect(await screen.findByText(en.basics.age(29))).toBeTruthy();
-      await press(en.basics.useLocation);
+      expect(await screen.findByText('29')).toBeTruthy();
+      await press(`${en.basics.location}, ${en.basics.useLocation}`);
       expect(screen.getByText(en.basics.deniedBody)).toBeTruthy();
       await press(en.basics.continueWithout);
       expect(screen.getByText(en.basics.locationWider)).toBeTruthy();
@@ -190,7 +190,7 @@ describe('P01 The basics', () => {
       coords: { latitude: 43.70001, longitude: -79.4 },
     } as never);
     await openStep(1);
-    await press(en.basics.useLocation);
+    await press(`${en.basics.location}, ${en.basics.useLocation}`);
     const map = await screen.findByTestId('map');
     await act(async () =>
       map.props.onRegionChangeComplete({
@@ -201,10 +201,8 @@ describe('P01 The basics', () => {
       }),
     );
     await press(en.basics.mapConfirm);
-    await act(async () =>
-      fireEvent.changeText(screen.getByLabelText(`${en.basics.height} ${en.ui.optional}`), '168'),
-    );
-    expect(screen.getByText(en.basics.heightHelper(5, 6))).toBeTruthy();
+    await act(async () => fireEvent.changeText(screen.getByLabelText(en.basics.height), '168'));
+    expect(screen.getByDisplayValue(en.basics.heightShown(5, 6, 168))).toBeTruthy();
     await press(en.auth.continue);
     expect(saved(1)?.p_answers).toEqual({
       location: { lat: 43.66, lng: -79.33 },
@@ -225,10 +223,7 @@ describe('P01 The basics', () => {
     profile = row();
     await openStep(1);
     await act(async () =>
-      fireEvent.changeText(
-        await screen.findByLabelText(`${en.basics.height} ${en.ui.optional}`),
-        '300',
-      ),
+      fireEvent.changeText(await screen.findByLabelText(en.basics.height), '300'),
     );
     await press(en.auth.continue);
     expect(screen.getByText(en.errors.P03!)).toBeTruthy();
@@ -251,11 +246,7 @@ describe('the other steps', () => {
       await tap(en.profile.options.woman!);
       await tap('she/her');
       await act(async () =>
-        fireEvent(
-          screen.getByRole('switch', { name: en.profile.identity.hidePronouns }),
-          'valueChange',
-          true,
-        ),
+        fireEvent.press(screen.getByRole('switch', { name: en.profile.identity.hidePronouns })),
       );
       expect(screen.toJSON()).toMatchSnapshot();
       await press(en.auth.continue);
@@ -268,6 +259,18 @@ describe('the other steps', () => {
       });
     },
   );
+
+  it('P02 takes the member’s own pronouns in place of a listed answer', async () => {
+    await openStep(2);
+    const label = en.profile.identity.ownPronouns;
+    await tap(en.profile.options.woman!);
+    await tap('she/her');
+    expect(screen.queryByLabelText(label)).toBeNull();
+    await tap(en.profile.identity.addPronouns);
+    await act(async () => fireEvent.changeText(screen.getByLabelText(label), 'xe/xem'));
+    await press(en.auth.continue);
+    expect(saved(2)?.p_answers).toMatchObject({ pronouns: 'xe/xem' });
+  });
 
   it('P03 starts at Everyone, specific choices turn it off, and a skipped intent is left to the server', async () => {
     profile = row({ onboarding_step: 2 });
@@ -290,20 +293,46 @@ describe('the other steps', () => {
     await openStep(6);
     await tap(en.profile.options.buddhist!);
     await act(async () =>
-      fireEvent(
-        screen.getByRole('switch', { name: en.profile.hideFromProfile }),
-        'valueChange',
-        true,
-      ),
+      fireEvent.press(screen.getByRole('switch', { name: en.profile.hideFromProfile })),
     );
     await press(en.auth.continue);
     expect(saved(6)?.p_answers).toEqual({ religion: 'buddhist', hidden: ['religion'] });
   });
 
-  it('P04 can be skipped', async () => {
+  it('P04 asks for education, then work, and saves both together', async () => {
     await openStep(4);
-    await press(en.profile.skip);
-    expect(saved(4)?.p_answers).toEqual({});
+    await tap(en.profile.options.undergraduate!);
+    await press(en.auth.continue);
+    expect(saved(4)).toBeUndefined();
+    await act(async () =>
+      fireEvent.changeText(
+        await screen.findByLabelText(en.profile.work.jobTitle),
+        'Policy analyst',
+      ),
+    );
+    await press(en.auth.continue);
+    expect(saved(4)?.p_answers).toMatchObject({
+      education: 'undergraduate',
+      job_title: 'Policy analyst',
+    });
+  });
+
+  it('P02 keeps the answers the deck does not draw behind “More options”', async () => {
+    await openStep(2);
+    const more = await screen.findAllByRole('checkbox', { name: en.profile.moreOptions });
+    const before = screen.getAllByRole('checkbox').length;
+    await act(async () => fireEvent.press(more[0]!));
+    expect(screen.getAllByRole('checkbox').length).toBeGreaterThan(before);
+  });
+
+  it('P04 can be skipped, one frame at a time', async () => {
+    await openStep(4);
+    await press(en.ui.skip);
+    expect(saved(4)).toBeUndefined();
+    await screen.findByLabelText(en.profile.work.jobTitle);
+    await press(en.ui.skip);
+    // Education as it was before, and nothing about work.
+    expect(saved(4)?.p_answers).toEqual({ education: null, school: '', studying: false });
   });
 
   it('P09 takes up to five interests', async () => {
@@ -332,7 +361,7 @@ describe('the other steps', () => {
     await openStep(7);
     expect(await screen.findByText(en.errors.G01!)).toBeTruthy();
     await press(en.ui.tryAgain);
-    expect(await screen.findByText(en.profile.politics.intro)).toBeTruthy();
+    expect(await screen.findByText(en.profile.politics.helper)).toBeTruthy();
   });
 });
 
@@ -345,14 +374,14 @@ describe('P11 prompts and bio (FT-025)', () => {
       .map(([, args]) => args);
   const type = async (label: string, text: string) =>
     act(async () => fireEvent.changeText(await screen.findByLabelText(label), text));
-  const bioLabel = `${t.bio} ${en.ui.optional}`;
+  const bioLabel = t.bio;
   beforeEach(() => {
     profile = row({ onboarding_step: 10 });
   });
 
   it('can be skipped, and the status gate decides what comes next', async () => {
     await openStep(11);
-    await press(en.profile.skip);
+    await press(en.ui.skip);
     expect(sent()).toEqual([]);
     expect(saved(11)?.p_answers).toEqual({});
     expect(router.replace).toHaveBeenCalledWith('/');
@@ -361,22 +390,33 @@ describe('P11 prompts and bio (FT-025)', () => {
   it('a chosen prompt is answered, saved at once and shown as a card', async () => {
     await openStep(11);
     await press(t.pick[0]!);
-    await press(prompts[2]!.question);
-    await type(prompts[2]!.question, '  Cook  something slow ');
+    await press(prompts[0]!.question);
+    await type(prompts[0]!.question, '  Cook  something slow ');
     await press(t.save);
     expect(sent()).toEqual([
-      { p_answers: [{ prompt_id: prompts[2]!.id, answer: 'Cook something slow' }], p_bio: '' },
+      { p_answers: [{ prompt_id: prompts[0]!.id, answer: 'Cook something slow' }], p_bio: '' },
     ]);
     expect(await screen.findByText('Cook something slow')).toBeTruthy();
     expect(screen.getByRole('button', { name: t.pick[1]! })).toBeTruthy();
   });
 
-  it('with three answered there is no way to add a fourth', async () => {
+  it('Finish stays closed until three are answered; then there is no way to add a fourth', async () => {
+    const closed = async (name: string) => {
+      const button = await screen.findByRole('button', { name });
+      return button.props.accessibilityState?.disabled ?? button.props['aria-disabled'];
+    };
+    answers = answered(2);
+    await openStep(11);
+    expect(await closed(t.finish[2]!)).toBe(true);
+    await screen.unmount();
+    queryClient.clear();
     answers = answered(3);
     await openStep(11);
-    expect(await screen.findByText(t.full)).toBeTruthy();
+    await screen.findByText('Answer 2');
     expect(screen.queryByText(t.library)).toBeNull();
     expect(screen.queryByText(prompts[3]!.question)).toBeNull();
+    await press(t.finish[3]!);
+    expect(router.replace).toHaveBeenCalledWith('/');
   });
 
   it('an answer is edited in place, or removed', async () => {
@@ -402,22 +442,22 @@ describe('P11 prompts and bio (FT-025)', () => {
   it('a refused answer shows the standard message under it and keeps the words', async () => {
     jest.mocked(rpc).mockRejectedValueOnce(new ApiError('PROFILE_INVALID', 422));
     await openStep(11);
-    await press(prompts[0]!.question);
-    await type(prompts[0]!.question, 'Call 416 555 0123');
-    await press(en.auth.continue);
+    await press(prompts[1]!.question);
+    await type(prompts[1]!.question, 'Call 416 555 0123');
+    await press(en.ui.skip);
     expect(screen.getByText(en.errors.P03!)).toBeTruthy();
     expect(screen.getByDisplayValue('Call 416 555 0123')).toBeTruthy();
     expect(saved(11)).toBeUndefined();
   });
 
-  it('Continue saves an open answer and the bio before moving on', async () => {
+  it('Skip keeps an open answer and the bio before moving on', async () => {
     await openStep(11);
-    await press(prompts[0]!.question);
-    await type(prompts[0]!.question, 'Slow');
+    await press(prompts[1]!.question);
+    await type(prompts[1]!.question, 'Slow');
     await type(bioLabel, 'Hello there');
-    await press(en.auth.continue);
+    await press(en.ui.skip);
     expect(sent().at(-1)).toEqual({
-      p_answers: [{ prompt_id: prompts[0]!.id, answer: 'Slow' }],
+      p_answers: [{ prompt_id: prompts[1]!.id, answer: 'Slow' }],
       p_bio: 'Hello there',
     });
     expect(router.replace).toHaveBeenCalledWith('/');
@@ -427,7 +467,7 @@ describe('P11 prompts and bio (FT-025)', () => {
     jest.mocked(rpc).mockRejectedValueOnce(new ApiError('PROFILE_INVALID', 422));
     await openStep(11);
     await type(bioLabel, 'example.com');
-    await press(en.auth.continue);
+    await press(en.ui.skip);
     expect(screen.getByText(en.errors.P03!)).toBeTruthy();
     expect(saved(11)).toBeUndefined();
   });

@@ -88,12 +88,18 @@ export const photo = {
   splashRed: '#A62625',
 } as const;
 
-// Google's sign-in button (FT-015). Google's brand rules set these colours, not our palette: white
-// with a grey outline on light screens, near-black on dark ones, and the "G" in its own four colours.
-export const googleButton = {
-  light: { fill: '#FFFFFF', outline: '#747775', text: '#1F1F1F' },
-  dark: { fill: '#131314', outline: '#8E918F', text: '#E3E3E3' },
-  logo: { red: '#EA4335', blue: '#4285F4', yellow: '#FBBC05', green: '#34A853' },
+// The deck's red glow under brand buttons, selected chips and plus badges, the same in both themes.
+const redGlow = (alpha: number) => `rgba(166,38,37,${alpha})`;
+
+// The shadows of the illustration on Welcome (deck 01).
+export const artShadow = { phone: '#361616', heart: '#A62625' } as const;
+
+// Google's four-colour "G" (FT-015), as the deck draws it. Not part of our palette.
+export const googleLogo = {
+  yellow: '#FFC107',
+  red: '#FF3D00',
+  green: '#4CAF50',
+  blue: '#1976D2',
 } as const;
 
 // Colour Palette: glass panels (--glass, --glassdeep) blur by 18 points.
@@ -114,8 +120,12 @@ export const gradient = {
 } as const;
 
 // 2.5: the blush glow at the top of every screen. Pass the theme's --surf (or 'var(--surf)').
-export const screenGlow = (surf: string) =>
-  `radial-gradient(130% 40% at 50% -4%, ${surf} 0%, rgba(245,216,213,0) 72%)`;
+export const screenGlow = (surf: string, clear = 'rgba(245,216,213,0)') =>
+  `radial-gradient(130% 42% at 50% -4%, ${surf} 0%, ${clear} 72%)`;
+
+// The soft light behind the illustration on Welcome (deck 01).
+export const screenHalo = (surf: string, clear: string) =>
+  `radial-gradient(circle, ${surf} 0%, ${clear} 68%)`;
 
 // 2.8: a phone that reports no scheme falls back to light.
 export const resolveMode = (pref: ThemePreference, system?: ThemeMode | null): ThemeMode =>
@@ -124,6 +134,29 @@ export const resolveMode = (pref: ThemePreference, system?: ThemeMode | null): T
 // 2.5: shadow = rgb(shc / (alpha x shk)). Write each shadow once with its light-theme alpha.
 export const shadow = (t: Theme, alpha: number) =>
   `rgba(${t.shc.split(' ').join(',')},${Math.min(1, alpha * t.shk)})`;
+
+// The deck's own shadows, one name per kind of surface. Outlines are inset shadows, as in the deck,
+// so a focused field never changes size.
+export const depth = (t: Theme) => {
+  const drop = (y: number, blur: number, alpha: number) => `0 ${y}px ${blur}px ${shadow(t, alpha)}`;
+  const edge = t.raiseline === 'none' ? '' : `${t.raiseline}, `;
+  const outline = (width: number, colour: string) => `inset 0 0 0 ${width}px ${colour}`;
+  return {
+    chip: `${drop(1, 2, 0.06)}, ${drop(4, 12, 0.07)}`,
+    counter: `${drop(1, 2, 0.06)}, ${drop(6, 14, 0.08)}`,
+    pill: `${edge}${drop(1, 2, 0.06)}, ${drop(8, 20, 0.08)}`,
+    glass: `${edge}${drop(1, 2, 0.05)}, ${drop(10, 28, 0.07)}`,
+    photo: `${edge}${drop(1, 2, 0.06)}, ${drop(10, 24, 0.14)}`,
+    lifted: `${edge}${drop(18, 36, 0.28)}`,
+    digit: `${drop(1, 2, 0.06)}, ${drop(8, 20, 0.1)}`,
+    field: outline(1, t.line),
+    country: `${outline(1, t.line)}, ${drop(4, 12, 0.05)}`,
+    focus: `${outline(1.5, t.brand)}, ${drop(6, 16, 0.08)}`,
+    error: outline(1.5, t.err),
+    button: `0 12px 26px ${redGlow(0.3)}`,
+    small: `0 6px 14px ${redGlow(0.28)}`,
+  };
+};
 
 // 03: typefaces. Names are the keys the mobile app loads from the @expo-google-fonts packages.
 export const font = {
@@ -135,13 +168,39 @@ export const font = {
   bodyBold: 'Outfit_600SemiBold',
 } as const;
 
-// 3.1 type scale and 3.2 special text styles (mobile). Sizes and line heights in points.
+// Type (mobile), in points. Where the deck draws a style, these are the deck's numbers: section 05
+// of the specification makes the picture the standard. The rest is 3.1 and 3.2.
 export const typography = {
-  displayL: { fontFamily: font.display, fontSize: 34, lineHeight: 42 },
+  displayL: { fontFamily: font.headMedium, fontSize: 36, lineHeight: 39.6, letterSpacing: -1.44 },
   display: { fontFamily: font.display, fontSize: 28, lineHeight: 36 },
-  h1: { fontFamily: font.head, fontSize: 24, lineHeight: 30 },
+  h1: { fontFamily: font.headMedium, fontSize: 30, lineHeight: 33, letterSpacing: -1.2 },
   h2: { fontFamily: font.head, fontSize: 20, lineHeight: 26 },
-  h3: { fontFamily: font.head, fontSize: 17, lineHeight: 22 },
+  h3: { fontFamily: font.headMedium, fontSize: 16, lineHeight: 19.2, letterSpacing: -0.24 },
+  intro: { fontFamily: font.body, fontSize: 14.5, lineHeight: 21.5 },
+  // The deck sets field labels on a 12.5 line; the margins give that back without clipping.
+  fieldLabel: { fontFamily: font.body, fontSize: 12.5, lineHeight: 16, marginVertical: -2 },
+  input: { fontFamily: font.body, fontSize: 15, lineHeight: 20.25 },
+  chip: { fontFamily: font.body, fontSize: 13.5, lineHeight: 18 },
+  hint: { fontFamily: font.body, fontSize: 12, lineHeight: 17.4 },
+  note: { fontFamily: font.body, fontSize: 12.5, lineHeight: 18.125 },
+  noteL: { fontFamily: font.body, fontSize: 13, lineHeight: 19.5 },
+  noteLink: { fontFamily: font.bodyMedium, fontSize: 13, lineHeight: 19.5 },
+  edit: { fontFamily: font.bodyMedium, fontSize: 12.5, lineHeight: 16.25 },
+  legal: { fontFamily: font.body, fontSize: 11.5, lineHeight: 17.25 },
+  row: { fontFamily: font.body, fontSize: 14.5, lineHeight: 19.575 },
+  rowStrong: { fontFamily: font.bodyMedium, fontSize: 15, lineHeight: 19.5 },
+  promptQuestion: { fontFamily: font.body, fontSize: 12.5, lineHeight: 16.25 },
+  promptAnswer: {
+    fontFamily: font.headMedium,
+    fontSize: 18,
+    lineHeight: 24.1,
+    letterSpacing: -0.36,
+  },
+  counter: { fontFamily: font.bodyMedium, fontSize: 12, lineHeight: 16 },
+  photoTag: { fontFamily: font.bodyMedium, fontSize: 11, lineHeight: 14 },
+  dragTag: { fontFamily: font.bodyBold, fontSize: 10, lineHeight: 13 },
+  ageNumber: { fontFamily: font.headMedium, fontSize: 15, lineHeight: 20 },
+  skip: { fontFamily: font.bodyMedium, fontSize: 14, lineHeight: 18 },
   bodyL: { fontFamily: font.body, fontSize: 17, lineHeight: 26 },
   body: { fontFamily: font.body, fontSize: 16, lineHeight: 24 },
   bodyS: { fontFamily: font.body, fontSize: 14, lineHeight: 20 },
@@ -154,12 +213,13 @@ export const typography = {
     letterSpacing: 0.8,
     textTransform: 'uppercase',
   },
-  buttonL: { fontFamily: font.bodyBold, fontSize: 17, lineHeight: 22 },
-  buttonM: { fontFamily: font.bodyBold, fontSize: 16, lineHeight: 20 },
-  buttonS: { fontFamily: font.bodyBold, fontSize: 14, lineHeight: 18 },
+  buttonL: { fontFamily: font.bodyMedium, fontSize: 16, lineHeight: 20 },
+  buttonM: { fontFamily: font.bodyMedium, fontSize: 15, lineHeight: 20 },
+  buttonS: { fontFamily: font.bodyMedium, fontSize: 13, lineHeight: 18 },
+  buttonText: { fontFamily: font.bodyMedium, fontSize: 14.5, lineHeight: 18 },
   cardName: { fontFamily: font.head, fontSize: 26, lineHeight: 32 },
   countdown: { fontFamily: font.head, fontSize: 22, lineHeight: 28, fontVariant: ['tabular-nums'] },
-  codeDigit: { fontFamily: font.head, fontSize: 24, lineHeight: 30, textAlign: 'center' },
+  codeDigit: { fontFamily: font.headMedium, fontSize: 24, lineHeight: 30, textAlign: 'center' },
   tabLabel: { fontFamily: font.bodyMedium, fontSize: 12, lineHeight: 16 },
   chat: { fontFamily: font.body, fontSize: 16, lineHeight: 22 },
   link: { fontFamily: font.bodyMedium, textDecorationLine: 'underline' },
@@ -167,6 +227,21 @@ export const typography = {
 
 // 3.3: largest text size multiplier. Body text grows to 140%, buttons and tab labels to 120%.
 export const maxFontScale = { body: 1.4, control: 1.2 } as const;
+
+// The deck's side margin on every sign-up and profile step.
+export const gutter = 22;
+
+// The deck's distances that fall between the steps of the spacing scale, by where they are used.
+export const deckSpace = {
+  footer: { top: 14, gap: 9 },
+  fields: 15,
+  cards: 11,
+  inline: 10,
+  tight: 5,
+  row: 14,
+  card: 18,
+  pill: 15,
+} as const;
 
 // 04: layout tokens do not change with the theme.
 export const space = {

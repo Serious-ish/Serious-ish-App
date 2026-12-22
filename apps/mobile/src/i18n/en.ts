@@ -5,12 +5,15 @@ export const en = {
     close: 'Close',
     cancel: 'Cancel',
     edit: 'Edit',
-    optional: '(optional)',
+    skip: 'Skip',
+    step: (step: number, of: number) => `${step} of ${of}`,
+    optional: '· optional',
     verified: 'Verified',
     plan: { spark: 'Spark', elite: 'Elite' },
     count: (n: number) => (n > 9 ? '9+' : String(n)),
     counter: (length: number, max: number) => `${length} / ${max}`,
     countryCode: '+1',
+    country: { CA: 'Canada, +1', US: 'United States, +1' },
     minimum: 'minimum',
     maximum: 'maximum',
     tryAgain: 'Try again',
@@ -29,11 +32,12 @@ export const en = {
   },
   screens: {
     welcome: 'Welcome',
-    phone: 'Your number',
-    smsCode: 'Enter your code',
-    email: 'Your email',
-    emailCode: 'Check your email',
-    details: 'Your details',
+    phone: 'What is your number?',
+    returning: 'Welcome back',
+    smsCode: 'Enter the code',
+    email: 'And your email',
+    emailCode: 'Check your inbox',
+    details: 'What should we call you?',
     profileStep: (step: number, of: number) => `Step ${step} of ${of}`,
     ageCheck: 'Age check',
     review: 'Review pending',
@@ -43,22 +47,38 @@ export const en = {
     paused: 'Your profile is hidden',
   },
 
-  // Welcome, phone number and SMS code (FT-013; PRD A02 to A04). The tagline is draft copy for the
-  // founder's review (FE-04).
+  // Welcome, phone number and SMS code (FT-013; PRD A02 to A04). The words are the deck's, which the
+  // founder approved: change them there first.
   auth: {
-    wordmark: 'Serious-ish',
-    tagline: 'Dating for people who mean it.',
-    continueWithPhone: 'Continue with phone',
-    // "By continuing, you agree to our Terms and Privacy Policy.", with the two names as links.
+    // A no-break space, so it breaks after "Where trust" as in the deck.
+    headline: 'Where trust meets\u00a0spark',
+    tagline:
+      'Real people and honest profiles, so you can focus on the connections that actually click.',
+    createAccount: 'Create an account',
+    haveAccount: 'I already have an account',
+    // "By continuing you agree to our Terms and Privacy policy. …", with the two names as links.
     agreement: <T>(terms: T, privacy: T) =>
-      ['By continuing, you agree to our ', terms, ' and ', privacy, '.'] as const,
+      [
+        'By continuing you agree to our ',
+        terms,
+        ' and ',
+        privacy,
+        '. You must be 18 or older and in Ontario.',
+      ] as const,
     terms: 'Terms',
-    privacy: 'Privacy Policy',
-    phoneIntro: 'We’ll text you a six-digit code. Canada and US numbers only.',
-    // Google and Apple (FT-015). Apple's button draws its own words.
+    privacy: 'Privacy policy',
+    phoneIntro:
+      'Your number is how we keep one person to one account. It is never shown on your profile.',
+    returningIntro: 'Enter the number on your account and we will text you a code.',
+    trouble: 'Trouble signing in?',
+    troubleBody:
+      'Check that the number is the one on your account, then ask for a new code. If you added Google or Apple to your account, you can sign in with that instead.',
+    // Google and Apple (FT-015). The names are read by the screen reader; the buttons show logos.
+    orContinueWith: 'or continue with',
+    continueWithApple: 'Continue with Apple',
     continueWithGoogle: 'Continue with Google',
     addPhoneIntro:
-      'Add your mobile number to finish signing up. We’ll text you a six-digit code. Canada and US numbers only.',
+      'Add your mobile number to finish signing up. It is how we keep one person to one account, and it is never shown on your profile.',
     providerName: { apple: 'Apple', google: 'Google' },
     linkTitle: (provider: string) => `Add ${provider} sign-in?`,
     linkBody: (provider: string) =>
@@ -66,46 +86,65 @@ export const en = {
     linkAdd: (provider: string) => `Add ${provider}`,
     notNow: 'Not now',
     phoneLabel: 'Mobile number',
-    sendCode: 'Send code',
+    sendCode: 'Send me a code',
     codeLabel: 'Six-digit code',
-    codeSentTo: (number: string) => `We sent a code to +1 ${number}.`,
+    readingCode: 'Reading the code from your messages…',
+    pastedCode: 'Pasted from your clipboard automatically.',
+    codeSentTo: (number: string) => `Sent to +1 ${number}.`,
     verify: 'Verify',
     resend: 'Resend code',
-    resendIn: (seconds: number) => `Resend code in ${seconds}s`,
+    didntArrive: 'Didn’t arrive?',
+    resendIn: (seconds: number) =>
+      `Resend in ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`,
     resent: 'We sent a new code.',
-    wrongNumber: 'Wrong number?',
+    wrongNumber: 'Wrong Number?',
+    changeNumber: 'Change Phone Number',
     // A05 to A07 (FT-014).
-    nameIntro: 'Only your first name is shown to other members.',
+    nameIntro:
+      'Your first name is public. Your last name stays private and is only used for verification.',
+    lastNameHelper: 'Visible only to our verification team.',
     firstName: 'First name',
     lastName: 'Last name',
     continue: 'Continue',
-    emailIntro: 'We’ll email you a six-digit code to confirm it. Other members never see it.',
-    emailLabel: 'Email',
-    emailCodeSentTo: (email: string) => `We sent a code to ${email}.`,
+    emailIntro:
+      'For receipts, ticket confirmations and account recovery. Never shown to other members.',
+    emailLabel: 'Email address',
+    emailCodeSentTo: (email: string) => `We sent a six-digit code to ${email}.`,
+    wrongAddress: 'Wrong address?',
     changeEmail: 'Change email',
+    // Back on the first step after a code: nothing is behind it.
+    leaveTitle: 'Finish later?',
+    leaveBody: 'Your answers so far are saved. Sign in with your number to carry on.',
+    keepGoing: 'Keep going',
   },
 
-  // P01 The basics, its date of birth part (FT-017; PRD A08; Frontend Specification 5.4).
-  // Location, hometown and height join it in FT-022. The notice is the specification's wording;
-  // the rest is draft copy for the founder's review (FE-04).
+  // P01 The basics (FT-017, FT-022). The words the deck shows are the deck's; the location prompts and
+  // the map, which it doesn't draw, are draft copy for the founder's review (FE-04).
   basics: {
     title: 'The basics',
+    intro: 'Birthdate and location are required. Both shape who you see first.',
     dateOfBirth: 'Date of birth',
-    month: 'Month',
-    day: 'Day',
-    year: 'Year',
-    notice: 'You can’t change this later.',
-    learnMore: 'Learn more',
-    lockedTitle: 'Your date of birth is locked',
-    lockedBody:
-      'Once it’s saved, your date of birth can’t be changed in the app, and only your age is shown on your profile. If it’s wrong, contact support and we’ll review a correction.',
-    age: (age: number) => `Age ${age}`,
-    saved:
-      'Only your age is shown on your profile. If your date of birth is wrong, contact support.',
-    intro: 'Your birth date and location are required. Both shape who you see first.',
+    dateFormat: 'DD MM YYYY',
+    months: [
+      'January',
+      'February',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'August',
+      'September',
+      'October',
+      'November',
+      'December',
+    ],
+    notice: 'Only your age is shown. This cannot be changed later.',
+    // Once saved, the date itself never comes back from the server.
+    dateSaved: 'Saved',
+    yearsOld: 'years old',
     location: 'Location',
     useLocation: 'Choose my neighbourhood',
-    changeLocation: 'Change',
     locationWhy:
       'We use your neighbourhood to suggest people near you. Only a rounded area is saved, and others see a broad area at most.',
     locationChosen: 'Neighbourhood chosen',
@@ -113,31 +152,30 @@ export const en = {
     mapTitle: 'Zoom to your neighbourhood',
     mapHint: 'Move the map so the pin sits on your neighbourhood, not your home.',
     mapConfirm: 'Use this area',
-    // Android, until the map has its key: the phone's position, rounded on the server.
-    nearHere: 'Use my approximate area',
     deniedTitle: 'Without your location',
     deniedBody:
       'People will be found across a wider area, so results may be less relevant. You can turn on location in Settings at any time.',
     openSettings: 'Open Settings',
     continueWithout: 'Continue without',
     hometown: 'Hometown',
-    height: 'Height in cm',
-    heightHelper: (feet: number, inches: number) => `${feet}′${inches}″`,
+    height: 'Height',
+    heightUnit: 'cm',
+    heightShown: (feet: number, inches: number, cm: number) => `${feet}′${inches}″ · ${cm} cm`,
   },
 
   // P02 to P11, the rest of the profile builder (FT-022; PRD 4.2). The step titles and intros are
   // the deck's; the answer lists and the other text are draft copy for the founder's review (FE-04).
   profile: {
-    step: (step: number, of: number) => `${step} of ${of}`,
-    skip: 'Skip',
     hideFromProfile: 'Hide from my profile',
+    hideWords: ['Hide', 'Hidden'],
+    moreOptions: 'More options',
     choose: (n: number, max: number) => `${n} of ${max} chosen`,
     identity: {
       title: 'How do you identify',
       intro: 'Pronouns and ethnicity are optional, and either can be hidden from your profile.',
       gender: 'Gender',
-      moreOptions: 'More options',
       pronouns: 'Pronouns',
+      addPronouns: 'Add your own',
       ownPronouns: 'Your own pronouns',
       sexuality: 'Sexuality',
       ethnicity: 'Ethnicity',
@@ -147,11 +185,13 @@ export const en = {
     preferences: {
       title: 'What you are looking for',
       seeking: 'Open to dating',
-      seekingHelper: 'Everyone is on by default. Choosing specific people turns it off.',
+      seekingHelper: 'Everyone is on by default. Choosing specific identities turns it off.',
       intent: 'Type of relationship',
     },
     work: {
-      title: 'Education and work',
+      // The deck's two frames, one step here (P04).
+      title: 'Tell us about your education',
+      workTitle: 'And what do you do',
       intro: 'Still studying or already graduated, both count.',
       education: 'Highest level',
       school: 'School',
@@ -168,12 +208,13 @@ export const en = {
     },
     religion: {
       title: 'Religious beliefs',
-      intro: 'Shown on your profile as a single tag. Practising or not is up to you to explain.',
+      helper: 'Shown on your profile as a single tag. Practising or not is up to you to explain.',
       label: 'You identify as',
     },
     politics: {
       title: 'Political beliefs',
-      intro: 'You can hide this from your profile.',
+      // The deck adds "while still using it for matching". The app never matches on it (FE-20).
+      helper: 'You can hide this from your profile.',
       label: 'Broadly speaking',
     },
     lifestyle: {
@@ -189,8 +230,10 @@ export const en = {
     },
     photos: {
       title: 'Add your photos',
-      intro: 'Add at least two; three or more is better. The first is your card.',
-      hint: 'Hold a photo to lift it, then drop it anywhere to reorder. Or tap it for more choices.',
+      // The deck says three; two was decided (FE-13).
+      intro: 'Two minimum. The first is your card.',
+      hint: 'Hold a photo to lift it, drop it anywhere to reorder. First one is your card.',
+      dragging: 'Dragging',
       add: 'Add a photo',
       card: 'Main',
       cardFace: 'Your first photo is your card, so it needs to show just your face, clearly.',
@@ -229,14 +272,22 @@ export const en = {
       title: 'Answer three prompts',
       // By how many are answered.
       intro: [
-        'These give people something to open with. Answer up to three, or skip.',
+        'Three to go. These give people something to open with.',
         'One done, two to go. These give people something to open with.',
         'Two done, one to go. These give people something to open with.',
         'All three done. These give people something to open with.',
       ],
       pick: ['Pick your first prompt', 'Pick your second prompt', 'Pick your third prompt'],
+      // By how many are answered.
+      finish: [
+        'Finish — three prompts left',
+        'Finish — two prompts left',
+        'Finish — one prompt left',
+        'Finish',
+      ],
       library: 'From the library',
-      full: 'You can answer up to three. Edit one to change it.',
+      // The two the deck shows under the picker, while they are free.
+      suggested: ['My simple pleasures', 'Together we could'] as readonly string[],
       save: 'Save answer',
       remove: 'Remove prompt',
       loadFailed: 'We couldn’t load the prompts. You can try again, or skip this step.',
@@ -283,7 +334,7 @@ export const en = {
       Serious: 'Serious',
       'Serious-ish': 'Serious-ish',
       Casual: 'Casual',
-      'Still figuring out': 'Still figuring out',
+      'Still figuring out': 'Figuring it out',
       high_school: 'High school',
       trade_or_college: 'Trade or college',
       undergraduate: 'Undergraduate',
