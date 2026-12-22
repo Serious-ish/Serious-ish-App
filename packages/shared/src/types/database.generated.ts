@@ -934,6 +934,9 @@ isOneToOne: false
 "mark_phone_code_failed":
 { Args: { "p_user_id": string }; Returns: undefined
                            },
+"member_card":
+{ Args: { "p_member_id": string }; Returns: Json
+                           },
 "my_sign_up_details":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
@@ -988,6 +991,9 @@ isOneToOne: false
                            },
 "server_time":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"set_my_field_hidden":
+{ Args: { "p_field": string,"p_hidden": boolean }; Returns: undefined
                            },
 "start_break_glass":
 { Args: { "p_incident_id": string,"p_minutes"?: number,"p_reason": string,"p_report": string }; Returns: Json
