@@ -923,6 +923,9 @@ isOneToOne: false
 "forgive_phone_code_miss":
 { Args: { "p_device": string,"p_network": string }; Returns: undefined
                            },
+"lift_evidence_legal_hold":
+{ Args: { "p_hold": string }; Returns: undefined
+                           },
 "list_case_takeovers":
 { Args: Record<PropertyKey, never>; Returns: {
               "created_at": string,"id": string,"reason": string,"report_id": string,"requested_by": string
@@ -941,6 +944,9 @@ isOneToOne: false
 { Args: { "p_photo_ids": (string)[] }; Returns: {
               "photo_id": string,"storage_path": string
             }[]
+                           },
+"place_evidence_legal_hold":
+{ Args: { "p_incident_id": string,"p_reason": string,"p_report": string }; Returns: string
                            },
 "receive_webhook_event":
 { Args: { "p_also_affects"?: (string)[],"p_event_id": string,"p_event_type": string,"p_occurred_at": string,"p_payload_hash": string,"p_provider": string,"p_subject": string }; Returns: string

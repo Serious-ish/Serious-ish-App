@@ -39,6 +39,10 @@ export const catalog = {
   CASE_ASSIGNED_ELSEWHERE: { id: 'R07', show: 'screen' },
   CASE_CLOSED: { id: 'G02', show: 'screen' },
   SECOND_APPROVAL_REQUIRED: { id: 'G02', show: 'screen' },
+  // Report evidence could not be opened (FT-047): the case stays closed, as when its audit fails.
+  EVIDENCE_KEY_UNAVAILABLE: { id: 'R06', show: 'screen' },
+  // Only raised to an operator rotating the evidence key by hand.
+  EVIDENCE_KEY_EXISTS: { id: 'G02', show: 'screen' },
 
   // Phone sign-in (FT-013). Supabase Auth returns these as the message of its error, from our
   // sign-up check and the send-sms function; src/features/auth/phoneAuth.ts reads them.
