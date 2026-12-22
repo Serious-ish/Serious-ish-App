@@ -149,6 +149,7 @@ function GatedStack() {
         <Stack.Protected guard={open('tabs')}>
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="privacy" />
+          <Stack.Screen name="edit-profile" />
         </Stack.Protected>
         <Stack.Protected guard={open('hold')}>
           <Stack.Screen name="hold-notice" />
@@ -163,8 +164,15 @@ function GatedStack() {
         <Stack.Protected guard={open('hold') || open('restricted')}>
           <Stack.Screen name="appeal" />
         </Stack.Protected>
+        {/* From Edit profile too, for a wrong date of birth (FT-028). */}
         <Stack.Protected
-          guard={open('hold') || open('restricted') || open('deleted') || open('age-blocked')}
+          guard={
+            open('tabs') ||
+            open('hold') ||
+            open('restricted') ||
+            open('deleted') ||
+            open('age-blocked')
+          }
         >
           <Stack.Screen name="support" />
         </Stack.Protected>

@@ -1,7 +1,7 @@
 import { palette } from '@serious-ish/design-tokens';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import type { ReactElement } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -20,7 +20,10 @@ import { ThemeContext } from '@/theme/ThemeProvider';
 
 jest.mock('@sentry/react-native', () => ({ captureMessage: jest.fn(), init: jest.fn() }));
 jest.mock('expo-sqlite/kv-store', () => ({ __esModule: true, default: {} }));
-jest.mock('expo-router', () => ({ router: { push: jest.fn(), back: jest.fn() } }));
+jest.mock('expo-router', () => ({
+  router: { push: jest.fn(), back: jest.fn() },
+  useLocalSearchParams: jest.fn(() => ({})),
+}));
 jest.mock('@/lib/gate', () => ({ useGate: jest.fn() }));
 jest.mock('@/lib/session', () => ({ signOut: jest.fn(async () => undefined) }));
 jest.mock('@/lib/support', () => ({
@@ -164,5 +167,15 @@ describe('support', () => {
     await fireEvent.press(button(en.notices.supportSend));
     expect(requestSupport).toHaveBeenCalledWith(kind, 'Help');
     expect(await screen.findByText(en.notices.supportSent)).toBeTruthy();
+  });
+
+  it('from Edit profile it asks for a date of birth correction (FT-028)', async () => {
+    jest.mocked(useGate).mockReturnValue({ ready: true, place: { to: 'tabs', paused: false } });
+    jest.mocked(useLocalSearchParams).mockReturnValue({ about: 'date-of-birth' });
+    jest.mocked(requestSupport).mockResolvedValue('request-1');
+    await show(<Support />);
+    await fireEvent.changeText(screen.getByLabelText(en.notices.supportLabel), 'Wrong year');
+    await fireEvent.press(button(en.notices.supportSend));
+    expect(requestSupport).toHaveBeenCalledWith('dob_correction', 'Wrong year');
   });
 });

@@ -18,7 +18,7 @@ export function SettingsGroup({ title, children }: { title?: string; children: R
         </Text>
       )}
       {/* The shadow sits outside the part that clips the rows to the corners. */}
-      <View style={[styles.card, { backgroundColor: c.glass, boxShadow: depth(c).glass }]}>
+      <View style={[styles.card, { backgroundColor: c.glass, boxShadow: depth(c).section }]}>
         <View style={styles.rows}>{children}</View>
       </View>
     </View>

@@ -31,10 +31,13 @@ export function LocationField({
   place,
   onChange,
   error,
+  card,
 }: {
   place: Place;
   onChange: (place: Place) => void;
   error?: string;
+  // Drawn inside a card, as on Edit profile.
+  card?: boolean;
 }) {
   const { c } = useTheme();
   const [denied, setDenied] = useState(false);
@@ -73,6 +76,7 @@ export function LocationField({
     <>
       <ValueField
         label={en.basics.location}
+        card={card}
         value={status}
         placeholder={en.basics.useLocation}
         helper={status ? undefined : en.basics.locationWhy}

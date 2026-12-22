@@ -1,4 +1,5 @@
 import { border, gutter, space } from '@serious-ish/design-tokens';
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -12,9 +13,15 @@ import { Text } from './Text';
 // under it, it fills with --bg and gains a --line divider. Sign-up and profile steps use StepScreen.
 const HEIGHT = 56;
 
-type Props = { title: string; onBack?: () => void; divider?: boolean };
+type Props = {
+  title: string;
+  onBack?: () => void;
+  divider?: boolean;
+  // After the title, such as the Saved tag.
+  trailing?: ReactNode;
+};
 
-export function Header({ title, onBack, divider = false }: Props) {
+export function Header({ title, onBack, divider = false, trailing }: Props) {
   const { c } = useTheme();
   const insets = useSafeAreaInsets();
   return (
@@ -34,6 +41,7 @@ export function Header({ title, onBack, divider = false }: Props) {
         <Text variant="title" accessibilityRole="header" numberOfLines={1} style={styles.title}>
           {title}
         </Text>
+        {trailing}
       </View>
     </View>
   );

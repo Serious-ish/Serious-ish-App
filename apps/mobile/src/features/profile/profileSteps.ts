@@ -17,6 +17,11 @@ export const choices = {
   pronouns: ['she/her', 'he/him', 'they/them'],
   sexuality: ['straight', 'gay', 'bisexual', 'queer', 'asexual'],
   moreSexualities: ['lesbian', 'pansexual'],
+  // Edit profile (FT-028) lists some answers in another order.
+  editSexuality: ['straight', 'gay', 'lesbian', 'bisexual', 'queer', 'prefer_not_to_say'],
+  editMoreSexualities: ['asexual', 'pansexual'],
+  editDrinking: ['never', 'rarely', 'socially', 'often'],
+  editCannabis: ['never', 'socially', 'regularly'],
   ethnicity: ['black', 'east_asian', 'south_asian', 'white', 'prefer_not_to_say'],
   moreEthnicities: [
     'southeast_asian',
@@ -64,6 +69,7 @@ export const HEIGHT_CM = { min: 120, max: 230 } as const;
 
 // The member's own rows only (row-level security). The stored map point is never readable.
 const profileRow = z.object({
+  display_name: z.string(),
   area_label: z.string(),
   hometown: z.string().nullable(),
   height_cm: z.number().int().nullable(),
@@ -154,6 +160,12 @@ export function furthestStep(place: Place) {
   if (place.to === 'profile-step') return place.step;
   if (place.to === 'details') return 1;
   return PROFILE_STEPS;
+}
+
+// Everyone is on by default; choosing specific people turns it off, and the other way round.
+export function chooseSeeking(now: string[], next: string[]) {
+  const added = next.find((v) => !now.includes(v));
+  return added === 'everyone' ? ['everyone'] : next.filter((v) => v !== 'everyone');
 }
 
 // Feet and inches for the height helper (the deck shows both).

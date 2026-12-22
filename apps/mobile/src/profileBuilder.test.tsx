@@ -37,6 +37,7 @@ const interests = Array.from({ length: 6 }, (_, i) => ({
   category: i < 3 ? 'Outdoors' : 'Games',
 }));
 const row = (over: object = {}) => ({
+  display_name: 'Maya',
   area_label: 'Leslieville',
   hometown: null,
   height_cm: null,

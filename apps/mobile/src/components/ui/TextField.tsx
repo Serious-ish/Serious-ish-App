@@ -1,7 +1,15 @@
-import { depth, icon, maxFontScale, space, typography } from '@serious-ish/design-tokens';
+import {
+  deckSpace,
+  depth,
+  icon,
+  maxFontScale,
+  space,
+  typography,
+} from '@serious-ish/design-tokens';
 import { use, useEffect, useState, type ReactNode } from 'react';
 import {
   AccessibilityInfo,
+  Platform,
   Pressable,
   StyleSheet,
   TextInput,
@@ -21,6 +29,14 @@ import { Text } from './Text';
 // The deck's field: 78 high (the phone number's two boxes are 52), corners 18, a hairline outline
 // that turns red on focus.
 const FIELD = { height: 78, phone: 52, corner: 18, labelGap: 7 };
+// Inside a card, as on Edit profile: 48 high, corners 16. A text area shows four lines.
+const CARD = {
+  labelGap: 7.5,
+  height: 48,
+  corner: 16,
+  padding: deckSpace.row,
+  area: 4 * 22.5 + 2 * 12,
+};
 const AREA_MIN = 112;
 const AREA_MAX = 220;
 const HELPER_GAP = 8;
@@ -91,6 +107,8 @@ type Props = Omit<TextInputProps, 'style' | 'editable' | 'multiline' | 'value' |
   display?: string;
   // Something at the end of the field, such as the age in a red pill.
   suffix?: ReactNode;
+  // Drawn inside a card, where a text area's counter sits beside its label.
+  card?: boolean;
   // Limits come from the server. Text areas show the "120 / 500" counter (5.4).
   maxLength?: number;
 };
@@ -106,6 +124,7 @@ export function TextField({
   optional = false,
   display,
   suffix,
+  card = false,
   maxLength,
   ...rest
 }: Props) {
@@ -129,11 +148,24 @@ export function TextField({
         : shadows.field;
   const shown = phone ? formatPhone(value) : focused ? value : (display ?? value);
 
+  const title = (
+    <Text variant="fieldLabel" color="muted">
+      {name}
+    </Text>
+  );
+
   return (
-    <View style={styles.field}>
-      <Text variant="fieldLabel" color="muted">
-        {name}
-      </Text>
+    <View style={[styles.field, card && styles.inCard]}>
+      {card && counted ? (
+        <View style={styles.labels}>
+          {title}
+          <Text variant="fieldLabel" color="muted">
+            {en.ui.counter(value.length, maxLength!)}
+          </Text>
+        </View>
+      ) : (
+        title
+      )}
       <View style={styles.beside}>
         {phone && (
           // Canada and the US share +1, so this changes only the letters shown.
@@ -162,7 +194,8 @@ export function TextField({
             styles.box,
             styles.main,
             area ? styles.area : phone ? styles.phone : styles.line,
-            { backgroundColor: disabled ? c.elev : c.raise, boxShadow: outline },
+            card && (area ? styles.cardArea : styles.card),
+            { backgroundColor: disabled ? c.elev : card ? c.bg : c.raise, boxShadow: outline },
           ]}
         >
           <TextInput
@@ -183,6 +216,7 @@ export function TextField({
               typography.input,
               // One line sits in the middle of the box by itself; a line height would push it down.
               !area && styles.oneLine,
+              card && area && styles.cardLines,
               styles.input,
               { color: c.ink },
               disabled && { opacity: DISABLED_OPACITY },
@@ -193,7 +227,7 @@ export function TextField({
           {suffix}
         </View>
       </View>
-      {(typeof error === 'string' || helper || counted) && (
+      {(typeof error === 'string' || helper || (counted && !card)) && (
         <View style={styles.below}>
           {typeof error === 'string' ? (
             <FieldError message={error} />
@@ -204,7 +238,7 @@ export function TextField({
               </Text>
             )
           )}
-          {counted && (
+          {counted && !card && (
             <Text variant="hint" color="muted" style={styles.counter}>
               {en.ui.counter(value.length, maxLength!)}
             </Text>
@@ -223,8 +257,9 @@ export function ValueField({
   suffix,
   helper,
   error,
+  card = false,
   onPress,
-}: Pick<Props, 'label' | 'suffix' | 'helper'> & {
+}: Pick<Props, 'label' | 'suffix' | 'helper' | 'card'> & {
   value: string | null;
   placeholder?: string;
   error?: string;
@@ -233,7 +268,7 @@ export function ValueField({
   const { c } = useTheme();
   const shown = value ?? placeholder ?? '';
   return (
-    <View style={styles.field}>
+    <View style={[styles.field, card && styles.inCard]}>
       <Text variant="fieldLabel" color="muted">
         {label}
       </Text>
@@ -246,7 +281,11 @@ export function ValueField({
         style={[
           styles.box,
           styles.line,
-          { backgroundColor: c.raise, boxShadow: error ? depth(c).error : depth(c).field },
+          card && styles.card,
+          {
+            backgroundColor: card ? c.bg : c.raise,
+            boxShadow: error ? depth(c).error : depth(c).field,
+          },
         ]}
       >
         <Text variant="input" color={value === null ? 'muted' : 'ink'} style={styles.grow}>
@@ -277,6 +316,16 @@ const styles = StyleSheet.create({
   line: { minHeight: FIELD.height, alignItems: 'center' },
   phone: { minHeight: FIELD.phone, alignItems: 'center' },
   area: { minHeight: AREA_MIN, maxHeight: AREA_MAX, paddingVertical: space.sm },
+  inCard: { gap: CARD.labelGap },
+  labels: { flexDirection: 'row', justifyContent: 'space-between' },
+  card: { minHeight: CARD.height, borderRadius: CARD.corner, paddingHorizontal: CARD.padding },
+  cardArea: {
+    minHeight: CARD.area,
+    borderRadius: CARD.corner,
+    paddingHorizontal: CARD.padding,
+  },
+  // iOS starts a text area's first line lower than the deck does.
+  cardLines: { lineHeight: 22.5, marginTop: Platform.OS === 'ios' ? -7 : 0 },
   input: { flex: 1, alignSelf: 'stretch' },
   oneLine: { lineHeight: undefined },
   country: { gap: FIELD.labelGap, paddingLeft: space.sm + 2, paddingRight: space.sm },

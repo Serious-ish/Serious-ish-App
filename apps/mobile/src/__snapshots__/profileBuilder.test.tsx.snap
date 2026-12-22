@@ -361,9 +361,12 @@ exports[`P01 The basics without location access, explains and continues in the w
           </View>
           <View
             style={
-              {
-                "gap": 7,
-              }
+              [
+                {
+                  "gap": 7,
+                },
+                false,
+              ]
             }
           >
             <Text
@@ -431,6 +434,7 @@ exports[`P01 The basics without location access, explains and continues in the w
                     "alignItems": "center",
                     "minHeight": 78,
                   },
+                  false,
                   {
                     "backgroundColor": "#2B2121",
                     "boxShadow": "inset 0 0 0 1px #3D3333",
@@ -556,9 +560,12 @@ exports[`P01 The basics without location access, explains and continues in the w
           </View>
           <View
             style={
-              {
-                "gap": 7,
-              }
+              [
+                {
+                  "gap": 7,
+                },
+                false,
+              ]
             }
           >
             <Text
@@ -625,6 +632,7 @@ exports[`P01 The basics without location access, explains and continues in the w
                     "alignItems": "center",
                     "minHeight": 78,
                   },
+                  false,
                   {
                     "backgroundColor": "#2B2121",
                     "boxShadow": "inset 0 0 0 1px #3D3333",
@@ -658,9 +666,12 @@ exports[`P01 The basics without location access, explains and continues in the w
           </View>
           <View
             style={
-              {
-                "gap": 7,
-              }
+              [
+                {
+                  "gap": 7,
+                },
+                false,
+              ]
             }
           >
             <Text
@@ -707,6 +718,7 @@ exports[`P01 The basics without location access, explains and continues in the w
                       "alignItems": "center",
                       "minHeight": 78,
                     },
+                    false,
                     {
                       "backgroundColor": "#2B2121",
                       "boxShadow": "inset 0 0 0 1px #3D3333",
@@ -741,6 +753,7 @@ exports[`P01 The basics without location access, explains and continues in the w
                       {
                         "lineHeight": undefined,
                       },
+                      false,
                       {
                         "alignSelf": "stretch",
                         "flex": 1,
@@ -758,9 +771,12 @@ exports[`P01 The basics without location access, explains and continues in the w
           </View>
           <View
             style={
-              {
-                "gap": 7,
-              }
+              [
+                {
+                  "gap": 7,
+                },
+                false,
+              ]
             }
           >
             <Text
@@ -807,6 +823,7 @@ exports[`P01 The basics without location access, explains and continues in the w
                       "alignItems": "center",
                       "minHeight": 78,
                     },
+                    false,
                     {
                       "backgroundColor": "#2B2121",
                       "boxShadow": "inset 0 0 0 1px #3D3333",
@@ -841,6 +858,7 @@ exports[`P01 The basics without location access, explains and continues in the w
                       {
                         "lineHeight": undefined,
                       },
+                      false,
                       {
                         "alignSelf": "stretch",
                         "flex": 1,
@@ -1335,9 +1353,12 @@ exports[`P01 The basics without location access, explains and continues in the w
           </View>
           <View
             style={
-              {
-                "gap": 7,
-              }
+              [
+                {
+                  "gap": 7,
+                },
+                false,
+              ]
             }
           >
             <Text
@@ -1405,6 +1426,7 @@ exports[`P01 The basics without location access, explains and continues in the w
                     "alignItems": "center",
                     "minHeight": 78,
                   },
+                  false,
                   {
                     "backgroundColor": "#FFFFFF",
                     "boxShadow": "inset 0 0 0 1px #E9D2D2",
@@ -1530,9 +1552,12 @@ exports[`P01 The basics without location access, explains and continues in the w
           </View>
           <View
             style={
-              {
-                "gap": 7,
-              }
+              [
+                {
+                  "gap": 7,
+                },
+                false,
+              ]
             }
           >
             <Text
@@ -1599,6 +1624,7 @@ exports[`P01 The basics without location access, explains and continues in the w
                     "alignItems": "center",
                     "minHeight": 78,
                   },
+                  false,
                   {
                     "backgroundColor": "#FFFFFF",
                     "boxShadow": "inset 0 0 0 1px #E9D2D2",
@@ -1632,9 +1658,12 @@ exports[`P01 The basics without location access, explains and continues in the w
           </View>
           <View
             style={
-              {
-                "gap": 7,
-              }
+              [
+                {
+                  "gap": 7,
+                },
+                false,
+              ]
             }
           >
             <Text
@@ -1681,6 +1710,7 @@ exports[`P01 The basics without location access, explains and continues in the w
                       "alignItems": "center",
                       "minHeight": 78,
                     },
+                    false,
                     {
                       "backgroundColor": "#FFFFFF",
                       "boxShadow": "inset 0 0 0 1px #E9D2D2",
@@ -1715,6 +1745,7 @@ exports[`P01 The basics without location access, explains and continues in the w
                       {
                         "lineHeight": undefined,
                       },
+                      false,
                       {
                         "alignSelf": "stretch",
                         "flex": 1,
@@ -1732,9 +1763,12 @@ exports[`P01 The basics without location access, explains and continues in the w
           </View>
           <View
             style={
-              {
-                "gap": 7,
-              }
+              [
+                {
+                  "gap": 7,
+                },
+                false,
+              ]
             }
           >
             <Text
@@ -1781,6 +1815,7 @@ exports[`P01 The basics without location access, explains and continues in the w
                       "alignItems": "center",
                       "minHeight": 78,
                     },
+                    false,
                     {
                       "backgroundColor": "#FFFFFF",
                       "boxShadow": "inset 0 0 0 1px #E9D2D2",
@@ -1815,6 +1850,7 @@ exports[`P01 The basics without location access, explains and continues in the w
                       {
                         "lineHeight": undefined,
                       },
+                      false,
                       {
                         "alignSelf": "stretch",
                         "flex": 1,
@@ -3163,9 +3199,12 @@ exports[`P11 prompts and bio (FT-025) matches its snapshot (dark) 1`] = `
           </View>
           <View
             style={
-              {
-                "gap": 7,
-              }
+              [
+                {
+                  "gap": 7,
+                },
+                false,
+              ]
             }
           >
             <Text
@@ -3213,6 +3252,7 @@ exports[`P11 prompts and bio (FT-025) matches its snapshot (dark) 1`] = `
                       "minHeight": 112,
                       "paddingVertical": 12,
                     },
+                    false,
                     {
                       "backgroundColor": "#2B2121",
                       "boxShadow": "inset 0 0 0 1px #3D3333",
@@ -3245,6 +3285,7 @@ exports[`P11 prompts and bio (FT-025) matches its snapshot (dark) 1`] = `
                         "fontSize": 15,
                         "lineHeight": 20.25,
                       },
+                      false,
                       false,
                       {
                         "alignSelf": "stretch",
@@ -4647,9 +4688,12 @@ exports[`P11 prompts and bio (FT-025) matches its snapshot (light) 1`] = `
           </View>
           <View
             style={
-              {
-                "gap": 7,
-              }
+              [
+                {
+                  "gap": 7,
+                },
+                false,
+              ]
             }
           >
             <Text
@@ -4697,6 +4741,7 @@ exports[`P11 prompts and bio (FT-025) matches its snapshot (light) 1`] = `
                       "minHeight": 112,
                       "paddingVertical": 12,
                     },
+                    false,
                     {
                       "backgroundColor": "#FFFFFF",
                       "boxShadow": "inset 0 0 0 1px #E9D2D2",
@@ -4729,6 +4774,7 @@ exports[`P11 prompts and bio (FT-025) matches its snapshot (light) 1`] = `
                         "fontSize": 15,
                         "lineHeight": 20.25,
                       },
+                      false,
                       false,
                       {
                         "alignSelf": "stretch",
@@ -5212,7 +5258,7 @@ exports[`the other steps Account & privacy hides and shows each answer given (da
                 },
                 {
                   "backgroundColor": "rgba(48,34,33,.62)",
-                  "boxShadow": "inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,0.275), 0 10px 28px rgba(0,0,0,0.385)",
+                  "boxShadow": "inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,0.275), 0 10px 28px rgba(0,0,0,0.32999999999999996)",
                 },
               ]
             }
@@ -5413,7 +5459,7 @@ exports[`the other steps Account & privacy hides and shows each answer given (da
                 },
                 {
                   "backgroundColor": "rgba(48,34,33,.62)",
-                  "boxShadow": "inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,0.275), 0 10px 28px rgba(0,0,0,0.385)",
+                  "boxShadow": "inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,0.275), 0 10px 28px rgba(0,0,0,0.32999999999999996)",
                 },
               ]
             }
@@ -6169,7 +6215,7 @@ exports[`the other steps Account & privacy hides and shows each answer given (li
                 },
                 {
                   "backgroundColor": "rgba(251,244,244,.86)",
-                  "boxShadow": "0 1px 2px rgba(54,22,22,0.05), 0 10px 28px rgba(54,22,22,0.07)",
+                  "boxShadow": "0 1px 2px rgba(54,22,22,0.05), 0 10px 28px rgba(54,22,22,0.06)",
                 },
               ]
             }
@@ -6370,7 +6416,7 @@ exports[`the other steps Account & privacy hides and shows each answer given (li
                 },
                 {
                   "backgroundColor": "rgba(251,244,244,.86)",
-                  "boxShadow": "0 1px 2px rgba(54,22,22,0.05), 0 10px 28px rgba(54,22,22,0.07)",
+                  "boxShadow": "0 1px 2px rgba(54,22,22,0.05), 0 10px 28px rgba(54,22,22,0.06)",
                 },
               ]
             }
@@ -7192,9 +7238,12 @@ exports[`the other steps P02 needs a gender and keeps hide choices (dark) 1`] = 
           <View
             accessibilityRole="none"
             style={
-              {
-                "gap": 9,
-              }
+              [
+                {
+                  "gap": 9,
+                },
+                false,
+              ]
             }
           >
             <Text
@@ -7277,6 +7326,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (dark) 1`] = 
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#CE4746",
                       "boxShadow": "0 6px 14px rgba(166,38,37,0.28)",
@@ -7354,6 +7404,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (dark) 1`] = 
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#2B2121",
                       "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 4px 12px rgba(0,0,0,0.385)",
@@ -7431,6 +7482,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (dark) 1`] = 
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#2B2121",
                       "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 4px 12px rgba(0,0,0,0.385)",
@@ -7508,6 +7560,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (dark) 1`] = 
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#2B2121",
                       "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 4px 12px rgba(0,0,0,0.385)",
@@ -7541,9 +7594,12 @@ exports[`the other steps P02 needs a gender and keeps hide choices (dark) 1`] = 
           <View
             accessibilityRole="none"
             style={
-              {
-                "gap": 9,
-              }
+              [
+                {
+                  "gap": 9,
+                },
+                false,
+              ]
             }
           >
             <Text
@@ -7626,6 +7682,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (dark) 1`] = 
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#CE4746",
                       "boxShadow": "0 6px 14px rgba(166,38,37,0.28)",
@@ -7703,6 +7760,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (dark) 1`] = 
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#2B2121",
                       "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 4px 12px rgba(0,0,0,0.385)",
@@ -7780,6 +7838,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (dark) 1`] = 
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#2B2121",
                       "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 4px 12px rgba(0,0,0,0.385)",
@@ -7857,6 +7916,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (dark) 1`] = 
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#2B2121",
                       "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 4px 12px rgba(0,0,0,0.385)",
@@ -7890,9 +7950,12 @@ exports[`the other steps P02 needs a gender and keeps hide choices (dark) 1`] = 
           <View
             accessibilityRole="none"
             style={
-              {
-                "gap": 9,
-              }
+              [
+                {
+                  "gap": 9,
+                },
+                false,
+              ]
             }
           >
             <Text
@@ -7975,6 +8038,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (dark) 1`] = 
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#2B2121",
                       "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 4px 12px rgba(0,0,0,0.385)",
@@ -8052,6 +8116,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (dark) 1`] = 
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#2B2121",
                       "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 4px 12px rgba(0,0,0,0.385)",
@@ -8129,6 +8194,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (dark) 1`] = 
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#2B2121",
                       "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 4px 12px rgba(0,0,0,0.385)",
@@ -8206,6 +8272,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (dark) 1`] = 
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#2B2121",
                       "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 4px 12px rgba(0,0,0,0.385)",
@@ -8283,6 +8350,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (dark) 1`] = 
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#2B2121",
                       "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 4px 12px rgba(0,0,0,0.385)",
@@ -8360,6 +8428,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (dark) 1`] = 
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#2B2121",
                       "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 4px 12px rgba(0,0,0,0.385)",
@@ -8393,9 +8462,12 @@ exports[`the other steps P02 needs a gender and keeps hide choices (dark) 1`] = 
           <View
             accessibilityRole="none"
             style={
-              {
-                "gap": 9,
-              }
+              [
+                {
+                  "gap": 9,
+                },
+                false,
+              ]
             }
           >
             <Text
@@ -8478,6 +8550,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (dark) 1`] = 
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#2B2121",
                       "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 4px 12px rgba(0,0,0,0.385)",
@@ -8555,6 +8628,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (dark) 1`] = 
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#2B2121",
                       "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 4px 12px rgba(0,0,0,0.385)",
@@ -8632,6 +8706,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (dark) 1`] = 
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#2B2121",
                       "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 4px 12px rgba(0,0,0,0.385)",
@@ -8709,6 +8784,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (dark) 1`] = 
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#2B2121",
                       "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 4px 12px rgba(0,0,0,0.385)",
@@ -8786,6 +8862,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (dark) 1`] = 
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#2B2121",
                       "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 4px 12px rgba(0,0,0,0.385)",
@@ -8863,6 +8940,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (dark) 1`] = 
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#2B2121",
                       "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 4px 12px rgba(0,0,0,0.385)",
@@ -9700,9 +9778,12 @@ exports[`the other steps P02 needs a gender and keeps hide choices (light) 1`] =
           <View
             accessibilityRole="none"
             style={
-              {
-                "gap": 9,
-              }
+              [
+                {
+                  "gap": 9,
+                },
+                false,
+              ]
             }
           >
             <Text
@@ -9785,6 +9866,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (light) 1`] =
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#A62625",
                       "boxShadow": "0 6px 14px rgba(166,38,37,0.28)",
@@ -9862,6 +9944,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (light) 1`] =
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#FFFFFF",
                       "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 4px 12px rgba(54,22,22,0.07)",
@@ -9939,6 +10022,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (light) 1`] =
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#FFFFFF",
                       "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 4px 12px rgba(54,22,22,0.07)",
@@ -10016,6 +10100,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (light) 1`] =
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#FFFFFF",
                       "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 4px 12px rgba(54,22,22,0.07)",
@@ -10049,9 +10134,12 @@ exports[`the other steps P02 needs a gender and keeps hide choices (light) 1`] =
           <View
             accessibilityRole="none"
             style={
-              {
-                "gap": 9,
-              }
+              [
+                {
+                  "gap": 9,
+                },
+                false,
+              ]
             }
           >
             <Text
@@ -10134,6 +10222,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (light) 1`] =
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#A62625",
                       "boxShadow": "0 6px 14px rgba(166,38,37,0.28)",
@@ -10211,6 +10300,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (light) 1`] =
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#FFFFFF",
                       "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 4px 12px rgba(54,22,22,0.07)",
@@ -10288,6 +10378,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (light) 1`] =
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#FFFFFF",
                       "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 4px 12px rgba(54,22,22,0.07)",
@@ -10365,6 +10456,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (light) 1`] =
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#FFFFFF",
                       "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 4px 12px rgba(54,22,22,0.07)",
@@ -10398,9 +10490,12 @@ exports[`the other steps P02 needs a gender and keeps hide choices (light) 1`] =
           <View
             accessibilityRole="none"
             style={
-              {
-                "gap": 9,
-              }
+              [
+                {
+                  "gap": 9,
+                },
+                false,
+              ]
             }
           >
             <Text
@@ -10483,6 +10578,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (light) 1`] =
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#FFFFFF",
                       "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 4px 12px rgba(54,22,22,0.07)",
@@ -10560,6 +10656,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (light) 1`] =
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#FFFFFF",
                       "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 4px 12px rgba(54,22,22,0.07)",
@@ -10637,6 +10734,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (light) 1`] =
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#FFFFFF",
                       "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 4px 12px rgba(54,22,22,0.07)",
@@ -10714,6 +10812,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (light) 1`] =
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#FFFFFF",
                       "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 4px 12px rgba(54,22,22,0.07)",
@@ -10791,6 +10890,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (light) 1`] =
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#FFFFFF",
                       "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 4px 12px rgba(54,22,22,0.07)",
@@ -10868,6 +10968,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (light) 1`] =
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#FFFFFF",
                       "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 4px 12px rgba(54,22,22,0.07)",
@@ -10901,9 +11002,12 @@ exports[`the other steps P02 needs a gender and keeps hide choices (light) 1`] =
           <View
             accessibilityRole="none"
             style={
-              {
-                "gap": 9,
-              }
+              [
+                {
+                  "gap": 9,
+                },
+                false,
+              ]
             }
           >
             <Text
@@ -10986,6 +11090,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (light) 1`] =
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#FFFFFF",
                       "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 4px 12px rgba(54,22,22,0.07)",
@@ -11063,6 +11168,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (light) 1`] =
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#FFFFFF",
                       "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 4px 12px rgba(54,22,22,0.07)",
@@ -11140,6 +11246,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (light) 1`] =
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#FFFFFF",
                       "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 4px 12px rgba(54,22,22,0.07)",
@@ -11217,6 +11324,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (light) 1`] =
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#FFFFFF",
                       "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 4px 12px rgba(54,22,22,0.07)",
@@ -11294,6 +11402,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (light) 1`] =
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#FFFFFF",
                       "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 4px 12px rgba(54,22,22,0.07)",
@@ -11371,6 +11480,7 @@ exports[`the other steps P02 needs a gender and keeps hide choices (light) 1`] =
                       "minWidth": 48,
                       "paddingHorizontal": 16,
                     },
+                    false,
                     {
                       "backgroundColor": "#FFFFFF",
                       "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 4px 12px rgba(54,22,22,0.07)",
