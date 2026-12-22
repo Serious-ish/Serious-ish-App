@@ -150,6 +150,11 @@ function GatedStack() {
         {/* Detail screens (full profile, chat, event) join this group, so they push over the tabs. */}
         <Stack.Protected guard={open('tabs')}>
           <Stack.Screen name="(tabs)" />
+          {/* Fades in over the stack, as in the deck. */}
+          <Stack.Screen
+            name="member/[id]"
+            options={{ animation: 'fade', animationDuration: 200 }}
+          />
           <Stack.Screen name="privacy" />
           <Stack.Screen name="edit-profile" />
         </Stack.Protected>

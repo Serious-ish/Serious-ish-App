@@ -14,6 +14,10 @@ export const memberCard = z.object({
   display_name: z.string(),
   age: z.number().int(),
   area_label: z.string(),
+  // Between two people who both shared their location: never on the member's own card.
+  distance_band: z
+    .enum(['under_5_km', '5_to_10_km', '10_to_25_km', '25_to_50_km', 'over_50_km'])
+    .optional(),
   relationship_intent: z.string(),
   bio: z.string().optional(),
   photos: z.array(z.object({ photo_id: z.string() })),
