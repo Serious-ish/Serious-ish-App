@@ -82,6 +82,16 @@ export const catalog = {
   DOB_LOCKED: { id: 'G02', show: 'screen' },
   EMAIL_NOT_VERIFIED: { id: 'G02', show: 'screen' },
 
+  // Changing the phone or email (FT-066). The two "taken" messages have their own words on that screen
+  // (en.contact), since A11 is written for someone who isn't signed in. The last two guard steps the
+  // app never skips.
+  CONTACT_PROOF_REQUIRED: { id: 'A17', show: 'dialog' },
+  EMAIL_CODE_WRONG: { id: 'A10', show: 'inline' },
+  PHONE_TAKEN: { id: 'A11', show: 'inline' },
+  EMAIL_TAKEN: { id: 'A11', show: 'inline' },
+  CONTACT_INVALID: { id: 'P03', show: 'inline' },
+  CONTACT_CHANGE_NOT_ALLOWED: { id: 'G02', show: 'screen' },
+
   // Date of birth (FT-017). The app checks the date first, so DOB_INVALID is rare. UNDER_18 and
   // DOB_REQUIRED guard the profile and going live; the app reaches neither without an adult date.
   DOB_INVALID: { id: 'V02', show: 'inline' },

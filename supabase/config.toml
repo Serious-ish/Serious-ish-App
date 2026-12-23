@@ -401,6 +401,10 @@ verify_jwt = false
 [functions.sync-plan]
 verify_jwt = true
 
+# Changing the phone or email (FT-066). Only a signed-in member may call it, for their own account.
+[functions.change-contact]
+verify_jwt = true
+
 [analytics]
 enabled = true
 port = 54327

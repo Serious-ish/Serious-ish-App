@@ -134,6 +134,14 @@ export const logoBall = {
   glow: '0 12px 26px rgba(166,38,37,.28)',
 } as const;
 
+// The red ball at the top of the contact screens, and the glow behind them.
+export const contactBall = {
+  fill: 'radial-gradient(circle at 32% 28%, #D46B6A 0%, #A62625 55%, #721918 100%)',
+  glow: '0 14px 30px rgba(166,38,37,.32), inset 0 1px 1px rgba(255,255,255,.35)',
+} as const;
+export const contactGlow = (surf: string, clear: string) =>
+  `radial-gradient(120% 44% at 50% -6%, ${surf} 0%, ${clear} 70%)`;
+
 // The deck's frosted band over the bottom of a photo card, under the words. height is its part of the
 // card; layers are blurs in points, one over the other, each with how it fades in; tint is [position,
 // alpha] of a colour taken from the photo itself, which fades in with the blur unless it is over it
@@ -287,6 +295,8 @@ export const depth = (t: Theme) => {
     lifted: `${edge}${drop(18, 36, 0.28)}`,
     digit: `${drop(1, 2, 0.06)}, ${drop(8, 20, 0.1)}`,
     field: outline(1, t.line),
+    pillField: `${edge}${drop(1, 2, 0.05)}, ${drop(8, 22, 0.06)}`,
+    status: `${edge}${drop(1, 2, 0.05)}, ${drop(6, 14, 0.05)}`,
     country: `${outline(1, t.line)}, ${drop(4, 12, 0.05)}`,
     focus: `${outline(1.5, t.brand)}, ${drop(6, 16, 0.08)}`,
     error: outline(1.5, t.err),
@@ -321,6 +331,10 @@ export const typography = {
   displayL: { fontFamily: font.headMedium, fontSize: 36, lineHeight: 39.6, letterSpacing: -1.44 },
   display: { fontFamily: font.display, fontSize: 28, lineHeight: 36 },
   h1: { fontFamily: font.headMedium, fontSize: 30, lineHeight: 33, letterSpacing: -1.2 },
+  // The contact screens: a grey line, then a black one.
+  pageTitle: { fontFamily: font.headMedium, fontSize: 28, lineHeight: 31.92, letterSpacing: -0.98 },
+  pageLead: { fontFamily: font.headRegular, fontSize: 28, lineHeight: 31.92, letterSpacing: -0.98 },
+  pageIntro: { fontFamily: font.body, fontSize: 13.5, lineHeight: 20.925 },
   h2: { fontFamily: font.head, fontSize: 20, lineHeight: 26 },
   h3: { fontFamily: font.headMedium, fontSize: 16, lineHeight: 19.2, letterSpacing: -0.24 },
   title: { fontFamily: font.headMedium, fontSize: 22, lineHeight: 28, letterSpacing: -0.66 },
@@ -428,6 +442,7 @@ export const typography = {
   cardName: { fontFamily: font.head, fontSize: 26, lineHeight: 32 },
   countdown: { fontFamily: font.head, fontSize: 22, lineHeight: 28, fontVariant: ['tabular-nums'] },
   codeDigit: { fontFamily: font.headMedium, fontSize: 24, lineHeight: 30, textAlign: 'center' },
+  codeDigitL: { fontFamily: font.headMedium, fontSize: 26, lineHeight: 33, textAlign: 'center' },
   tabLabel: { fontFamily: font.bodyMedium, fontSize: 12, lineHeight: 16 },
   chat: { fontFamily: font.body, fontSize: 16, lineHeight: 22 },
   link: { fontFamily: font.bodyMedium, textDecorationLine: 'underline' },

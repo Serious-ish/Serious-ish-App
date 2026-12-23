@@ -37,15 +37,40 @@ const icons = {
   },
   flag: { d: 'M5 21V4.5h10l-1 3h6l-1.5 6H15l1 3H5', width: 1.7 },
   check: { d: 'm5.5 12.5 4.2 4.2L18.5 8', width: 3 },
+  // Contact information.
+  mail: {
+    d: 'M6.1 5.5h11.8a2.6 2.6 0 0 1 2.6 2.6v7.8a2.6 2.6 0 0 1-2.6 2.6H6.1a2.6 2.6 0 0 1-2.6-2.6V8.1a2.6 2.6 0 0 1 2.6-2.6ZM4.5 7l7.5 5.6L19.5 7',
+    width: 1.6,
+  },
+  phone: {
+    d: 'M9.1 2.8h5.8a2.6 2.6 0 0 1 2.6 2.6v13.2a2.6 2.6 0 0 1-2.6 2.6H9.1a2.6 2.6 0 0 1-2.6-2.6V5.4a2.6 2.6 0 0 1 2.6-2.6ZM10.5 18h3',
+    width: 1.6,
+  },
+  shield: {
+    d: 'M12 3 4.6 5.8v5.4c0 4.6 3.1 8.2 7.4 9.8 4.3-1.6 7.4-5.2 7.4-9.8V5.8ZM9.2 12l2.1 2.1 4-4.2',
+    width: 1.9,
+  },
 } as const;
 
-type Props = { name: keyof typeof icons; size: number; color: string };
+type Props = {
+  name: keyof typeof icons;
+  size: number;
+  color: string;
+  // Where the deck draws the same icon at another weight.
+  weight?: number;
+};
 
-export function LineIcon({ name, size, color }: Props) {
+export function LineIcon({ name, size, color, weight }: Props) {
   const { d, width } = icons[name];
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" accessible={false}>
-      <Path d={d} stroke={color} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" />
+      <Path
+        d={d}
+        stroke={color}
+        strokeWidth={weight ?? width}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </Svg>
   );
 }

@@ -79,6 +79,13 @@ export default function Page() {
               divider
             />
             <ListRow
+              leading={<LineIcon name="mail" size={icon.sm} color={c.ink} />}
+              label={en.contact.row}
+              note={en.contact.rowNote}
+              onPress={() => router.push('/contact-info')}
+              divider
+            />
+            <ListRow
               leading={<LineIcon name="filters" size={icon.sm} color={c.ink} />}
               label={en.filters.row}
               onPress={() => router.push('/filters')}

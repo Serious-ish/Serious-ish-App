@@ -56,10 +56,11 @@ export function newCode(): string {
 }
 
 // What the database compares: a keyed hash of the code, bound to the number and the purpose, so a
-// hash from one number is no use for another.
+// hash from one number is no use for another. Changing a contact (FT-066) binds it to the account and
+// the step instead.
 export async function hashCode(
   keys: PhoneCodeKeys,
-  purpose: Purpose,
+  purpose: Purpose | 'contact',
   phone: string,
   code: string,
 ): Promise<string> {
