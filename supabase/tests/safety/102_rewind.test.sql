@@ -9,7 +9,7 @@ select set_config('search_path', concat_ws(', ', 'public', 'extensions',
   (select n.nspname from pg_extension e join pg_namespace n on n.oid = e.extnamespace
     where e.extname = 'pgtap')), true);
 
-select plan(28);
+select plan(29);
 
 -- a1 is Free and a2 is Spark. They swipe on b1 to b5. a3 is on hold.
 create function pg_temp.id(p text) returns uuid language sql immutable as $$
@@ -134,13 +134,16 @@ select is(pg_temp.rewind(11) || ' ' || pg_temp.rewind(12), 'b4 b3', 'each rewind
 select is(public.my_usage() -> 'rewind' -> 'unlimited', 'true', 'as often as they like');
 select is(pg_temp.rewind(11), 'b4', 'an earlier request still gives its own card');
 
--- Someone who can no longer be seen is skipped.
+-- The latest pass or none: an earlier one is never undone in its place.
 insert into public.blocks (blocker_id, blocked_id) values (pg_temp.id('b2'), pg_temp.id('a2'));
-select is(pg_temp.rewind(13), 'b1', 'a person who has blocked them does not come back');
-select is(pg_temp.used('a2', 'rewind'), 3, 'three rewinds used');
-select throws_ok($$ select pg_temp.rewind(14) $$, 'PT409', 'NOTHING_TO_REWIND', 'then there is nothing left to undo');
+select throws_ok($$ select pg_temp.rewind(13) $$, 'PT409', 'NOTHING_TO_REWIND',
+  'a person who has blocked them does not come back, nor does the one before');
+select is(pg_temp.used('a2', 'rewind'), 2, 'and nothing is charged');
+delete from public.blocks where blocker_id = pg_temp.id('b2');
+select is(pg_temp.rewind(13) || ' ' || pg_temp.rewind(14), 'b2 b1', 'once they can be seen again, it goes on');
+select throws_ok($$ select pg_temp.rewind(15) $$, 'PT409', 'NOTHING_TO_REWIND', 'then there is nothing left to undo');
 insert into public.blocks (blocker_id, blocked_id) values (pg_temp.id('b1'), pg_temp.id('a2'));
-select is(public.rewind_last_pass(pg_temp.req(13)) -> 'card', 'null'::jsonb,
+select is(public.rewind_last_pass(pg_temp.req(14)) -> 'card', 'null'::jsonb,
   'and a repeat does not show someone who has blocked them since');
 
 select is((select count(*)::int from public.swipes where swiper_id = pg_temp.id('a1') and rewound_at is not null),

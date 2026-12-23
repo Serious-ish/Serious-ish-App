@@ -176,6 +176,27 @@ describe('Another member’s full profile (B02)', () => {
     expect(saved()[1]).toEqual({ target_id: 'Simone', action: 'like' });
   });
 
+  it.each([
+    ['LIKE_LIMIT', 429, en.limits.like.title],
+    ['SERVER', 500, en.errors.D06!],
+  ])('with no card under it, stays and says so after %s', async (code, status, words) => {
+    const answer = jest.mocked(rpc).getMockImplementation()!;
+    let fails = true;
+    jest.mocked(rpc).mockImplementation(async (name, ...rest) => {
+      if (name === 'record_swipe' && fails) throw new ApiError(code, status);
+      return answer(name, ...rest);
+    });
+    await show('profile');
+    await press(await screen.findByRole('button', { name: 'Like' }));
+    expect(await screen.findByText(words)).toBeTruthy();
+    expect(router.back).not.toHaveBeenCalled();
+    await press(screen.getByRole('button', { name: en.ui.close }));
+    await waitFor(() => expect(screen.queryByText(words)).toBeNull());
+    fails = false;
+    await press(screen.getByRole('button', { name: 'Like' }));
+    await waitFor(() => expect(router.back).toHaveBeenCalledTimes(1));
+  });
+
   it('does not keep a choice for a card that comes later', async () => {
     const profile = await show('profile');
     await press(await screen.findByRole('button', { name: 'Like' }));

@@ -10,7 +10,7 @@ import { describeError } from '@/lib/errorCatalog';
 import { queryClient } from '@/lib/queryClient';
 import { timeLeftMs } from '@/lib/serverClock';
 import { useSession } from '@/lib/session';
-import { newSwipeId, recordSwipe } from '@/lib/swipes';
+import { newSwipeId, recordSwipe, type SwipeOutcome } from '@/lib/swipes';
 import { allowance, usageKeys, type Usage } from '@/lib/usage';
 
 import type { Limit } from './LimitDialog';
@@ -70,6 +70,10 @@ async function rewindLastPass(requestId: string): Promise<Rewound> {
   }
 }
 
+// What the member reads when a swipe or a rewind fails (D06).
+export const failure = (error: ApiError) =>
+  (error.code === 'OFFLINE' && describeError(error).message) || en.errors.D06!;
+
 export function useStack(enabled: boolean) {
   const { userId } = useSession();
   const [gone, setGone] = useState<string[]>([]);
@@ -107,8 +111,6 @@ export function useStack(enabled: boolean) {
     setGone((now) => now.filter((other) => other !== id));
     setReturns((now) => ({ ...now, [id]: (now[id] ?? 0) + 1 }));
   };
-  const say = (error: ApiError) =>
-    setProblem((error.code === 'OFFLINE' && describeError(error).message) || en.errors.D06!);
 
   // Saves a choice while its card leaves. If the server doesn't take it, the card comes back (PRD C2).
   const choose = (id: string, decision: Decision, landed: Promise<void>) => {
@@ -119,7 +121,7 @@ export function useStack(enabled: boolean) {
       saving.current.delete(saved);
       if (outcome.kind === 'done' || outcome.kind === 'gone') return true;
       putBack(id);
-      if (outcome.kind === 'failed') say(outcome.error);
+      if (outcome.kind === 'failed') setProblem(failure(outcome.error));
       else setLimit(decision === 'superlike' ? 'superlike' : 'like');
       return false;
     });
@@ -138,7 +140,7 @@ export function useStack(enabled: boolean) {
       const requestId = rewindId.current ?? newSwipeId();
       const outcome = await rewindLastPass(requestId);
       rewindId.current = outcome.kind === 'failed' ? requestId : null;
-      if (outcome.kind === 'failed') say(outcome.error);
+      if (outcome.kind === 'failed') setProblem(failure(outcome.error));
       if (outcome.kind === 'limit') setLimit('rewind');
       if (outcome.kind === 'nothing') AccessibilityInfo.announceForAccessibility(en.errors.D04!);
       if (outcome.kind === 'done' && outcome.card) {
@@ -194,13 +196,15 @@ export function useMember(id: string) {
 // A choice made on a full profile goes to the card under it, which then leaves as if it had been
 // swiped. 'gone' is a member who can no longer be seen. Nothing is kept: with no card to take it, a
 // choice must not wait and act on one that comes later.
-// The stack saves it. With no card under the profile, it is saved from here.
+// The stack saves it. With no card under the profile it is saved from here, and the profile is given
+// the outcome to show.
 export type Decision = SwipeAction | 'gone';
 const cards = new Map<string, (decision: Decision) => void>();
-export function decide(id: string, decision: Decision) {
+export function decide(id: string, decision: Decision): Promise<SwipeOutcome> | null {
   const act = cards.get(id);
   if (act) act(decision);
-  else if (decision !== 'gone') void recordSwipe(id, decision, newSwipeId());
+  else if (decision !== 'gone') return recordSwipe(id, decision, newSwipeId());
+  return null;
 }
 export function onDecision(id: string, act: (decision: Decision) => void) {
   cards.set(id, act);

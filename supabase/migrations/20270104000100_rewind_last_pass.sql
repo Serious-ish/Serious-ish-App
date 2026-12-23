@@ -4,7 +4,8 @@
 -- back on top of the stack. In one transaction it:
 --   1. locks the request, so a retry after a timeout returns the same card and charges once;
 --   2. handles one rewind per member at a time, so two phones never undo the same pass;
---   3. finds the latest pass not yet rewound, of someone the member may still see. Likes and
+--   3. finds the latest pass not yet rewound. If that person can no longer be shown there is nothing
+--      to rewind: no earlier pass is undone in its place, and nothing is charged. Likes and
 --      SuperLikes are never touched, and neither is anyone they matched with;
 --   4. charges the plan's allowance (private.charge_usage, FT-055: Free 1 a day, Spark and Elite
 --      unlimited, reset at midnight Toronto time). When none is left it raises REWIND_LIMIT and the
@@ -55,19 +56,19 @@ begin
     -- 2. One rewind at a time.
     perform pg_advisory_xact_lock(hashtextextended('rewind:' || v_member::text, 0));
 
-    -- 3. The latest pass that can come back: a card needs a photo to show.
+    -- 3. The latest pass, if that person can come back: a card needs a photo to show.
     select s.id, s.target_id into v_swipe, v_target
       from public.swipes s
      where s.swiper_id = v_member and s.action = 'pass' and s.rewound_at is null
-       and private.member_visible_to(s.target_id, v_member)
-       and exists (select 1 from public.photos f
-                    where f.member_id = s.target_id and f.moderation_status = 'approved')
-       and not exists (select 1 from public.matches x
-                        where x.member_low_id = least(s.target_id, v_member)
-                          and x.member_high_id = greatest(s.target_id, v_member))
      order by s.created_at desc, s.id
      limit 1;
-    if not found then
+    if not found
+       or not private.member_visible_to(v_target, v_member)
+       or not exists (select 1 from public.photos f
+                       where f.member_id = v_target and f.moderation_status = 'approved')
+       or exists (select 1 from public.matches x
+                   where x.member_low_id = least(v_target, v_member)
+                     and x.member_high_id = greatest(v_target, v_member)) then
       raise exception 'NOTHING_TO_REWIND' using errcode = 'PT409';
     end if;
 
