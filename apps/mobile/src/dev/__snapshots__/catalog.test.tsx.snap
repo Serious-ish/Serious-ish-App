@@ -4433,9 +4433,9 @@ exports[`dark theme Cards › Settings group 1`] = `
         accessibilityRole="button"
         accessibilityState={
           {
-            "busy": undefined,
+            "busy": false,
             "checked": undefined,
-            "disabled": undefined,
+            "disabled": false,
             "expanded": undefined,
             "selected": undefined,
           }
@@ -4469,6 +4469,8 @@ exports[`dark theme Cards › Settings group 1`] = `
               "minHeight": 56,
               "paddingHorizontal": 16,
             },
+            false,
+            false,
             false,
           ]
         }
@@ -4545,28 +4547,34 @@ exports[`dark theme Cards › Settings group 1`] = `
             </RNSVGGroup>
           </RNSVGGroup>
         </RNSVGSvgView>
-        <Text
-          lineBreakStrategyIOS="push-out"
-          maxFontSizeMultiplier={1.4}
+        <View
           style={
-            [
-              {
-                "fontFamily": "Outfit_400Regular",
-                "fontSize": 15,
-                "lineHeight": 19.5,
-              },
-              undefined,
-              {
-                "color": "#F3F1F1",
-              },
-              {
-                "flex": 1,
-              },
-            ]
+            {
+              "flex": 1,
+            }
           }
         >
-          Notifications
-        </Text>
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_400Regular",
+                  "fontSize": 15,
+                  "lineHeight": 19.5,
+                },
+                undefined,
+                {
+                  "color": "#F3F1F1",
+                },
+                undefined,
+              ]
+            }
+          >
+            Notifications
+          </Text>
+        </View>
         <View
           style={
             {
@@ -4661,9 +4669,9 @@ exports[`dark theme Cards › Settings group 1`] = `
         accessibilityRole="button"
         accessibilityState={
           {
-            "busy": undefined,
+            "busy": false,
             "checked": undefined,
-            "disabled": undefined,
+            "disabled": false,
             "expanded": undefined,
             "selected": undefined,
           }
@@ -4697,6 +4705,8 @@ exports[`dark theme Cards › Settings group 1`] = `
               "minHeight": 56,
               "paddingHorizontal": 16,
             },
+            false,
+            false,
             false,
           ]
         }
@@ -4773,28 +4783,34 @@ exports[`dark theme Cards › Settings group 1`] = `
             </RNSVGGroup>
           </RNSVGGroup>
         </RNSVGSvgView>
-        <Text
-          lineBreakStrategyIOS="push-out"
-          maxFontSizeMultiplier={1.4}
+        <View
           style={
-            [
-              {
-                "fontFamily": "Outfit_400Regular",
-                "fontSize": 15,
-                "lineHeight": 19.5,
-              },
-              undefined,
-              {
-                "color": "#F3F1F1",
-              },
-              {
-                "flex": 1,
-              },
-            ]
+            {
+              "flex": 1,
+            }
           }
         >
-          Appearance
-        </Text>
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_400Regular",
+                  "fontSize": 15,
+                  "lineHeight": 19.5,
+                },
+                undefined,
+                {
+                  "color": "#F3F1F1",
+                },
+                undefined,
+              ]
+            }
+          >
+            Appearance
+          </Text>
+        </View>
         <Text
           lineBreakStrategyIOS="push-out"
           maxFontSizeMultiplier={1.4}
@@ -5306,6 +5322,7 @@ exports[`dark theme Code input › Empty 1`] = `
                   "backgroundColor": "#2B2121",
                   "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 8px 20px rgba(0,0,0,0.55)",
                 },
+                false,
               ]
             }
           >
@@ -5349,6 +5366,7 @@ exports[`dark theme Code input › Empty 1`] = `
                   "backgroundColor": "#2B2121",
                   "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 8px 20px rgba(0,0,0,0.55)",
                 },
+                false,
               ]
             }
           >
@@ -5392,6 +5410,7 @@ exports[`dark theme Code input › Empty 1`] = `
                   "backgroundColor": "#2B2121",
                   "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 8px 20px rgba(0,0,0,0.55)",
                 },
+                false,
               ]
             }
           >
@@ -5435,6 +5454,7 @@ exports[`dark theme Code input › Empty 1`] = `
                   "backgroundColor": "#2B2121",
                   "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 8px 20px rgba(0,0,0,0.55)",
                 },
+                false,
               ]
             }
           >
@@ -5478,6 +5498,7 @@ exports[`dark theme Code input › Empty 1`] = `
                   "backgroundColor": "#2B2121",
                   "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 8px 20px rgba(0,0,0,0.55)",
                 },
+                false,
               ]
             }
           >
@@ -5521,6 +5542,7 @@ exports[`dark theme Code input › Empty 1`] = `
                   "backgroundColor": "#2B2121",
                   "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 8px 20px rgba(0,0,0,0.55)",
                 },
+                false,
               ]
             }
           >
@@ -5635,6 +5657,7 @@ exports[`dark theme Code input › Error 1`] = `
                   "backgroundColor": "#2B2121",
                   "boxShadow": "inset 0 0 0 1.5px #E0453A",
                 },
+                false,
               ]
             }
           >
@@ -5680,6 +5703,7 @@ exports[`dark theme Code input › Error 1`] = `
                   "backgroundColor": "#2B2121",
                   "boxShadow": "inset 0 0 0 1.5px #E0453A",
                 },
+                false,
               ]
             }
           >
@@ -5725,6 +5749,7 @@ exports[`dark theme Code input › Error 1`] = `
                   "backgroundColor": "#2B2121",
                   "boxShadow": "inset 0 0 0 1.5px #E0453A",
                 },
+                false,
               ]
             }
           >
@@ -5770,6 +5795,7 @@ exports[`dark theme Code input › Error 1`] = `
                   "backgroundColor": "#2B2121",
                   "boxShadow": "inset 0 0 0 1.5px #E0453A",
                 },
+                false,
               ]
             }
           >
@@ -5815,6 +5841,7 @@ exports[`dark theme Code input › Error 1`] = `
                   "backgroundColor": "#2B2121",
                   "boxShadow": "inset 0 0 0 1.5px #E0453A",
                 },
+                false,
               ]
             }
           >
@@ -5860,6 +5887,7 @@ exports[`dark theme Code input › Error 1`] = `
                   "backgroundColor": "#2B2121",
                   "boxShadow": "inset 0 0 0 1.5px #E0453A",
                 },
+                false,
               ]
             }
           >
@@ -6083,6 +6111,7 @@ exports[`dark theme Code input › Partly typed 1`] = `
                   "backgroundColor": "#2B2121",
                   "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 8px 20px rgba(0,0,0,0.55)",
                 },
+                false,
               ]
             }
           >
@@ -6128,6 +6157,7 @@ exports[`dark theme Code input › Partly typed 1`] = `
                   "backgroundColor": "#2B2121",
                   "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 8px 20px rgba(0,0,0,0.55)",
                 },
+                false,
               ]
             }
           >
@@ -6173,6 +6203,7 @@ exports[`dark theme Code input › Partly typed 1`] = `
                   "backgroundColor": "#2B2121",
                   "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 8px 20px rgba(0,0,0,0.55)",
                 },
+                false,
               ]
             }
           >
@@ -6218,6 +6249,7 @@ exports[`dark theme Code input › Partly typed 1`] = `
                   "backgroundColor": "#2B2121",
                   "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 8px 20px rgba(0,0,0,0.55)",
                 },
+                false,
               ]
             }
           >
@@ -6261,6 +6293,7 @@ exports[`dark theme Code input › Partly typed 1`] = `
                   "backgroundColor": "#2B2121",
                   "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 8px 20px rgba(0,0,0,0.55)",
                 },
+                false,
               ]
             }
           >
@@ -6304,6 +6337,7 @@ exports[`dark theme Code input › Partly typed 1`] = `
                   "backgroundColor": "#2B2121",
                   "boxShadow": "0 1px 2px rgba(0,0,0,0.32999999999999996), 0 8px 20px rgba(0,0,0,0.55)",
                 },
+                false,
               ]
             }
           >
@@ -8400,9 +8434,9 @@ exports[`dark theme Glass › Frosted sheet 1`] = `
             accessibilityRole="button"
             accessibilityState={
               {
-                "busy": undefined,
+                "busy": false,
                 "checked": undefined,
-                "disabled": undefined,
+                "disabled": false,
                 "expanded": undefined,
                 "selected": undefined,
               }
@@ -8437,31 +8471,39 @@ exports[`dark theme Glass › Frosted sheet 1`] = `
                   "paddingHorizontal": 16,
                 },
                 false,
+                false,
+                false,
               ]
             }
           >
-            <Text
-              lineBreakStrategyIOS="push-out"
-              maxFontSizeMultiplier={1.4}
+            <View
               style={
-                [
-                  {
-                    "fontFamily": "Outfit_400Regular",
-                    "fontSize": 15,
-                    "lineHeight": 19.5,
-                  },
-                  undefined,
-                  {
-                    "color": "#F3F1F1",
-                  },
-                  {
-                    "flex": 1,
-                  },
-                ]
+                {
+                  "flex": 1,
+                }
               }
             >
-              Fake profile
-            </Text>
+              <Text
+                lineBreakStrategyIOS="push-out"
+                maxFontSizeMultiplier={1.4}
+                style={
+                  [
+                    {
+                      "fontFamily": "Outfit_400Regular",
+                      "fontSize": 15,
+                      "lineHeight": 19.5,
+                    },
+                    undefined,
+                    {
+                      "color": "#F3F1F1",
+                    },
+                    undefined,
+                  ]
+                }
+              >
+                Fake profile
+              </Text>
+            </View>
             <View
               style={
                 {
@@ -8556,9 +8598,9 @@ exports[`dark theme Glass › Frosted sheet 1`] = `
             accessibilityRole="button"
             accessibilityState={
               {
-                "busy": undefined,
+                "busy": false,
                 "checked": undefined,
-                "disabled": undefined,
+                "disabled": false,
                 "expanded": undefined,
                 "selected": undefined,
               }
@@ -8593,31 +8635,39 @@ exports[`dark theme Glass › Frosted sheet 1`] = `
                   "paddingHorizontal": 16,
                 },
                 false,
+                false,
+                false,
               ]
             }
           >
-            <Text
-              lineBreakStrategyIOS="push-out"
-              maxFontSizeMultiplier={1.4}
+            <View
               style={
-                [
-                  {
-                    "fontFamily": "Outfit_400Regular",
-                    "fontSize": 15,
-                    "lineHeight": 19.5,
-                  },
-                  undefined,
-                  {
-                    "color": "#F3F1F1",
-                  },
-                  {
-                    "flex": 1,
-                  },
-                ]
+                {
+                  "flex": 1,
+                }
               }
             >
-              Inappropriate photos
-            </Text>
+              <Text
+                lineBreakStrategyIOS="push-out"
+                maxFontSizeMultiplier={1.4}
+                style={
+                  [
+                    {
+                      "fontFamily": "Outfit_400Regular",
+                      "fontSize": 15,
+                      "lineHeight": 19.5,
+                    },
+                    undefined,
+                    {
+                      "color": "#F3F1F1",
+                    },
+                    undefined,
+                  ]
+                }
+              >
+                Inappropriate photos
+              </Text>
+            </View>
             <View
               style={
                 {
@@ -9692,28 +9742,34 @@ exports[`dark theme List rows › Plain 1`] = `
         }
       }
     >
-      <Text
-        lineBreakStrategyIOS="push-out"
-        maxFontSizeMultiplier={1.4}
+      <View
         style={
-          [
-            {
-              "fontFamily": "Outfit_400Regular",
-              "fontSize": 15,
-              "lineHeight": 19.5,
-            },
-            undefined,
-            {
-              "color": "#F3F1F1",
-            },
-            {
-              "flex": 1,
-            },
-          ]
+          {
+            "flex": 1,
+          }
         }
       >
-        Version
-      </Text>
+        <Text
+          lineBreakStrategyIOS="push-out"
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_400Regular",
+                "fontSize": 15,
+                "lineHeight": 19.5,
+              },
+              undefined,
+              {
+                "color": "#F3F1F1",
+              },
+              undefined,
+            ]
+          }
+        >
+          Version
+        </Text>
+      </View>
       <Text
         lineBreakStrategyIOS="push-out"
         maxFontSizeMultiplier={1.4}
@@ -9763,9 +9819,9 @@ exports[`dark theme List rows › Tappable 1`] = `
       accessibilityRole="button"
       accessibilityState={
         {
-          "busy": undefined,
+          "busy": false,
           "checked": undefined,
-          "disabled": undefined,
+          "disabled": false,
           "expanded": undefined,
           "selected": undefined,
         }
@@ -9799,6 +9855,8 @@ exports[`dark theme List rows › Tappable 1`] = `
             "minHeight": 56,
             "paddingHorizontal": 16,
           },
+          false,
+          false,
           false,
         ]
       }
@@ -9875,28 +9933,34 @@ exports[`dark theme List rows › Tappable 1`] = `
           </RNSVGGroup>
         </RNSVGGroup>
       </RNSVGSvgView>
-      <Text
-        lineBreakStrategyIOS="push-out"
-        maxFontSizeMultiplier={1.4}
+      <View
         style={
-          [
-            {
-              "fontFamily": "Outfit_400Regular",
-              "fontSize": 15,
-              "lineHeight": 19.5,
-            },
-            undefined,
-            {
-              "color": "#F3F1F1",
-            },
-            {
-              "flex": 1,
-            },
-          ]
+          {
+            "flex": 1,
+          }
         }
       >
-        Privacy
-      </Text>
+        <Text
+          lineBreakStrategyIOS="push-out"
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_400Regular",
+                "fontSize": 15,
+                "lineHeight": 19.5,
+              },
+              undefined,
+              {
+                "color": "#F3F1F1",
+              },
+              undefined,
+            ]
+          }
+        >
+          Privacy
+        </Text>
+      </View>
       <View
         style={
           {
@@ -9998,9 +10062,9 @@ exports[`dark theme List rows › With divider 1`] = `
       accessibilityRole="button"
       accessibilityState={
         {
-          "busy": undefined,
+          "busy": false,
           "checked": undefined,
-          "disabled": undefined,
+          "disabled": false,
           "expanded": undefined,
           "selected": undefined,
         }
@@ -10035,31 +10099,39 @@ exports[`dark theme List rows › With divider 1`] = `
             "paddingHorizontal": 16,
           },
           false,
+          false,
+          false,
         ]
       }
     >
-      <Text
-        lineBreakStrategyIOS="push-out"
-        maxFontSizeMultiplier={1.4}
+      <View
         style={
-          [
-            {
-              "fontFamily": "Outfit_400Regular",
-              "fontSize": 15,
-              "lineHeight": 19.5,
-            },
-            undefined,
-            {
-              "color": "#F3F1F1",
-            },
-            {
-              "flex": 1,
-            },
-          ]
+          {
+            "flex": 1,
+          }
         }
       >
-        Contact details
-      </Text>
+        <Text
+          lineBreakStrategyIOS="push-out"
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_400Regular",
+                "fontSize": 15,
+                "lineHeight": 19.5,
+              },
+              undefined,
+              {
+                "color": "#F3F1F1",
+              },
+              undefined,
+            ]
+          }
+        >
+          Contact details
+        </Text>
+      </View>
       <View
         style={
           {
@@ -12706,9 +12778,9 @@ exports[`dark theme Sheet › Bottom sheet 1`] = `
             accessibilityRole="button"
             accessibilityState={
               {
-                "busy": undefined,
+                "busy": false,
                 "checked": undefined,
-                "disabled": undefined,
+                "disabled": false,
                 "expanded": undefined,
                 "selected": undefined,
               }
@@ -12743,31 +12815,39 @@ exports[`dark theme Sheet › Bottom sheet 1`] = `
                   "paddingHorizontal": 16,
                 },
                 false,
+                false,
+                false,
               ]
             }
           >
-            <Text
-              lineBreakStrategyIOS="push-out"
-              maxFontSizeMultiplier={1.4}
+            <View
               style={
-                [
-                  {
-                    "fontFamily": "Outfit_400Regular",
-                    "fontSize": 15,
-                    "lineHeight": 19.5,
-                  },
-                  undefined,
-                  {
-                    "color": "#F3F1F1",
-                  },
-                  {
-                    "flex": 1,
-                  },
-                ]
+                {
+                  "flex": 1,
+                }
               }
             >
-              Fake profile
-            </Text>
+              <Text
+                lineBreakStrategyIOS="push-out"
+                maxFontSizeMultiplier={1.4}
+                style={
+                  [
+                    {
+                      "fontFamily": "Outfit_400Regular",
+                      "fontSize": 15,
+                      "lineHeight": 19.5,
+                    },
+                    undefined,
+                    {
+                      "color": "#F3F1F1",
+                    },
+                    undefined,
+                  ]
+                }
+              >
+                Fake profile
+              </Text>
+            </View>
             <View
               style={
                 {
@@ -12862,9 +12942,9 @@ exports[`dark theme Sheet › Bottom sheet 1`] = `
             accessibilityRole="button"
             accessibilityState={
               {
-                "busy": undefined,
+                "busy": false,
                 "checked": undefined,
-                "disabled": undefined,
+                "disabled": false,
                 "expanded": undefined,
                 "selected": undefined,
               }
@@ -12899,31 +12979,39 @@ exports[`dark theme Sheet › Bottom sheet 1`] = `
                   "paddingHorizontal": 16,
                 },
                 false,
+                false,
+                false,
               ]
             }
           >
-            <Text
-              lineBreakStrategyIOS="push-out"
-              maxFontSizeMultiplier={1.4}
+            <View
               style={
-                [
-                  {
-                    "fontFamily": "Outfit_400Regular",
-                    "fontSize": 15,
-                    "lineHeight": 19.5,
-                  },
-                  undefined,
-                  {
-                    "color": "#F3F1F1",
-                  },
-                  {
-                    "flex": 1,
-                  },
-                ]
+                {
+                  "flex": 1,
+                }
               }
             >
-              Inappropriate photos
-            </Text>
+              <Text
+                lineBreakStrategyIOS="push-out"
+                maxFontSizeMultiplier={1.4}
+                style={
+                  [
+                    {
+                      "fontFamily": "Outfit_400Regular",
+                      "fontSize": 15,
+                      "lineHeight": 19.5,
+                    },
+                    undefined,
+                    {
+                      "color": "#F3F1F1",
+                    },
+                    undefined,
+                  ]
+                }
+              >
+                Inappropriate photos
+              </Text>
+            </View>
             <View
               style={
                 {
@@ -13742,6 +13830,7 @@ exports[`dark theme Text fields › Disabled 1`] = `
             "gap": 7,
           },
           false,
+          false,
         ]
       }
     >
@@ -13760,7 +13849,7 @@ exports[`dark theme Text fields › Disabled 1`] = `
             {
               "color": "#A59797",
             },
-            undefined,
+            false,
           ]
         }
       >
@@ -13794,6 +13883,7 @@ exports[`dark theme Text fields › Disabled 1`] = `
                 "backgroundColor": "#211C1C",
                 "boxShadow": "inset 0 0 0 1px #3D3333",
               },
+              false,
             ]
           }
         >
@@ -13904,6 +13994,7 @@ exports[`dark theme Text fields › Email 1`] = `
             "gap": 7,
           },
           false,
+          false,
         ]
       }
     >
@@ -13922,7 +14013,7 @@ exports[`dark theme Text fields › Email 1`] = `
             {
               "color": "#A59797",
             },
-            undefined,
+            false,
           ]
         }
       >
@@ -13956,6 +14047,7 @@ exports[`dark theme Text fields › Email 1`] = `
                 "backgroundColor": "#2B2121",
                 "boxShadow": "inset 0 0 0 1px #3D3333",
               },
+              false,
             ]
           }
         >
@@ -14036,6 +14128,7 @@ exports[`dark theme Text fields › Empty 1`] = `
             "gap": 7,
           },
           false,
+          false,
         ]
       }
     >
@@ -14054,7 +14147,7 @@ exports[`dark theme Text fields › Empty 1`] = `
             {
               "color": "#A59797",
             },
-            undefined,
+            false,
           ]
         }
       >
@@ -14088,6 +14181,7 @@ exports[`dark theme Text fields › Empty 1`] = `
                 "backgroundColor": "#2B2121",
                 "boxShadow": "inset 0 0 0 1px #3D3333",
               },
+              false,
             ]
           }
         >
@@ -14163,6 +14257,7 @@ exports[`dark theme Text fields › Error 1`] = `
             "gap": 7,
           },
           false,
+          false,
         ]
       }
     >
@@ -14181,7 +14276,7 @@ exports[`dark theme Text fields › Error 1`] = `
             {
               "color": "#A59797",
             },
-            undefined,
+            false,
           ]
         }
       >
@@ -14215,6 +14310,7 @@ exports[`dark theme Text fields › Error 1`] = `
                 "backgroundColor": "#2B2121",
                 "boxShadow": "inset 0 0 0 1.5px #E0453A",
               },
+              false,
             ]
           }
         >
@@ -14412,6 +14508,7 @@ exports[`dark theme Text fields › Filled, with helper 1`] = `
             "gap": 7,
           },
           false,
+          false,
         ]
       }
     >
@@ -14430,7 +14527,7 @@ exports[`dark theme Text fields › Filled, with helper 1`] = `
             {
               "color": "#A59797",
             },
-            undefined,
+            false,
           ]
         }
       >
@@ -14464,6 +14561,7 @@ exports[`dark theme Text fields › Filled, with helper 1`] = `
                 "backgroundColor": "#2B2121",
                 "boxShadow": "inset 0 0 0 1px #3D3333",
               },
+              false,
             ]
           }
         >
@@ -14572,6 +14670,7 @@ exports[`dark theme Text fields › Optional 1`] = `
             "gap": 7,
           },
           false,
+          false,
         ]
       }
     >
@@ -14590,7 +14689,7 @@ exports[`dark theme Text fields › Optional 1`] = `
             {
               "color": "#A59797",
             },
-            undefined,
+            false,
           ]
         }
       >
@@ -14624,6 +14723,7 @@ exports[`dark theme Text fields › Optional 1`] = `
                 "backgroundColor": "#2B2121",
                 "boxShadow": "inset 0 0 0 1px #3D3333",
               },
+              false,
             ]
           }
         >
@@ -14698,6 +14798,7 @@ exports[`dark theme Text fields › Phone 1`] = `
             "gap": 7,
           },
           false,
+          false,
         ]
       }
     >
@@ -14716,7 +14817,7 @@ exports[`dark theme Text fields › Phone 1`] = `
             {
               "color": "#A59797",
             },
-            undefined,
+            false,
           ]
         }
       >
@@ -14782,6 +14883,7 @@ exports[`dark theme Text fields › Phone 1`] = `
                 "backgroundColor": "#2B2121",
                 "boxShadow": "inset 0 0 0 1px #3D3333, 0 4px 12px rgba(0,0,0,0.275)",
               },
+              false,
             ]
           }
         >
@@ -14912,6 +15014,7 @@ exports[`dark theme Text fields › Phone 1`] = `
                 "backgroundColor": "#2B2121",
                 "boxShadow": "inset 0 0 0 1.5px #CE4746, 0 6px 16px rgba(0,0,0,0.44)",
               },
+              false,
             ]
           }
         >
@@ -14990,6 +15093,7 @@ exports[`dark theme Text fields › Text area with counter 1`] = `
             "gap": 7,
           },
           false,
+          false,
         ]
       }
     >
@@ -15008,7 +15112,7 @@ exports[`dark theme Text fields › Text area with counter 1`] = `
             {
               "color": "#A59797",
             },
-            undefined,
+            false,
           ]
         }
       >
@@ -15043,6 +15147,7 @@ exports[`dark theme Text fields › Text area with counter 1`] = `
                 "backgroundColor": "#2B2121",
                 "boxShadow": "inset 0 0 0 1px #3D3333",
               },
+              false,
             ]
           }
         >
@@ -19624,9 +19729,9 @@ exports[`light theme Cards › Settings group 1`] = `
         accessibilityRole="button"
         accessibilityState={
           {
-            "busy": undefined,
+            "busy": false,
             "checked": undefined,
-            "disabled": undefined,
+            "disabled": false,
             "expanded": undefined,
             "selected": undefined,
           }
@@ -19660,6 +19765,8 @@ exports[`light theme Cards › Settings group 1`] = `
               "minHeight": 56,
               "paddingHorizontal": 16,
             },
+            false,
+            false,
             false,
           ]
         }
@@ -19736,28 +19843,34 @@ exports[`light theme Cards › Settings group 1`] = `
             </RNSVGGroup>
           </RNSVGGroup>
         </RNSVGSvgView>
-        <Text
-          lineBreakStrategyIOS="push-out"
-          maxFontSizeMultiplier={1.4}
+        <View
           style={
-            [
-              {
-                "fontFamily": "Outfit_400Regular",
-                "fontSize": 15,
-                "lineHeight": 19.5,
-              },
-              undefined,
-              {
-                "color": "#361616",
-              },
-              {
-                "flex": 1,
-              },
-            ]
+            {
+              "flex": 1,
+            }
           }
         >
-          Notifications
-        </Text>
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_400Regular",
+                  "fontSize": 15,
+                  "lineHeight": 19.5,
+                },
+                undefined,
+                {
+                  "color": "#361616",
+                },
+                undefined,
+              ]
+            }
+          >
+            Notifications
+          </Text>
+        </View>
         <View
           style={
             {
@@ -19852,9 +19965,9 @@ exports[`light theme Cards › Settings group 1`] = `
         accessibilityRole="button"
         accessibilityState={
           {
-            "busy": undefined,
+            "busy": false,
             "checked": undefined,
-            "disabled": undefined,
+            "disabled": false,
             "expanded": undefined,
             "selected": undefined,
           }
@@ -19888,6 +20001,8 @@ exports[`light theme Cards › Settings group 1`] = `
               "minHeight": 56,
               "paddingHorizontal": 16,
             },
+            false,
+            false,
             false,
           ]
         }
@@ -19964,28 +20079,34 @@ exports[`light theme Cards › Settings group 1`] = `
             </RNSVGGroup>
           </RNSVGGroup>
         </RNSVGSvgView>
-        <Text
-          lineBreakStrategyIOS="push-out"
-          maxFontSizeMultiplier={1.4}
+        <View
           style={
-            [
-              {
-                "fontFamily": "Outfit_400Regular",
-                "fontSize": 15,
-                "lineHeight": 19.5,
-              },
-              undefined,
-              {
-                "color": "#361616",
-              },
-              {
-                "flex": 1,
-              },
-            ]
+            {
+              "flex": 1,
+            }
           }
         >
-          Appearance
-        </Text>
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_400Regular",
+                  "fontSize": 15,
+                  "lineHeight": 19.5,
+                },
+                undefined,
+                {
+                  "color": "#361616",
+                },
+                undefined,
+              ]
+            }
+          >
+            Appearance
+          </Text>
+        </View>
         <Text
           lineBreakStrategyIOS="push-out"
           maxFontSizeMultiplier={1.4}
@@ -20495,6 +20616,7 @@ exports[`light theme Code input › Empty 1`] = `
                   "backgroundColor": "#FFFFFF",
                   "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 8px 20px rgba(54,22,22,0.1)",
                 },
+                false,
               ]
             }
           >
@@ -20538,6 +20660,7 @@ exports[`light theme Code input › Empty 1`] = `
                   "backgroundColor": "#FFFFFF",
                   "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 8px 20px rgba(54,22,22,0.1)",
                 },
+                false,
               ]
             }
           >
@@ -20581,6 +20704,7 @@ exports[`light theme Code input › Empty 1`] = `
                   "backgroundColor": "#FFFFFF",
                   "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 8px 20px rgba(54,22,22,0.1)",
                 },
+                false,
               ]
             }
           >
@@ -20624,6 +20748,7 @@ exports[`light theme Code input › Empty 1`] = `
                   "backgroundColor": "#FFFFFF",
                   "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 8px 20px rgba(54,22,22,0.1)",
                 },
+                false,
               ]
             }
           >
@@ -20667,6 +20792,7 @@ exports[`light theme Code input › Empty 1`] = `
                   "backgroundColor": "#FFFFFF",
                   "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 8px 20px rgba(54,22,22,0.1)",
                 },
+                false,
               ]
             }
           >
@@ -20710,6 +20836,7 @@ exports[`light theme Code input › Empty 1`] = `
                   "backgroundColor": "#FFFFFF",
                   "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 8px 20px rgba(54,22,22,0.1)",
                 },
+                false,
               ]
             }
           >
@@ -20824,6 +20951,7 @@ exports[`light theme Code input › Error 1`] = `
                   "backgroundColor": "#FFFFFF",
                   "boxShadow": "inset 0 0 0 1.5px #B3261E",
                 },
+                false,
               ]
             }
           >
@@ -20869,6 +20997,7 @@ exports[`light theme Code input › Error 1`] = `
                   "backgroundColor": "#FFFFFF",
                   "boxShadow": "inset 0 0 0 1.5px #B3261E",
                 },
+                false,
               ]
             }
           >
@@ -20914,6 +21043,7 @@ exports[`light theme Code input › Error 1`] = `
                   "backgroundColor": "#FFFFFF",
                   "boxShadow": "inset 0 0 0 1.5px #B3261E",
                 },
+                false,
               ]
             }
           >
@@ -20959,6 +21089,7 @@ exports[`light theme Code input › Error 1`] = `
                   "backgroundColor": "#FFFFFF",
                   "boxShadow": "inset 0 0 0 1.5px #B3261E",
                 },
+                false,
               ]
             }
           >
@@ -21004,6 +21135,7 @@ exports[`light theme Code input › Error 1`] = `
                   "backgroundColor": "#FFFFFF",
                   "boxShadow": "inset 0 0 0 1.5px #B3261E",
                 },
+                false,
               ]
             }
           >
@@ -21049,6 +21181,7 @@ exports[`light theme Code input › Error 1`] = `
                   "backgroundColor": "#FFFFFF",
                   "boxShadow": "inset 0 0 0 1.5px #B3261E",
                 },
+                false,
               ]
             }
           >
@@ -21272,6 +21405,7 @@ exports[`light theme Code input › Partly typed 1`] = `
                   "backgroundColor": "#FFFFFF",
                   "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 8px 20px rgba(54,22,22,0.1)",
                 },
+                false,
               ]
             }
           >
@@ -21317,6 +21451,7 @@ exports[`light theme Code input › Partly typed 1`] = `
                   "backgroundColor": "#FFFFFF",
                   "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 8px 20px rgba(54,22,22,0.1)",
                 },
+                false,
               ]
             }
           >
@@ -21362,6 +21497,7 @@ exports[`light theme Code input › Partly typed 1`] = `
                   "backgroundColor": "#FFFFFF",
                   "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 8px 20px rgba(54,22,22,0.1)",
                 },
+                false,
               ]
             }
           >
@@ -21407,6 +21543,7 @@ exports[`light theme Code input › Partly typed 1`] = `
                   "backgroundColor": "#FFFFFF",
                   "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 8px 20px rgba(54,22,22,0.1)",
                 },
+                false,
               ]
             }
           >
@@ -21450,6 +21587,7 @@ exports[`light theme Code input › Partly typed 1`] = `
                   "backgroundColor": "#FFFFFF",
                   "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 8px 20px rgba(54,22,22,0.1)",
                 },
+                false,
               ]
             }
           >
@@ -21493,6 +21631,7 @@ exports[`light theme Code input › Partly typed 1`] = `
                   "backgroundColor": "#FFFFFF",
                   "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 8px 20px rgba(54,22,22,0.1)",
                 },
+                false,
               ]
             }
           >
@@ -23589,9 +23728,9 @@ exports[`light theme Glass › Frosted sheet 1`] = `
             accessibilityRole="button"
             accessibilityState={
               {
-                "busy": undefined,
+                "busy": false,
                 "checked": undefined,
-                "disabled": undefined,
+                "disabled": false,
                 "expanded": undefined,
                 "selected": undefined,
               }
@@ -23626,31 +23765,39 @@ exports[`light theme Glass › Frosted sheet 1`] = `
                   "paddingHorizontal": 16,
                 },
                 false,
+                false,
+                false,
               ]
             }
           >
-            <Text
-              lineBreakStrategyIOS="push-out"
-              maxFontSizeMultiplier={1.4}
+            <View
               style={
-                [
-                  {
-                    "fontFamily": "Outfit_400Regular",
-                    "fontSize": 15,
-                    "lineHeight": 19.5,
-                  },
-                  undefined,
-                  {
-                    "color": "#361616",
-                  },
-                  {
-                    "flex": 1,
-                  },
-                ]
+                {
+                  "flex": 1,
+                }
               }
             >
-              Fake profile
-            </Text>
+              <Text
+                lineBreakStrategyIOS="push-out"
+                maxFontSizeMultiplier={1.4}
+                style={
+                  [
+                    {
+                      "fontFamily": "Outfit_400Regular",
+                      "fontSize": 15,
+                      "lineHeight": 19.5,
+                    },
+                    undefined,
+                    {
+                      "color": "#361616",
+                    },
+                    undefined,
+                  ]
+                }
+              >
+                Fake profile
+              </Text>
+            </View>
             <View
               style={
                 {
@@ -23745,9 +23892,9 @@ exports[`light theme Glass › Frosted sheet 1`] = `
             accessibilityRole="button"
             accessibilityState={
               {
-                "busy": undefined,
+                "busy": false,
                 "checked": undefined,
-                "disabled": undefined,
+                "disabled": false,
                 "expanded": undefined,
                 "selected": undefined,
               }
@@ -23782,31 +23929,39 @@ exports[`light theme Glass › Frosted sheet 1`] = `
                   "paddingHorizontal": 16,
                 },
                 false,
+                false,
+                false,
               ]
             }
           >
-            <Text
-              lineBreakStrategyIOS="push-out"
-              maxFontSizeMultiplier={1.4}
+            <View
               style={
-                [
-                  {
-                    "fontFamily": "Outfit_400Regular",
-                    "fontSize": 15,
-                    "lineHeight": 19.5,
-                  },
-                  undefined,
-                  {
-                    "color": "#361616",
-                  },
-                  {
-                    "flex": 1,
-                  },
-                ]
+                {
+                  "flex": 1,
+                }
               }
             >
-              Inappropriate photos
-            </Text>
+              <Text
+                lineBreakStrategyIOS="push-out"
+                maxFontSizeMultiplier={1.4}
+                style={
+                  [
+                    {
+                      "fontFamily": "Outfit_400Regular",
+                      "fontSize": 15,
+                      "lineHeight": 19.5,
+                    },
+                    undefined,
+                    {
+                      "color": "#361616",
+                    },
+                    undefined,
+                  ]
+                }
+              >
+                Inappropriate photos
+              </Text>
+            </View>
             <View
               style={
                 {
@@ -24881,28 +25036,34 @@ exports[`light theme List rows › Plain 1`] = `
         }
       }
     >
-      <Text
-        lineBreakStrategyIOS="push-out"
-        maxFontSizeMultiplier={1.4}
+      <View
         style={
-          [
-            {
-              "fontFamily": "Outfit_400Regular",
-              "fontSize": 15,
-              "lineHeight": 19.5,
-            },
-            undefined,
-            {
-              "color": "#361616",
-            },
-            {
-              "flex": 1,
-            },
-          ]
+          {
+            "flex": 1,
+          }
         }
       >
-        Version
-      </Text>
+        <Text
+          lineBreakStrategyIOS="push-out"
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_400Regular",
+                "fontSize": 15,
+                "lineHeight": 19.5,
+              },
+              undefined,
+              {
+                "color": "#361616",
+              },
+              undefined,
+            ]
+          }
+        >
+          Version
+        </Text>
+      </View>
       <Text
         lineBreakStrategyIOS="push-out"
         maxFontSizeMultiplier={1.4}
@@ -24952,9 +25113,9 @@ exports[`light theme List rows › Tappable 1`] = `
       accessibilityRole="button"
       accessibilityState={
         {
-          "busy": undefined,
+          "busy": false,
           "checked": undefined,
-          "disabled": undefined,
+          "disabled": false,
           "expanded": undefined,
           "selected": undefined,
         }
@@ -24988,6 +25149,8 @@ exports[`light theme List rows › Tappable 1`] = `
             "minHeight": 56,
             "paddingHorizontal": 16,
           },
+          false,
+          false,
           false,
         ]
       }
@@ -25064,28 +25227,34 @@ exports[`light theme List rows › Tappable 1`] = `
           </RNSVGGroup>
         </RNSVGGroup>
       </RNSVGSvgView>
-      <Text
-        lineBreakStrategyIOS="push-out"
-        maxFontSizeMultiplier={1.4}
+      <View
         style={
-          [
-            {
-              "fontFamily": "Outfit_400Regular",
-              "fontSize": 15,
-              "lineHeight": 19.5,
-            },
-            undefined,
-            {
-              "color": "#361616",
-            },
-            {
-              "flex": 1,
-            },
-          ]
+          {
+            "flex": 1,
+          }
         }
       >
-        Privacy
-      </Text>
+        <Text
+          lineBreakStrategyIOS="push-out"
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_400Regular",
+                "fontSize": 15,
+                "lineHeight": 19.5,
+              },
+              undefined,
+              {
+                "color": "#361616",
+              },
+              undefined,
+            ]
+          }
+        >
+          Privacy
+        </Text>
+      </View>
       <View
         style={
           {
@@ -25187,9 +25356,9 @@ exports[`light theme List rows › With divider 1`] = `
       accessibilityRole="button"
       accessibilityState={
         {
-          "busy": undefined,
+          "busy": false,
           "checked": undefined,
-          "disabled": undefined,
+          "disabled": false,
           "expanded": undefined,
           "selected": undefined,
         }
@@ -25224,31 +25393,39 @@ exports[`light theme List rows › With divider 1`] = `
             "paddingHorizontal": 16,
           },
           false,
+          false,
+          false,
         ]
       }
     >
-      <Text
-        lineBreakStrategyIOS="push-out"
-        maxFontSizeMultiplier={1.4}
+      <View
         style={
-          [
-            {
-              "fontFamily": "Outfit_400Regular",
-              "fontSize": 15,
-              "lineHeight": 19.5,
-            },
-            undefined,
-            {
-              "color": "#361616",
-            },
-            {
-              "flex": 1,
-            },
-          ]
+          {
+            "flex": 1,
+          }
         }
       >
-        Contact details
-      </Text>
+        <Text
+          lineBreakStrategyIOS="push-out"
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_400Regular",
+                "fontSize": 15,
+                "lineHeight": 19.5,
+              },
+              undefined,
+              {
+                "color": "#361616",
+              },
+              undefined,
+            ]
+          }
+        >
+          Contact details
+        </Text>
+      </View>
       <View
         style={
           {
@@ -27895,9 +28072,9 @@ exports[`light theme Sheet › Bottom sheet 1`] = `
             accessibilityRole="button"
             accessibilityState={
               {
-                "busy": undefined,
+                "busy": false,
                 "checked": undefined,
-                "disabled": undefined,
+                "disabled": false,
                 "expanded": undefined,
                 "selected": undefined,
               }
@@ -27932,31 +28109,39 @@ exports[`light theme Sheet › Bottom sheet 1`] = `
                   "paddingHorizontal": 16,
                 },
                 false,
+                false,
+                false,
               ]
             }
           >
-            <Text
-              lineBreakStrategyIOS="push-out"
-              maxFontSizeMultiplier={1.4}
+            <View
               style={
-                [
-                  {
-                    "fontFamily": "Outfit_400Regular",
-                    "fontSize": 15,
-                    "lineHeight": 19.5,
-                  },
-                  undefined,
-                  {
-                    "color": "#361616",
-                  },
-                  {
-                    "flex": 1,
-                  },
-                ]
+                {
+                  "flex": 1,
+                }
               }
             >
-              Fake profile
-            </Text>
+              <Text
+                lineBreakStrategyIOS="push-out"
+                maxFontSizeMultiplier={1.4}
+                style={
+                  [
+                    {
+                      "fontFamily": "Outfit_400Regular",
+                      "fontSize": 15,
+                      "lineHeight": 19.5,
+                    },
+                    undefined,
+                    {
+                      "color": "#361616",
+                    },
+                    undefined,
+                  ]
+                }
+              >
+                Fake profile
+              </Text>
+            </View>
             <View
               style={
                 {
@@ -28051,9 +28236,9 @@ exports[`light theme Sheet › Bottom sheet 1`] = `
             accessibilityRole="button"
             accessibilityState={
               {
-                "busy": undefined,
+                "busy": false,
                 "checked": undefined,
-                "disabled": undefined,
+                "disabled": false,
                 "expanded": undefined,
                 "selected": undefined,
               }
@@ -28088,31 +28273,39 @@ exports[`light theme Sheet › Bottom sheet 1`] = `
                   "paddingHorizontal": 16,
                 },
                 false,
+                false,
+                false,
               ]
             }
           >
-            <Text
-              lineBreakStrategyIOS="push-out"
-              maxFontSizeMultiplier={1.4}
+            <View
               style={
-                [
-                  {
-                    "fontFamily": "Outfit_400Regular",
-                    "fontSize": 15,
-                    "lineHeight": 19.5,
-                  },
-                  undefined,
-                  {
-                    "color": "#361616",
-                  },
-                  {
-                    "flex": 1,
-                  },
-                ]
+                {
+                  "flex": 1,
+                }
               }
             >
-              Inappropriate photos
-            </Text>
+              <Text
+                lineBreakStrategyIOS="push-out"
+                maxFontSizeMultiplier={1.4}
+                style={
+                  [
+                    {
+                      "fontFamily": "Outfit_400Regular",
+                      "fontSize": 15,
+                      "lineHeight": 19.5,
+                    },
+                    undefined,
+                    {
+                      "color": "#361616",
+                    },
+                    undefined,
+                  ]
+                }
+              >
+                Inappropriate photos
+              </Text>
+            </View>
             <View
               style={
                 {
@@ -28931,6 +29124,7 @@ exports[`light theme Text fields › Disabled 1`] = `
             "gap": 7,
           },
           false,
+          false,
         ]
       }
     >
@@ -28949,7 +29143,7 @@ exports[`light theme Text fields › Disabled 1`] = `
             {
               "color": "#886363",
             },
-            undefined,
+            false,
           ]
         }
       >
@@ -28983,6 +29177,7 @@ exports[`light theme Text fields › Disabled 1`] = `
                 "backgroundColor": "#FBF4F4",
                 "boxShadow": "inset 0 0 0 1px #E9D2D2",
               },
+              false,
             ]
           }
         >
@@ -29093,6 +29288,7 @@ exports[`light theme Text fields › Email 1`] = `
             "gap": 7,
           },
           false,
+          false,
         ]
       }
     >
@@ -29111,7 +29307,7 @@ exports[`light theme Text fields › Email 1`] = `
             {
               "color": "#886363",
             },
-            undefined,
+            false,
           ]
         }
       >
@@ -29145,6 +29341,7 @@ exports[`light theme Text fields › Email 1`] = `
                 "backgroundColor": "#FFFFFF",
                 "boxShadow": "inset 0 0 0 1px #E9D2D2",
               },
+              false,
             ]
           }
         >
@@ -29225,6 +29422,7 @@ exports[`light theme Text fields › Empty 1`] = `
             "gap": 7,
           },
           false,
+          false,
         ]
       }
     >
@@ -29243,7 +29441,7 @@ exports[`light theme Text fields › Empty 1`] = `
             {
               "color": "#886363",
             },
-            undefined,
+            false,
           ]
         }
       >
@@ -29277,6 +29475,7 @@ exports[`light theme Text fields › Empty 1`] = `
                 "backgroundColor": "#FFFFFF",
                 "boxShadow": "inset 0 0 0 1px #E9D2D2",
               },
+              false,
             ]
           }
         >
@@ -29352,6 +29551,7 @@ exports[`light theme Text fields › Error 1`] = `
             "gap": 7,
           },
           false,
+          false,
         ]
       }
     >
@@ -29370,7 +29570,7 @@ exports[`light theme Text fields › Error 1`] = `
             {
               "color": "#886363",
             },
-            undefined,
+            false,
           ]
         }
       >
@@ -29404,6 +29604,7 @@ exports[`light theme Text fields › Error 1`] = `
                 "backgroundColor": "#FFFFFF",
                 "boxShadow": "inset 0 0 0 1.5px #B3261E",
               },
+              false,
             ]
           }
         >
@@ -29601,6 +29802,7 @@ exports[`light theme Text fields › Filled, with helper 1`] = `
             "gap": 7,
           },
           false,
+          false,
         ]
       }
     >
@@ -29619,7 +29821,7 @@ exports[`light theme Text fields › Filled, with helper 1`] = `
             {
               "color": "#886363",
             },
-            undefined,
+            false,
           ]
         }
       >
@@ -29653,6 +29855,7 @@ exports[`light theme Text fields › Filled, with helper 1`] = `
                 "backgroundColor": "#FFFFFF",
                 "boxShadow": "inset 0 0 0 1px #E9D2D2",
               },
+              false,
             ]
           }
         >
@@ -29761,6 +29964,7 @@ exports[`light theme Text fields › Optional 1`] = `
             "gap": 7,
           },
           false,
+          false,
         ]
       }
     >
@@ -29779,7 +29983,7 @@ exports[`light theme Text fields › Optional 1`] = `
             {
               "color": "#886363",
             },
-            undefined,
+            false,
           ]
         }
       >
@@ -29813,6 +30017,7 @@ exports[`light theme Text fields › Optional 1`] = `
                 "backgroundColor": "#FFFFFF",
                 "boxShadow": "inset 0 0 0 1px #E9D2D2",
               },
+              false,
             ]
           }
         >
@@ -29887,6 +30092,7 @@ exports[`light theme Text fields › Phone 1`] = `
             "gap": 7,
           },
           false,
+          false,
         ]
       }
     >
@@ -29905,7 +30111,7 @@ exports[`light theme Text fields › Phone 1`] = `
             {
               "color": "#886363",
             },
-            undefined,
+            false,
           ]
         }
       >
@@ -29971,6 +30177,7 @@ exports[`light theme Text fields › Phone 1`] = `
                 "backgroundColor": "#FFFFFF",
                 "boxShadow": "inset 0 0 0 1px #E9D2D2, 0 4px 12px rgba(54,22,22,0.05)",
               },
+              false,
             ]
           }
         >
@@ -30101,6 +30308,7 @@ exports[`light theme Text fields › Phone 1`] = `
                 "backgroundColor": "#FFFFFF",
                 "boxShadow": "inset 0 0 0 1.5px #A62625, 0 6px 16px rgba(54,22,22,0.08)",
               },
+              false,
             ]
           }
         >
@@ -30179,6 +30387,7 @@ exports[`light theme Text fields › Text area with counter 1`] = `
             "gap": 7,
           },
           false,
+          false,
         ]
       }
     >
@@ -30197,7 +30406,7 @@ exports[`light theme Text fields › Text area with counter 1`] = `
             {
               "color": "#886363",
             },
-            undefined,
+            false,
           ]
         }
       >
@@ -30232,6 +30441,7 @@ exports[`light theme Text fields › Text area with counter 1`] = `
                 "backgroundColor": "#FFFFFF",
                 "boxShadow": "inset 0 0 0 1px #E9D2D2",
               },
+              false,
             ]
           }
         >

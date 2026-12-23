@@ -713,6 +713,40 @@ nothing that gives this away, and Supabase limits those requests per network add
    code.
 2. Push the migration with `supabase db push --remote=<ref>`.
 
+### Changing the phone or email
+
+Profile > Edit Contact information (FT-066, PRD H2, Security & Access 2.4 and 2.5). The member
+enters a code sent to the phone or email already on the account, then has 10 minutes, on that phone
+only, to change either one. A new phone or email replaces the old one only when the code sent to it
+is right. The old one then gets a notice, and every other session of the account is signed out.
+
+The `change-contact` Edge Function sends and checks every code, and the database decides
+(`public.claim_contact_code` and `public.check_contact_code`):
+
+- Codes are six digits, last 5 minutes and work once. Five tries per code, a minute between codes
+  to one place, and five codes an hour per member and per number or address. Wrong codes also count
+  towards the network and app install limits under "Phone sign-in".
+- `private.contact_codes` keeps a keyed hash of each code, never the code, and is emptied after a
+  day (`private.prune_contact_codes`, hourly).
+- A number or email on another account is refused before any code is sent, and again when the code
+  is entered. A sign-up that never proved its number doesn't hold it.
+
+**Nothing else can change them.** Supabase Auth would let a signed-in session swap the number with
+one code to the new one. A trigger on `auth.users` (`private.guard_contact_change`) refuses that for
+members, and refuses edits in the Supabase dashboard too. If support has to make a change, run this
+in the SQL editor, in one transaction, after checking who is asking:
+
+```sql
+begin;
+select set_config('serious_ish.changing_contact', '<member id>', true);
+update auth.users set phone = '<digits, starting with 1>' where id = '<member id>';
+commit;
+```
+
+**Setting up each environment:** run the migration, then
+`supabase functions deploy change-contact --remote=<ref>`. It uses secrets that are already set (see
+"Environment variables"); `EMAIL_FROM` is the sender members see.
+
 ### Google and Apple sign-in
 
 Welcome offers Apple (iPhone only) and Google beside the phone (FT-015, DEC-01).
@@ -978,37 +1012,37 @@ their own two-step login.
 All secret. Set per project with `pnpm exec supabase secrets set --remote=<ref>`; they exist only on
 Supabase's servers.
 
-| Variable                       | Public / Secret             | Owner   | Used by                                        | What it is                                        |
-| ------------------------------ | --------------------------- | ------- | ---------------------------------------------- | ------------------------------------------------- |
-| `SUPABASE_SECRET_KEY`          | Secret                      | Adi     | Functions writing protected tables             | Supabase secret key; bypasses every rule          |
-| `VERIFICATION_VENDOR_API_KEY`  | Secret                      | Adi     | `start-verification`                           | Age-check vendor key                              |
-| `VERIFICATION_WEBHOOK_SECRET`  | Secret                      | Adi     | `verification-webhook`                         | Proves a result really came from the vendor       |
-| `VERIFICATION_TEMPLATE_ID`     | Secret                      | Adi     | `start-verification`                           | The vendor's selfie-age and ID-fallback flow      |
-| `REVENUECAT_WEBHOOK_AUTH`      | Secret                      | Adi     | `revenuecat-webhook`                           | Long random value RevenueCat sends in a header    |
-| `REVENUECAT_SECRET_API_KEY`    | Secret                      | Adi     | `revenuecat-webhook`, `sync-plan`              | Server key for subscriber lookups                 |
-| `AWS_ACCESS_KEY_ID`            | Secret                      | Adi     | `screen-photo`                                 | Narrow AWS user: Rekognition only                 |
-| `AWS_SECRET_ACCESS_KEY`        | Secret                      | Adi     | `screen-photo`                                 | Its secret                                        |
-| `AWS_REGION`                   | Secret store, not sensitive | Adi     | `screen-photo`                                 | `ca-central-1`                                    |
-| `PHOTO_SCREENING_SECRET`       | Secret                      | Adi     | `screen-photo`                                 | Proves the caller is the database's screening job |
-| `PHOTO_SCREENING_LOCAL`        | Local only                  | Adi     | `supabase/functions/.env`                      | `approve_all` approves without AWS; local only    |
-| `RESEND_API_KEY`               | Secret                      | Adi     | `notify-report`, `daily-summary`, `ops-alerts` | Send-only email key                               |
-| `EMAIL_FROM`                   | Secret store, not sensitive | Adi     | `notify-report`, `daily-summary`, `ops-alerts` | Verified sender address                           |
-| `MODERATOR_ALERT_EMAILS`       | Secret                      | Parveen | `notify-report`, `daily-summary`               | Reviewer and backup reviewer addresses            |
-| `MODERATION_BASE_URL`          | Secret store, not sensitive | Adi     | `notify-report`, `daily-summary`, `ops-alerts` | Moderation page address for email links           |
-| `OPS_ALERT_EMAILS`             | Secret                      | Parveen | `ops-alerts`                                   | Owner addresses for break-glass alerts            |
-| `OPS_ALERTS_SECRET`            | Secret                      | Adi     | `ops-alerts`                                   | Proves the caller is the database's alert job     |
-| `RETENTION_PURGE_SECRET`       | Secret                      | Adi     | `purge-files`                                  | Proves the caller is the database's purge job     |
-| `EVENT_LINKS_SECRET`           | Secret                      | Adi     | `check-event-links`                            | Proves the caller is the database's link checker  |
-| `SEND_SMS_HOOK_SECRET`         | Secret                      | Adi     | `send-sms`                                     | Proves the caller is Supabase Auth's SMS hook     |
-| `PHONE_CODE_KEY`               | Secret                      | Adi     | `send-sms`, `verify-phone-code`                | Hashes our codes and seals Supabase's             |
-| `PHONE_TEST_NUMBERS`           | Local and staging only      | Adi     | `verify-phone-code`                            | Supabase test numbers; never set in production    |
-| `TWILIO_ACCOUNT_SID`           | Secret                      | Adi     | `send-sms`                                     | Twilio account that texts sign-in codes           |
-| `TWILIO_AUTH_TOKEN`            | Secret                      | Adi     | `send-sms`                                     | Twilio API token                                  |
-| `TWILIO_MESSAGING_SERVICE_SID` | Secret                      | Adi     | `send-sms`                                     | Twilio Messaging Service that picks the sender    |
-| `EXPO_ACCESS_TOKEN`            | Secret                      | Adi     | `send-push`                                    | Needed if Expo push security is on                |
-| `EVIDENCE_KEY_REF`             | Secret                      | Adi     | Report and case-view paths                     | Reference to the evidence protection key (TRD-03) |
-| `AGE_PASS_THRESHOLD`           | Secret store, not sensitive | Adi     | `verification-webhook`                         | Default 21; live value in `app_config`            |
-| `AGE_REVIEW_FLOOR`             | Secret store, not sensitive | Adi     | `verification-webhook`                         | Default 18; live value in `app_config`            |
+| Variable                       | Public / Secret             | Owner   | Used by                                                          | What it is                                        |
+| ------------------------------ | --------------------------- | ------- | ---------------------------------------------------------------- | ------------------------------------------------- |
+| `SUPABASE_SECRET_KEY`          | Secret                      | Adi     | Functions writing protected tables                               | Supabase secret key; bypasses every rule          |
+| `VERIFICATION_VENDOR_API_KEY`  | Secret                      | Adi     | `start-verification`                                             | Age-check vendor key                              |
+| `VERIFICATION_WEBHOOK_SECRET`  | Secret                      | Adi     | `verification-webhook`                                           | Proves a result really came from the vendor       |
+| `VERIFICATION_TEMPLATE_ID`     | Secret                      | Adi     | `start-verification`                                             | The vendor's selfie-age and ID-fallback flow      |
+| `REVENUECAT_WEBHOOK_AUTH`      | Secret                      | Adi     | `revenuecat-webhook`                                             | Long random value RevenueCat sends in a header    |
+| `REVENUECAT_SECRET_API_KEY`    | Secret                      | Adi     | `revenuecat-webhook`, `sync-plan`                                | Server key for subscriber lookups                 |
+| `AWS_ACCESS_KEY_ID`            | Secret                      | Adi     | `screen-photo`                                                   | Narrow AWS user: Rekognition only                 |
+| `AWS_SECRET_ACCESS_KEY`        | Secret                      | Adi     | `screen-photo`                                                   | Its secret                                        |
+| `AWS_REGION`                   | Secret store, not sensitive | Adi     | `screen-photo`                                                   | `ca-central-1`                                    |
+| `PHOTO_SCREENING_SECRET`       | Secret                      | Adi     | `screen-photo`                                                   | Proves the caller is the database's screening job |
+| `PHOTO_SCREENING_LOCAL`        | Local only                  | Adi     | `supabase/functions/.env`                                        | `approve_all` approves without AWS; local only    |
+| `RESEND_API_KEY`               | Secret                      | Adi     | `notify-report`, `daily-summary`, `ops-alerts`, `change-contact` | Send-only email key                               |
+| `EMAIL_FROM`                   | Secret store, not sensitive | Adi     | `notify-report`, `daily-summary`, `ops-alerts`, `change-contact` | Verified sender address                           |
+| `MODERATOR_ALERT_EMAILS`       | Secret                      | Parveen | `notify-report`, `daily-summary`                                 | Reviewer and backup reviewer addresses            |
+| `MODERATION_BASE_URL`          | Secret store, not sensitive | Adi     | `notify-report`, `daily-summary`, `ops-alerts`                   | Moderation page address for email links           |
+| `OPS_ALERT_EMAILS`             | Secret                      | Parveen | `ops-alerts`                                                     | Owner addresses for break-glass alerts            |
+| `OPS_ALERTS_SECRET`            | Secret                      | Adi     | `ops-alerts`                                                     | Proves the caller is the database's alert job     |
+| `RETENTION_PURGE_SECRET`       | Secret                      | Adi     | `purge-files`                                                    | Proves the caller is the database's purge job     |
+| `EVENT_LINKS_SECRET`           | Secret                      | Adi     | `check-event-links`                                              | Proves the caller is the database's link checker  |
+| `SEND_SMS_HOOK_SECRET`         | Secret                      | Adi     | `send-sms`                                                       | Proves the caller is Supabase Auth's SMS hook     |
+| `PHONE_CODE_KEY`               | Secret                      | Adi     | `send-sms`, `verify-phone-code`, `change-contact`                | Hashes our codes and seals Supabase's             |
+| `PHONE_TEST_NUMBERS`           | Local and staging only      | Adi     | `verify-phone-code`, `change-contact`                            | Supabase test numbers; never set in production    |
+| `TWILIO_ACCOUNT_SID`           | Secret                      | Adi     | `send-sms`, `change-contact`                                     | Twilio account that texts sign-in codes           |
+| `TWILIO_AUTH_TOKEN`            | Secret                      | Adi     | `send-sms`, `change-contact`                                     | Twilio API token                                  |
+| `TWILIO_MESSAGING_SERVICE_SID` | Secret                      | Adi     | `send-sms`, `change-contact`                                     | Twilio Messaging Service that picks the sender    |
+| `EXPO_ACCESS_TOKEN`            | Secret                      | Adi     | `send-push`                                                      | Needed if Expo push security is on                |
+| `EVIDENCE_KEY_REF`             | Secret                      | Adi     | Report and case-view paths                                       | Reference to the evidence protection key (TRD-03) |
+| `AGE_PASS_THRESHOLD`           | Secret store, not sensitive | Adi     | `verification-webhook`                                           | Default 21; live value in `app_config`            |
+| `AGE_REVIEW_FLOOR`             | Secret store, not sensitive | Adi     | `verification-webhook`                                           | Default 18; live value in `app_config`            |
 
 ### Supabase dashboard settings (not variables)
 

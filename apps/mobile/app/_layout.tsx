@@ -157,6 +157,18 @@ function GatedStack() {
           />
           <Stack.Screen name="filters" options={{ animation: 'fade', animationDuration: 180 }} />
           <Stack.Screen name="privacy" />
+          <Stack.Screen
+            name="contact-info/index"
+            options={{ animation: 'fade', animationDuration: 200 }}
+          />
+          <Stack.Screen
+            name="contact-info/code"
+            options={{ animation: 'fade', animationDuration: 200 }}
+          />
+          <Stack.Screen
+            name="contact-info/edit"
+            options={{ animation: 'fade', animationDuration: 200 }}
+          />
           <Stack.Screen name="edit-profile" />
         </Stack.Protected>
         <Stack.Protected guard={open('hold')}>

@@ -37,6 +37,8 @@ const CARD = {
   padding: deckSpace.row,
   area: 4 * 22.5 + 2 * 12,
 };
+// Contact information: 54 high and fully round, tinted, with no outline.
+const PILL = { labelGap: 10, height: 54, corner: 27 };
 const AREA_MIN = 112;
 const AREA_MAX = 220;
 const HELPER_GAP = 8;
@@ -109,6 +111,7 @@ type Props = Omit<TextInputProps, 'style' | 'editable' | 'multiline' | 'value' |
   suffix?: ReactNode;
   // Drawn inside a card, where a text area's counter sits beside its label.
   card?: boolean;
+  pill?: boolean;
   // Limits come from the server. Text areas show the "120 / 500" counter (5.4).
   maxLength?: number;
 };
@@ -125,6 +128,7 @@ export function TextField({
   display,
   suffix,
   card = false,
+  pill = false,
   maxLength,
   ...rest
 }: Props) {
@@ -143,19 +147,21 @@ export function TextField({
     ? shadows.field
     : error
       ? shadows.error
-      : focused || phone
-        ? shadows.focus
-        : shadows.field;
+      : pill
+        ? shadows.pillField
+        : focused || phone
+          ? shadows.focus
+          : shadows.field;
   const shown = phone ? formatPhone(value) : focused ? value : (display ?? value);
 
   const title = (
-    <Text variant="fieldLabel" color="muted">
+    <Text variant="fieldLabel" color="muted" style={pill && styles.pillLabel}>
       {name}
     </Text>
   );
 
   return (
-    <View style={[styles.field, card && styles.inCard]}>
+    <View style={[styles.field, card && styles.inCard, pill && styles.pillGap]}>
       {card && counted ? (
         <View style={styles.labels}>
           {title}
@@ -178,6 +184,11 @@ export function TextField({
               styles.phone,
               styles.country,
               { backgroundColor: c.raise, boxShadow: shadows.country },
+              pill && [
+                styles.pill,
+                styles.pillCountry,
+                { backgroundColor: c.glass, boxShadow: shadows.pillField },
+              ],
             ]}
           >
             <Text variant="photoTag" control color="muted" style={styles.letters}>
@@ -196,6 +207,7 @@ export function TextField({
             area ? styles.area : phone ? styles.phone : styles.line,
             card && (area ? styles.cardArea : styles.card),
             { backgroundColor: disabled ? c.elev : card ? c.bg : c.raise, boxShadow: outline },
+            pill && [styles.pill, styles.pillMain, { backgroundColor: c.glass }],
           ]}
         >
           <TextInput
@@ -329,6 +341,11 @@ const styles = StyleSheet.create({
   input: { flex: 1, alignSelf: 'stretch' },
   oneLine: { lineHeight: undefined },
   country: { gap: FIELD.labelGap, paddingLeft: space.sm + 2, paddingRight: space.sm },
+  pill: { minHeight: PILL.height, borderRadius: PILL.corner },
+  pillMain: { paddingHorizontal: space.lg },
+  pillCountry: { paddingLeft: deckSpace.card, paddingRight: deckSpace.row },
+  pillGap: { gap: PILL.labelGap - 2 },
+  pillLabel: { paddingHorizontal: space.xxs },
   letters: { letterSpacing: 0.66 },
   below: { flexDirection: 'row', gap: space.xs, marginTop: HELPER_GAP - FIELD.labelGap },
   // flexShrink, not flex: 1. A flex: 1 text in a column (the code input) is measured at zero

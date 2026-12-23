@@ -15,7 +15,7 @@ export type OpsAlert = {
   attempts: number;
 };
 
-export type Email = { subject: string; text: string; idempotencyKey: string };
+export type Email = { subject: string; text: string; html?: string; idempotencyKey: string };
 
 // The result of one send: ok, or a short failure code (never the provider's own text).
 export type SendResult = { ok: true } | { ok: false; code: string };
@@ -222,6 +222,7 @@ export function resendSender(
           to: settings.to,
           subject: email.subject,
           text: email.text,
+          html: email.html,
         }),
       });
       if (res.ok) return { ok: true };

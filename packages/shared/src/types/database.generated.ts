@@ -882,6 +882,11 @@ isOneToOne: false
               "assigned_to_me": boolean,"created_at": string,"id": string,"reason": Database["public"]['Enums']["report_reason"],"sla_due_at": string,"status": Database["public"]['Enums']["report_status"],"urgency": string
             }[]
                            },
+"check_contact_code":
+{ Args: { "p_channel": string,"p_code_hash": string,"p_device": string,"p_network": string,"p_session_id": string,"p_step": string,"p_user_id": string,"p_value": string }; Returns: {
+              "old_contact": string,"outcome": string,"proven_until": string
+            }[]
+                           },
 "check_phone_code":
 { Args: { "p_code_hash": string,"p_device": string,"p_network": string,"p_phone": string,"p_user_id": string }; Returns: {
               "outcome": string,"sealed_code": string,"tries_left": number,"user_id": string
@@ -889,6 +894,11 @@ isOneToOne: false
                            },
 "claim_case":
 { Args: { "p_report": string }; Returns: undefined
+                           },
+"claim_contact_code":
+{ Args: { "p_channel": string,"p_code_hash": string,"p_session_id": string,"p_step": string,"p_user_id": string,"p_value": string }; Returns: {
+              "code_id": string,"destination": string,"outcome": string,"retry_after": number
+            }[]
                            },
 "claim_event_link_checks":
 { Args: { "p_limit"?: number }; Returns: {
@@ -944,6 +954,9 @@ isOneToOne: false
                            },
 "discard_my_unfinished_sign_in":
 { Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"drop_contact_code":
+{ Args: { "p_code_id": string }; Returns: undefined
                            },
 "drop_phone_code":
 { Args: { "p_purpose": string,"p_user_id": string }; Returns: undefined

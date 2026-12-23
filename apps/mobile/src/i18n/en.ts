@@ -449,6 +449,39 @@ export const en = {
   // Edit profile and the Profile tab (FT-028). The deck's words, less three photos (two was decided,
   // FE-13). The date-of-birth note and the unsaved changes dialog, which it doesn't draw, are draft
   // copy for the founder's review (FE-04).
+  // C07, Contact information (FT-066). The words are the deck's, with six digits (FE-12). The two
+  // "taken" messages, the confirmations and the two labels for the screen reader are draft copy for
+  // the founder's review (FE-04).
+  contact: {
+    row: 'Edit Contact information',
+    rowNote: 'Phone number and email',
+    first: 'First,',
+    confirm: 'confirm it’s you',
+    intro: 'We’ll send a one-time code to the phone or email already on your account.',
+    text: 'Text me a code',
+    email: 'Email me a code',
+    phoneMasked: (digits: string) => `+1 ••• ••• ${digits.slice(-4)}`,
+    phoneEnding: (digits: string) => `to the number ending in ${digits.slice(-4)}`,
+    emailMasked: (email: string) => email.replace(/^(.).*?(@.*)$/, '$1•••••$2'),
+    emailStarting: (email: string) =>
+      `to the address starting with ${email[0]} ${email.slice(email.indexOf('@'))}`,
+    enter: 'Enter the',
+    sixDigits: 'six-digit code',
+    sentTo: (to: string) => `Sent to ${to}`,
+    phone: (formatted: string) => `+1 ${formatted}`,
+    didntGetIt: 'Didn’t get it?',
+    sentAgain: 'Sent again',
+    yours: 'Your contact',
+    information: 'information',
+    confirmed: 'Identity confirmed · editable for 10 minutes',
+    note: 'If you change either one, we’ll send a code to the new number or address to confirm it. Neither is ever shown on your profile.',
+    save: 'Save changes',
+    phoneTaken: 'That number is already on another account. Try a different one.',
+    emailTaken: 'That email is already on another account. Try a different one.',
+    phoneChanged: 'Your number is changed.',
+    emailChanged: 'Your email is changed.',
+  },
+
   edit: {
     title: 'Edit profile',
     row: 'Edit photos, bio, prompts',
