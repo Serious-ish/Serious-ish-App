@@ -5,15 +5,19 @@
 -- someone else's behalf, the member gets a state check (private.webhook_reconcile_requests). This
 -- works through them:
 --
---   1. Every check can be retried, with a growing wait, and remembers why the last try failed. After
---      12 failed tries the owner gets an alert.
+--   1. Every check can be retried, with a growing wait, and remembers why the last try failed. Once
+--      any check has failed 6 times (about an hour), the owner gets one alert a day saying how many
+--      members are waiting.
 --   2. Every minute while a check is due, the reconcile-plans Edge Function is woken. It takes a batch,
 --      fetches each member's state from RevenueCat and saves it (apply_store_state, source
 --      'reconcile'), which closes the check.
---   3. Every hour, a member whose paid period ended without a renewal being saved is checked too, so a
---      renewal whose webhook was lost doesn't cost them their plan for long.
---   4. A plan change made by a check names the webhook event that led to it, where there was one,
---      so every change can still be traced to RevenueCat's event ID.
+--   3. Every hour, a member whose paid access (period or grace) ended without a renewal being saved is
+--      checked too, so a renewal whose webhook was lost doesn't cost them their plan for long. Once a
+--      day every paid plan not saved in the last day is checked, so a lost refund or revoke is found
+--      within a day rather than at the end of the period.
+--   4. A plan change made by a check names the webhook event that led to it, where there was one. A
+--      change the app saved first (sync-plan, which has no event) gets a plan.confirmed entry naming
+--      the webhook event that confirms it, so every change can still be traced to RevenueCat.
 --
 -- Access never waits for any of this: private.member_tier reads valid_until, so a plan whose period
 -- has ended is Free at once, whatever the app last read.
@@ -30,7 +34,7 @@ alter table private.webhook_reconcile_requests
 create index webhook_reconcile_requests_due on private.webhook_reconcile_requests (next_attempt_at)
   where provider = 'revenuecat';
 
-insert into public.app_config (key, value_json) values ('store_check_alert_after', '12');
+insert into public.app_config (key, value_json) values ('store_check_alert_after', '6');
 
 alter table private.ops_alerts drop constraint ops_alerts_kind_check;
 alter table private.ops_alerts add constraint ops_alerts_kind_check
@@ -190,6 +194,17 @@ begin
                          'webhook_event_id', v_event,
                          'source', coalesce(p_source,
                                            case when p_event is null then 'app' else 'webhook' end)));
+  elsif v_event is not null and (
+          -- The latest entry is a change with no event, not yet confirmed.
+          select a.action = 'plan.changed' and a.metadata ->> 'webhook_event_id' is null
+            from public.audit_log a
+           where a.subject_type = 'member' and a.subject_id = p_member
+             and a.action in ('plan.changed', 'plan.confirmed')
+           order by a.created_at desc limit 1) then
+    -- The app saved this change before RevenueCat's event arrived: name the event that confirms it.
+    perform private.write_service_audit('store:revenuecat', 'plan.confirmed', 'member', p_member,
+      jsonb_build_object('tier', v_tier, 'webhook_event_id', v_event,
+                         'source', coalesce(p_source, 'webhook')));
   end if;
   return private.member_tier(p_member)::text;
 end;
@@ -229,9 +244,11 @@ $$;
 revoke all on function public.claim_store_checks(int) from public, anon, authenticated;
 grant execute on function public.claim_store_checks(int) to service_role;
 
--- A check that could not be done: RevenueCat couldn't be reached, or the save failed. It waits 1, 2,
--- 4 ... minutes, at most 6 hours, before the next try, and the owner hears once it has failed 12
--- times (at most one alert a day for each member). p_error is a short code, never the provider's text.
+-- A check that could not be done: RevenueCat couldn't be reached, or the save failed. It waits 2, 4,
+-- 8 ... minutes, at most 6 hours, before the next try. Once a check has failed store_check_alert_after
+-- times (6, about an hour), the owner gets one alert a day in all, with how many members are waiting:
+-- a wrong key or an outage is one email, not one per member. p_error is a short code, never the
+-- provider's text.
 create function public.fail_store_check(p_subject text, p_error text)
 returns void
 language plpgsql
@@ -242,7 +259,7 @@ as $$
 declare
   v_row private.webhook_reconcile_requests;
   v_alert_after int := coalesce((select (c.value_json #>> '{}')::int from public.app_config c
-                                  where c.key = 'store_check_alert_after'), 12);
+                                  where c.key = 'store_check_alert_after'), 6);
 begin
   if coalesce(p_error, '') !~ '^[a-z0-9_]{1,40}$' then
     raise exception 'INVALID_REQUEST' using errcode = 'PT422';
@@ -256,13 +273,18 @@ begin
   if not found then
     return;
   end if;
-  if v_row.attempts >= v_alert_after and not exists (
-       select 1 from private.ops_alerts a
-        where a.kind = 'store_check_stuck' and a.payload ->> 'subject' = p_subject
-          and a.created_at > now() - interval '1 day') then
-    insert into private.ops_alerts (kind, payload)
-    values ('store_check_stuck', jsonb_build_object('subject', p_subject, 'attempts', v_row.attempts,
-                                                    'error', p_error, 'at', now()));
+  if v_row.attempts >= v_alert_after then
+    -- One at a time, so two runs failing together can't both send it.
+    perform pg_advisory_xact_lock(hashtext('store_check_stuck'));
+    if not exists (select 1 from private.ops_alerts a
+                    where a.kind = 'store_check_stuck' and a.created_at > now() - interval '1 day') then
+      insert into private.ops_alerts (kind, payload)
+      select 'store_check_stuck',
+             jsonb_build_object('members', count(*), 'attempts', max(r.attempts), 'error', p_error,
+                                'at', now())
+        from private.webhook_reconcile_requests r
+       where r.provider = 'revenuecat' and r.attempts >= v_alert_after;
+    end if;
   end if;
 end;
 $$;
@@ -317,9 +339,10 @@ $$;
 revoke all on function private.dispatch_store_checks() from public, anon, authenticated, service_role;
 select cron.schedule('dispatch-store-checks', '* * * * *', 'select private.dispatch_store_checks()');
 
--- 3. Renewals that never arrived -------------------------------------------------------------------
--- A paid period that ended in the last 3 days, on a purchase that was set to renew, with nothing
--- saved since: RevenueCat is asked whether it renewed. A check already open is left as it is.
+-- 3. Renewals and refunds that never arrived ----------------------------------------------------------
+-- Paid access (the period, or the grace after it) that ended in the last 3 days, on a purchase that
+-- was set to renew, with nothing saved since: RevenueCat is asked whether it renewed. A check already
+-- open is left as it is.
 create function private.queue_renewal_checks()
 returns int
 language plpgsql
@@ -330,13 +353,15 @@ declare
   v_count int;
 begin
   insert into private.webhook_reconcile_requests (provider, subject, reason)
-  select distinct 'revenuecat', s.member_id::text, 'renewal_due'
-    from public.subscriptions s
-    join public.entitlements e on e.member_id = s.member_id
-    join public.members m on m.id = s.member_id and m.deleted_at is null
-   where s.will_renew and s.status in ('active', 'grace')
-     and s.current_period_end <= now() and s.current_period_end > now() - interval '3 days'
-     and e.last_synced_at < s.current_period_end
+  select 'revenuecat', e.member_id::text, 'renewal_due'
+    from public.entitlements e
+    join public.members m on m.id = e.member_id and m.deleted_at is null
+   where e.tier <> 'free'
+     and e.valid_until <= now() and e.valid_until > now() - interval '3 days'
+     and e.last_synced_at < e.valid_until
+     and exists (select 1 from public.subscriptions s
+                  where s.member_id = e.member_id and s.will_renew
+                    and s.status in ('active', 'grace'))
   on conflict (provider, subject) do nothing;
   get diagnostics v_count = row_count;
   return v_count;
@@ -344,3 +369,29 @@ end;
 $$;
 revoke all on function private.queue_renewal_checks() from public, anon, authenticated, service_role;
 select cron.schedule('queue-renewal-checks', '41 * * * *', 'select private.queue_renewal_checks()');
+
+-- Every paid plan still in force that hasn't been saved in the last day: a refund or revoke whose
+-- webhook was lost is found within a day, not when the period ends (up to 3 months on a quarterly
+-- plan). Spread over the day by the worker's batches.
+create function private.queue_daily_checks()
+returns int
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_count int;
+begin
+  insert into private.webhook_reconcile_requests (provider, subject, reason)
+  select 'revenuecat', e.member_id::text, 'stale'
+    from public.entitlements e
+    join public.members m on m.id = e.member_id and m.deleted_at is null
+   where e.tier <> 'free' and e.valid_until > now()
+     and e.last_synced_at < now() - interval '1 day'
+  on conflict (provider, subject) do nothing;
+  get diagnostics v_count = row_count;
+  return v_count;
+end;
+$$;
+revoke all on function private.queue_daily_checks() from public, anon, authenticated, service_role;
+select cron.schedule('queue-daily-checks', '23 9 * * *', 'select private.queue_daily_checks()');

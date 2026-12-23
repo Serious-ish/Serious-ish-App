@@ -173,13 +173,15 @@ function renderRetentionFailed(alert: OpsAlert): Email | null {
   };
 }
 
-// A member's plan could not be checked with RevenueCat, many times over (FT-058). Their access still
-// follows the last state saved, and ends on its date; only a renewal or a refund may be missing.
+// Plans could not be checked with RevenueCat, many times over (FT-058). One email a day in all, so a
+// wrong key or an outage doesn't send one per member. Access still follows the last state saved and
+// ends on its date; only a renewal or a refund may be missing.
 function renderStoreCheckStuck(alert: OpsAlert): Email | null {
-  const { subject, attempts, error, at } = alert.payload;
+  const { members, attempts, error, at } = alert.payload;
   if (
-    typeof subject !== 'string' ||
-    !UUID.test(subject) ||
+    typeof members !== 'number' ||
+    !Number.isInteger(members) ||
+    members < 1 ||
     typeof attempts !== 'number' ||
     !Number.isInteger(attempts) ||
     attempts < 1 ||
@@ -195,19 +197,20 @@ function renderStoreCheckStuck(alert: OpsAlert): Email | null {
     dateStyle: 'medium',
     timeStyle: 'short',
   });
+  const who = members === 1 ? '1 member' : `${members} members`;
   return {
-    subject: `Plan check failing for member ${subject.slice(0, 8)}`,
+    subject: `Plan checks failing for ${who}`,
     text: [
-      `A member's plan could not be checked with RevenueCat after ${attempts} tries. It keeps trying,`,
-      `at most every 6 hours.`,
+      `RevenueCat could not be asked about the plans of ${who}, after up to ${attempts} tries each.`,
+      `It keeps trying, at most every 6 hours.`,
       ``,
-      `Member: ${subject}`,
       `Last error: ${error}`,
       `At: ${when} (Toronto)`,
       ``,
       `Their access follows the last plan saved and ends on its date, so nobody keeps a plan they`,
-      `didn't pay for. A renewal or a refund may be missing until the check goes through. Check that`,
-      `RevenueCat is up and REVENUECAT_SECRET_API_KEY is set for reconcile-plans.`,
+      `didn't pay for. A renewal or a refund may be missing until the checks go through. Check that`,
+      `RevenueCat is up and REVENUECAT_SECRET_API_KEY is set for reconcile-plans. The waiting checks`,
+      `are in private.webhook_reconcile_requests. You'll get at most one of these emails a day.`,
     ].join('\n'),
     idempotencyKey: `ops-alert-${alert.id}`,
   };

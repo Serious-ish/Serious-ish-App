@@ -217,7 +217,6 @@ after(async () => {
   try {
     if (members.length) {
       await db`delete from private.webhook_reconcile_requests where subject in ${db(members)}`;
-      await db`delete from private.ops_alerts where kind = 'store_check_stuck' and payload ->> 'subject' in ${db(members)}`;
       await db`delete from public.subscriptions where member_id in ${db(members)}`;
       await db`delete from public.members where id in ${db(members)}`;
       await db`delete from auth.users where id in ${db(members)}`;
@@ -382,6 +381,33 @@ for (const store of ['app_store', 'play_store'] as const) {
       );
       assert.equal(await event(member, 'PRODUCT_CHANGE', store), 200);
       assert.equal(await tier(member), 'elite');
+      // The period ends and the store starts Spark in its place.
+      const nextEnds = Date.now() + 30 * DAY;
+      revenueCatSays(member, () =>
+        reply(
+          store,
+          [
+            {
+              product: 'elite_month',
+              start: Date.now() - 30 * DAY,
+              end: Date.now() - MIN,
+              extra: { unsubscribe_detected_at: at(Date.now() - DAY) },
+            },
+            { product: 'spark_month', start: Date.now() - MIN, end: nextEnds },
+          ],
+          { spark: { product: 'spark_month', end: nextEnds } },
+        ),
+      );
+      assert.equal(await event(member, 'RENEWAL', store), 200);
+      assert.equal(await tier(member), 'spark');
+      assert.deepEqual(await purchases(member), {
+        elite_month: 'expired, not renewing',
+        spark_month: 'active',
+      });
+      assert.deepEqual(
+        (await changes(member)).map((c) => `${c.from}>${c.to}`),
+        ['free>spark', 'spark>elite', 'elite>spark'],
+      );
     });
 
     it('the same event twice, and an old one late, both end in the current state', async () => {
@@ -466,51 +492,104 @@ describe('state checks', () => {
     assert.deepEqual(Object.keys(change!).sort(), ['from', 'source', 'to', 'webhook_event_id']);
   });
 
-  it('a check that keeps failing waits longer each time, and the owner hears after 12 tries', async () => {
+  it('a change the app saved first is confirmed by the webhook event that follows it', async () => {
     const member = await addMember();
-    revenueCatIsDown(member);
-    await db`select public.request_store_check(${[member]})`;
+    const id = randomUUID();
+    const end = Date.now() + 30 * DAY;
+    revenueCatSays(member, () =>
+      reply('app_store', [{ product: 'elite_month', start: Date.now() - MIN, end }], {
+        elite: { product: 'elite_month', end },
+      }),
+    );
+    // The app asks first, as it usually does, so the change has no event yet.
+    assert.equal(await appAsks(member), 200);
+    assert.equal(await event(member, 'INITIAL_PURCHASE', 'app_store', { id }), 200);
+    // A second event for the same state adds nothing.
+    assert.equal(await event(member, 'RENEWAL', 'app_store'), 200);
+    const entries = await db`select action, metadata from public.audit_log
+                              where subject_id = ${member}
+                                and action in ('plan.changed', 'plan.confirmed')
+                              order by created_at`;
+    const [webhookEvent] = await db`select id from public.webhook_events
+                                     where provider = 'revenuecat' and provider_event_id = ${id}`;
+    assert.deepEqual(
+      entries.map((e) => ({ action: e.action, ...e.metadata })),
+      [
+        {
+          action: 'plan.changed',
+          from: 'free',
+          to: 'elite',
+          source: 'app',
+          webhook_event_id: null,
+        },
+        {
+          action: 'plan.confirmed',
+          tier: 'elite',
+          source: 'webhook',
+          webhook_event_id: webhookEvent!.id,
+        },
+      ],
+    );
+  });
+
+  it('checks that keep failing wait longer each time, and the owner hears once a day in all', async () => {
+    const [one, two] = [await addMember(), await addMember()];
+    const stuck = () =>
+      db<{ id: string; payload: Record<string, unknown> }[]>`
+        select id, payload from private.ops_alerts
+         where kind = 'store_check_stuck' and created_at > now() - interval '1 day'`;
+    // Earlier runs may have left one: this needs a clear day.
+    await db`delete from private.ops_alerts where kind = 'store_check_stuck'`;
+    revenueCatIsDown(one);
+    revenueCatIsDown(two);
+    await db`select public.request_store_check(${[one, two]})`;
     await runChecks();
-    let row = await check(member);
+    let row = await check(one);
     assert.deepEqual(
       { ...row },
       { reason: 'lookup_failed', attempts: 1, last_error: 'store_status_503', waiting: true },
     );
     // Not due yet: the next pass leaves it.
     await runChecks();
-    assert.equal((await check(member))!.attempts, 1);
-    for (let i = 2; i <= 12; i++) {
-      await due(member);
+    assert.equal((await check(one))!.attempts, 1);
+    for (let i = 2; i <= 5; i++) {
+      await due(one);
+      await due(two);
       await runChecks();
     }
-    row = await check(member);
-    assert.equal(row!.attempts, 12);
-    const [alerts] = await db`select count(*)::int as n from private.ops_alerts
-                               where kind = 'store_check_stuck' and payload ->> 'subject' = ${member}`;
-    assert.equal(alerts!.n, 1);
-    const [alert] = await db<{ id: string; payload: Record<string, unknown> }[]>`
-      select id, payload from private.ops_alerts
-       where kind = 'store_check_stuck' and payload ->> 'subject' = ${member}`;
+    assert.equal((await stuck()).length, 0, 'five failures, about half an hour: no email yet');
+    // The sixth, about an hour in: one email for both, naming neither.
+    await due(one);
+    await due(two);
+    await runChecks();
+    row = await check(one);
+    assert.equal(row!.attempts, 6);
+    const alerts = await stuck();
+    assert.equal(alerts.length, 1);
+    assert.ok((alerts[0]!.payload.members as number) >= 2);
     const email = renderAlert(
-      { id: alert!.id, kind: 'store_check_stuck', payload: alert!.payload, attempts: 0 },
+      { id: alerts[0]!.id, kind: 'store_check_stuck', payload: alerts[0]!.payload, attempts: 0 },
       'https://moderation.example',
     );
-    assert.match(email!.subject, /^Plan check failing for member [0-9a-f]{8}$/);
-    assert.match(email!.text, /after 12 tries/);
+    assert.match(email!.subject, /^Plan checks failing for \d+ members$/);
     assert.match(email!.text, /store_status_503/);
-    // A member ID and a code: no plan, product, store account or email address.
+    // A count and a code: no member, plan, product, store account or email address.
+    assert.ok(!email!.text.includes(one) && !email!.text.includes(two));
     assert.ok(!/elite|spark|@|GPA\.|2000000/i.test(email!.text));
-    // A 13th failure the same day doesn't email again.
-    await due(member);
+    // More failures the same day don't email again.
+    await due(one);
+    await due(two);
     await runChecks();
-    const [again] = await db`select count(*)::int as n from private.ops_alerts
-                              where kind = 'store_check_stuck' and payload ->> 'subject' = ${member}`;
-    assert.equal(again!.n, 1);
+    assert.equal((await stuck()).length, 1);
     // RevenueCat comes back: the next try works and closes it.
-    revenueCatSays(member, () => reply('app_store', [], {}));
-    await due(member);
+    revenueCatSays(one, () => reply('app_store', [], {}));
+    revenueCatSays(two, () => reply('app_store', [], {}));
+    await due(one);
+    await due(two);
     await runChecks();
-    assert.equal(await check(member), undefined);
+    assert.equal(await check(one), undefined);
+    assert.equal(await check(two), undefined);
+    await db`delete from private.ops_alerts where kind = 'store_check_stuck'`;
   });
 
   it('a renewal whose webhook never came is found within the hour and saved', async () => {

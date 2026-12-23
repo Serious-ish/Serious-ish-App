@@ -342,8 +342,14 @@ export async function runStoreChecks(deps: {
   for (const check of checks) {
     const ref = check.subject.slice(0, 8);
     if (!MEMBER_ID.test(check.subject)) {
-      await deps.queue.drop(check.subject);
-      log({ outcome: 'dropped', ref });
+      // Not a member ID, so there is nothing to save. If dropping it fails, it is tried next time.
+      try {
+        await deps.queue.drop(check.subject);
+        log({ outcome: 'dropped', ref });
+      } catch {
+        failed++;
+        log({ outcome: 'failed', ref, code: 'drop_failed' });
+      }
       continue;
     }
     const member = check.subject.toLowerCase();

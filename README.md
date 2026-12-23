@@ -308,11 +308,13 @@ To set up an environment:
    to the `REVENUECAT_WEBHOOK_AUTH` value.
 2. Set `REVENUECAT_WEBHOOK_AUTH` and `REVENUECAT_SECRET_API_KEY` with
    `pnpm exec supabase secrets set --remote=<ref>`.
-3. `pnpm exec supabase functions deploy revenuecat-webhook sync-plan reconcile-plans --remote=<ref>`.
+3. `pnpm exec supabase functions deploy revenuecat-webhook sync-plan reconcile-plans ops-alerts --remote=<ref>`.
+   They share `_shared/store-plan.ts` and `_shared/ops-alerts.ts`, so after a change to either,
+   redeploy every function that uses it: an `ops-alerts` older than its alert kinds drops a new
+   kind's email as `bad_payload`.
 4. Put the public SDK keys in `EXPO_PUBLIC_REVENUECAT_IOS_KEY` and
    `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` for the build. `react-native-purchases` is a native
    module, so purchases need a development build, not Expo Go.
-
 5. For the state checks below, set `STORE_CHECKS_SECRET` (at least 32 random characters) with
    `pnpm exec supabase secrets set --remote=<ref>`, and put the same value in Vault:
    `select vault.create_secret('<value>', 'store_checks_secret');`. Until both exist, checks wait in
@@ -320,13 +322,22 @@ To set up an environment:
 
 **State checks (FT-058).** When the current state can't be saved straight away, the member gets a
 check in `private.webhook_reconcile_requests`. This happens when RevenueCat can't be reached, when
-an event arrives late or out of order, for the other side of a transfer, and when a paid period ends
-with no renewal saved. That last one is swept every hour by `queue-renewal-checks`, so a lost
-renewal webhook doesn't cost anyone their plan for long. While a check is due, the
-`dispatch-store-checks` job wakes `reconcile-plans` every minute. It fetches each member's state
-from RevenueCat and saves it with source `reconcile`, which closes the check. A failed check waits 2,
-4, 8 ... minutes, at most 6 hours, and the owner gets a "Plan check failing" email after 12 tries.
-Every plan change names the RevenueCat event that led to it, where there was one, in the audit log.
+an event arrives late or out of order, and for the other side of a transfer. Two jobs add more:
+
+- `queue-renewal-checks`, every hour: paid access (the period, or grace after it) that ended with no
+  renewal saved, so a lost renewal webhook doesn't cost anyone their plan for long.
+- `queue-daily-checks`, once a day: every paid plan not saved in the last day, so a lost refund or
+  revoke is found within a day rather than at the end of the period.
+
+While a check is due, the `dispatch-store-checks` job wakes `reconcile-plans` every minute. It
+fetches each member's state from RevenueCat and saves it with source `reconcile`, which closes the
+check. A failed check waits 2, 4, 8 ... minutes, at most 6 hours. Once any check has failed 6 times
+(about an hour), the owner gets one "Plan checks failing" email a day with how many members are
+waiting, so a wrong key or an outage is one email.
+
+Every plan change names the RevenueCat event that led to it in the audit log (`plan.changed`). A
+change the app saved first, through `sync-plan`, has no event yet; the webhook that follows adds a
+`plan.confirmed` entry naming its event.
 
 None of this decides access. `private.member_tier` reads `valid_until`, so a plan whose period has
 ended is Free to every paid-only check at once, whatever the app last read.
