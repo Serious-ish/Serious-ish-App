@@ -43,6 +43,14 @@ export const catalog = {
   EVIDENCE_KEY_UNAVAILABLE: { id: 'R06', show: 'screen' },
   // Only raised to an operator rotating the evidence key by hand.
   EVIDENCE_KEY_EXISTS: { id: 'G02', show: 'screen' },
+  // Event hosts and booking links (FT-061), staff only: the moderation page shows these when an
+  // event cannot be published yet (E03) or its link cannot be used (E02).
+  HOST_NOT_READY: { id: 'E03', show: 'banner' },
+  AGREEMENT_REQUIRED: { id: 'E03', show: 'banner' },
+  LINK_NOT_CHECKED: { id: 'E03', show: 'banner' },
+  LINK_NOT_ALLOWED: { id: 'E02', show: 'inline' },
+  ALREADY_APPROVED: { id: 'G02', show: 'banner' },
+  NOT_FOUND: { id: 'G05', show: 'screen' },
 
   // Phone sign-in (FT-013). Supabase Auth returns these as the message of its error, from our
   // sign-up check and the send-sms function; src/features/auth/phoneAuth.ts reads them.

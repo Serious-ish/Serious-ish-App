@@ -470,6 +470,43 @@ Rules for database changes (TRD 3.2, Security 4):
   security, any table a signed-out request can touch, and any table members can write directly.
 - After a schema change, run `pnpm db:types` and commit the regenerated file; CI checks it.
 
+### Event hosts and booking links
+
+Events (FT-061) reach members only while their host is approved, the host's agreement is in
+force and the booking link has been checked. The database enforces this on every write to
+`events`, so any staff tool that publishes (FT-062) gets the same rules.
+
+- **Hosts.** An admin adds a host (`create_host`), records the agreement they signed and when it
+  expires (`record_host_agreement`; the signed file goes in private storage at
+  `host-agreements/<host id>/<file>`), and approves, pauses or rejects them with a reason
+  (`decide_host`). Approval needs an agreement in force. `set_host_insurance` records whether a
+  host needs cover and until when. A lapsed agreement or cover, a paused host, or a raised
+  `host_agreement_version` in `app_config` (now `v1`, per FD-005) hides that host's events at once
+  and blocks new publishing until it's fixed.
+- **Sites.** Booking links must be HTTPS, with no password or odd port in them, and on a site an
+  admin approved (`add_link_site('eventbrite.ca')` also covers its subdomains;
+  `list_link_sites`, `remove_link_site`). Removing a site blocks the events linking to it.
+- **Checks.** A new or changed link waits as `pending` until `check-event-links` opens it,
+  without following redirects. A direct answer marks it `ok`. A redirect or a missing page blocks
+  it at once; a site that doesn't answer is tried 5 times first (`event_link_max_attempts`). Every
+  published upcoming event is checked again each night. A blocked link hides the event and emails
+  staff through `ops-alerts`. Fix it with `set_event_link`, or open it again with
+  `recheck_event_link`.
+- **Audit.** Every host decision, agreement, site change, link change and check result is in the
+  audit log.
+
+There's no ticket, order, QR code or payment anywhere: the booking button only opens the
+organiser's page (FT-065).
+
+Setting it up on staging or production (once per environment, after the migration):
+
+1. **Function secret:** `pnpm exec supabase secrets set --remote=<ref> EVENT_LINKS_SECRET=<value>`,
+   at least 32 random characters.
+2. **Deploy:** `pnpm exec supabase functions deploy check-event-links --remote=<ref>`.
+3. **Vault:** in the SQL editor, `select vault.create_secret('<value>', 'event_links_secret');`
+   with the same value. Until both exist, links stay pending, so nothing can be published.
+4. **Sites:** an admin approves the organiser sites Parveen lists in FD-005.
+
 ### Phone sign-in
 
 Members sign up and sign in with a +1 phone number and a six-digit text code (FT-013).
@@ -961,6 +998,7 @@ Supabase's servers.
 | `OPS_ALERT_EMAILS`             | Secret                      | Parveen | `ops-alerts`                                   | Owner addresses for break-glass alerts            |
 | `OPS_ALERTS_SECRET`            | Secret                      | Adi     | `ops-alerts`                                   | Proves the caller is the database's alert job     |
 | `RETENTION_PURGE_SECRET`       | Secret                      | Adi     | `purge-files`                                  | Proves the caller is the database's purge job     |
+| `EVENT_LINKS_SECRET`           | Secret                      | Adi     | `check-event-links`                            | Proves the caller is the database's link checker  |
 | `SEND_SMS_HOOK_SECRET`         | Secret                      | Adi     | `send-sms`                                     | Proves the caller is Supabase Auth's SMS hook     |
 | `PHONE_CODE_KEY`               | Secret                      | Adi     | `send-sms`, `verify-phone-code`                | Hashes our codes and seals Supabase's             |
 | `PHONE_TEST_NUMBERS`           | Local and staging only      | Adi     | `verify-phone-code`                            | Supabase test numbers; never set in production    |

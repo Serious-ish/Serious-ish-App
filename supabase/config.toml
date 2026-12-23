@@ -391,6 +391,11 @@ verify_jwt = false
 [functions.purge-files]
 verify_jwt = false
 
+# check-event-links is called by the database's once-a-minute job, which has no user sign-in
+# token; the function proves the caller with EVENT_LINKS_SECRET instead.
+[functions.check-event-links]
+verify_jwt = false
+
 # Plan check after a purchase or restore (FT-056). Only a signed-in member may call it, and only
 # for their own plan, so Supabase's sign-in check stays on.
 [functions.sync-plan]

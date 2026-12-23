@@ -10,7 +10,7 @@ import { timingSafeEqual } from './webhook.ts';
 
 export type OpsAlert = {
   id: string;
-  kind: 'break_glass' | 'sms_spike' | 'retention_failed';
+  kind: 'break_glass' | 'sms_spike' | 'retention_failed' | 'event_link_blocked';
   payload: Record<string, unknown>;
   attempts: number;
 };
@@ -41,6 +41,7 @@ const INCIDENT = /^[A-Za-z0-9][A-Za-z0-9._-]{2,63}$/;
 export function renderAlert(alert: OpsAlert, moderationUrl: string): Email | null {
   if (alert.kind === 'sms_spike') return renderSmsSpike(alert);
   if (alert.kind === 'retention_failed') return renderRetentionFailed(alert);
+  if (alert.kind === 'event_link_blocked') return renderLinkBlocked(alert, moderationUrl);
   if (alert.kind !== 'break_glass') return null;
   const { report_id, staff_id, incident_id, expires_at } = alert.payload;
   if (
@@ -75,6 +76,48 @@ export function renderAlert(alert: OpsAlert, moderationUrl: string): Email | nul
       `If you did not expect this, end the access and review it with the second developer.`,
       ``,
       `This email never includes case contents.`,
+    ].join('\n'),
+    idempotencyKey: `ops-alert-${alert.id}`,
+  };
+}
+
+const LINK_PROBLEMS: Record<string, string> = {
+  redirect: 'It sends visitors to a different page. Enter the page it ends on instead.',
+  broken: 'The page is gone or refuses visitors.',
+  unreachable: "The site didn't answer after several tries.",
+  site_removed: 'Its site was taken off the approved list.',
+};
+
+// An event's booking link was blocked (FT-061; Security & Access E02). The event's ID and the
+// reason only: the email never carries the link itself.
+function renderLinkBlocked(alert: OpsAlert, moderationUrl: string): Email | null {
+  const { event_id, problem, at } = alert.payload;
+  if (
+    typeof event_id !== 'string' ||
+    !UUID.test(event_id) ||
+    typeof problem !== 'string' ||
+    !(problem in LINK_PROBLEMS) ||
+    typeof at !== 'string' ||
+    Number.isNaN(Date.parse(at))
+  ) {
+    return null;
+  }
+  const when = new Date(at).toLocaleString('en-CA', {
+    timeZone: 'America/Toronto',
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  });
+  return {
+    subject: `Event booking link blocked: ${event_id.slice(0, 8)}`,
+    text: [
+      `An event's booking link was blocked, so members can't see the event until it's fixed.`,
+      ``,
+      `Event: ${event_id}`,
+      `Why: ${LINK_PROBLEMS[problem]}`,
+      `At: ${when} (Toronto)`,
+      ``,
+      `Fix the link with set_event_link, or check it again with recheck_event_link.`,
+      `Details are in the audit log: ${moderationUrl.replace(/\/+$/, '')}/audit`,
     ].join('\n'),
     idempotencyKey: `ops-alert-${alert.id}`,
   };

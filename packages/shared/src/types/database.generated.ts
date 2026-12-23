@@ -223,14 +223,14 @@ isOneToOne: false
                   ]
                 },"events": {
                   Row: {
-                    "approved_by": string | null,"area_label": string,"category": string,"cover_storage_path": string | null,"created_at": string,"description": string,"ends_at": string,"host_id": string,"id": string,"organizer_url": string,"starts_at": string,"status": Database["public"]['Enums']["event_status"],"title": string,"updated_at": string,"venue_address": string | null,"venue_name": string
+                    "approved_by": string | null,"area_label": string,"category": string,"cover_storage_path": string | null,"created_at": string,"description": string,"ends_at": string,"host_id": string,"id": string,"link_checked_at": string | null,"link_problem": string | null,"link_status": string,"organizer_url": string,"starts_at": string,"status": Database["public"]['Enums']["event_status"],"title": string,"updated_at": string,"venue_address": string | null,"venue_name": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "approved_by"?: string | null,"area_label": string,"category": string,"cover_storage_path"?: string | null,"created_at"?: string,"description": string,"ends_at": string,"host_id": string,"id"?: string,"organizer_url": string,"starts_at": string,"status"?: Database["public"]['Enums']["event_status"],"title": string,"updated_at"?: string,"venue_address"?: string | null,"venue_name": string
+                    "approved_by"?: string | null,"area_label": string,"category": string,"cover_storage_path"?: string | null,"created_at"?: string,"description": string,"ends_at": string,"host_id": string,"id"?: string,"link_checked_at"?: string | null,"link_problem"?: string | null,"link_status"?: string,"organizer_url": string,"starts_at": string,"status"?: Database["public"]['Enums']["event_status"],"title": string,"updated_at"?: string,"venue_address"?: string | null,"venue_name": string
                   }
                   Update: {
-                    "approved_by"?: string | null,"area_label"?: string,"category"?: string,"cover_storage_path"?: string | null,"created_at"?: string,"description"?: string,"ends_at"?: string,"host_id"?: string,"id"?: string,"organizer_url"?: string,"starts_at"?: string,"status"?: Database["public"]['Enums']["event_status"],"title"?: string,"updated_at"?: string,"venue_address"?: string | null,"venue_name"?: string
+                    "approved_by"?: string | null,"area_label"?: string,"category"?: string,"cover_storage_path"?: string | null,"created_at"?: string,"description"?: string,"ends_at"?: string,"host_id"?: string,"id"?: string,"link_checked_at"?: string | null,"link_problem"?: string | null,"link_status"?: string,"organizer_url"?: string,"starts_at"?: string,"status"?: Database["public"]['Enums']["event_status"],"title"?: string,"updated_at"?: string,"venue_address"?: string | null,"venue_name"?: string
                   }
                   Relationships: [
                     {
@@ -249,14 +249,14 @@ isOneToOne: false
                   ]
                 },"hosts": {
                   Row: {
-                    "agreement_document_path": string | null,"agreement_signed_at": string | null,"agreement_version": string | null,"approved_by": string | null,"created_at": string,"id": string,"insurance_expires_at": string | null,"public_name": string,"public_website": string | null,"status": string,"updated_at": string,"vetting_note": string | null
+                    "agreement_document_path": string | null,"agreement_expires_at": string | null,"agreement_signed_at": string | null,"agreement_version": string | null,"approved_by": string | null,"created_at": string,"id": string,"insurance_expires_at": string | null,"insurance_required": boolean,"public_name": string,"public_website": string | null,"status": string,"updated_at": string,"vetting_note": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "agreement_document_path"?: string | null,"agreement_signed_at"?: string | null,"agreement_version"?: string | null,"approved_by"?: string | null,"created_at"?: string,"id"?: string,"insurance_expires_at"?: string | null,"public_name": string,"public_website"?: string | null,"status"?: string,"updated_at"?: string,"vetting_note"?: string | null
+                    "agreement_document_path"?: string | null,"agreement_expires_at"?: string | null,"agreement_signed_at"?: string | null,"agreement_version"?: string | null,"approved_by"?: string | null,"created_at"?: string,"id"?: string,"insurance_expires_at"?: string | null,"insurance_required"?: boolean,"public_name": string,"public_website"?: string | null,"status"?: string,"updated_at"?: string,"vetting_note"?: string | null
                   }
                   Update: {
-                    "agreement_document_path"?: string | null,"agreement_signed_at"?: string | null,"agreement_version"?: string | null,"approved_by"?: string | null,"created_at"?: string,"id"?: string,"insurance_expires_at"?: string | null,"public_name"?: string,"public_website"?: string | null,"status"?: string,"updated_at"?: string,"vetting_note"?: string | null
+                    "agreement_document_path"?: string | null,"agreement_expires_at"?: string | null,"agreement_signed_at"?: string | null,"agreement_version"?: string | null,"approved_by"?: string | null,"created_at"?: string,"id"?: string,"insurance_expires_at"?: string | null,"insurance_required"?: boolean,"public_name"?: string,"public_website"?: string | null,"status"?: string,"updated_at"?: string,"vetting_note"?: string | null
                   }
                   Relationships: [
                     {
@@ -865,7 +865,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "allow_sign_in_link":
+            "add_link_site":
+{ Args: { "p_domain": string }; Returns: string
+                           },
+"allow_sign_in_link":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
 "apply_store_state":
@@ -887,6 +890,11 @@ isOneToOne: false
 "claim_case":
 { Args: { "p_report": string }; Returns: undefined
                            },
+"claim_event_link_checks":
+{ Args: { "p_limit"?: number }; Returns: {
+              "attempts": number,"event_id": string,"url": string
+            }[]
+                           },
 "claim_ops_alerts":
 { Args: { "p_limit"?: number }; Returns: {
               "attempts": number,"id": string,"kind": string,"payload": Json
@@ -905,11 +913,17 @@ isOneToOne: false
               "attempts": number,"bucket": string,"id": string,"path": string
             }[]
                            },
+"complete_event_link_check":
+{ Args: { "p_error"?: string,"p_event": string,"p_http_status"?: number,"p_outcome": string,"p_url": string }; Returns: string
+                           },
 "complete_ops_alert":
 { Args: { "p_error"?: string,"p_id": string }; Returns: undefined
                            },
 "complete_retention_file":
 { Args: { "p_error"?: string,"p_id": string }; Returns: undefined
+                           },
+"create_host":
+{ Args: { "p_public_name": string,"p_public_website"?: string }; Returns: string
                            },
 "create_photo_slot":
 { Args: { "p_position": number }; Returns: {
@@ -921,6 +935,9 @@ isOneToOne: false
                            },
 "decide_case_takeover":
 { Args: { "p_approve": boolean,"p_takeover": string }; Returns: undefined
+                           },
+"decide_host":
+{ Args: { "p_host": string,"p_note": string,"p_status": string }; Returns: undefined
                            },
 "decide_photo_review":
 { Args: { "p_decision": string,"p_photo_id": string }; Returns: undefined
@@ -951,6 +968,11 @@ isOneToOne: false
               "created_at": string,"id": string,"reason": string,"report_id": string,"requested_by": string
             }[]
                            },
+"list_link_sites":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "added_by": string,"created_at": string,"domain": string,"id": string
+            }[]
+                           },
 "mark_phone_code_failed":
 { Args: { "p_user_id": string }; Returns: undefined
                            },
@@ -974,6 +996,12 @@ isOneToOne: false
 "receive_webhook_event":
 { Args: { "p_also_affects"?: (string)[],"p_event_id": string,"p_event_type": string,"p_occurred_at": string,"p_payload_hash": string,"p_provider": string,"p_subject": string }; Returns: string
                            },
+"recheck_event_link":
+{ Args: { "p_event": string }; Returns: undefined
+                           },
+"record_host_agreement":
+{ Args: { "p_document_path"?: string,"p_expires_at": string,"p_host": string,"p_signed_at": string,"p_version": string }; Returns: undefined
+                           },
 "record_photo_screening":
 { Args: { "p_faces": Json,"p_labels": Json,"p_photo_id": string,"p_unreadable"?: boolean }; Returns: {
               "decision": Database["public"]['Enums']["photo_status"],"reason": string
@@ -981,6 +1009,9 @@ isOneToOne: false
                            },
 "record_swipe":
 { Args: { "action": string,"client_request_id": string,"target_id": string }; Returns: Json
+                           },
+"remove_link_site":
+{ Args: { "p_domain": string }; Returns: number
                            },
 "remove_photo":
 { Args: { "p_photo_id": string }; Returns: undefined
@@ -1036,6 +1067,12 @@ isOneToOne: false
                            },
 "server_time":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"set_event_link":
+{ Args: { "p_event": string,"p_url": string }; Returns: undefined
+                           },
+"set_host_insurance":
+{ Args: { "p_expires_on"?: string,"p_host": string,"p_required": boolean }; Returns: undefined
                            },
 "set_my_field_hidden":
 { Args: { "p_field": string,"p_hidden": boolean }; Returns: undefined
