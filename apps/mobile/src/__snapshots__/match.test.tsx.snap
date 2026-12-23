@@ -1,0 +1,1531 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`The match moment (B06) looks like the deck in dark 1`] = `
+<RNCSafeAreaProvider
+  onInsetsChange={[Function]}
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    style={
+      [
+        {
+          "flex": 1,
+        },
+        {
+          "backgroundColor": "#141010",
+        },
+      ]
+    }
+  >
+    <View
+      pointerEvents="none"
+      style={
+        [
+          {
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          },
+          {
+            "experimental_backgroundImage": "radial-gradient(120% 55% at 50% 30%, #302221 0%, #30222100 70%)",
+          },
+        ]
+      }
+    />
+    <RCTScrollView
+      alwaysBounceVertical={false}
+      contentContainerStyle={
+        {
+          "alignItems": "center",
+          "flexGrow": 1,
+          "justifyContent": "center",
+          "paddingHorizontal": 28,
+          "paddingVertical": 40,
+        }
+      }
+    >
+      <View>
+        <View
+          style={
+            {
+              "marginBottom": 30,
+            }
+          }
+        >
+          <View
+            shouldRasterizeIOS={true}
+            style={
+              {
+                "shadowColor": "rgba(0,0,0,0.88)",
+                "shadowOffset": {
+                  "height": 16,
+                  "width": 0,
+                },
+                "shadowOpacity": 1,
+                "shadowRadius": 26,
+              }
+            }
+          >
+            <View
+              style={
+                {
+                  "flexDirection": "row",
+                }
+              }
+            >
+              <View
+                style={
+                  [
+                    {
+                      "marginRight": -18,
+                    },
+                    {
+                      "opacity": 1,
+                      "transform": [
+                        {
+                          "rotate": "-10deg",
+                        },
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <RNSVGSvgView
+                  accessible={false}
+                  align="xMidYMid"
+                  bbHeight={130}
+                  bbWidth={130}
+                  focusable={false}
+                  height={130}
+                  meetOrSlice={0}
+                  minX={0}
+                  minY={0}
+                  style={
+                    [
+                      {
+                        "backgroundColor": "transparent",
+                        "borderWidth": 0,
+                      },
+                      {
+                        "flex": 0,
+                        "height": 130,
+                        "width": 130,
+                      },
+                    ]
+                  }
+                  vbHeight={130}
+                  vbWidth={130}
+                  width={130}
+                >
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  >
+                    <RNSVGDefs>
+                      <RNSVGClipPath
+                        fill={
+                          {
+                            "payload": 4278190080,
+                            "type": 0,
+                          }
+                        }
+                        name="heart-photo--1"
+                      >
+                        <RNSVGPath
+                          d="M65 117C65 117 13 84.5 13 49.8A26 26 0 0 1 65 32.5a26 26 0 0 1 52 17.3c0 34.7-52 67.2-52 67.2Z"
+                          fill={
+                            {
+                              "payload": 4278190080,
+                              "type": 0,
+                            }
+                          }
+                        />
+                      </RNSVGClipPath>
+                    </RNSVGDefs>
+                    <RNSVGPath
+                      d="M65 117C65 117 13 84.5 13 49.8A26 26 0 0 1 65 32.5a26 26 0 0 1 52 17.3c0 34.7-52 67.2-52 67.2Z"
+                      fill={
+                        {
+                          "payload": 4281344545,
+                          "type": 0,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                    />
+                    <RNSVGPath
+                      d="M65 117C65 117 13 84.5 13 49.8A26 26 0 0 1 65 32.5a26 26 0 0 1 52 17.3c0 34.7-52 67.2-52 67.2Z"
+                      fill={null}
+                      propList={
+                        [
+                          "fill",
+                          "stroke",
+                          "strokeWidth",
+                        ]
+                      }
+                      stroke={
+                        {
+                          "payload": 4281016609,
+                          "type": 0,
+                        }
+                      }
+                      strokeWidth={4}
+                    />
+                  </RNSVGGroup>
+                </RNSVGSvgView>
+              </View>
+              <View
+                style={
+                  [
+                    {
+                      "marginLeft": -18,
+                    },
+                    {
+                      "opacity": 1,
+                      "transform": [
+                        {
+                          "rotate": "10deg",
+                        },
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <RNSVGSvgView
+                  accessible={false}
+                  align="xMidYMid"
+                  bbHeight={130}
+                  bbWidth={130}
+                  focusable={false}
+                  height={130}
+                  meetOrSlice={0}
+                  minX={0}
+                  minY={0}
+                  style={
+                    [
+                      {
+                        "backgroundColor": "transparent",
+                        "borderWidth": 0,
+                      },
+                      {
+                        "flex": 0,
+                        "height": 130,
+                        "width": 130,
+                      },
+                    ]
+                  }
+                  vbHeight={130}
+                  vbWidth={130}
+                  width={130}
+                >
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  >
+                    <RNSVGDefs>
+                      <RNSVGClipPath
+                        fill={
+                          {
+                            "payload": 4278190080,
+                            "type": 0,
+                          }
+                        }
+                        name="heart-photo-1"
+                      >
+                        <RNSVGPath
+                          d="M65 117C65 117 13 84.5 13 49.8A26 26 0 0 1 65 32.5a26 26 0 0 1 52 17.3c0 34.7-52 67.2-52 67.2Z"
+                          fill={
+                            {
+                              "payload": 4278190080,
+                              "type": 0,
+                            }
+                          }
+                        />
+                      </RNSVGClipPath>
+                    </RNSVGDefs>
+                    <RNSVGPath
+                      d="M65 117C65 117 13 84.5 13 49.8A26 26 0 0 1 65 32.5a26 26 0 0 1 52 17.3c0 34.7-52 67.2-52 67.2Z"
+                      fill={
+                        {
+                          "payload": 4281344545,
+                          "type": 0,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                    />
+                    <RNSVGPath
+                      d="M65 117C65 117 13 84.5 13 49.8A26 26 0 0 1 65 32.5a26 26 0 0 1 52 17.3c0 34.7-52 67.2-52 67.2Z"
+                      fill={null}
+                      propList={
+                        [
+                          "fill",
+                          "stroke",
+                          "strokeWidth",
+                        ]
+                      }
+                      stroke={
+                        {
+                          "payload": 4281016609,
+                          "type": 0,
+                        }
+                      }
+                      strokeWidth={4}
+                    />
+                  </RNSVGGroup>
+                </RNSVGSvgView>
+              </View>
+            </View>
+          </View>
+        </View>
+        <Text
+          accessibilityRole="header"
+          lineBreakStrategyIOS="push-out"
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Sora_500Medium",
+                "fontSize": 38,
+                "letterSpacing": -1.52,
+                "lineHeight": 39.9,
+              },
+              {
+                "transform": [
+                  {
+                    "translateY": 3.990000000000002,
+                  },
+                ],
+              },
+              {
+                "color": "#F3F1F1",
+              },
+              {
+                "textAlign": "center",
+              },
+            ]
+          }
+        >
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Sora_400Regular",
+                  "fontSize": 38,
+                  "letterSpacing": -1.52,
+                  "lineHeight": 39.9,
+                },
+                {
+                  "transform": [
+                    {
+                      "translateY": 3.990000000000002,
+                    },
+                  ],
+                },
+                {
+                  "color": "#A59797",
+                },
+                undefined,
+              ]
+            }
+          >
+            It’s a
+          </Text>
+           
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Sora_500Medium",
+                  "fontSize": 38,
+                  "letterSpacing": -1.52,
+                  "lineHeight": 39.9,
+                },
+                {
+                  "transform": [
+                    {
+                      "translateY": 3.990000000000002,
+                    },
+                  ],
+                },
+                {
+                  "color": "#CE4746",
+                },
+                undefined,
+              ]
+            }
+          >
+            match
+          </Text>
+        </Text>
+        <Text
+          lineBreakStrategyIOS="push-out"
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_400Regular",
+                "fontSize": 14.5,
+                "lineHeight": 20.3,
+              },
+              undefined,
+              {
+                "color": "#A59797",
+              },
+              [
+                {
+                  "textAlign": "center",
+                },
+                {
+                  "marginTop": 10,
+                },
+              ],
+            ]
+          }
+        >
+          You and Simone liked each other
+        </Text>
+        <View
+          style={
+            [
+              {
+                "borderRadius": 22,
+                "marginTop": 22,
+                "maxWidth": 336,
+                "paddingHorizontal": 18,
+                "paddingVertical": 16,
+              },
+              {
+                "backgroundColor": "rgba(48,34,33,.62)",
+                "boxShadow": "inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,0.275), 0 10px 28px rgba(0,0,0,0.385)",
+              },
+            ]
+          }
+        >
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_400Regular",
+                  "fontSize": 15,
+                  "lineHeight": 22.5,
+                },
+                undefined,
+                {
+                  "color": "#F3F1F1",
+                },
+                {
+                  "textAlign": "center",
+                },
+              ]
+            }
+          >
+            This is the easy part. Now say something.
+          </Text>
+        </View>
+        <View
+          style={
+            {
+              "gap": 12,
+              "marginTop": 34,
+              "maxWidth": 300,
+              "width": "100%",
+            }
+          }
+        >
+          <View
+            accessibilityLabel="Say hello"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": false,
+                "checked": undefined,
+                "disabled": false,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "minHeight": 56,
+                "minWidth": 48,
+              }
+            }
+          >
+            <View
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderRadius": 999,
+                    "flexDirection": "row",
+                    "flexGrow": 1,
+                    "gap": 8,
+                    "justifyContent": "center",
+                  },
+                  {
+                    "paddingHorizontal": 24,
+                    "paddingVertical": 8,
+                  },
+                  {
+                    "backgroundColor": "#CE4746",
+                  },
+                  false,
+                  {
+                    "boxShadow": "0 12px 26px rgba(166,38,37,0.3)",
+                  },
+                  {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                ]
+              }
+            >
+              <Text
+                lineBreakStrategyIOS="push-out"
+                maxFontSizeMultiplier={1.2}
+                style={
+                  [
+                    {
+                      "fontFamily": "Outfit_500Medium",
+                      "fontSize": 16,
+                      "lineHeight": 20,
+                    },
+                    undefined,
+                    {
+                      "color": "#FFFFFF",
+                    },
+                    [
+                      false,
+                      false,
+                    ],
+                  ]
+                }
+              >
+                Say hello
+              </Text>
+            </View>
+          </View>
+          <View
+            accessibilityLabel="Keep swiping"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": false,
+                "checked": undefined,
+                "disabled": false,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "minHeight": 56,
+                "minWidth": 48,
+              }
+            }
+          >
+            <View
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderRadius": 999,
+                    "flexDirection": "row",
+                    "flexGrow": 1,
+                    "gap": 8,
+                    "justifyContent": "center",
+                  },
+                  {
+                    "paddingHorizontal": 24,
+                    "paddingVertical": 8,
+                  },
+                  {
+                    "backgroundColor": "#2B2121",
+                  },
+                  false,
+                  {
+                    "boxShadow": "inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,0.32999999999999996), 0 8px 20px rgba(0,0,0,0.44)",
+                  },
+                  {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                ]
+              }
+            >
+              <Text
+                lineBreakStrategyIOS="push-out"
+                maxFontSizeMultiplier={1.2}
+                style={
+                  [
+                    {
+                      "fontFamily": "Outfit_500Medium",
+                      "fontSize": 16,
+                      "lineHeight": 20,
+                    },
+                    undefined,
+                    {
+                      "color": "#F3F1F1",
+                    },
+                    [
+                      false,
+                      false,
+                    ],
+                  ]
+                }
+              >
+                Keep swiping
+              </Text>
+            </View>
+          </View>
+        </View>
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "gap": 7,
+              "marginTop": 20,
+              "minHeight": 18,
+            }
+          }
+        >
+          <RNSVGSvgView
+            accessible={false}
+            align="xMidYMid"
+            bbHeight={14}
+            bbWidth={14}
+            fill="none"
+            focusable={false}
+            height={14}
+            meetOrSlice={0}
+            minX={0}
+            minY={0}
+            style={
+              [
+                {
+                  "backgroundColor": "transparent",
+                  "borderWidth": 0,
+                },
+                {
+                  "flex": 0,
+                  "height": 14,
+                  "width": 14,
+                },
+              ]
+            }
+            vbHeight={24}
+            vbWidth={24}
+            width={14}
+          >
+            <RNSVGGroup
+              fill={null}
+              propList={
+                [
+                  "fill",
+                ]
+              }
+            >
+              <RNSVGPath
+                d="M20.6 12a8.6 8.6 0 1 1-17.2 0 8.6 8.6 0 1 1 17.2 0ZM12 7.5v4.8l3 1.8"
+                fill={
+                  {
+                    "payload": 4278190080,
+                    "type": 0,
+                  }
+                }
+                propList={
+                  [
+                    "stroke",
+                    "strokeWidth",
+                    "strokeLinecap",
+                    "strokeLinejoin",
+                  ]
+                }
+                stroke={
+                  {
+                    "payload": 4289042327,
+                    "type": 0,
+                  }
+                }
+                strokeLinecap={1}
+                strokeLinejoin={1}
+                strokeWidth={1.9}
+              />
+            </RNSVGGroup>
+          </RNSVGSvgView>
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_400Regular",
+                  "fontSize": 12.5,
+                  "lineHeight": 17.5,
+                },
+                undefined,
+                {
+                  "color": "#A59797",
+                },
+                {
+                  "textAlign": "center",
+                },
+              ]
+            }
+          >
+            You have 24h to start the conversation.
+          </Text>
+        </View>
+      </View>
+    </RCTScrollView>
+  </View>
+</RNCSafeAreaProvider>
+`;
+
+exports[`The match moment (B06) looks like the deck in light 1`] = `
+<RNCSafeAreaProvider
+  onInsetsChange={[Function]}
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    style={
+      [
+        {
+          "flex": 1,
+        },
+        {
+          "backgroundColor": "#FFFFFF",
+        },
+      ]
+    }
+  >
+    <View
+      pointerEvents="none"
+      style={
+        [
+          {
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          },
+          {
+            "experimental_backgroundImage": "radial-gradient(120% 55% at 50% 30%, #F5D8D5 0%, #F5D8D500 70%)",
+          },
+        ]
+      }
+    />
+    <RCTScrollView
+      alwaysBounceVertical={false}
+      contentContainerStyle={
+        {
+          "alignItems": "center",
+          "flexGrow": 1,
+          "justifyContent": "center",
+          "paddingHorizontal": 28,
+          "paddingVertical": 40,
+        }
+      }
+    >
+      <View>
+        <View
+          style={
+            {
+              "marginBottom": 30,
+            }
+          }
+        >
+          <View
+            shouldRasterizeIOS={true}
+            style={
+              {
+                "shadowColor": "rgba(54,22,22,0.16)",
+                "shadowOffset": {
+                  "height": 16,
+                  "width": 0,
+                },
+                "shadowOpacity": 1,
+                "shadowRadius": 26,
+              }
+            }
+          >
+            <View
+              style={
+                {
+                  "flexDirection": "row",
+                }
+              }
+            >
+              <View
+                style={
+                  [
+                    {
+                      "marginRight": -18,
+                    },
+                    {
+                      "opacity": 1,
+                      "transform": [
+                        {
+                          "rotate": "-10deg",
+                        },
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <RNSVGSvgView
+                  accessible={false}
+                  align="xMidYMid"
+                  bbHeight={130}
+                  bbWidth={130}
+                  focusable={false}
+                  height={130}
+                  meetOrSlice={0}
+                  minX={0}
+                  minY={0}
+                  style={
+                    [
+                      {
+                        "backgroundColor": "transparent",
+                        "borderWidth": 0,
+                      },
+                      {
+                        "flex": 0,
+                        "height": 130,
+                        "width": 130,
+                      },
+                    ]
+                  }
+                  vbHeight={130}
+                  vbWidth={130}
+                  width={130}
+                >
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  >
+                    <RNSVGDefs>
+                      <RNSVGClipPath
+                        fill={
+                          {
+                            "payload": 4278190080,
+                            "type": 0,
+                          }
+                        }
+                        name="heart-photo--1"
+                      >
+                        <RNSVGPath
+                          d="M65 117C65 117 13 84.5 13 49.8A26 26 0 0 1 65 32.5a26 26 0 0 1 52 17.3c0 34.7-52 67.2-52 67.2Z"
+                          fill={
+                            {
+                              "payload": 4278190080,
+                              "type": 0,
+                            }
+                          }
+                        />
+                      </RNSVGClipPath>
+                    </RNSVGDefs>
+                    <RNSVGPath
+                      d="M65 117C65 117 13 84.5 13 49.8A26 26 0 0 1 65 32.5a26 26 0 0 1 52 17.3c0 34.7-52 67.2-52 67.2Z"
+                      fill={
+                        {
+                          "payload": 4294301909,
+                          "type": 0,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                    />
+                    <RNSVGPath
+                      d="M65 117C65 117 13 84.5 13 49.8A26 26 0 0 1 65 32.5a26 26 0 0 1 52 17.3c0 34.7-52 67.2-52 67.2Z"
+                      fill={null}
+                      propList={
+                        [
+                          "fill",
+                          "stroke",
+                          "strokeWidth",
+                        ]
+                      }
+                      stroke={
+                        {
+                          "payload": 4294967295,
+                          "type": 0,
+                        }
+                      }
+                      strokeWidth={4}
+                    />
+                  </RNSVGGroup>
+                </RNSVGSvgView>
+              </View>
+              <View
+                style={
+                  [
+                    {
+                      "marginLeft": -18,
+                    },
+                    {
+                      "opacity": 1,
+                      "transform": [
+                        {
+                          "rotate": "10deg",
+                        },
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <RNSVGSvgView
+                  accessible={false}
+                  align="xMidYMid"
+                  bbHeight={130}
+                  bbWidth={130}
+                  focusable={false}
+                  height={130}
+                  meetOrSlice={0}
+                  minX={0}
+                  minY={0}
+                  style={
+                    [
+                      {
+                        "backgroundColor": "transparent",
+                        "borderWidth": 0,
+                      },
+                      {
+                        "flex": 0,
+                        "height": 130,
+                        "width": 130,
+                      },
+                    ]
+                  }
+                  vbHeight={130}
+                  vbWidth={130}
+                  width={130}
+                >
+                  <RNSVGGroup
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  >
+                    <RNSVGDefs>
+                      <RNSVGClipPath
+                        fill={
+                          {
+                            "payload": 4278190080,
+                            "type": 0,
+                          }
+                        }
+                        name="heart-photo-1"
+                      >
+                        <RNSVGPath
+                          d="M65 117C65 117 13 84.5 13 49.8A26 26 0 0 1 65 32.5a26 26 0 0 1 52 17.3c0 34.7-52 67.2-52 67.2Z"
+                          fill={
+                            {
+                              "payload": 4278190080,
+                              "type": 0,
+                            }
+                          }
+                        />
+                      </RNSVGClipPath>
+                    </RNSVGDefs>
+                    <RNSVGPath
+                      d="M65 117C65 117 13 84.5 13 49.8A26 26 0 0 1 65 32.5a26 26 0 0 1 52 17.3c0 34.7-52 67.2-52 67.2Z"
+                      fill={
+                        {
+                          "payload": 4294301909,
+                          "type": 0,
+                        }
+                      }
+                      propList={
+                        [
+                          "fill",
+                        ]
+                      }
+                    />
+                    <RNSVGPath
+                      d="M65 117C65 117 13 84.5 13 49.8A26 26 0 0 1 65 32.5a26 26 0 0 1 52 17.3c0 34.7-52 67.2-52 67.2Z"
+                      fill={null}
+                      propList={
+                        [
+                          "fill",
+                          "stroke",
+                          "strokeWidth",
+                        ]
+                      }
+                      stroke={
+                        {
+                          "payload": 4294967295,
+                          "type": 0,
+                        }
+                      }
+                      strokeWidth={4}
+                    />
+                  </RNSVGGroup>
+                </RNSVGSvgView>
+              </View>
+            </View>
+          </View>
+        </View>
+        <Text
+          accessibilityRole="header"
+          lineBreakStrategyIOS="push-out"
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Sora_500Medium",
+                "fontSize": 38,
+                "letterSpacing": -1.52,
+                "lineHeight": 39.9,
+              },
+              {
+                "transform": [
+                  {
+                    "translateY": 3.990000000000002,
+                  },
+                ],
+              },
+              {
+                "color": "#361616",
+              },
+              {
+                "textAlign": "center",
+              },
+            ]
+          }
+        >
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Sora_400Regular",
+                  "fontSize": 38,
+                  "letterSpacing": -1.52,
+                  "lineHeight": 39.9,
+                },
+                {
+                  "transform": [
+                    {
+                      "translateY": 3.990000000000002,
+                    },
+                  ],
+                },
+                {
+                  "color": "#886363",
+                },
+                undefined,
+              ]
+            }
+          >
+            It’s a
+          </Text>
+           
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Sora_500Medium",
+                  "fontSize": 38,
+                  "letterSpacing": -1.52,
+                  "lineHeight": 39.9,
+                },
+                {
+                  "transform": [
+                    {
+                      "translateY": 3.990000000000002,
+                    },
+                  ],
+                },
+                {
+                  "color": "#A62625",
+                },
+                undefined,
+              ]
+            }
+          >
+            match
+          </Text>
+        </Text>
+        <Text
+          lineBreakStrategyIOS="push-out"
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_400Regular",
+                "fontSize": 14.5,
+                "lineHeight": 20.3,
+              },
+              undefined,
+              {
+                "color": "#886363",
+              },
+              [
+                {
+                  "textAlign": "center",
+                },
+                {
+                  "marginTop": 10,
+                },
+              ],
+            ]
+          }
+        >
+          You and Simone liked each other
+        </Text>
+        <View
+          style={
+            [
+              {
+                "borderRadius": 22,
+                "marginTop": 22,
+                "maxWidth": 336,
+                "paddingHorizontal": 18,
+                "paddingVertical": 16,
+              },
+              {
+                "backgroundColor": "rgba(251,244,244,.86)",
+                "boxShadow": "0 1px 2px rgba(54,22,22,0.05), 0 10px 28px rgba(54,22,22,0.07)",
+              },
+            ]
+          }
+        >
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_400Regular",
+                  "fontSize": 15,
+                  "lineHeight": 22.5,
+                },
+                undefined,
+                {
+                  "color": "#361616",
+                },
+                {
+                  "textAlign": "center",
+                },
+              ]
+            }
+          >
+            This is the easy part. Now say something.
+          </Text>
+        </View>
+        <View
+          style={
+            {
+              "gap": 12,
+              "marginTop": 34,
+              "maxWidth": 300,
+              "width": "100%",
+            }
+          }
+        >
+          <View
+            accessibilityLabel="Say hello"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": false,
+                "checked": undefined,
+                "disabled": false,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "minHeight": 56,
+                "minWidth": 48,
+              }
+            }
+          >
+            <View
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderRadius": 999,
+                    "flexDirection": "row",
+                    "flexGrow": 1,
+                    "gap": 8,
+                    "justifyContent": "center",
+                  },
+                  {
+                    "paddingHorizontal": 24,
+                    "paddingVertical": 8,
+                  },
+                  {
+                    "backgroundColor": "#A62625",
+                  },
+                  false,
+                  {
+                    "boxShadow": "0 12px 26px rgba(166,38,37,0.3)",
+                  },
+                  {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                ]
+              }
+            >
+              <Text
+                lineBreakStrategyIOS="push-out"
+                maxFontSizeMultiplier={1.2}
+                style={
+                  [
+                    {
+                      "fontFamily": "Outfit_500Medium",
+                      "fontSize": 16,
+                      "lineHeight": 20,
+                    },
+                    undefined,
+                    {
+                      "color": "#FBF4F4",
+                    },
+                    [
+                      false,
+                      false,
+                    ],
+                  ]
+                }
+              >
+                Say hello
+              </Text>
+            </View>
+          </View>
+          <View
+            accessibilityLabel="Keep swiping"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": false,
+                "checked": undefined,
+                "disabled": false,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "minHeight": 56,
+                "minWidth": 48,
+              }
+            }
+          >
+            <View
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderRadius": 999,
+                    "flexDirection": "row",
+                    "flexGrow": 1,
+                    "gap": 8,
+                    "justifyContent": "center",
+                  },
+                  {
+                    "paddingHorizontal": 24,
+                    "paddingVertical": 8,
+                  },
+                  {
+                    "backgroundColor": "#FFFFFF",
+                  },
+                  false,
+                  {
+                    "boxShadow": "0 1px 2px rgba(54,22,22,0.06), 0 8px 20px rgba(54,22,22,0.08)",
+                  },
+                  {
+                    "transform": [
+                      {
+                        "scale": 1,
+                      },
+                    ],
+                  },
+                ]
+              }
+            >
+              <Text
+                lineBreakStrategyIOS="push-out"
+                maxFontSizeMultiplier={1.2}
+                style={
+                  [
+                    {
+                      "fontFamily": "Outfit_500Medium",
+                      "fontSize": 16,
+                      "lineHeight": 20,
+                    },
+                    undefined,
+                    {
+                      "color": "#361616",
+                    },
+                    [
+                      false,
+                      false,
+                    ],
+                  ]
+                }
+              >
+                Keep swiping
+              </Text>
+            </View>
+          </View>
+        </View>
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "gap": 7,
+              "marginTop": 20,
+              "minHeight": 18,
+            }
+          }
+        >
+          <RNSVGSvgView
+            accessible={false}
+            align="xMidYMid"
+            bbHeight={14}
+            bbWidth={14}
+            fill="none"
+            focusable={false}
+            height={14}
+            meetOrSlice={0}
+            minX={0}
+            minY={0}
+            style={
+              [
+                {
+                  "backgroundColor": "transparent",
+                  "borderWidth": 0,
+                },
+                {
+                  "flex": 0,
+                  "height": 14,
+                  "width": 14,
+                },
+              ]
+            }
+            vbHeight={24}
+            vbWidth={24}
+            width={14}
+          >
+            <RNSVGGroup
+              fill={null}
+              propList={
+                [
+                  "fill",
+                ]
+              }
+            >
+              <RNSVGPath
+                d="M20.6 12a8.6 8.6 0 1 1-17.2 0 8.6 8.6 0 1 1 17.2 0ZM12 7.5v4.8l3 1.8"
+                fill={
+                  {
+                    "payload": 4278190080,
+                    "type": 0,
+                  }
+                }
+                propList={
+                  [
+                    "stroke",
+                    "strokeWidth",
+                    "strokeLinecap",
+                    "strokeLinejoin",
+                  ]
+                }
+                stroke={
+                  {
+                    "payload": 4287128419,
+                    "type": 0,
+                  }
+                }
+                strokeLinecap={1}
+                strokeLinejoin={1}
+                strokeWidth={1.9}
+              />
+            </RNSVGGroup>
+          </RNSVGSvgView>
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_400Regular",
+                  "fontSize": 12.5,
+                  "lineHeight": 17.5,
+                },
+                undefined,
+                {
+                  "color": "#886363",
+                },
+                {
+                  "textAlign": "center",
+                },
+              ]
+            }
+          >
+            You have 24h to start the conversation.
+          </Text>
+        </View>
+      </View>
+    </RCTScrollView>
+  </View>
+</RNCSafeAreaProvider>
+`;

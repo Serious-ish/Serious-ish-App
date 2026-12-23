@@ -29,6 +29,8 @@ const icons = {
   },
   edit: { d: 'M4.5 19.5h15M6 15.8l9.3-9.3a2 2 0 0 1 2.8 2.8L8.8 18.6l-3.6.7Z', width: 1.6 },
   editBold: { d: 'M4.5 19.5h15M6 15.8l9.3-9.3a2 2 0 0 1 2.8 2.8L8.8 18.6l-3.6.7Z', width: 2 },
+  // The match screen's time left.
+  clock: { d: 'M20.6 12a8.6 8.6 0 1 1-17.2 0 8.6 8.6 0 1 1 17.2 0ZM12 7.5v4.8l3 1.8', width: 1.9 },
   // Discover's header.
   rewind: { d: 'M4 5v5h5M4.6 10a8 8 0 1 1 1.4 7', width: 1.7 },
   filters: {

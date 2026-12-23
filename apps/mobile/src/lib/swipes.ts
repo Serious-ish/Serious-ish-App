@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { track } from './analytics';
 import { ApiError, newRequestId, rpc } from './api';
 import { queryClient } from './queryClient';
 import { allowance, usageKeys, type Usage } from './usage';
@@ -52,6 +53,8 @@ export async function recordSwipe(
       const kind = result.action;
       queryClient.setQueryData<Usage>(usageKeys.mine, (now) => now && { ...now, [kind]: left });
     }
+    if (result.action !== 'pass') track('like_sent', { kind: result.action });
+    if (result.match_id) track('match_created');
     return { kind: 'done', matchId: result.match_id };
   } catch (thrown) {
     const error = thrown as ApiError;
