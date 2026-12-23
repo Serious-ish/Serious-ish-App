@@ -210,7 +210,7 @@ update public.app_config set value_json = '"v1"' where key = 'host_agreement_ver
 
 select pg_temp.as_user('a1');
 set local role authenticated;
-select lives_ok(format($$ select public.set_host_insurance(%L, true, current_date - 1) $$,
+select lives_ok(format($$ select public.set_host_insurance(%L, true, (now() at time zone 'America/Toronto')::date - 1) $$,
   (select v from t where k = 'h1')), 'an admin records that a host needs insurance');
 reset role;
 select pg_temp.as_owner();

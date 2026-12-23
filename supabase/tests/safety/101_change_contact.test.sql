@@ -150,8 +150,12 @@ select public.drop_contact_code(id) from private.contact_codes
 select is(pg_temp.ask('current', 'phone', null, 'a', 'bc2'), 'ok>14165550182', 'a code that was never sent does not count');
 
 -- 6. An account that joined with Google ----------------------------------------------------------------------
-select pg_temp.ask('current', 'email', null, 'a', 'bc5'), pg_temp.enter('current', 'email', null, 'a', 'bc5'),
-       pg_temp.ask('new', 'email', 'c5new@example.test', 'b', 'bc5');
+-- In a do block, because a printed "ok..." would be read as a test result.
+do $$ begin
+  perform pg_temp.ask('current', 'email', null, 'a', 'bc5');
+  perform pg_temp.enter('current', 'email', null, 'a', 'bc5');
+  perform pg_temp.ask('new', 'email', 'c5new@example.test', 'b', 'bc5');
+end $$;
 select is(pg_temp.enter('new', 'email', 'c5new@example.test', 'b', 'bc5'), 'ok<c5@example.test', 'it can change its email too');
 select is((select identity_data ->> 'email' from auth.identities
             where user_id = '00000000-0000-0000-0000-000000000bc5' and provider = 'email'),
