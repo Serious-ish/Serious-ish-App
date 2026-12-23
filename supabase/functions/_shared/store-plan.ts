@@ -13,7 +13,7 @@
 //
 // Runtime-neutral (fetch, no Deno globals), so the API tests run it under Node.
 
-import type { RpcClient } from './webhook.ts';
+import { timingSafeEqual, type RpcClient } from './webhook.ts';
 
 export type Tier = 'spark' | 'elite';
 export type Term = 'week' | 'month' | 'quarter';
@@ -179,17 +179,22 @@ export async function fetchStoreState(
 // Saves a state with the server key. Returns the plan now in force, or null if the member does
 // not exist (an app user RevenueCat knows that is not, or no longer, a member).
 // eventId is RevenueCat's ID for the webhook event that led to this check, so every plan change can
-// be traced to it (FT-058); null when the member's app asked (sync-plan).
-export function databasePlanWriter(client: RpcClient) {
-  return async (
-    memberId: string,
-    state: StoreState,
-    eventId: string | null = null,
-  ): Promise<Tier | 'free' | null> => {
+// be traced to it (FT-058); null when the member's app asked (sync-plan). source says who asked:
+// left out, it is 'webhook' with an event and 'app' without; a state check passes 'reconcile'.
+export type PlanSource = 'app' | 'webhook' | 'reconcile';
+export type PlanWriter = (
+  memberId: string,
+  state: StoreState,
+  eventId?: string | null,
+  source?: PlanSource,
+) => Promise<Tier | 'free' | null>;
+export function databasePlanWriter(client: RpcClient): PlanWriter {
+  return async (memberId, state, eventId = null, source) => {
     const { data, error } = await client.rpc('apply_store_state', {
       p_member: memberId,
       p_state: state,
       p_event: eventId,
+      ...(source && { p_source: source }),
     });
     if (error) throw new Error('apply_store_state failed');
     return data as Tier | 'free' | null;
@@ -204,12 +209,8 @@ export function databasePlanWriter(client: RpcClient) {
 // about 80 minutes; the state check means a renewal is not lost if it is still failing then.
 export function storeSync(deps: {
   fetchState: (memberId: string) => Promise<StoreState>;
-  save: (
-    memberId: string,
-    state: StoreState,
-    eventId?: string | null,
-  ) => Promise<Tier | 'free' | null>;
-  requestCheck?: (memberIds: string[]) => Promise<void>;
+  save: PlanWriter;
+  requestCheck?: (memberIds: string[], eventId: string | null) => Promise<void>;
 }) {
   return async (memberIds: string[], eventId: string | null = null): Promise<void> => {
     const members = [...new Set(memberIds)].filter((m) => MEMBER_ID.test(m));
@@ -217,17 +218,25 @@ export function storeSync(deps: {
       try {
         await deps.save(id.toLowerCase(), await deps.fetchState(id), eventId);
       } catch (error) {
-        await deps.requestCheck?.(members.slice(i).map((m) => m.toLowerCase())).catch(() => {});
+        await deps
+          .requestCheck?.(
+            members.slice(i).map((m) => m.toLowerCase()),
+            eventId,
+          )
+          .catch(() => {});
         throw error;
       }
     }
   };
 }
 
-// Queues a state check for members whose plan could not be fetched.
+// Queues a state check for members whose plan could not be fetched, naming the event if there was one.
 export function databaseCheckRequester(client: RpcClient) {
-  return async (memberIds: string[]): Promise<void> => {
-    const { error } = await client.rpc('request_store_check', { p_members: memberIds });
+  return async (memberIds: string[], eventId: string | null = null): Promise<void> => {
+    const { error } = await client.rpc('request_store_check', {
+      p_members: memberIds,
+      p_event: eventId,
+    });
     if (error) throw new Error('request_store_check failed');
   };
 }
@@ -266,6 +275,132 @@ export function createSyncPlanHandler(deps: {
       if (tier === null) return reply(401, { code: 'NOT_ALLOWED' });
       return reply(200, { tier });
     } catch {
+      return reply(500, { code: 'SERVER_ERROR' });
+    }
+  };
+}
+
+// The state checks (FT-058; 20270106000100_plan_reconciliation.sql) --------------------------------
+// reconcile-plans works through them: for each, RevenueCat's current answer is fetched and saved, as
+// after a webhook. The database decides which are due and how long a failed one waits.
+
+export type StoreCheck = {
+  subject: string;
+  eventId: string | null;
+  reason: string;
+  attempts: number;
+};
+
+export type CheckQueue = {
+  claim: (limit: number) => Promise<StoreCheck[]>;
+  fail: (subject: string, error: string) => Promise<void>;
+  // For a subject that is not a member: nothing to save, so the check is closed.
+  drop: (subject: string) => Promise<void>;
+};
+
+export function databaseCheckQueue(client: RpcClient): CheckQueue {
+  const call = async (name: string, args: Record<string, unknown>) => {
+    const { data, error } = await client.rpc(name, args);
+    if (error) throw new Error(`${name} failed`);
+    return data;
+  };
+  return {
+    claim: async (limit) => {
+      const rows = (await call('claim_store_checks', { p_limit: limit })) as
+        { subject: string; event_id: string | null; reason: string; attempts: number }[] | null;
+      return (rows ?? []).map((r) => ({
+        subject: r.subject,
+        eventId: r.event_id,
+        reason: r.reason,
+        attempts: r.attempts,
+      }));
+    },
+    fail: async (subject, code) =>
+      void (await call('fail_store_check', { p_subject: subject, p_error: code })),
+    drop: async (subject) => void (await call('drop_store_check', { p_subject: subject })),
+  };
+}
+
+export type CheckLog = {
+  outcome: 'saved' | 'dropped' | 'failed' | 'bad_secret' | 'error';
+  ref?: string;
+  code?: string;
+};
+
+// One pass over the due checks. A failure on one member never stops the others.
+export async function runStoreChecks(deps: {
+  queue: CheckQueue;
+  fetchState: (memberId: string) => Promise<StoreState>;
+  save: PlanWriter;
+  batch?: number;
+  log?: (entry: CheckLog) => void;
+}): Promise<{ checked: number; saved: number; failed: number }> {
+  const log = deps.log ?? (() => {});
+  const checks = await deps.queue.claim(deps.batch ?? 20);
+  let saved = 0;
+  let failed = 0;
+  for (const check of checks) {
+    const ref = check.subject.slice(0, 8);
+    if (!MEMBER_ID.test(check.subject)) {
+      await deps.queue.drop(check.subject);
+      log({ outcome: 'dropped', ref });
+      continue;
+    }
+    const member = check.subject.toLowerCase();
+    let code: string;
+    try {
+      const tier = await deps.save(
+        member,
+        await deps.fetchState(member),
+        check.eventId,
+        'reconcile',
+      );
+      if (tier === null) {
+        await deps.queue.drop(check.subject);
+        log({ outcome: 'dropped', ref });
+      } else {
+        saved++;
+        log({ outcome: 'saved', ref });
+      }
+      continue;
+    } catch (error) {
+      code =
+        error instanceof StoreUnavailableError
+          ? `store_${error.message}`.replace(/[^a-z0-9_]/g, '_').slice(0, 40)
+          : 'save_failed';
+    }
+    failed++;
+    await deps.queue.fail(check.subject, code).catch(() => {});
+    log({ outcome: 'failed', ref, code });
+  }
+  return { checked: checks.length, saved, failed };
+}
+
+// reconcile-plans: POST from the database's once-a-minute job (private.dispatch_store_checks) with
+// "Authorization: Bearer <STORE_CHECKS_SECRET>". 200 { ok, checked, saved, failed } after a pass;
+// 401 if the secret is wrong; 500 if the queue can't be reached (the job tries again next minute).
+export function createReconcilePlansHandler(
+  secret: string,
+  deps: Omit<Parameters<typeof runStoreChecks>[0], 'log'> & { log?: (entry: CheckLog) => void },
+) {
+  const log =
+    deps.log ?? ((entry: CheckLog) => console.log(JSON.stringify({ reconcile_plans: entry })));
+  const reply = (status: number, body: unknown) =>
+    new Response(JSON.stringify(body), {
+      status,
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+    });
+  return async (req: Request): Promise<Response> => {
+    if (req.method !== 'POST') return reply(405, { code: 'METHOD_NOT_ALLOWED' });
+    if (!timingSafeEqual(req.headers.get('authorization') ?? '', `Bearer ${secret}`)) {
+      log({ outcome: 'bad_secret' });
+      return reply(401, { code: 'NOT_ALLOWED' });
+    }
+    try {
+      const result = await runStoreChecks({ ...deps, log });
+      return reply(200, { ok: true, ...result });
+    } catch {
+      log({ outcome: 'error' });
       return reply(500, { code: 'SERVER_ERROR' });
     }
   };

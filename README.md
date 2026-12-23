@@ -308,13 +308,57 @@ To set up an environment:
    to the `REVENUECAT_WEBHOOK_AUTH` value.
 2. Set `REVENUECAT_WEBHOOK_AUTH` and `REVENUECAT_SECRET_API_KEY` with
    `pnpm exec supabase secrets set --remote=<ref>`.
-3. `pnpm exec supabase functions deploy revenuecat-webhook sync-plan --remote=<ref>`.
+3. `pnpm exec supabase functions deploy revenuecat-webhook sync-plan reconcile-plans --remote=<ref>`.
 4. Put the public SDK keys in `EXPO_PUBLIC_REVENUECAT_IOS_KEY` and
    `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` for the build. `react-native-purchases` is a native
    module, so purchases need a development build, not Expo Go.
 
-The tests never call RevenueCat: `supabase/tests/api/store-plans.test.ts` gives the code replies
-shaped like RevenueCat's and runs the rest against the local database.
+5. For the state checks below, set `STORE_CHECKS_SECRET` (at least 32 random characters) with
+   `pnpm exec supabase secrets set --remote=<ref>`, and put the same value in Vault:
+   `select vault.create_secret('<value>', 'store_checks_secret');`. Until both exist, checks wait in
+   the queue and nothing is lost.
+
+**State checks (FT-058).** When the current state can't be saved straight away, the member gets a
+check in `private.webhook_reconcile_requests`. This happens when RevenueCat can't be reached, when
+an event arrives late or out of order, for the other side of a transfer, and when a paid period ends
+with no renewal saved. That last one is swept every hour by `queue-renewal-checks`, so a lost
+renewal webhook doesn't cost anyone their plan for long. While a check is due, the
+`dispatch-store-checks` job wakes `reconcile-plans` every minute. It fetches each member's state
+from RevenueCat and saves it with source `reconcile`, which closes the check. A failed check waits 2,
+4, 8 ... minutes, at most 6 hours, and the owner gets a "Plan check failing" email after 12 tries.
+Every plan change names the RevenueCat event that led to it, where there was one, in the audit log.
+
+None of this decides access. `private.member_tier` reads `valid_until`, so a plan whose period has
+ended is Free to every paid-only check at once, whatever the app last read.
+
+The tests never call RevenueCat. `supabase/tests/api/store-plans.test.ts` and
+`plan-reconciliation.test.ts` give the code replies shaped like RevenueCat's, for both stores, and
+run the rest against the local database: purchase and restore, pending purchases, cancellation,
+billing retry, refunds, plan changes, duplicate and late events, and the state checks.
+
+#### Testing plans in the store sandboxes
+
+Run this once RevenueCat, the six products and both stores' test accounts are set up, on staging,
+with a development build. It checks the same cases against the stores themselves (release check
+RL-008). Apple's sandbox renews a month in about 5 minutes, for a limited number of renewals. Google's test
+cards renew a month in 5 minutes, and its "slow" test card makes a purchase pending.
+
+| Case          | Do                                                                                                                               | Then                                                                            |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Purchase      | Buy Spark month                                                                                                                  | The app waits, then shows Spark. The audit log has `plan.changed` free to spark |
+| Pending       | Google: buy with the "slow, declines" or "slow, approves" test card                                                              | Free until it's approved. Declined, it stays Free                               |
+| Restore       | Delete the app, reinstall, sign in, Restore                                                                                      | Still Spark, and no second purchase                                             |
+| Upgrade       | Spark to Elite                                                                                                                   | Elite at once. Spark shows expired                                              |
+| Downgrade     | Elite to Spark                                                                                                                   | Elite until the period ends, then Spark                                         |
+| Cancel        | Cancel in the store's subscription settings                                                                                      | Plan stays to the period end, shown as not renewing, then Free                  |
+| Billing retry | Google: switch to "test card, always declines" before a renewal. Apple: turn on "Interrupt purchases" or expire the sandbox card | Grace while the store retries, then Free. Fixing the card brings the plan back  |
+| Refund        | Apple: request a sandbox refund in StoreKit. Google: refund in Play Console with "Remove entitlement" off, then on               | Off: the plan stays to the end. On (and on Apple): Free at once                 |
+| Transfer      | Restore on a second test member with the same store account, first member's plan cancelled                                       | The second member gains it, the first loses it                                  |
+| Lost webhook  | Pause the webhook in RevenueCat across a renewal                                                                                 | Within the hour the renewal is saved with source `reconcile`                    |
+
+After each case, confirm in the SQL editor that the member's plan matches what RevenueCat's
+dashboard shows:
+`select private.member_tier('<member id>'), status, valid_until from public.entitlements where member_id = '<member id>';`
 
 ### Staff access and alerts
 
@@ -1020,7 +1064,8 @@ Supabase's servers.
 | `VERIFICATION_WEBHOOK_SECRET`  | Secret                      | Adi     | `verification-webhook`                                           | Proves a result really came from the vendor       |
 | `VERIFICATION_TEMPLATE_ID`     | Secret                      | Adi     | `start-verification`                                             | The vendor's selfie-age and ID-fallback flow      |
 | `REVENUECAT_WEBHOOK_AUTH`      | Secret                      | Adi     | `revenuecat-webhook`                                             | Long random value RevenueCat sends in a header    |
-| `REVENUECAT_SECRET_API_KEY`    | Secret                      | Adi     | `revenuecat-webhook`, `sync-plan`                                | Server key for subscriber lookups                 |
+| `REVENUECAT_SECRET_API_KEY`    | Secret                      | Adi     | `revenuecat-webhook`, `sync-plan`, `reconcile-plans`             | Server key for subscriber lookups                 |
+| `STORE_CHECKS_SECRET`          | Secret                      | Adi     | `reconcile-plans`                                                | Proves the caller is the database's plan checker  |
 | `AWS_ACCESS_KEY_ID`            | Secret                      | Adi     | `screen-photo`                                                   | Narrow AWS user: Rekognition only                 |
 | `AWS_SECRET_ACCESS_KEY`        | Secret                      | Adi     | `screen-photo`                                                   | Its secret                                        |
 | `AWS_REGION`                   | Secret store, not sensitive | Adi     | `screen-photo`                                                   | `ca-central-1`                                    |

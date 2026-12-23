@@ -10,7 +10,8 @@ import { timingSafeEqual } from './webhook.ts';
 
 export type OpsAlert = {
   id: string;
-  kind: 'break_glass' | 'sms_spike' | 'retention_failed' | 'event_link_blocked';
+  kind:
+    'break_glass' | 'sms_spike' | 'retention_failed' | 'event_link_blocked' | 'store_check_stuck';
   payload: Record<string, unknown>;
   attempts: number;
 };
@@ -42,6 +43,7 @@ export function renderAlert(alert: OpsAlert, moderationUrl: string): Email | nul
   if (alert.kind === 'sms_spike') return renderSmsSpike(alert);
   if (alert.kind === 'retention_failed') return renderRetentionFailed(alert);
   if (alert.kind === 'event_link_blocked') return renderLinkBlocked(alert, moderationUrl);
+  if (alert.kind === 'store_check_stuck') return renderStoreCheckStuck(alert);
   if (alert.kind !== 'break_glass') return null;
   const { report_id, staff_id, incident_id, expires_at } = alert.payload;
   if (
@@ -166,6 +168,46 @@ function renderRetentionFailed(alert: OpsAlert): Email | null {
       `Nothing is reported as erased until it is. An account stays hidden while it waits.`,
       `An admin can list open tasks with retention_failures() and retry one with`,
       `retry_retention_failure('${failure_id}'). You'll get one email per task.`,
+    ].join('\n'),
+    idempotencyKey: `ops-alert-${alert.id}`,
+  };
+}
+
+// A member's plan could not be checked with RevenueCat, many times over (FT-058). Their access still
+// follows the last state saved, and ends on its date; only a renewal or a refund may be missing.
+function renderStoreCheckStuck(alert: OpsAlert): Email | null {
+  const { subject, attempts, error, at } = alert.payload;
+  if (
+    typeof subject !== 'string' ||
+    !UUID.test(subject) ||
+    typeof attempts !== 'number' ||
+    !Number.isInteger(attempts) ||
+    attempts < 1 ||
+    typeof error !== 'string' ||
+    !/^[a-z0-9_]{1,40}$/.test(error) ||
+    typeof at !== 'string' ||
+    Number.isNaN(Date.parse(at))
+  ) {
+    return null;
+  }
+  const when = new Date(at).toLocaleString('en-CA', {
+    timeZone: 'America/Toronto',
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  });
+  return {
+    subject: `Plan check failing for member ${subject.slice(0, 8)}`,
+    text: [
+      `A member's plan could not be checked with RevenueCat after ${attempts} tries. It keeps trying,`,
+      `at most every 6 hours.`,
+      ``,
+      `Member: ${subject}`,
+      `Last error: ${error}`,
+      `At: ${when} (Toronto)`,
+      ``,
+      `Their access follows the last plan saved and ends on its date, so nobody keeps a plan they`,
+      `didn't pay for. A renewal or a refund may be missing until the check goes through. Check that`,
+      `RevenueCat is up and REVENUECAT_SECRET_API_KEY is set for reconcile-plans.`,
     ].join('\n'),
     idempotencyKey: `ops-alert-${alert.id}`,
   };

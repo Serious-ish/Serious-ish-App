@@ -301,13 +301,13 @@ describe("reading RevenueCat's answer", () => {
 describe('saving the plan', () => {
   it('only the server can save a plan; members and signed-out requests cannot', async () => {
     const [row] = await db`
-      select has_function_privilege('authenticated', 'public.apply_store_state(uuid, jsonb, text)', 'EXECUTE') as member,
-             has_function_privilege('anon', 'public.apply_store_state(uuid, jsonb, text)', 'EXECUTE') as anon,
-             has_function_privilege('service_role', 'public.apply_store_state(uuid, jsonb, text)', 'EXECUTE') as server`;
+      select has_function_privilege('authenticated', 'public.apply_store_state(uuid, jsonb, text, text)', 'EXECUTE') as member,
+             has_function_privilege('anon', 'public.apply_store_state(uuid, jsonb, text, text)', 'EXECUTE') as anon,
+             has_function_privilege('service_role', 'public.apply_store_state(uuid, jsonb, text, text)', 'EXECUTE') as server`;
     assert.deepEqual({ ...row }, { member: false, anon: false, server: true });
     const [check] = await db`
-      select has_function_privilege('authenticated', 'public.request_store_check(text[])', 'EXECUTE') as member,
-             has_function_privilege('service_role', 'public.request_store_check(text[])', 'EXECUTE') as server`;
+      select has_function_privilege('authenticated', 'public.request_store_check(text[], text)', 'EXECUTE') as member,
+             has_function_privilege('service_role', 'public.request_store_check(text[], text)', 'EXECUTE') as server`;
     assert.deepEqual({ ...check }, { member: false, server: true });
     const asApp = createClient(local.API_URL!, PUBLISHABLE_KEY, {
       auth: { persistSession: false, autoRefreshToken: false },
