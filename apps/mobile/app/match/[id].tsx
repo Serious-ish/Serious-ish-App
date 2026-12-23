@@ -8,7 +8,7 @@ import { LineIcon } from '@/components/ui/LineIcon';
 import { Text } from '@/components/ui/Text';
 import { useMember } from '@/features/discovery/feed';
 import { Hearts } from '@/features/discovery/Hearts';
-import { quoteFor, useTimeLeft } from '@/features/discovery/match';
+import { quoteFor, timeLeft, useMatch } from '@/features/discovery/match';
 import { Cast } from '@/features/discovery/SwipeButtons';
 import { useMyPhoto, usePhotoLinks } from '@/features/profile/photos';
 import { en } from '@/i18n/en';
@@ -20,25 +20,36 @@ const t = en.match;
 const WIDTH = 300;
 const QUOTE_CORNER = 22;
 
+const back = () => (router.canGoBack() ? router.back() : router.replace('/home'));
+
 // B06, the match moment (FT-035; PRD C8), as the deck draws it. The match exists by now: this only
 // says so. It opens over whatever is on screen, and Keep swiping goes back there.
+// The link holds only the match's ID, and nothing is said until the server has shown the match: anyone
+// can write a link.
 export default function Page() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const { data: match, error, refetch } = useMatch(id);
+  if (!match) return <Waiting gone={match === null} error={error} retry={refetch} />;
+  return <Moment id={id} other={match.other} left={timeLeft(match.expiresAt)} />;
+}
+
+function Waiting(props: { gone: boolean; error: Error | null; retry: () => unknown }) {
   const { c } = useTheme();
-  const { id, member } = useLocalSearchParams<{ id: string; member: string }>();
-  const { data: them, error, refetch } = useMember(member);
+  // The server doesn't say why, and neither does this (D07).
+  if (props.gone)
+    return <ErrorState message={en.errors.D07!} retryLabel={en.nav.back} onRetry={back} />;
+  if (!props.error) return <View style={[styles.screen, { backgroundColor: c.bg }]} />;
+  const message = props.error instanceof ApiError ? describeError(props.error).message : undefined;
+  return <ErrorState message={message ?? en.errors.G02!} onRetry={() => void props.retry()} />;
+}
+
+function Moment({ id, other, left }: { id: string; other: string; left: string | null }) {
+  const { c } = useTheme();
+  const { data: them, error, refetch } = useMember(other);
   const { data: links = {} } = usePhotoLinks(them?.photos.map((p) => p.photo_id) ?? []);
   const mine = useMyPhoto();
-  const left = useTimeLeft(id);
-  const back = () => (router.canGoBack() ? router.back() : router.replace('/home'));
 
-  // Gone in the meantime: the server doesn't say why, and neither does this (D07).
-  if (them === null)
-    return <ErrorState message={en.errors.D07!} retryLabel={en.nav.back} onRetry={back} />;
-  if (!them) {
-    if (!error) return <View style={[styles.screen, { backgroundColor: c.bg }]} />;
-    const message = error instanceof ApiError ? describeError(error).message : undefined;
-    return <ErrorState message={message ?? en.errors.G02!} onRetry={() => void refetch()} />;
-  }
+  if (!them) return <Waiting gone={them === null} error={error} retry={refetch} />;
   const photo = them.photos[0]?.photo_id;
   return (
     <View style={[styles.screen, { backgroundColor: c.bg }]}>
@@ -79,7 +90,7 @@ export default function Page() {
           />
           <Button label={t.keepSwiping} variant="secondary" onPress={back} />
         </View>
-        {/* Its place is kept until the server's deadline is known: it is never guessed. */}
+        {/* Its place is kept when there is no time left to show. */}
         <View style={styles.window}>
           {left && (
             <>

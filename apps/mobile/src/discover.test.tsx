@@ -302,7 +302,7 @@ describe('A mutual like (FT-035)', () => {
     await press('Like');
     await screen.findByText('Amara');
     expect(jest.mocked(router.push).mock.calls).toEqual([
-      [{ pathname: '/match/[id]', params: { id: 'match-1', member: 'Simone' } }],
+      [{ pathname: '/match/[id]', params: { id: 'match-1' } }],
     ]);
     expect(jest.mocked(track).mock.calls.filter(([name]) => name === 'match_created')).toHaveLength(
       1,

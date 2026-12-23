@@ -41,7 +41,7 @@ export default function Member() {
     const saving = decide(id, decision);
     const outcome = saving && (await saving);
     if (outcome?.kind === 'done' && outcome.matchId)
-      return router.replace(matchRoute(outcome.matchId, id));
+      return router.replace(matchRoute(outcome.matchId));
     if (!outcome || outcome.kind === 'done' || outcome.kind === 'gone') return back();
     left.current = false;
     if (outcome.kind === 'failed') setProblem(failure(outcome.error));

@@ -211,7 +211,7 @@ describe('Another member’s full profile (B02)', () => {
     await waitFor(() =>
       expect(router.replace).toHaveBeenCalledWith({
         pathname: '/match/[id]',
-        params: { id: 'match-1', member: 'Simone' },
+        params: { id: 'match-1' },
       }),
     );
     expect(router.back).not.toHaveBeenCalled();

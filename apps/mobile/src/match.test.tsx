@@ -17,7 +17,7 @@ jest.mock('@sentry/react-native', () => ({ captureMessage: jest.fn(), init: jest
 jest.mock('expo-sqlite/kv-store', () => ({ __esModule: true, default: {} }));
 jest.mock('expo-router', () => ({
   router: { back: jest.fn(), canGoBack: () => true, replace: jest.fn(), dismissTo: jest.fn() },
-  useLocalSearchParams: () => ({ id: '00000000-0000-4000-8000-000000000001', member: 'Simone' }),
+  useLocalSearchParams: () => ({ id: mockId }),
 }));
 jest.mock('@/lib/supabase', () => ({ supabase: null }));
 jest.mock('@/lib/session', () => ({ useSession: () => ({ ready: true, userId: 'me' }) }));
@@ -28,15 +28,25 @@ jest.mock('@/lib/api', () => ({
   edge: jest.fn(),
 }));
 
+let mockId = '';
+
 // FT-035. That a mutual like makes exactly one match, with the longer of the two windows, is tested in
 // supabase/tests; that it opens this screen once, in discover.test.tsx.
 const NOW = Date.parse('2026-12-23T18:00:00Z');
 const inHours = (h: number) => new Date(NOW + h * 3_600_000).toISOString();
 let member: () => unknown;
-let expires: () => unknown;
+let matches: () => unknown;
+const row = (over = {}) => ({
+  member_low_id: 'me',
+  member_high_id: 'Simone',
+  expires_at: inHours(24),
+  status_now: 'active',
+  ...over,
+});
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockId = '00000000-0000-4000-8000-000000000001';
   queryClient.clear();
   noteServerTime(NOW, 0, performance.now(), performance.now());
   member = () => ({
@@ -50,10 +60,10 @@ beforeEach(() => {
     interests: [],
     answers: {},
   });
-  expires = () => [{ expires_at: inHours(24) }];
+  matches = () => [row()];
   jest.mocked(rpc).mockImplementation(async () => member());
   jest.mocked(edge).mockResolvedValue({ links: [] });
-  jest.mocked(read).mockImplementation(async (table) => (table === 'matches' ? expires() : []));
+  jest.mocked(read).mockImplementation(async (table) => (table === 'matches' ? matches() : []));
 });
 afterEach(() => {
   queryClient.clear();
@@ -99,10 +109,57 @@ describe('The match moment (B06)', () => {
     expect(router.back).toHaveBeenCalledTimes(1);
   });
 
-  it('never guesses the time left', async () => {
-    expires = () => {
-      throw new ApiError('SERVER', 500);
+  it.each([
+    [row(), 'Simone'],
+    [row({ member_low_id: 'Alessia', member_high_id: 'me' }), 'Alessia'],
+  ])('takes the other person from the match', async (match, other) => {
+    matches = () => [match];
+    await show();
+    await screen.findByText(/liked each other/);
+    expect(rpc).toHaveBeenCalledWith('member_card', { p_member_id: other }, expect.anything());
+  });
+
+  it.each([
+    ['no such match of theirs', []],
+    ['one that has expired', [row({ status_now: 'expired' })]],
+    ['one that was ended', [row({ status_now: 'unmatched' })]],
+  ])('celebrates nothing for %s', async (_what, rows) => {
+    matches = () => rows;
+    await show();
+    await screen.findByText(en.errors.D07!);
+    expect(screen.queryByText(/liked each other/)).toBeNull();
+    expect(rpc).not.toHaveBeenCalled();
+  });
+
+  it('says nothing until the match has loaded', async () => {
+    let answer = (_rows: unknown) => {};
+    matches = () => new Promise((resolve) => (answer = resolve));
+    await show();
+    expect(screen.queryByText(/match|liked/)).toBeNull();
+    await act(async () => answer([row()]));
+    await screen.findByText('You and Simone liked each other');
+  });
+
+  it('asks the server nothing for a link with a made-up ID', async () => {
+    mockId = 'anything&or=(status.eq.active)';
+    await show();
+    await screen.findByText(en.errors.D07!);
+    expect(jest.mocked(read).mock.calls.filter(([table]) => table === 'matches')).toEqual([]);
+  });
+
+  it('offers another try when the match can’t be read', async () => {
+    matches = () => {
+      throw new ApiError('OFFLINE', null);
     };
+    await show();
+    await screen.findByText(en.errors.G01!);
+    matches = () => [row()];
+    await press('Try again');
+    await screen.findByText('You and Simone liked each other');
+  });
+
+  it('shows no time once the deadline has passed', async () => {
+    matches = () => [row({ expires_at: inHours(0) })];
     await show();
     await screen.findByText('You and Simone liked each other');
     expect(screen.queryByText(/to start the conversation/)).toBeNull();
@@ -135,6 +192,8 @@ describe('the time left', () => {
     [21, '21h'],
     [150, '6 days'],
     [0.2, '1h'],
+    [0, null],
+    [-3, null],
   ])('%s hours is %s', (hours, words) => {
     expect(timeLeft(inHours(hours))).toBe(words);
   });
