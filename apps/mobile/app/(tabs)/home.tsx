@@ -11,13 +11,14 @@ import { useQuery } from '@tanstack/react-query';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useEffect } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Screen } from '@/components/patterns/Screen';
 import { FocusRing, useFocusRing } from '@/components/ui/focus';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { Banner } from '@/components/ui/Banner';
+import { Button } from '@/components/ui/Button';
 import { TOUCH } from '@/components/ui/constants';
 import { LineIcon } from '@/components/ui/LineIcon';
 import { Skeleton } from '@/components/ui/Skeleton';
@@ -79,7 +80,7 @@ export default function Page() {
         ) : stack.loading ? (
           <Loading />
         ) : (
-          <Empty />
+          <Empty onRefresh={stack.refresh} />
         )}
         {stack.problem && (
           <View style={styles.problem}>
@@ -180,11 +181,19 @@ function Loading() {
   );
 }
 
-// Nobody left (D02). Its two actions, a wider distance and Events, are FT-034.
-function Empty() {
+// B04, nobody left (FT-034; PRD C7): what the member can do about it, and never a plan to buy.
+function Empty({ onRefresh }: { onRefresh: () => void }) {
   const { c } = useTheme();
+  useEffect(() => {
+    AccessibilityInfo.announceForAccessibility(`${t.emptyStart} ${t.emptyEnd}`);
+  }, []);
   return (
-    <View style={[styles.empty, { backgroundColor: c.glass, boxShadow: depth(c).empty }]}>
+    // It scrolls only when large text makes it taller than the card.
+    <ScrollView
+      alwaysBounceVertical={false}
+      style={[styles.emptyCard, { backgroundColor: c.glass, boxShadow: depth(c).empty }]}
+      contentContainerStyle={styles.empty}
+    >
       <View
         style={[
           styles.ball,
@@ -206,7 +215,15 @@ function Empty() {
       <Text variant="emptyBody" color="muted" style={[styles.centred, styles.emptyBody]}>
         {t.emptyBody}
       </Text>
-    </View>
+      <Button label={t.widen} size="card" onPress={() => router.push('/filters')} />
+      <Button
+        label={en.nav.events}
+        size="card"
+        variant="secondary"
+        onPress={() => router.navigate('/events')}
+      />
+      <Button label={t.refresh} variant="text" onPress={onRefresh} />
+    </ScrollView>
   );
 }
 
@@ -228,13 +245,13 @@ const styles = StyleSheet.create({
   },
   stack: { flex: 1, marginHorizontal: space.md },
   problem: { position: 'absolute', top: 0, left: 0, right: 0 },
+  emptyCard: { flex: 1, borderRadius: CORNER },
   empty: {
-    flex: 1,
+    flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center',
     gap: deckSpace.row,
     padding: space['2xl'],
-    borderRadius: CORNER,
   },
   ball: {
     width: BALL,
