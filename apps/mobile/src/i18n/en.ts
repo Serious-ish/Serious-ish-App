@@ -417,6 +417,7 @@ export const en = {
   discover: {
     wordmark: 'Serious-ish',
     rewind: 'Rewind',
+    isBack: (name: string) => `${name} is back`,
     filters: 'Filters',
     pass: 'Pass',
     superLike: 'Super like',
@@ -444,6 +445,27 @@ export const en = {
     emptyEnd: 'caught up',
     emptyBody:
       'New people in Toronto join every day. Widen your distance or check back this evening.',
+  },
+
+  // A limit reached (B05). The deck's words; it has no title for rewinds and SuperLikes, so its one
+  // sentence about each is split over the two lines, with when they come back.
+  limits: {
+    like: {
+      title: 'You’ve used all your likes for today',
+      body: 'Your likes refresh tomorrow. Check out other Serious-ish plans to keep going with unlimited likes.',
+    },
+    rewind: {
+      title: 'You’ve used today’s rewind',
+      body: 'Your rewind refreshes tomorrow. Spark and Elite are unlimited.',
+    },
+    superlike: {
+      title: 'You’ve used this week’s SuperLike',
+      body: 'Your SuperLike refreshes on Monday. Spark and Elite give you more.',
+    },
+    paidSuperlike: {
+      title: 'You’ve used this week’s SuperLikes',
+      body: 'Your SuperLikes refresh on Monday.',
+    },
   },
 
   // Edit profile and the Profile tab (FT-028). The deck's words, less three photos (two was decided,

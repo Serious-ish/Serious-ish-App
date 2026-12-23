@@ -285,6 +285,7 @@ export const depth = (t: Theme) => {
     counter: `${drop(1, 2, 0.06)}, ${drop(6, 14, 0.08)}`,
     pill: `${edge}${drop(1, 2, 0.06)}, ${drop(8, 20, 0.08)}`,
     empty: `${edge}${drop(1, 2, 0.05)}, ${drop(14, 34, 0.08)}`,
+    dialog: `${edge}${drop(2, 4, 0.08)}, ${drop(24, 60, 0.22)}`,
     glass: `${edge}${drop(1, 2, 0.05)}, ${drop(10, 28, 0.07)}`,
     photo: `${edge}${drop(1, 2, 0.06)}, ${drop(10, 24, 0.14)}`,
     hero: `${edge}${drop(2, 4, 0.06)}, ${drop(20, 44, 0.16)}`,
@@ -396,6 +397,13 @@ export const typography = {
   stamp: { fontFamily: font.headBold, fontSize: 26, lineHeight: 26, letterSpacing: 1.56 },
   stampSuper: { fontFamily: font.headBold, fontSize: 24, lineHeight: 24, letterSpacing: 1.44 },
   heroName: { fontFamily: font.headMedium, fontSize: 34, lineHeight: 34.68, letterSpacing: -1.36 },
+  dialogTitle: {
+    fontFamily: font.headMedium,
+    fontSize: 23,
+    lineHeight: 27.6,
+    letterSpacing: -0.69,
+  },
+  dialogBody: { fontFamily: font.body, fontSize: 14.5, lineHeight: 21.75 },
   emptyBody: { fontFamily: font.body, fontSize: 14, lineHeight: 21 },
   heroAge: { fontFamily: font.headRegular },
   heroLine: { fontFamily: font.body, fontSize: 14, lineHeight: 19.6 },
@@ -467,6 +475,7 @@ export const deckSpace = {
   area: 13,
   card: 18,
   pill: 15,
+  dialog: { top: 26, sides: 22, actions: 22 },
 } as const;
 
 // 04: layout tokens do not change with the theme.

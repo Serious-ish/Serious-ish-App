@@ -97,7 +97,7 @@ exports[`Discover (B01) looks like the deck in dark 1`] = `
             {
               "busy": undefined,
               "checked": undefined,
-              "disabled": true,
+              "disabled": false,
               "expanded": undefined,
               "selected": undefined,
             }
@@ -2459,7 +2459,7 @@ exports[`Discover (B01) looks like the deck in light 1`] = `
             {
               "busy": undefined,
               "checked": undefined,
-              "disabled": true,
+              "disabled": false,
               "expanded": undefined,
               "selected": undefined,
             }
@@ -4720,6 +4720,756 @@ exports[`Discover (B01) looks like the deck in light 1`] = `
         </View>
       </View>
     </View>
+  </View>
+</RNCSafeAreaProvider>
+`;
+
+exports[`Rewind (FT-033) has the deck’s limit box in dark 1`] = `
+<RNCSafeAreaProvider
+  onInsetsChange={[Function]}
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    style={
+      {
+        "flex": 1,
+      }
+    }
+  >
+    <Modal
+      animationType="none"
+      navigationBarTranslucent={true}
+      onRequestClose={[Function]}
+      statusBarTranslucent={true}
+      transparent={true}
+      visible={true}
+    >
+      <View
+        style={
+          {
+            "flex": 1,
+            "justifyContent": "center",
+            "paddingHorizontal": 24,
+          }
+        }
+      >
+        <View
+          style={
+            [
+              {
+                "bottom": 0,
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
+              },
+              {
+                "backgroundColor": "rgba(0,0,0,.66)",
+              },
+              {
+                "opacity": 0,
+              },
+            ]
+          }
+        >
+          <View
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={false}
+            collapsable={false}
+            focusable={true}
+            importantForAccessibility="no"
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "bottom": 0,
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
+              }
+            }
+          />
+        </View>
+        <View
+          accessibilityViewIsModal={true}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 30,
+                "paddingBottom": 18,
+                "paddingHorizontal": 22,
+                "paddingTop": 26,
+              },
+              {
+                "backgroundColor": "#2B2121",
+                "boxShadow": "inset 0 1px 0 rgba(255,255,255,.07), 0 2px 4px rgba(0,0,0,0.44), 0 24px 60px rgba(0,0,0,1)",
+              },
+              {
+                "opacity": 0,
+                "transform": [
+                  {
+                    "scale": 0.9,
+                  },
+                ],
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "borderRadius": 999,
+                  "height": 64,
+                  "justifyContent": "center",
+                  "marginBottom": 16,
+                  "width": 64,
+                },
+                {
+                  "backgroundColor": "#302221",
+                },
+              ]
+            }
+          >
+            <RNSVGSvgView
+              accessible={false}
+              align="xMidYMid"
+              bbHeight={30}
+              bbWidth={30}
+              fill="none"
+              focusable={false}
+              height={30}
+              meetOrSlice={0}
+              minX={0}
+              minY={0}
+              style={
+                [
+                  {
+                    "backgroundColor": "transparent",
+                    "borderWidth": 0,
+                  },
+                  {
+                    "flex": 0,
+                    "height": 30,
+                    "width": 30,
+                  },
+                ]
+              }
+              vbHeight={24}
+              vbWidth={24}
+              width={30}
+            >
+              <RNSVGGroup
+                fill={null}
+                propList={
+                  [
+                    "fill",
+                  ]
+                }
+              >
+                <RNSVGPath
+                  d="M4 5v5h5M4.6 10a8 8 0 1 1 1.4 7"
+                  fill={
+                    {
+                      "payload": 4278190080,
+                      "type": 0,
+                    }
+                  }
+                  propList={
+                    [
+                      "stroke",
+                      "strokeWidth",
+                      "strokeLinecap",
+                      "strokeLinejoin",
+                    ]
+                  }
+                  stroke={
+                    {
+                      "payload": 4291708742,
+                      "type": 0,
+                    }
+                  }
+                  strokeLinecap={1}
+                  strokeLinejoin={1}
+                  strokeWidth={1.7}
+                />
+              </RNSVGGroup>
+            </RNSVGSvgView>
+          </View>
+          <Text
+            accessibilityRole="header"
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Sora_500Medium",
+                  "fontSize": 23,
+                  "letterSpacing": -0.69,
+                  "lineHeight": 27.6,
+                },
+                {
+                  "transform": [
+                    {
+                      "translateY": 0.6899999999999995,
+                    },
+                  ],
+                },
+                {
+                  "color": "#F3F1F1",
+                },
+                {
+                  "textAlign": "center",
+                },
+              ]
+            }
+          >
+            You’ve used today’s rewind
+          </Text>
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_400Regular",
+                  "fontSize": 14.5,
+                  "lineHeight": 21.75,
+                },
+                undefined,
+                {
+                  "color": "#A59797",
+                },
+                [
+                  {
+                    "textAlign": "center",
+                  },
+                  {
+                    "marginTop": 10,
+                    "maxWidth": 270,
+                  },
+                ],
+              ]
+            }
+          >
+            Your rewind refreshes tomorrow. Spark and Elite are unlimited.
+          </Text>
+          <View
+            style={
+              {
+                "alignSelf": "stretch",
+                "marginTop": 22,
+              }
+            }
+          >
+            <View
+              accessibilityLabel="Close"
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": false,
+                  "checked": undefined,
+                  "disabled": false,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "minHeight": 54,
+                  "minWidth": 48,
+                }
+              }
+            >
+              <View
+                style={
+                  [
+                    {
+                      "alignItems": "center",
+                      "borderRadius": 999,
+                      "flexDirection": "row",
+                      "flexGrow": 1,
+                      "gap": 8,
+                      "justifyContent": "center",
+                    },
+                    {
+                      "paddingHorizontal": 24,
+                      "paddingVertical": 8,
+                    },
+                    {
+                      "backgroundColor": "#CE4746",
+                    },
+                    false,
+                    {
+                      "boxShadow": "0 12px 26px rgba(166,38,37,0.3)",
+                    },
+                    {
+                      "transform": [
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.2}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_500Medium",
+                        "fontSize": 16,
+                        "lineHeight": 20,
+                      },
+                      undefined,
+                      {
+                        "color": "#FFFFFF",
+                      },
+                      [
+                        false,
+                        false,
+                      ],
+                    ]
+                  }
+                >
+                  Close
+                </Text>
+              </View>
+            </View>
+          </View>
+        </View>
+      </View>
+    </Modal>
+  </View>
+</RNCSafeAreaProvider>
+`;
+
+exports[`Rewind (FT-033) has the deck’s limit box in light 1`] = `
+<RNCSafeAreaProvider
+  onInsetsChange={[Function]}
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      undefined,
+    ]
+  }
+>
+  <View
+    style={
+      {
+        "flex": 1,
+      }
+    }
+  >
+    <Modal
+      animationType="none"
+      navigationBarTranslucent={true}
+      onRequestClose={[Function]}
+      statusBarTranslucent={true}
+      transparent={true}
+      visible={true}
+    >
+      <View
+        style={
+          {
+            "flex": 1,
+            "justifyContent": "center",
+            "paddingHorizontal": 24,
+          }
+        }
+      >
+        <View
+          style={
+            [
+              {
+                "bottom": 0,
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
+              },
+              {
+                "backgroundColor": "rgba(54,22,22,.55)",
+              },
+              {
+                "opacity": 0,
+              },
+            ]
+          }
+        >
+          <View
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={false}
+            collapsable={false}
+            focusable={true}
+            importantForAccessibility="no"
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "bottom": 0,
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
+              }
+            }
+          />
+        </View>
+        <View
+          accessibilityViewIsModal={true}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 30,
+                "paddingBottom": 18,
+                "paddingHorizontal": 22,
+                "paddingTop": 26,
+              },
+              {
+                "backgroundColor": "#FFFFFF",
+                "boxShadow": "0 2px 4px rgba(54,22,22,0.08), 0 24px 60px rgba(54,22,22,0.22)",
+              },
+              {
+                "opacity": 0,
+                "transform": [
+                  {
+                    "scale": 0.9,
+                  },
+                ],
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "borderRadius": 999,
+                  "height": 64,
+                  "justifyContent": "center",
+                  "marginBottom": 16,
+                  "width": 64,
+                },
+                {
+                  "backgroundColor": "#F5D8D5",
+                },
+              ]
+            }
+          >
+            <RNSVGSvgView
+              accessible={false}
+              align="xMidYMid"
+              bbHeight={30}
+              bbWidth={30}
+              fill="none"
+              focusable={false}
+              height={30}
+              meetOrSlice={0}
+              minX={0}
+              minY={0}
+              style={
+                [
+                  {
+                    "backgroundColor": "transparent",
+                    "borderWidth": 0,
+                  },
+                  {
+                    "flex": 0,
+                    "height": 30,
+                    "width": 30,
+                  },
+                ]
+              }
+              vbHeight={24}
+              vbWidth={24}
+              width={30}
+            >
+              <RNSVGGroup
+                fill={null}
+                propList={
+                  [
+                    "fill",
+                  ]
+                }
+              >
+                <RNSVGPath
+                  d="M4 5v5h5M4.6 10a8 8 0 1 1 1.4 7"
+                  fill={
+                    {
+                      "payload": 4278190080,
+                      "type": 0,
+                    }
+                  }
+                  propList={
+                    [
+                      "stroke",
+                      "strokeWidth",
+                      "strokeLinecap",
+                      "strokeLinejoin",
+                    ]
+                  }
+                  stroke={
+                    {
+                      "payload": 4289078821,
+                      "type": 0,
+                    }
+                  }
+                  strokeLinecap={1}
+                  strokeLinejoin={1}
+                  strokeWidth={1.7}
+                />
+              </RNSVGGroup>
+            </RNSVGSvgView>
+          </View>
+          <Text
+            accessibilityRole="header"
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Sora_500Medium",
+                  "fontSize": 23,
+                  "letterSpacing": -0.69,
+                  "lineHeight": 27.6,
+                },
+                {
+                  "transform": [
+                    {
+                      "translateY": 0.6899999999999995,
+                    },
+                  ],
+                },
+                {
+                  "color": "#361616",
+                },
+                {
+                  "textAlign": "center",
+                },
+              ]
+            }
+          >
+            You’ve used today’s rewind
+          </Text>
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_400Regular",
+                  "fontSize": 14.5,
+                  "lineHeight": 21.75,
+                },
+                undefined,
+                {
+                  "color": "#886363",
+                },
+                [
+                  {
+                    "textAlign": "center",
+                  },
+                  {
+                    "marginTop": 10,
+                    "maxWidth": 270,
+                  },
+                ],
+              ]
+            }
+          >
+            Your rewind refreshes tomorrow. Spark and Elite are unlimited.
+          </Text>
+          <View
+            style={
+              {
+                "alignSelf": "stretch",
+                "marginTop": 22,
+              }
+            }
+          >
+            <View
+              accessibilityLabel="Close"
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": false,
+                  "checked": undefined,
+                  "disabled": false,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "minHeight": 54,
+                  "minWidth": 48,
+                }
+              }
+            >
+              <View
+                style={
+                  [
+                    {
+                      "alignItems": "center",
+                      "borderRadius": 999,
+                      "flexDirection": "row",
+                      "flexGrow": 1,
+                      "gap": 8,
+                      "justifyContent": "center",
+                    },
+                    {
+                      "paddingHorizontal": 24,
+                      "paddingVertical": 8,
+                    },
+                    {
+                      "backgroundColor": "#A62625",
+                    },
+                    false,
+                    {
+                      "boxShadow": "0 12px 26px rgba(166,38,37,0.3)",
+                    },
+                    {
+                      "transform": [
+                        {
+                          "scale": 1,
+                        },
+                      ],
+                    },
+                  ]
+                }
+              >
+                <Text
+                  lineBreakStrategyIOS="push-out"
+                  maxFontSizeMultiplier={1.2}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Outfit_500Medium",
+                        "fontSize": 16,
+                        "lineHeight": 20,
+                      },
+                      undefined,
+                      {
+                        "color": "#FBF4F4",
+                      },
+                      [
+                        false,
+                        false,
+                      ],
+                    ]
+                  }
+                >
+                  Close
+                </Text>
+              </View>
+            </View>
+          </View>
+        </View>
+      </View>
+    </Modal>
   </View>
 </RNCSafeAreaProvider>
 `;

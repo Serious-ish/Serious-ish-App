@@ -32,6 +32,9 @@ const BAR_BIG = 66;
 const BAR_CORNER = 44;
 const t = en.discover;
 
+export const HEART =
+  'M12 20.6s-7.6-4.8-7.6-10.2A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 7.6 3c0 5.4-7.6 10.2-7.6 10.2Z';
+
 type Props = { superlike: Allowance | undefined; onPress: (action: SwipeAction) => void };
 
 export function SwipeButtons({ superlike, onPress }: Props) {
@@ -202,10 +205,7 @@ function Heart({
           ))}
         </LinearGradient>
       </Defs>
-      <Path
-        d="M12 20.6s-7.6-4.8-7.6-10.2A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 7.6 3c0 5.4-7.6 10.2-7.6 10.2Z"
-        fill={`url(#${id})`}
-      />
+      <Path d={HEART} fill={`url(#${id})`} />
       <Ellipse
         cx={8.6}
         cy={10.4}
