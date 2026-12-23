@@ -1,4 +1,5 @@
 import { useInfiniteQuery, useQuery, type InfiniteData } from '@tanstack/react-query';
+import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
 import { z } from 'zod';
@@ -74,6 +75,10 @@ async function rewindLastPass(requestId: string): Promise<Rewound> {
 export const failure = (error: ApiError) =>
   (error.code === 'OFFLINE' && describeError(error).message) || en.errors.D06!;
 
+// The match moment (FT-035). The swipe that made the match is the only thing that opens it.
+export const matchRoute = (matchId: string) =>
+  ({ pathname: '/match/[id]', params: { id: matchId } }) as const;
+
 export function useStack(enabled: boolean) {
   const { userId } = useSession();
   const [gone, setGone] = useState<string[]>([]);
@@ -119,6 +124,7 @@ export function useStack(enabled: boolean) {
     if (decision === 'gone') return;
     const saved = Promise.all([recordSwipe(id, decision, newSwipeId()), left]).then(([outcome]) => {
       saving.current.delete(saved);
+      if (outcome.kind === 'done' && outcome.matchId) router.push(matchRoute(outcome.matchId));
       if (outcome.kind === 'done' || outcome.kind === 'gone') return true;
       putBack(id);
       if (outcome.kind === 'failed') setProblem(failure(outcome.error));

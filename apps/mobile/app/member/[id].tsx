@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Banner } from '@/components/ui/Banner';
 import { ErrorState } from '@/components/ui/ErrorState';
-import { decide, failure, useMember, type Decision } from '@/features/discovery/feed';
+import { decide, failure, matchRoute, useMember, type Decision } from '@/features/discovery/feed';
 import { LimitDialog, type Limit } from '@/features/discovery/LimitDialog';
 import { ProfileButtons } from '@/features/discovery/SwipeButtons';
 import { FullProfile } from '@/features/profile/FullProfile';
@@ -40,6 +40,8 @@ export default function Member() {
     // The card under this shows how it went. Without one, this stays until the choice is saved.
     const saving = decide(id, decision);
     const outcome = saving && (await saving);
+    if (outcome?.kind === 'done' && outcome.matchId)
+      return router.replace(matchRoute(outcome.matchId));
     if (!outcome || outcome.kind === 'done' || outcome.kind === 'gone') return back();
     left.current = false;
     if (outcome.kind === 'failed') setProblem(failure(outcome.error));

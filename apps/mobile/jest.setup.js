@@ -27,11 +27,14 @@ jest.mock('react-native-reanimated', () => {
     withTiming: end,
     withSpring: end,
     withRepeat: (animation) => animation,
+    withSequence: (...steps) => steps.at(-1),
     cancelAnimation: () => {},
     interpolateColor: (value, input, output) =>
       value >= input[input.length - 1] ? output.at(-1) : output[0],
+    interpolate: (value, input, output) =>
+      value >= input[input.length - 1] ? output.at(-1) : output[0],
     runOnJS: (fn) => fn,
-    Easing: { out: (f) => f, quad: (t) => t },
+    Easing: { out: (f) => f, quad: (t) => t, bezier: () => (t) => t },
     FadeIn: builder,
     FadeInDown: builder,
     FadeInUp: builder,

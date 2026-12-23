@@ -197,6 +197,26 @@ describe('Another member’s full profile (B02)', () => {
     await waitFor(() => expect(router.back).toHaveBeenCalledTimes(1));
   });
 
+  it('with no card under it, a mutual like opens the match screen in its place', async () => {
+    const answer = jest.mocked(rpc).getMockImplementation()!;
+    jest
+      .mocked(rpc)
+      .mockImplementation(async (name, ...rest) =>
+        name === 'record_swipe'
+          ? { swipe_id: 's', action: 'like', match_id: 'match-1', allowance }
+          : answer(name, ...rest),
+      );
+    await show('profile');
+    await press(await screen.findByRole('button', { name: 'Like' }));
+    await waitFor(() =>
+      expect(router.replace).toHaveBeenCalledWith({
+        pathname: '/match/[id]',
+        params: { id: 'match-1' },
+      }),
+    );
+    expect(router.back).not.toHaveBeenCalled();
+  });
+
   it('does not keep a choice for a card that comes later', async () => {
     const profile = await show('profile');
     await press(await screen.findByRole('button', { name: 'Like' }));

@@ -285,6 +285,46 @@ describe('Saving a choice (FT-030)', () => {
   });
 });
 
+describe('A mutual like (FT-035)', () => {
+  const mutual = (target: string) => ({
+    swipe_id: 's',
+    action: 'like',
+    match_id: target === 'Simone' ? 'match-1' : null,
+    allowance,
+  });
+
+  it('opens the match screen once, and only for the like that made the match', async () => {
+    swipe = mutual;
+    await show();
+    await screen.findByText('Simone');
+    await press('Like');
+    await screen.findByText('Alessia');
+    await press('Like');
+    await screen.findByText('Amara');
+    expect(jest.mocked(router.push).mock.calls).toEqual([
+      [{ pathname: '/match/[id]', params: { id: 'match-1' } }],
+    ]);
+    expect(jest.mocked(track).mock.calls.filter(([name]) => name === 'match_created')).toHaveLength(
+      1,
+    );
+  });
+
+  it('opens it once when the first reply was lost and the member likes them again', async () => {
+    swipe = () => {
+      throw new ApiError('OFFLINE', null);
+    };
+    await show();
+    await screen.findByText('Simone');
+    await press('Like');
+    await screen.findByText(en.errors.G01!);
+    expect(router.push).not.toHaveBeenCalled();
+    swipe = mutual;
+    await press('Like');
+    await screen.findByText('Alessia');
+    expect(router.push).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe('Rewind (FT-033)', () => {
   const REWIND = /^Rewind/;
   const passSimone = async () => {

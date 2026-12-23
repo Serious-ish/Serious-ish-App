@@ -119,6 +119,14 @@ export const usePhotoLinks = (ids: string[]) =>
     placeholderData: (previous) => previous,
   });
 
+// The member's own first photo.
+export function useMyPhoto() {
+  const { data } = useQuery({ queryKey: photoKeys.all, queryFn: readPhotos });
+  const id = data?.find((p) => p.moderation_status === 'approved')?.id;
+  const { data: links } = usePhotoLinks(id ? [id] : []);
+  return id ? { id, url: links?.[id] } : undefined;
+}
+
 // Making a photo ready --------------------------------------------------------------------------
 // Resized and re-encoded, then every metadata block is cut out, so its location never leaves the
 // phone. A file that is no photo, or cannot be made small enough, is refused (P04).
