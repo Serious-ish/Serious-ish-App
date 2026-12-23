@@ -1,8 +1,9 @@
-// record_swipe under real concurrency (FT-030; Security & Access N01, N02, N03). Swipes that reach
-// the database at the same moment need separate connections, so they are tested here
-// (supabase/tests/safety/99_record_swipe.test.sql covers the single-connection cases).
+// record_swipe and rewind_last_pass under real concurrency (FT-030, FT-033; Security & Access N01,
+// N02, N03). Requests that reach the database at the same moment need separate connections, so they
+// are tested here (supabase/tests/safety/99_record_swipe.test.sql and 102_rewind.test.sql cover the
+// single-connection cases).
 //
-// Each call runs the way the app's does: as the signed-in member, through public.record_swipe.
+// Each call runs the way the app's does: as the signed-in member, through the public function.
 //
 // Run with `pnpm db:test:api` while the local stack is running (`pnpm db:start`).
 
@@ -35,15 +36,23 @@ async function addMember(): Promise<string> {
   return id;
 }
 
-const swipe = (member: string, target: string, action: string, requestId: string) =>
+const asMember = <T>(member: string, run: (sql: postgres.TransactionSql) => Promise<T>) =>
   db.begin(async (sql) => {
     const claims = JSON.stringify({ sub: member, role: 'authenticated' });
     await sql`select set_config('request.jwt.claims', ${claims}, true)`;
     await sql`set local role authenticated`;
+    return run(sql);
+  });
+
+const swipe = (member: string, target: string, action: string, requestId: string) =>
+  asMember(member, async (sql) => {
     const [row] =
       await sql`select public.record_swipe(${target}, ${action}, ${requestId}) as reply`;
     return row!.reply as Reply;
   });
+
+const rewind = (member: string, requestId: string) =>
+  asMember(member, (sql) => sql`select public.rewind_last_pass(${requestId})`);
 
 const matchesBetween = async (a: string, b: string) => {
   const [row] = await db`
@@ -109,5 +118,33 @@ describe('record_swipe under concurrency', () => {
     const [row] = await db`
       select count(*)::int as n from public.swipes where swiper_id = ${a} and target_id = ${b}`;
     assert.equal(row!.n, 1);
+  });
+
+  it('two taps on Rewind at once undo one pass and use one rewind', async () => {
+    const a = await addMember();
+    for (let pass = 0; pass < 3; pass++) {
+      const b = await addMember();
+      await db`insert into public.photos (member_id, storage_path, position, moderation_status)
+               values (${b}, ${`${b}/1.jpg`}, 1, 'approved')`;
+      await swipe(a, b, 'pass', randomUUID());
+    }
+    const rewound = async () => {
+      const [row] = await db`
+        select (select count(*)::int from public.swipes
+                 where swiper_id = ${a} and rewound_at is not null) as undone,
+               (select coalesce(sum(used), 0)::int from public.usage_counters
+                 where member_id = ${a} and kind = 'rewind') as used`;
+      return { ...row };
+    };
+    // Copies of one tap all succeed, as one rewind.
+    const requestId = randomUUID();
+    await Promise.all(Array.from({ length: 10 }, () => rewind(a, requestId)));
+    assert.deepEqual(await rewound(), { undone: 1, used: 1 });
+    // Separate taps on two phones: Free has one a day, so with yesterday's gone only one gets it.
+    await db`update public.usage_counters set period_start = period_start - interval '1 day'
+              where member_id = ${a} and kind = 'rewind'`;
+    const both = await Promise.allSettled([rewind(a, randomUUID()), rewind(a, randomUUID())]);
+    assert.equal(both.filter((r) => r.status === 'fulfilled').length, 1);
+    assert.deepEqual(await rewound(), { undone: 2, used: 2 });
   });
 });

@@ -25,17 +25,18 @@ import { LineIcon } from './LineIcon';
 import { Text, type Colour } from './Text';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'text' | 'destructive' | 'destructiveConfirm';
-export type ButtonSize = 'large' | 'medium' | 'small' | 'save';
+export type ButtonSize = 'large' | 'medium' | 'small' | 'save' | 'dialog';
 
 // 5.1: large 56, medium 48, small 40 (padded to a 48 touch area); text buttons are the deck's 46.
-// save: Edit profile's button, a large one with slightly smaller words.
-const HEIGHT = { large: 56, medium: TOUCH, small: 40, save: 56 } as const;
+// save: Edit profile's button, a large one with slightly smaller words. dialog: the deck's 54.
+const HEIGHT = { large: 56, medium: TOUCH, small: 40, save: 56, dialog: 54 } as const;
 const TEXT_HEIGHT = 46;
 const LABEL = {
   large: 'buttonL',
   medium: 'buttonM',
   small: 'buttonS',
   save: 'buttonSave',
+  dialog: 'buttonL',
 } as const;
 
 type Look = { fill: string; label: Colour; outline?: string; shadow?: string };
@@ -57,7 +58,8 @@ function look(
       : {
           fill: pressed ? t.brandh : t.brand,
           label: pressed && dark ? 'bg' : 'onbrand',
-          shadow: size === 'save' ? d.save : size === 'large' ? d.button : d.small,
+          shadow:
+            size === 'save' ? d.save : size === 'large' || size === 'dialog' ? d.button : d.small,
         },
     secondary: {
       fill: off ? t.elev : pressed ? t.surf : t.raise,

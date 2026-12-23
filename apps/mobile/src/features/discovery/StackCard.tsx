@@ -71,11 +71,12 @@ type Props = {
   // 0 is the top card.
   place: number;
   superlike: Allowance | undefined;
-  // It has left the stack: by a choice, or because the member can no longer be seen.
-  onGone: (card: FeedCard, action: Decision) => void;
+  // It is leaving the stack: by a choice, or because the member can no longer be seen. landed is when
+  // it is out of sight.
+  onLeave: (card: FeedCard, decision: Decision, landed: Promise<void>) => void;
 };
 
-export function StackCard({ card, place, superlike, onGone }: Props) {
+export function StackCard({ card, place, superlike, onLeave }: Props) {
   const { c } = useTheme();
   const { width } = useWindowDimensions();
   const reduce = useReducedMotion();
@@ -102,23 +103,16 @@ export function StackCard({ card, place, superlike, onGone }: Props) {
   const leave = (action: SwipeAction) => {
     if (leaving.current) return;
     leaving.current = true;
-    const done = () => onGone(card, action);
-    const landed = (finished?: boolean) => {
-      'worklet';
-      if (finished) runOnJS(done)();
-    };
-    if (reduce) {
-      opacity.set(withTiming(0, { duration: motion.reduced }, landed));
-    } else if (action === 'superlike') {
-      y.set(withTiming(AWAY.y, { duration: FLY_MS }, landed));
-    } else {
-      x.set(withTiming(action === 'like' ? away : -away, { duration: FLY_MS }, landed));
-    }
+    const duration = reduce ? motion.reduced : FLY_MS;
+    if (reduce) opacity.set(withTiming(0, { duration }));
+    else if (action === 'superlike') y.set(withTiming(AWAY.y, { duration }));
+    else x.set(withTiming(action === 'like' ? away : -away, { duration }));
+    onLeave(card, action, new Promise((landed) => setTimeout(landed, duration)));
   };
 
   // Pass, Like or Super like on the full profile: the card goes once the profile has faded away.
   const follow = useEffectEvent((decision: Decision) => {
-    if (decision === 'gone') onGone(card, decision);
+    if (decision === 'gone') onLeave(card, decision, Promise.resolve());
     else leave(decision);
   });
   useEffect(() => {

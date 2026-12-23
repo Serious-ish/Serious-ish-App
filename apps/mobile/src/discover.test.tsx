@@ -6,6 +6,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import Home from '../app/(tabs)/home';
+import { LimitDialog } from '@/features/discovery/LimitDialog';
 import { actionAt } from '@/features/discovery/StackCard';
 import { en } from '@/i18n/en';
 import { track } from '@/lib/analytics';
@@ -62,8 +63,11 @@ const card = (name: string) => ({
 const allowance = { available: true, unlimited: false, left: 1, resets_at: '2026-12-28T05:00:00Z' };
 let people: string[];
 let feedFails: boolean;
-const feedCalls = () =>
-  jest.mocked(rpc).mock.calls.filter(([name]) => name === 'get_discovery_feed');
+// What the server says to a swipe and to Rewind.
+let swipe: (target: string) => unknown;
+let rewind: () => unknown;
+const calls = (name: string) => jest.mocked(rpc).mock.calls.filter(([n]) => n === name);
+const feedCalls = () => calls('get_discovery_feed');
 
 beforeEach(() => {
   jest.clearAllMocks();
@@ -71,6 +75,8 @@ beforeEach(() => {
   mockPaused = false;
   feedFails = false;
   people = NAMES;
+  swipe = () => ({ swipe_id: 's', action: 'pass', match_id: null, allowance: null });
+  rewind = () => ({ card: card('Simone'), allowance: { ...allowance, available: false, left: 0 } });
   jest.mocked(edge).mockImplementation(async (_name, body) => ({
     links: (body as { photo_ids: string[] }).photo_ids.map((id) => ({
       photo_id: id,
@@ -80,6 +86,8 @@ beforeEach(() => {
   jest.mocked(rpc).mockImplementation(async (name, args) => {
     if (name === 'my_usage')
       return { tier: 'free', like: allowance, rewind: allowance, superlike: allowance };
+    if (name === 'record_swipe') return swipe((args as { target_id: string }).target_id);
+    if (name === 'rewind_last_pass') return rewind();
     if (feedFails) throw new ApiError('SERVER', 500);
     const { p_except } = args as { p_except: string[] };
     return {
@@ -92,8 +100,8 @@ beforeEach(() => {
 });
 afterEach(() => queryClient.clear());
 
-const show = (mode: 'light' | 'dark' = 'light') =>
-  render(<Home />, {
+const show = (mode: 'light' | 'dark' = 'light', what = <Home />) =>
+  render(what, {
     wrapper: ({ children }) => (
       <SafeAreaProvider
         initialMetrics={{
@@ -213,6 +221,183 @@ describe('Discover (B01)', () => {
     await show();
     await screen.findByLabelText('Filters');
     expect(feedCalls()).toHaveLength(0);
+  });
+});
+
+describe('Saving a choice (FT-030)', () => {
+  it.each([
+    ['Pass', 'pass'],
+    ['Like', 'like'],
+    [/^Super like/, 'superlike'],
+  ])('%s is saved', async (button, action) => {
+    await show();
+    await screen.findByText('Simone');
+    await press(button);
+    await screen.findByText('Alessia');
+    expect(calls('record_swipe').map(([, args]) => args)).toEqual([
+      { target_id: 'Simone', action },
+    ]);
+  });
+
+  it.each([
+    ['Like', 'LIKE_LIMIT', en.limits.like.title],
+    [/^Super like/, 'SUPERLIKE_LIMIT', en.limits.superlike.title],
+  ])('%s with none left brings the card back and says so', async (button, code, title) => {
+    swipe = () => {
+      throw new ApiError(code, 429);
+    };
+    await show();
+    await screen.findByText('Simone');
+    await press(button);
+    expect(await screen.findByText(title)).toBeTruthy();
+    await press('Close');
+    await waitFor(() => expect(screen.queryByText(title)).toBeNull());
+    expect(screen.getByText('Simone')).toBeTruthy();
+    // It can be swiped again.
+    swipe = () => ({ swipe_id: 's', action: 'pass', match_id: null, allowance: null });
+    await press('Pass');
+    expect(await screen.findByText('Alessia')).toBeTruthy();
+  });
+
+  it('brings the card back when it can’t be saved', async () => {
+    swipe = () => {
+      throw new ApiError('SERVER', 500);
+    };
+    await show();
+    await screen.findByText('Simone');
+    await press('Pass');
+    expect(await screen.findByText(en.errors.D06!)).toBeTruthy();
+    expect(screen.getByText('Simone')).toBeTruthy();
+  });
+
+  it('says nothing about someone who can no longer be seen', async () => {
+    swipe = () => {
+      throw new ApiError('NOT_AVAILABLE', 404);
+    };
+    await show();
+    await screen.findByText('Simone');
+    await press('Like');
+    expect(await screen.findByText('Alessia')).toBeTruthy();
+    expect(screen.queryByText(en.errors.D06!)).toBeNull();
+  });
+});
+
+describe('Rewind (FT-033)', () => {
+  const REWIND = /^Rewind/;
+  const passSimone = async () => {
+    await screen.findByLabelText('Rewind, 1 left');
+    await screen.findByText('Simone');
+    await press('Pass');
+    await screen.findByText('Alessia');
+  };
+
+  it('puts the passed card back on top, once for a double tap', async () => {
+    await show();
+    await passSimone();
+    const button = screen.getByRole('button', { name: REWIND });
+    await act(async () => {
+      fireEvent.press(button);
+      fireEvent.press(button);
+    });
+    expect(await screen.findByText('Simone')).toBeTruthy();
+    await press(REWIND);
+    expect(calls('rewind_last_pass')).toHaveLength(1);
+    expect(screen.queryByText(en.limits.rewind.title)).toBeNull();
+    expect(screen.getByLabelText('Rewind, 0 left')).toBeTruthy();
+    // And can be decided on again, with the others still behind.
+    await press('Like');
+    expect(await screen.findByText('Alessia')).toBeTruthy();
+  });
+
+  it('waits for the pass to be saved', async () => {
+    let arrive = () => {};
+    swipe = () =>
+      new Promise((done) => {
+        arrive = () => done({ swipe_id: 's', action: 'pass', match_id: null, allowance: null });
+      });
+    await show();
+    await passSimone();
+    await press(REWIND);
+    expect(calls('rewind_last_pass')).toHaveLength(0);
+    await act(async () => arrive());
+    expect(await screen.findByText('Simone')).toBeTruthy();
+  });
+
+  it('undoes nothing else when that pass could not be saved', async () => {
+    let fail = () => {};
+    swipe = () =>
+      new Promise((_, reject) => {
+        fail = () => reject(new ApiError('SERVER', 500));
+      });
+    await show();
+    await passSimone();
+    await press(REWIND);
+    await act(async () => fail());
+    expect(await screen.findByText('Simone')).toBeTruthy();
+    expect(calls('rewind_last_pass')).toHaveLength(0);
+  });
+
+  it('brings back someone passed before the app was opened', async () => {
+    rewind = () => ({ card: card('Vera'), allowance });
+    await show();
+    await screen.findByText('Simone');
+    await press(REWIND);
+    expect(await screen.findByText('Vera')).toBeTruthy();
+    await press('Pass');
+    expect(await screen.findByText('Simone')).toBeTruthy();
+  });
+
+  it.each(['light', 'dark'] as const)('has the deck’s limit box in %s', async (mode) => {
+    await show(mode, <LimitDialog limit="rewind" tier="free" onClose={() => {}} />);
+    expect(screen.toJSON()).toMatchSnapshot();
+  });
+
+  it('says when the day’s rewind is used', async () => {
+    rewind = () => {
+      throw new ApiError('REWIND_LIMIT', 429);
+    };
+    await show();
+    await passSimone();
+    await press(REWIND);
+    await screen.findByText(en.limits.rewind.title);
+    await press('Close');
+    await waitFor(() => expect(screen.queryByText(en.limits.rewind.title)).toBeNull());
+    expect(screen.getByText('Alessia')).toBeTruthy();
+  });
+
+  it('does nothing with no pass to undo', async () => {
+    rewind = () => {
+      throw new ApiError('NOTHING_TO_REWIND', 409);
+    };
+    await show();
+    await screen.findByText('Simone');
+    await press(REWIND);
+    expect(calls('rewind_last_pass')).toHaveLength(1);
+    expect(screen.getByText('Simone')).toBeTruthy();
+    expect(screen.queryByText(en.limits.rewind.title)).toBeNull();
+  });
+
+  it('asks again with the same request after a failure, so one tap can’t use two', async () => {
+    const works = rewind;
+    rewind = () => {
+      throw new ApiError('OFFLINE', null);
+    };
+    await show();
+    await passSimone();
+    await press(REWIND);
+    await screen.findByText(en.errors.G01!);
+    rewind = works;
+    await press(REWIND);
+    expect(await screen.findByText('Simone')).toBeTruthy();
+    const ids = calls('rewind_last_pass').map(([, , options]) => options.requestId);
+    expect(ids[1]).toBe(ids[0]);
+    expect(screen.queryByText(en.errors.G01!)).toBeNull();
+  });
+
+  it('is off while the member is paused', async () => {
+    mockPaused = true;
+    await show();
+    expect(await screen.findByRole('button', { name: REWIND, disabled: true })).toBeTruthy();
   });
 });
 
