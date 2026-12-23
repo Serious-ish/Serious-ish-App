@@ -27,6 +27,7 @@ import { AllowanceBadge, withAllowance } from '@/features/discovery/AllowanceBad
 import { useStack } from '@/features/discovery/feed';
 import { LimitDialog } from '@/features/discovery/LimitDialog';
 import { StackCard } from '@/features/discovery/StackCard';
+import { useMyPhoto } from '@/features/profile/photos';
 import { en } from '@/i18n/en';
 import { track } from '@/lib/analytics';
 import { useGate } from '@/lib/gate';
@@ -53,6 +54,8 @@ export default function Page() {
   const paused = place.to === 'tabs' && place.paused;
   const stack = useStack(!paused);
   const { data: usage } = useQuery({ queryKey: usageKeys.mine, queryFn: readUsage });
+  // Ready for the match moment.
+  useMyPhoto();
   const top = stack.cards[0]?.member_id;
   useEffect(() => {
     if (top) track('discover_card_viewed');

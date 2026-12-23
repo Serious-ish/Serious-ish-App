@@ -450,6 +450,25 @@ export const en = {
     refresh: 'Refresh',
   },
 
+  // The match moment (B06): the deck's words. It has "24h", "48h" and "1 week"; days are ours, for a
+  // week-long window that is already running.
+  match: {
+    its: 'It’s a',
+    match: 'match',
+    both: (name: string) => `You and ${name} liked each other`,
+    quotes: [
+      'Two people, one reasonably good decision.',
+      'This is the easy part. Now say something.',
+      'Statistically, you have more in common than you think.',
+    ],
+    sayHello: 'Say hello',
+    keepSwiping: 'Keep swiping',
+    window: (left: string) => `You have ${left} to start the conversation.`,
+    hours: (n: number) => `${n}h`,
+    days: (n: number) => `${n} days`,
+    week: '1 week',
+  },
+
   // A limit reached (B05). The deck's words; it has no title for rewinds and SuperLikes, so its one
   // sentence about each is split over the two lines, with when they come back.
   limits: {

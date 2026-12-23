@@ -155,6 +155,7 @@ function GatedStack() {
             name="member/[id]"
             options={{ animation: 'fade', animationDuration: 200 }}
           />
+          <Stack.Screen name="match/[id]" options={{ animation: 'fade', animationDuration: 220 }} />
           <Stack.Screen name="filters" options={{ animation: 'fade', animationDuration: 180 }} />
           <Stack.Screen name="privacy" />
           <Stack.Screen

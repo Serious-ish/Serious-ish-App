@@ -129,7 +129,7 @@ function Round({
 }
 
 // The shadow of the drawing itself, not of its square: each phone has its own way.
-function Cast({
+export function Cast({
   colour,
   y = 3,
   blur = 4,

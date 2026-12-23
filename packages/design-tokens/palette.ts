@@ -142,6 +142,10 @@ export const contactBall = {
 export const contactGlow = (surf: string, clear: string) =>
   `radial-gradient(120% 44% at 50% -6%, ${surf} 0%, ${clear} 70%)`;
 
+// Behind the two hearts on the match screen.
+export const matchGlow = (surf: string, clear: string) =>
+  `radial-gradient(120% 55% at 50% 30%, ${surf} 0%, ${clear} 70%)`;
+
 // The deck's frosted band over the bottom of a photo card, under the words. height is its part of the
 // card; layers are blurs in points, one over the other, each with how it fades in; tint is [position,
 // alpha] of a colour taken from the photo itself, which fades in with the blur unless it is over it
@@ -397,6 +401,12 @@ export const typography = {
   stamp: { fontFamily: font.headBold, fontSize: 26, lineHeight: 26, letterSpacing: 1.56 },
   stampSuper: { fontFamily: font.headBold, fontSize: 24, lineHeight: 24, letterSpacing: 1.44 },
   heroName: { fontFamily: font.headMedium, fontSize: 34, lineHeight: 34.68, letterSpacing: -1.36 },
+  // The match screen.
+  matchTitle: { fontFamily: font.headMedium, fontSize: 38, lineHeight: 39.9, letterSpacing: -1.52 },
+  matchLead: { fontFamily: font.headRegular, fontSize: 38, lineHeight: 39.9, letterSpacing: -1.52 },
+  matchLine: { fontFamily: font.body, fontSize: 14.5, lineHeight: 20.3 },
+  matchQuote: { fontFamily: font.body, fontSize: 15, lineHeight: 22.5 },
+  matchWindow: { fontFamily: font.body, fontSize: 12.5, lineHeight: 17.5 },
   dialogTitle: {
     fontFamily: font.headMedium,
     fontSize: 23,
@@ -476,6 +486,7 @@ export const deckSpace = {
   card: 18,
   pill: 15,
   dialog: { top: 26, sides: 22, actions: 22 },
+  match: { hearts: 30, quote: 22, actions: 34 },
 } as const;
 
 // 04: layout tokens do not change with the theme.
