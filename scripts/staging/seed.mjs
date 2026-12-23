@@ -230,10 +230,17 @@ insert into public.matches (id, member_low_id, member_high_id, window_hours, exp
 select id, low, high, window_hours, expires_at, low_first_message_at, high_first_message_at,
   chat_opened_at, status, superlike_by, created_at
 from seed_match;
+-- Sample chats are history: some are in matches that have since expired, and each message keeps its
+-- sample time. The match already carries its first-message times, so the window checks (FT-036) are
+-- off for this insert only, inside this transaction.
+alter table public.messages disable trigger messages_window;
+alter table public.messages disable trigger messages_record_first;
 insert into public.messages (id, match_id, sender_id, body, client_request_id, created_at)
 select (msg ->> 'id')::uuid, m.id, (msg ->> 'sender')::uuid, msg ->> 'body', gen_random_uuid(),
   (msg ->> 'created_at')::timestamptz
 from seed_match m, jsonb_array_elements(m.messages) msg;
+alter table public.messages enable trigger messages_window;
+alter table public.messages enable trigger messages_record_first;
 
 create temp table seed_report on commit drop as
 select * from jsonb_to_recordset(${json(reports)}) as x(

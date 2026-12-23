@@ -283,9 +283,9 @@ isOneToOne: false
                   ]
                 },"matches": {
                   Row: {
-                    "chat_opened_at": string | null,"created_at": string,"expires_at": string,"high_first_message_at": string | null,"id": string,"low_first_message_at": string | null,"member_high_id": string,"member_low_id": string,"status": Database["public"]['Enums']["match_status"],"superlike_by": string | null,"updated_at": string,"window_hours": number
+                    "chat_opened_at": string | null,"created_at": string,"expires_at": string,"high_first_message_at": string | null,"id": string,"low_first_message_at": string | null,"member_high_id": string,"member_low_id": string,"status": Database["public"]['Enums']["match_status"],"superlike_by": string | null,"updated_at": string,"window_hours": number,"status_now": Database["public"]['Enums']["match_status"] | null
                   }
-                  ComputedFields: never
+                  ComputedFields: "status_now"
                   Insert: {
                     "chat_opened_at"?: string | null,"created_at"?: string,"expires_at": string,"high_first_message_at"?: string | null,"id"?: string,"low_first_message_at"?: string | null,"member_high_id": string,"member_low_id": string,"status"?: Database["public"]['Enums']["match_status"],"superlike_by"?: string | null,"updated_at"?: string,"window_hours": number
                   }
@@ -1095,6 +1095,9 @@ isOneToOne: false
                            },
 "start_break_glass":
 { Args: { "p_incident_id": string,"p_minutes"?: number,"p_reason": string,"p_report": string }; Returns: Json
+                           },
+"status_now":
+{ Args: { "p_match": Omit<Database["public"]['Tables']["matches"]['Row'], Database["public"]['Tables']["matches"]['ComputedFields']> }; Returns: Database["public"]['Enums']["match_status"]
                            },
 "store_phone_code":
 { Args: { "p_code_hash": string,"p_purpose": string,"p_sealed_code": string,"p_user_id": string }; Returns: undefined
