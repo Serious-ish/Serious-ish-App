@@ -719,6 +719,7 @@ Profile > Edit Contact information (FT-066, PRD H2, Security & Access 2.4 and 2.
 enters a code sent to the phone or email already on the account, then has 10 minutes, on that phone
 only, to change either one. A new phone or email replaces the old one only when the code sent to it
 is right. The old one then gets a notice, and every other session of the account is signed out.
+Each change is on the audit log (`member.contact_changed`), without the old or new value.
 
 The `change-contact` Edge Function sends and checks every code, and the database decides
 (`public.claim_contact_code` and `public.check_contact_code`):

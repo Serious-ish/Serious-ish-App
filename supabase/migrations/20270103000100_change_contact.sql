@@ -334,6 +334,9 @@ begin
 
   -- Other phones sign in again, with the new number.
   delete from auth.sessions s where s.user_id = p_user_id and s.id <> p_session_id;
+  -- For support, when someone says it wasn't them. The old and new values stay out of the log.
+  perform private.write_service_audit('edge:change_contact', 'member.contact_changed', 'member', p_user_id,
+    jsonb_build_object('channel', p_channel, 'session_id', p_session_id));
   return query select 'ok'::text, v_current, null::timestamptz;
 end;
 $$;

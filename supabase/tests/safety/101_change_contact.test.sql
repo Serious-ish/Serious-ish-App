@@ -9,7 +9,7 @@ select set_config('search_path', concat_ws(', ', 'public', 'extensions',
   (select n.nspname from pg_extension e join pg_namespace n on n.oid = e.extnamespace
     where e.extname = 'pgtap')), true);
 
-select plan(53);
+select plan(54);
 
 -- c1 changes things; c2 is another member; c3 asked for a sign-up code and never entered it; c4 is
 -- held; c5 joined with Google, so its email has no sign-in method of its own.
@@ -160,6 +160,14 @@ select is(pg_temp.enter('new', 'email', 'c5new@example.test', 'b', 'bc5'), 'ok<c
 select is((select identity_data ->> 'email' from auth.identities
             where user_id = '00000000-0000-0000-0000-000000000bc5' and provider = 'email'),
   'c5new@example.test', 'and gets a sign-in method for it');
+
+select is(
+  (select array_agg(right(subject_id::text, 3) || ' ' || metadata::text order by metadata ->> 'channel')
+     from public.audit_log
+    where actor_service = 'edge:change_contact' and action = 'member.contact_changed' and subject_type = 'member'),
+  array['bc5 {"channel": "email", "session_id": "00000000-0000-0000-0000-0000000005e1"}',
+        'bc1 {"channel": "phone", "session_id": "00000000-0000-0000-0000-0000000005e1"}'],
+  'the two changes made are on the audit log, without the old or new values');
 
 -- 7. No way around it -----------------------------------------------------------------------------------------
 select throws_ok(

@@ -24,8 +24,9 @@ export async function readContact(): Promise<Contact> {
   return { phone: data.user.phone?.replace(/^\+?1/, '') || null, email: data.user.email || null };
 }
 
-// The proof lasts 10 minutes on the server, which checks it again. This only keeps the form closed to
-// anyone who arrives without one, and goes at sign-out with everything else the app has read.
+// The proof lasts 10 minutes on the server, which checks it before sending a code to the new contact;
+// that code then has its own 5 minutes. This only keeps the form closed to anyone who arrives without
+// a proof, and goes at sign-out with everything else the app has read.
 export const isProven = () =>
   (queryClient.getQueryData<number>(contactKeys.proven) ?? 0) > Date.now();
 
