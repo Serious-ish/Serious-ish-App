@@ -92,6 +92,12 @@ export const catalog = {
   CONTACT_INVALID: { id: 'P03', show: 'inline' },
   CONTACT_CHANGE_NOT_ALLOWED: { id: 'G02', show: 'screen' },
 
+  // The match window (FT-036): a message after the deadline (M02), or to a match that was unmatched
+  // or blocked (M03). MATCH_TERMS_FIXED guards the database's own writes, so only a bug sends it.
+  MATCH_EXPIRED: { id: 'M02', show: 'banner' },
+  MATCH_CLOSED: { id: 'M03', show: 'banner' },
+  MATCH_TERMS_FIXED: { id: 'G02', show: 'screen' },
+
   // Date of birth (FT-017). The app checks the date first, so DOB_INVALID is rare. UNDER_18 and
   // DOB_REQUIRED guard the profile and going live; the app reaches neither without an adult date.
   DOB_INVALID: { id: 'V02', show: 'inline' },

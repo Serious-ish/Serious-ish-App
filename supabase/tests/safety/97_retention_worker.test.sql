@@ -74,6 +74,9 @@ values
   (pg_temp.id('d5'), pg_temp.id('b2'), pg_temp.id('b4'), 48, now(), 'unmatched'),
   (pg_temp.id('d6'), pg_temp.id('b2'), pg_temp.id('b3'), 48, now() + interval '1 day', 'active'),
   (pg_temp.id('d7'), pg_temp.id('b1'), pg_temp.id('b2'), 48, now(), 'unmatched');
+-- Old chats in matches that have since ended: written straight in, since a message can no longer
+-- be added to an ended match (FT-036).
+set local session_replication_role = replica;
 insert into public.messages (id, match_id, sender_id, body, client_request_id)
 values
   (pg_temp.id('e1'), pg_temp.id('d1'), pg_temp.id('b1'), 'hello from b1', gen_random_uuid()),
@@ -84,6 +87,7 @@ values
   (pg_temp.id('e6'), pg_temp.id('d5'), pg_temp.id('b2'), 'reply in that chat', gen_random_uuid()),
   (pg_temp.id('e8'), pg_temp.id('d6'), pg_temp.id('b3'), 'b3 reported line', gen_random_uuid()),
   (pg_temp.id('e9'), pg_temp.id('d7'), pg_temp.id('b2'), 'b1 reported this', gen_random_uuid());
+set local session_replication_role = origin;
 insert into public.reports (id, reporter_id, reported_member_id, reported_message_id, reason, status, sla_due_at)
 values
   -- c1 names only b3's message; c3 is closed and names only a message; c5 is b1's open report.
