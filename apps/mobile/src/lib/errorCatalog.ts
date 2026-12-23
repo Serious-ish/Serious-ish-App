@@ -123,6 +123,8 @@ export const catalog = {
   // The limit-reached screen (B05, FT-034) says when they refresh, from my_usage.
   LIKE_LIMIT: { id: 'D03', show: 'dialog' },
   REWIND_LIMIT: { id: 'D04', show: 'dialog' },
+  // No pass to undo (FT-033). As in the deck nothing shows; a screen reader is told.
+  NOTHING_TO_REWIND: { id: 'D04', show: 'banner' },
   SUPERLIKE_LIMIT: { id: 'D05', show: 'dialog' },
 
   // Plans (FT-056): sync-plan could not reach RevenueCat. The app treats the purchase as waiting

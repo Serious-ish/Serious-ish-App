@@ -17,12 +17,14 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Screen } from '@/components/patterns/Screen';
 import { FocusRing, useFocusRing } from '@/components/ui/focus';
 import { ErrorState } from '@/components/ui/ErrorState';
+import { Banner } from '@/components/ui/Banner';
 import { TOUCH } from '@/components/ui/constants';
 import { LineIcon } from '@/components/ui/LineIcon';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Text } from '@/components/ui/Text';
 import { AllowanceBadge, withAllowance } from '@/features/discovery/AllowanceBadge';
 import { useStack } from '@/features/discovery/feed';
+import { LimitDialog } from '@/features/discovery/LimitDialog';
 import { StackCard } from '@/features/discovery/StackCard';
 import { en } from '@/i18n/en';
 import { track } from '@/lib/analytics';
@@ -56,7 +58,7 @@ export default function Page() {
   }, [top]);
 
   return (
-    <Screen header={<Header rewind={usage?.rewind} />}>
+    <Screen header={<Header rewind={usage?.rewind} onRewind={paused ? undefined : stack.rewind} />}>
       <View style={[styles.stack, { marginBottom: TAB_BAR + insets.bottom }]}>
         {paused ? null : top ? (
           // Drawn from the back, so the top card is over the others.
@@ -64,11 +66,11 @@ export default function Page() {
             .slice(0, DRAWN)
             .map((card, i) => (
               <StackCard
-                key={card.member_id}
+                key={stack.keyOf(card.member_id)}
                 card={card}
                 place={i}
                 superlike={usage?.superlike}
-                onGone={(swiped) => stack.remove(swiped.member_id)}
+                onLeave={(left, ...how) => stack.choose(left.member_id, ...how)}
               />
             ))
             .reverse()
@@ -79,25 +81,41 @@ export default function Page() {
         ) : (
           <Empty />
         )}
+        {stack.problem && (
+          <View style={styles.problem}>
+            <Banner kind="error" message={stack.problem} onHide={stack.closeProblem} />
+          </View>
+        )}
       </View>
+      <LimitDialog limit={stack.limit} tier={usage?.tier} onClose={stack.closeLimit} />
     </Screen>
   );
 }
 
-function Header({ rewind }: { rewind: Allowance | undefined }) {
+function Header({
+  rewind,
+  onRewind,
+}: {
+  rewind: Allowance | undefined;
+  onRewind: (() => void) | undefined;
+}) {
   const insets = useSafeAreaInsets();
   return (
     <View style={[styles.header, { paddingTop: insets.top + HEADER.top }]}>
       <Text variant="wordmark" accessibilityRole="header" numberOfLines={1} style={styles.flex}>
         {t.wordmark}
       </Text>
-      <HeaderButton icon="rewind" label={withAllowance(t.rewind, rewind)} allowance={rewind} />
+      <HeaderButton
+        icon="rewind"
+        label={withAllowance(t.rewind, rewind)}
+        allowance={rewind}
+        onPress={onRewind}
+      />
       <HeaderButton icon="filters" label={t.filters} onPress={() => router.push('/filters')} />
     </View>
   );
 }
 
-// Rewind is drawn, but not working yet (FT-033).
 function HeaderButton({
   icon: name,
   label,
@@ -209,6 +227,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
   },
   stack: { flex: 1, marginHorizontal: space.md },
+  problem: { position: 'absolute', top: 0, left: 0, right: 0 },
   empty: {
     flex: 1,
     alignItems: 'center',

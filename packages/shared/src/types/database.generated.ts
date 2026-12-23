@@ -755,14 +755,14 @@ isOneToOne: false
                   ]
                 },"swipes": {
                   Row: {
-                    "action": Database["public"]['Enums']["swipe_action"],"client_request_id": string,"created_at": string,"id": string,"rewound_at": string | null,"swiper_id": string,"target_id": string
+                    "action": Database["public"]['Enums']["swipe_action"],"client_request_id": string,"created_at": string,"id": string,"rewind_request_id": string | null,"rewound_at": string | null,"swiper_id": string,"target_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "action": Database["public"]['Enums']["swipe_action"],"client_request_id": string,"created_at"?: string,"id"?: string,"rewound_at"?: string | null,"swiper_id": string,"target_id": string
+                    "action": Database["public"]['Enums']["swipe_action"],"client_request_id": string,"created_at"?: string,"id"?: string,"rewind_request_id"?: string | null,"rewound_at"?: string | null,"swiper_id": string,"target_id": string
                   }
                   Update: {
-                    "action"?: Database["public"]['Enums']["swipe_action"],"client_request_id"?: string,"created_at"?: string,"id"?: string,"rewound_at"?: string | null,"swiper_id"?: string,"target_id"?: string
+                    "action"?: Database["public"]['Enums']["swipe_action"],"client_request_id"?: string,"created_at"?: string,"id"?: string,"rewind_request_id"?: string | null,"rewound_at"?: string | null,"swiper_id"?: string,"target_id"?: string
                   }
                   Relationships: [
                     {
@@ -1059,6 +1059,9 @@ isOneToOne: false
                            },
 "retry_retention_failure":
 { Args: { "p_failure": string }; Returns: boolean
+                           },
+"rewind_last_pass":
+{ Args: { "client_request_id": string }; Returns: Json
                            },
 "save_my_date_of_birth":
 { Args: { "p_date": string }; Returns: string

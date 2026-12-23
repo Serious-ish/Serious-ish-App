@@ -64,6 +64,8 @@ beforeEach(() => {
     if (name === 'my_usage')
       return { tier: 'free', like: allowance, rewind: allowance, superlike: allowance };
     if (name === 'member_card') return member();
+    if (name === 'record_swipe')
+      return { swipe_id: 's', action: 'pass', match_id: null, allowance: null };
     return { cards: ['Simone', 'Alessia'].map((n) => ({ ...card(n), new_here: false })) };
   });
 });
@@ -155,6 +157,44 @@ describe('Another member’s full profile (B02)', () => {
     expect(router.back).toHaveBeenCalledTimes(1);
     expect(onStack(/^Simone, 31/)).toBeTruthy();
     await waitFor(() => expect(onStack(/^Alessia, 31/)).toBeTruthy(), { timeout: 3000 });
+  });
+
+  it('saves the choice once, with or without a card under it', async () => {
+    const saved = () =>
+      jest
+        .mocked(rpc)
+        .mock.calls.filter(([name]) => name === 'record_swipe')
+        .map(([, args]) => args);
+    const both = await show('both');
+    await screen.findByText('Moved back from Montreal.');
+    await press(screen.getAllByRole('button', { name: 'Pass' })[1]!);
+    await waitFor(() => expect(onStack(/^Alessia, 31/)).toBeTruthy(), { timeout: 3000 });
+    expect(saved()).toEqual([{ target_id: 'Simone', action: 'pass' }]);
+    await both.unmount();
+    await show('profile');
+    await press(await screen.findByRole('button', { name: 'Like' }));
+    expect(saved()[1]).toEqual({ target_id: 'Simone', action: 'like' });
+  });
+
+  it.each([
+    ['LIKE_LIMIT', 429, en.limits.like.title],
+    ['SERVER', 500, en.errors.D06!],
+  ])('with no card under it, stays and says so after %s', async (code, status, words) => {
+    const answer = jest.mocked(rpc).getMockImplementation()!;
+    let fails = true;
+    jest.mocked(rpc).mockImplementation(async (name, ...rest) => {
+      if (name === 'record_swipe' && fails) throw new ApiError(code, status);
+      return answer(name, ...rest);
+    });
+    await show('profile');
+    await press(await screen.findByRole('button', { name: 'Like' }));
+    expect(await screen.findByText(words)).toBeTruthy();
+    expect(router.back).not.toHaveBeenCalled();
+    await press(screen.getByRole('button', { name: en.ui.close }));
+    await waitFor(() => expect(screen.queryByText(words)).toBeNull());
+    fails = false;
+    await press(screen.getByRole('button', { name: 'Like' }));
+    await waitFor(() => expect(router.back).toHaveBeenCalledTimes(1));
   });
 
   it('does not keep a choice for a card that comes later', async () => {
