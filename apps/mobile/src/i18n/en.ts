@@ -445,6 +445,9 @@ export const en = {
     emptyEnd: 'caught up',
     emptyBody:
       'New people in Toronto join every day. Widen your distance or check back this evening.',
+    // In place of the deck's "Reset stack", which only its demo can do (PRD B04).
+    widen: 'Widen distance',
+    refresh: 'Refresh',
   },
 
   // A limit reached (B05). The deck's words; it has no title for rewinds and SuperLikes, so its one

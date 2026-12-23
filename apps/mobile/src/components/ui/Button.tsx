@@ -25,18 +25,21 @@ import { LineIcon } from './LineIcon';
 import { Text, type Colour } from './Text';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'text' | 'destructive' | 'destructiveConfirm';
-export type ButtonSize = 'large' | 'medium' | 'small' | 'save' | 'dialog';
+export type ButtonSize = 'large' | 'medium' | 'small' | 'save' | 'dialog' | 'card';
 
 // 5.1: large 56, medium 48, small 40 (padded to a 48 touch area); text buttons are the deck's 46.
-// save: Edit profile's button, a large one with slightly smaller words. dialog: the deck's 54.
-const HEIGHT = { large: 56, medium: TOUCH, small: 40, save: 56, dialog: 54 } as const;
+// save: Edit profile's button, a large one with slightly smaller words. dialog: the deck's 54. card:
+// its 46 on Discover's empty card.
+const HEIGHT = { large: 56, medium: TOUCH, small: 40, save: 56, dialog: 54, card: 46 } as const;
 const TEXT_HEIGHT = 46;
+const CARD_SIDES = 22;
 const LABEL = {
   large: 'buttonL',
   medium: 'buttonM',
   small: 'buttonS',
   save: 'buttonSave',
   dialog: 'buttonL',
+  card: 'buttonText',
 } as const;
 
 type Look = { fill: string; label: Colour; outline?: string; shadow?: string };
@@ -58,8 +61,14 @@ function look(
       : {
           fill: pressed ? t.brandh : t.brand,
           label: pressed && dark ? 'bg' : 'onbrand',
-          shadow:
-            size === 'save' ? d.save : size === 'large' || size === 'dialog' ? d.button : d.small,
+          shadow: {
+            large: d.button,
+            medium: d.small,
+            small: d.small,
+            save: d.save,
+            dialog: d.button,
+            card: d.edit,
+          }[size],
         },
     secondary: {
       fill: off ? t.elev : pressed ? t.surf : t.raise,
@@ -138,7 +147,7 @@ export function Button({
           <Animated.View
             style={[
               styles.body,
-              isText ? styles.textBody : styles.filledBody,
+              isText ? styles.textBody : size === 'card' ? styles.cardBody : styles.filledBody,
               { backgroundColor: l.fill },
               l.outline !== undefined && { borderWidth: border.control, borderColor: l.outline },
               l.shadow !== undefined && { boxShadow: l.shadow },
@@ -234,6 +243,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
   },
   filledBody: { paddingHorizontal: space.xl, paddingVertical: space.xs },
+  cardBody: { paddingHorizontal: CARD_SIDES, paddingVertical: space.xs },
   textBody: { paddingHorizontal: space.xs },
   hidden: { opacity: 0 },
   back: { width: BACK, height: BACK, marginLeft: -6 },

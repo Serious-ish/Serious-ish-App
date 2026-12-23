@@ -12,11 +12,14 @@ import { en } from '@/i18n/en';
 import { track } from '@/lib/analytics';
 import { ApiError, edge, rpc } from '@/lib/api';
 import { queryClient } from '@/lib/queryClient';
+import { noteServerTime, resetServerClock } from '@/lib/serverClock';
 import { ThemeContext } from '@/theme/ThemeProvider';
 
 jest.mock('@sentry/react-native', () => ({ captureMessage: jest.fn(), init: jest.fn() }));
 jest.mock('expo-sqlite/kv-store', () => ({ __esModule: true, default: {} }));
-jest.mock('expo-router', () => ({ router: { push: jest.fn(), replace: jest.fn() } }));
+jest.mock('expo-router', () => ({
+  router: { push: jest.fn(), navigate: jest.fn(), replace: jest.fn() },
+}));
 jest.mock('@/lib/supabase', () => ({ supabase: null }));
 jest.mock('@/lib/analytics', () => ({ track: jest.fn() }));
 jest.mock('@/lib/session', () => ({ useSession: () => ({ ready: true, userId: 'me' }) }));
@@ -398,6 +401,92 @@ describe('Rewind (FT-033)', () => {
     mockPaused = true;
     await show();
     expect(await screen.findByRole('button', { name: REWIND, disabled: true })).toBeTruthy();
+  });
+});
+
+describe('Nobody left, and used-up limits (FT-034)', () => {
+  beforeEach(() => {
+    people = [];
+  });
+
+  it.each(['light', 'dark'] as const)('has the deck’s empty card in %s', async (mode) => {
+    await show(mode);
+    await screen.findByText(en.discover.emptyBody);
+    await screen.findByLabelText('Rewind, 1 left');
+    expect(screen.toJSON()).toMatchSnapshot();
+  });
+
+  it('offers a wider distance and Events, and nothing to buy', async () => {
+    await show();
+    await press('Widen distance');
+    expect(router.push).toHaveBeenCalledWith('/filters');
+    await press('Events');
+    expect(router.navigate).toHaveBeenCalledWith('/events');
+    expect(drawn()).not.toMatch(/Spark|Elite|plans/);
+  });
+
+  it('Refresh shows whoever has joined since', async () => {
+    await show();
+    await screen.findByText(en.discover.emptyBody);
+    people = ['Vera'];
+    await press('Refresh');
+    expect(await screen.findByText('Vera')).toBeTruthy();
+  });
+
+  it('says so when Refresh fails, and Try again asks again', async () => {
+    await show();
+    await screen.findByText(en.discover.emptyBody);
+    feedFails = true;
+    await press('Refresh');
+    await screen.findByText(en.errors.D01!, {}, { timeout: 4000 });
+    feedFails = false;
+    people = ['Vera'];
+    await press('Try again');
+    expect(await screen.findByText('Vera')).toBeTruthy();
+  });
+
+  it.each([
+    ['like', 'free', 'tomorrow'],
+    ['rewind', 'free', 'tomorrow'],
+    ['superlike', 'free', 'on Monday'],
+    ['superlike', 'spark', 'on Monday'],
+    ['superlike', 'elite', 'on Monday'],
+  ] as const)(
+    'says when a used-up %s on %s comes back, without a number',
+    async (limit, tier, when) => {
+      for (const mode of ['light', 'dark'] as const) {
+        const { unmount } = await show(
+          mode,
+          <LimitDialog limit={limit} tier={tier} onClose={() => {}} />,
+        );
+        expect(screen.getByText(new RegExp(`refresh(es)? ${when}`))).toBeTruthy();
+        expect(screen.queryByText(/\d/)).toBeNull();
+        await unmount();
+      }
+    },
+  );
+
+  it('a phone clock set ahead does not bring a used-up rewind back', async () => {
+    people = NAMES;
+    const now = Date.parse('2026-12-27T12:00:00Z');
+    noteServerTime(now, 0, performance.now(), performance.now());
+    const clock = jest.spyOn(Date, 'now').mockReturnValue(now + 7 * 86_400_000);
+    rewind = () => ({
+      card: card('Simone'),
+      allowance: { ...allowance, available: false, left: 0 },
+    });
+    await show();
+    await screen.findByText('Simone');
+    await press('Pass');
+    await screen.findByText('Alessia');
+    await press(/^Rewind/);
+    await screen.findByText('Simone');
+    await act(() => new Promise((done) => setTimeout(done, 600)));
+    await press(/^Rewind/);
+    expect(await screen.findByText(en.limits.rewind.title)).toBeTruthy();
+    expect(calls('rewind_last_pass')).toHaveLength(1);
+    clock.mockRestore();
+    resetServerClock();
   });
 });
 
