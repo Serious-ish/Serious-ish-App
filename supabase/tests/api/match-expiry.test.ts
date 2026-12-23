@@ -1,6 +1,6 @@
 // The match window under real concurrency (FT-036). Two first messages, or a message and the expiry
 // job, that reach the database at the same moment need separate connections, so they are tested here
-// (supabase/tests/safety/102_match_expiry.test.sql covers the single-connection cases).
+// (supabase/tests/safety/103_match_expiry.test.sql covers the single-connection cases).
 //
 // Messages are written the way send_message (FT-042) will write them: an insert into public.messages,
 // which the database's own triggers check against the window.
