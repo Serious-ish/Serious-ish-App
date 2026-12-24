@@ -236,6 +236,6 @@ describe('changing the phone or email', () => {
 
   it('never logs a phone, an email or a code', () => {
     assert.ok(logs.length > 0);
-    assert.doesNotMatch(JSON.stringify(logs), /1416555|@|[0-9]{6}"/);
+    assert.doesNotMatch(JSON.stringify(logs), /1416555|@|\b[0-9]{6}\b/);
   });
 });
