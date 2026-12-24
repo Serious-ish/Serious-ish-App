@@ -53,12 +53,12 @@ it('shows exactly three lengths, with the longest chosen first', async () => {
 
 it("shows the store's total, the period and the renewal for the chosen length", async () => {
   await render(<Plans options={spark} />, { wrapper });
-  expect(screen.getByText('Total today: $90.99')).toBeOnTheScreen();
+  expect(screen.getByText('Total today: $90.99, plus any tax')).toBeOnTheScreen();
   expect(
     screen.getByText('Renews at $90.99 every 3 months, starting March 24, 2027, until you cancel.'),
   ).toBeOnTheScreen();
   await fireEvent.press(screen.getByRole('radio', { name: /1 month/ }));
-  expect(screen.getByText('Total today: $38.99')).toBeOnTheScreen();
+  expect(screen.getByText('Total today: $38.99, plus any tax')).toBeOnTheScreen();
   expect(
     screen.getByText('Renews at $38.99 every month, starting January 24, 2027, until you cancel.'),
   ).toBeOnTheScreen();

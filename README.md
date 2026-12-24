@@ -285,9 +285,10 @@ The app shows the approved weekly price, and the total exactly as the store repo
 `loadPlanOptions`). A product is shown as "Not available right now" and can't be bought when it is
 missing from the offering, its price is more than $1 from the one above (the 1-week price must
 match), its billing period is different, or it has a trial or starter price. A store account that
-pays in another currency sees the store's own price per week instead. To change a price, change it
-in the store and in `PRODUCTS` in `apps/mobile/src/lib/purchases.ts` together: an older app shows a
-product priced for a newer one as not available.
+pays in another currency sees a weekly price worked out from the store's price, with 4.33 weeks in a
+month and 13 in three months, like the approved list. To change a price, change it in the store and
+in `PRODUCTS` in `apps/mobile/src/lib/purchases.ts` together: an older app shows a product priced
+for a newer one as not available.
 
 Google products set up after February 2023 arrive as `<product>:<base plan>`; the part before the
 colon is what counts. Put all six in one RevenueCat offering marked current.

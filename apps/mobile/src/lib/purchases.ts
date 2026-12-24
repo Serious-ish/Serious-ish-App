@@ -48,6 +48,10 @@ const PERIODS: Readonly<Record<Term, readonly string[]>> = {
   quarter: ['P3M'],
 };
 
+// Weeks in each period, as in the founder's prices (PRD "Plan prices"). RevenueCat's own price per
+// week counts a month as 4 weeks, so it isn't used.
+const WEEKS: Readonly<Record<Term, number>> = { week: 1, month: 4.33, quarter: 13 };
+
 // Stores only sell at set price points, so a month or three months may differ from the approved
 // total by up to a dollar. A week is a price point of its own and must match.
 const PRICE_POINT_GAP = 1;
@@ -133,11 +137,15 @@ function optionFor(pkg: PurchasesPackage): PlanOption | null {
   const option = { tier, term, price: store.priceString, pkg };
 
   // The founder's list is in Canadian dollars. A store account from elsewhere (App Review's, say)
-  // is charged in its own currency, so its weekly price is the store's too.
+  // is charged in its own currency, so its weekly price is worked out from the store's price.
   if (store.currencyCode !== 'CAD') {
     if (term === 'week') return { ...option, weekly: store.priceString, weeklyAmount: store.price };
-    if (store.pricePerWeek === null || store.pricePerWeekString === null) return null;
-    return { ...option, weekly: store.pricePerWeekString, weeklyAmount: store.pricePerWeek };
+    const weeklyAmount = store.price / WEEKS[term];
+    const money = new Intl.NumberFormat(undefined, {
+      style: 'currency',
+      currency: store.currencyCode,
+    });
+    return { ...option, weekly: money.format(weeklyAmount), weeklyAmount };
   }
 
   // PRD F3: a price that doesn't match what was approved can't be bought.

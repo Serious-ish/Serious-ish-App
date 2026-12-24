@@ -31,8 +31,6 @@ const pkg = (identifier: string, priceString: string, product: object = {}) =>
           ? 'P1M'
           : 'P3M',
       introPrice: null,
-      pricePerWeek: null,
-      pricePerWeekString: null,
       ...product,
     },
   }) as never;
@@ -125,21 +123,18 @@ describe('the plans on sale', () => {
     ).toEqual([]);
   });
 
-  it("shows the store's own weekly price in another currency", async () => {
+  it('works out the weekly price in another currency from the same weeks as the approved list', async () => {
     const usd = { currencyCode: 'USD' };
     expect(
       await onSale(
         pkg('spark_week', 'US$10.99', usd),
-        pkg('spark_month', 'US$27.99', {
-          ...usd,
-          pricePerWeek: 6.44,
-          pricePerWeekString: 'US$6.44',
-        }),
+        pkg('spark_month', 'US$27.99', usd),
         pkg('spark_quarter', 'US$64.99', usd),
       ),
     ).toEqual([
       ['spark', 'week', 'US$10.99', 'US$10.99'],
-      ['spark', 'month', 'US$6.44', 'US$27.99'],
+      ['spark', 'month', expect.stringMatching(/\$6\.46$/), 'US$27.99'],
+      ['spark', 'quarter', expect.stringMatching(/\$5\.00$/), 'US$64.99'],
     ]);
   });
 });

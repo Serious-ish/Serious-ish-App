@@ -477,7 +477,7 @@ export const en = {
     perWeekSpoken: (price: string) => `${price} per week`,
     save: (percent: number) => `Save ${percent}%`,
     unavailable: 'Not available right now',
-    total: (price: string) => `Total today: ${price}`,
+    total: (price: string) => `Total today: ${price}, plus any tax`,
     every: { week: 'every week', month: 'every month', quarter: 'every 3 months' },
     renews: (price: string, every: string, date: string) =>
       `Renews at ${price} ${every}, starting ${date}, until you cancel.`,

@@ -13230,7 +13230,7 @@ exports[`dark theme Plan lengths › On sale 1`] = `
             ]
           }
         >
-          Total today: $142.99
+          Total today: $142.99, plus any tax
         </Text>
         <Text
           lineBreakStrategyIOS="push-out"
@@ -13700,7 +13700,7 @@ exports[`dark theme Plan lengths › One not on sale 1`] = `
             ]
           }
         >
-          Total today: $69.99
+          Total today: $69.99, plus any tax
         </Text>
         <Text
           lineBreakStrategyIOS="push-out"
@@ -30219,7 +30219,7 @@ exports[`light theme Plan lengths › On sale 1`] = `
             ]
           }
         >
-          Total today: $142.99
+          Total today: $142.99, plus any tax
         </Text>
         <Text
           lineBreakStrategyIOS="push-out"
@@ -30689,7 +30689,7 @@ exports[`light theme Plan lengths › One not on sale 1`] = `
             ]
           }
         >
-          Total today: $69.99
+          Total today: $69.99, plus any tax
         </Text>
         <Text
           lineBreakStrategyIOS="push-out"
