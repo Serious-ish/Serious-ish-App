@@ -272,14 +272,22 @@ transfers therefore all end in RevenueCat's current answer.
 The six products use the same IDs in App Store Connect, Google Play and RevenueCat, with two
 entitlements, `spark` and `elite`:
 
-| Product         | Entitlement | Term     |
-| --------------- | ----------- | -------- |
-| `spark_week`    | `spark`     | 1 week   |
-| `spark_month`   | `spark`     | 1 month  |
-| `spark_quarter` | `spark`     | 3 months |
-| `elite_week`    | `elite`     | 1 week   |
-| `elite_month`   | `elite`     | 1 month  |
-| `elite_quarter` | `elite`     | 3 months |
+| Product         | Entitlement | Term     | Billing period | Shown per week (CAD) | Store price near (CAD) |
+| --------------- | ----------- | -------- | -------------- | -------------------- | ---------------------- |
+| `spark_week`    | `spark`     | 1 week   | `P1W`          | $14.99               | $14.99 exactly         |
+| `spark_month`   | `spark`     | 1 month  | `P1M`          | $8.99                | $38.93                 |
+| `spark_quarter` | `spark`     | 3 months | `P3M`          | $6.99                | $90.87                 |
+| `elite_week`    | `elite`     | 1 week   | `P1W`          | $35.99               | $35.99 exactly         |
+| `elite_month`   | `elite`     | 1 month  | `P1M`          | $15.99               | $69.24                 |
+| `elite_quarter` | `elite`     | 3 months | `P3M`          | $10.99               | $142.87                |
+
+The app shows the approved weekly price, and the total exactly as the store reports it (FT-057,
+`loadPlanOptions`). A product is shown as "Not available right now" and can't be bought when it is
+missing from the offering, its price is more than $1 from the one above (the 1-week price must
+match), its billing period is different, or it has a trial or starter price. A store account that
+pays in another currency sees the store's own price per week instead. To change a price, change it
+in the store and in `PRODUCTS` in `apps/mobile/src/lib/purchases.ts` together: an older app shows a
+product priced for a newer one as not available.
 
 Google products set up after February 2023 arrive as `<product>:<base plan>`; the part before the
 colon is what counts. Put all six in one RevenueCat offering marked current.

@@ -469,6 +469,20 @@ export const en = {
     week: '1 week',
   },
 
+  // Plans (C03). The rows are the deck's. The total and the renewal are ours: the deck shows neither.
+  plans: {
+    length: 'Plan length',
+    term: { week: '1 week', month: '1 month', quarter: '3 months' },
+    perWeek: (price: string) => `${price}/wk`,
+    perWeekSpoken: (price: string) => `${price} per week`,
+    save: (percent: number) => `Save ${percent}%`,
+    unavailable: 'Not available right now',
+    total: (price: string) => `Total today: ${price}`,
+    every: { week: 'every week', month: 'every month', quarter: 'every 3 months' },
+    renews: (price: string, every: string, date: string) =>
+      `Renews at ${price} ${every}, starting ${date}, until you cancel.`,
+  },
+
   // A limit reached (B05). The deck's words; it has no title for rewinds and SuperLikes, so its one
   // sentence about each is split over the two lines, with when they come back.
   limits: {
