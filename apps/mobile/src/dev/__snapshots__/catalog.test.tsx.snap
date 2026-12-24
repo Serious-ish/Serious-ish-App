@@ -12035,6 +12035,1701 @@ exports[`dark theme Navigation › Tab bar with counts 1`] = `
 </View>
 `;
 
+exports[`dark theme Plan lengths › Loading 1`] = `
+<View
+  style={
+    {
+      "flex": 1,
+    }
+  }
+>
+  <RNCSafeAreaProvider
+    onInsetsChange={[Function]}
+    style={
+      [
+        {
+          "flex": 1,
+        },
+        undefined,
+      ]
+    }
+  >
+    <View>
+      <View
+        accessibilityLabel="Plan length"
+        accessibilityRole="radiogroup"
+        style={
+          {
+            "gap": 8,
+          }
+        }
+      >
+        <View
+          accessibilityLabel="1 week, Loading"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": true,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 18,
+                "flexDirection": "row",
+                "gap": 12,
+                "minHeight": 52,
+                "paddingHorizontal": 16,
+              },
+              {
+                "backgroundColor": "rgba(48,34,33,.62)",
+                "borderColor": "rgba(255,255,255,.14)",
+                "borderWidth": 1,
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 9,
+                  "height": 18,
+                  "width": 18,
+                },
+                {
+                  "borderColor": "#3D3333",
+                  "borderWidth": 1.5,
+                },
+              ]
+            }
+          />
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                undefined,
+                {
+                  "color": "#A59797",
+                },
+                {
+                  "flex": 1,
+                },
+              ]
+            }
+          >
+            1 week
+          </Text>
+          <View
+            accessibilityElementsHidden={true}
+            importantForAccessibility="no-hide-descendants"
+            style={
+              [
+                {
+                  "backgroundColor": "#2A2222",
+                  "borderRadius": 8,
+                  "height": 16,
+                  "width": 74,
+                },
+                {
+                  "backgroundColor": "#2A2222",
+                },
+              ]
+            }
+          />
+        </View>
+        <View
+          accessibilityLabel="1 month, Loading"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": true,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 18,
+                "flexDirection": "row",
+                "gap": 12,
+                "minHeight": 52,
+                "paddingHorizontal": 16,
+              },
+              {
+                "backgroundColor": "rgba(48,34,33,.62)",
+                "borderColor": "rgba(255,255,255,.14)",
+                "borderWidth": 1,
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 9,
+                  "height": 18,
+                  "width": 18,
+                },
+                {
+                  "borderColor": "#3D3333",
+                  "borderWidth": 1.5,
+                },
+              ]
+            }
+          />
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                undefined,
+                {
+                  "color": "#A59797",
+                },
+                {
+                  "flex": 1,
+                },
+              ]
+            }
+          >
+            1 month
+          </Text>
+          <View
+            accessibilityElementsHidden={true}
+            importantForAccessibility="no-hide-descendants"
+            style={
+              [
+                {
+                  "backgroundColor": "#2A2222",
+                  "borderRadius": 8,
+                  "height": 16,
+                  "width": 74,
+                },
+                {
+                  "backgroundColor": "#2A2222",
+                },
+              ]
+            }
+          />
+        </View>
+        <View
+          accessibilityLabel="3 months, Loading"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": true,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 18,
+                "flexDirection": "row",
+                "gap": 12,
+                "minHeight": 52,
+                "paddingHorizontal": 16,
+              },
+              {
+                "backgroundColor": "rgba(48,34,33,.62)",
+                "borderColor": "rgba(255,255,255,.14)",
+                "borderWidth": 1,
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 9,
+                  "height": 18,
+                  "width": 18,
+                },
+                {
+                  "borderColor": "#3D3333",
+                  "borderWidth": 1.5,
+                },
+              ]
+            }
+          />
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                undefined,
+                {
+                  "color": "#A59797",
+                },
+                {
+                  "flex": 1,
+                },
+              ]
+            }
+          >
+            3 months
+          </Text>
+          <View
+            accessibilityElementsHidden={true}
+            importantForAccessibility="no-hide-descendants"
+            style={
+              [
+                {
+                  "backgroundColor": "#2A2222",
+                  "borderRadius": 8,
+                  "height": 16,
+                  "width": 74,
+                },
+                {
+                  "backgroundColor": "#2A2222",
+                },
+              ]
+            }
+          />
+        </View>
+      </View>
+    </View>
+  </RNCSafeAreaProvider>
+</View>
+`;
+
+exports[`dark theme Plan lengths › None on sale 1`] = `
+<View
+  style={
+    {
+      "flex": 1,
+    }
+  }
+>
+  <RNCSafeAreaProvider
+    onInsetsChange={[Function]}
+    style={
+      [
+        {
+          "flex": 1,
+        },
+        undefined,
+      ]
+    }
+  >
+    <View>
+      <View
+        accessibilityLabel="Plan length"
+        accessibilityRole="radiogroup"
+        style={
+          {
+            "gap": 8,
+          }
+        }
+      >
+        <View
+          accessibilityLabel="1 week, Not available right now"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": true,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 18,
+                "flexDirection": "row",
+                "gap": 12,
+                "minHeight": 52,
+                "paddingHorizontal": 16,
+              },
+              {
+                "backgroundColor": "rgba(48,34,33,.62)",
+                "borderColor": "rgba(255,255,255,.14)",
+                "borderWidth": 1,
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 9,
+                  "height": 18,
+                  "width": 18,
+                },
+                {
+                  "borderColor": "#3D3333",
+                  "borderWidth": 1.5,
+                },
+              ]
+            }
+          />
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                undefined,
+                {
+                  "color": "#A59797",
+                },
+                {
+                  "flex": 1,
+                },
+              ]
+            }
+          >
+            1 week
+          </Text>
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_400Regular",
+                  "fontSize": 12.5,
+                  "lineHeight": 18.125,
+                },
+                undefined,
+                {
+                  "color": "#A59797",
+                },
+                undefined,
+              ]
+            }
+          >
+            Not available right now
+          </Text>
+        </View>
+        <View
+          accessibilityLabel="1 month, Not available right now"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": true,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 18,
+                "flexDirection": "row",
+                "gap": 12,
+                "minHeight": 52,
+                "paddingHorizontal": 16,
+              },
+              {
+                "backgroundColor": "rgba(48,34,33,.62)",
+                "borderColor": "rgba(255,255,255,.14)",
+                "borderWidth": 1,
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 9,
+                  "height": 18,
+                  "width": 18,
+                },
+                {
+                  "borderColor": "#3D3333",
+                  "borderWidth": 1.5,
+                },
+              ]
+            }
+          />
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                undefined,
+                {
+                  "color": "#A59797",
+                },
+                {
+                  "flex": 1,
+                },
+              ]
+            }
+          >
+            1 month
+          </Text>
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_400Regular",
+                  "fontSize": 12.5,
+                  "lineHeight": 18.125,
+                },
+                undefined,
+                {
+                  "color": "#A59797",
+                },
+                undefined,
+              ]
+            }
+          >
+            Not available right now
+          </Text>
+        </View>
+        <View
+          accessibilityLabel="3 months, Not available right now"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": true,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 18,
+                "flexDirection": "row",
+                "gap": 12,
+                "minHeight": 52,
+                "paddingHorizontal": 16,
+              },
+              {
+                "backgroundColor": "rgba(48,34,33,.62)",
+                "borderColor": "rgba(255,255,255,.14)",
+                "borderWidth": 1,
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 9,
+                  "height": 18,
+                  "width": 18,
+                },
+                {
+                  "borderColor": "#3D3333",
+                  "borderWidth": 1.5,
+                },
+              ]
+            }
+          />
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                undefined,
+                {
+                  "color": "#A59797",
+                },
+                {
+                  "flex": 1,
+                },
+              ]
+            }
+          >
+            3 months
+          </Text>
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_400Regular",
+                  "fontSize": 12.5,
+                  "lineHeight": 18.125,
+                },
+                undefined,
+                {
+                  "color": "#A59797",
+                },
+                undefined,
+              ]
+            }
+          >
+            Not available right now
+          </Text>
+        </View>
+      </View>
+    </View>
+  </RNCSafeAreaProvider>
+</View>
+`;
+
+exports[`dark theme Plan lengths › On sale 1`] = `
+<View
+  style={
+    {
+      "flex": 1,
+    }
+  }
+>
+  <RNCSafeAreaProvider
+    onInsetsChange={[Function]}
+    style={
+      [
+        {
+          "flex": 1,
+        },
+        undefined,
+      ]
+    }
+  >
+    <View>
+      <View
+        accessibilityLabel="Plan length"
+        accessibilityRole="radiogroup"
+        style={
+          {
+            "gap": 8,
+          }
+        }
+      >
+        <View
+          accessibilityLabel="1 week, $35.99"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 18,
+                "flexDirection": "row",
+                "gap": 12,
+                "minHeight": 52,
+                "paddingHorizontal": 16,
+              },
+              {
+                "backgroundColor": "rgba(48,34,33,.62)",
+                "borderColor": "rgba(255,255,255,.14)",
+                "borderWidth": 1,
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 9,
+                  "height": 18,
+                  "width": 18,
+                },
+                {
+                  "borderColor": "#A59797",
+                  "borderWidth": 1.5,
+                },
+              ]
+            }
+          />
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                undefined,
+                {
+                  "color": "#F3F1F1",
+                },
+                {
+                  "flex": 1,
+                },
+              ]
+            }
+          >
+            1 week
+          </Text>
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Sora_600SemiBold",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                {
+                  "transform": [
+                    {
+                      "translateY": 0.4350000000000005,
+                    },
+                  ],
+                },
+                {
+                  "color": "#F3F1F1",
+                },
+                {
+                  "minWidth": 74,
+                  "textAlign": "right",
+                },
+              ]
+            }
+          >
+            $35.99
+          </Text>
+        </View>
+        <View
+          accessibilityLabel="1 month, $15.99 per week, Save 56%"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 18,
+                "flexDirection": "row",
+                "gap": 12,
+                "minHeight": 52,
+                "paddingHorizontal": 16,
+              },
+              {
+                "backgroundColor": "rgba(48,34,33,.62)",
+                "borderColor": "rgba(255,255,255,.14)",
+                "borderWidth": 1,
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 9,
+                  "height": 18,
+                  "width": 18,
+                },
+                {
+                  "borderColor": "#A59797",
+                  "borderWidth": 1.5,
+                },
+              ]
+            }
+          />
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                undefined,
+                {
+                  "color": "#F3F1F1",
+                },
+                {
+                  "flex": 1,
+                },
+              ]
+            }
+          >
+            1 month
+          </Text>
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 11,
+                  "justifyContent": "center",
+                  "minHeight": 22,
+                  "paddingHorizontal": 8,
+                },
+                {
+                  "backgroundColor": "#302221",
+                },
+              ]
+            }
+          >
+            <Text
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.2}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_600SemiBold",
+                    "fontSize": 10.5,
+                    "letterSpacing": 0.21,
+                    "lineHeight": 22,
+                  },
+                  undefined,
+                  {
+                    "color": "#E58A89",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Save 56%
+            </Text>
+          </View>
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Sora_600SemiBold",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                {
+                  "transform": [
+                    {
+                      "translateY": 0.4350000000000005,
+                    },
+                  ],
+                },
+                {
+                  "color": "#F3F1F1",
+                },
+                {
+                  "minWidth": 74,
+                  "textAlign": "right",
+                },
+              ]
+            }
+          >
+            $15.99/wk
+          </Text>
+        </View>
+        <View
+          accessibilityLabel="3 months, $10.99 per week, Save 69%"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": true,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 18,
+                "flexDirection": "row",
+                "gap": 12,
+                "minHeight": 52,
+                "paddingHorizontal": 16,
+              },
+              {
+                "backgroundColor": "#141010",
+                "borderColor": "#F3F1F1",
+                "borderWidth": 1.5,
+                "boxShadow": "0 8px 22px rgba(54,22,22,.12)",
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 9,
+                  "height": 18,
+                  "width": 18,
+                },
+                {
+                  "borderColor": "#F3F1F1",
+                  "borderWidth": 5.5,
+                },
+              ]
+            }
+          />
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                undefined,
+                {
+                  "color": "#F3F1F1",
+                },
+                {
+                  "flex": 1,
+                },
+              ]
+            }
+          >
+            3 months
+          </Text>
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 11,
+                  "justifyContent": "center",
+                  "minHeight": 22,
+                  "paddingHorizontal": 8,
+                },
+                {
+                  "backgroundColor": "#302221",
+                },
+              ]
+            }
+          >
+            <Text
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.2}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_600SemiBold",
+                    "fontSize": 10.5,
+                    "letterSpacing": 0.21,
+                    "lineHeight": 22,
+                  },
+                  undefined,
+                  {
+                    "color": "#E58A89",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Save 69%
+            </Text>
+          </View>
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Sora_600SemiBold",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                {
+                  "transform": [
+                    {
+                      "translateY": 0.4350000000000005,
+                    },
+                  ],
+                },
+                {
+                  "color": "#F3F1F1",
+                },
+                {
+                  "minWidth": 74,
+                  "textAlign": "right",
+                },
+              ]
+            }
+          >
+            $10.99/wk
+          </Text>
+        </View>
+      </View>
+      <View
+        accessibilityLiveRegion="polite"
+        accessible={true}
+        style={
+          {
+            "gap": 4,
+            "marginTop": 16,
+          }
+        }
+      >
+        <Text
+          lineBreakStrategyIOS="push-out"
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_500Medium",
+                "fontSize": 14.5,
+                "lineHeight": 17.4,
+              },
+              undefined,
+              {
+                "color": "#F3F1F1",
+              },
+              {
+                "textAlign": "center",
+              },
+            ]
+          }
+        >
+          Total today: $142.99, plus any tax
+        </Text>
+        <Text
+          lineBreakStrategyIOS="push-out"
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_400Regular",
+                "fontSize": 12.5,
+                "lineHeight": 18.125,
+              },
+              undefined,
+              {
+                "color": "#A59797",
+              },
+              {
+                "textAlign": "center",
+              },
+            ]
+          }
+        >
+          Renews at $142.99 every 3 months, starting March 24, 2027, until you cancel.
+        </Text>
+      </View>
+    </View>
+  </RNCSafeAreaProvider>
+</View>
+`;
+
+exports[`dark theme Plan lengths › One not on sale 1`] = `
+<View
+  style={
+    {
+      "flex": 1,
+    }
+  }
+>
+  <RNCSafeAreaProvider
+    onInsetsChange={[Function]}
+    style={
+      [
+        {
+          "flex": 1,
+        },
+        undefined,
+      ]
+    }
+  >
+    <View>
+      <View
+        accessibilityLabel="Plan length"
+        accessibilityRole="radiogroup"
+        style={
+          {
+            "gap": 8,
+          }
+        }
+      >
+        <View
+          accessibilityLabel="1 week, $35.99"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 18,
+                "flexDirection": "row",
+                "gap": 12,
+                "minHeight": 52,
+                "paddingHorizontal": 16,
+              },
+              {
+                "backgroundColor": "rgba(48,34,33,.62)",
+                "borderColor": "rgba(255,255,255,.14)",
+                "borderWidth": 1,
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 9,
+                  "height": 18,
+                  "width": 18,
+                },
+                {
+                  "borderColor": "#A59797",
+                  "borderWidth": 1.5,
+                },
+              ]
+            }
+          />
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                undefined,
+                {
+                  "color": "#F3F1F1",
+                },
+                {
+                  "flex": 1,
+                },
+              ]
+            }
+          >
+            1 week
+          </Text>
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Sora_600SemiBold",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                {
+                  "transform": [
+                    {
+                      "translateY": 0.4350000000000005,
+                    },
+                  ],
+                },
+                {
+                  "color": "#F3F1F1",
+                },
+                {
+                  "minWidth": 74,
+                  "textAlign": "right",
+                },
+              ]
+            }
+          >
+            $35.99
+          </Text>
+        </View>
+        <View
+          accessibilityLabel="1 month, $15.99 per week, Save 56%"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": true,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 18,
+                "flexDirection": "row",
+                "gap": 12,
+                "minHeight": 52,
+                "paddingHorizontal": 16,
+              },
+              {
+                "backgroundColor": "#141010",
+                "borderColor": "#F3F1F1",
+                "borderWidth": 1.5,
+                "boxShadow": "0 8px 22px rgba(54,22,22,.12)",
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 9,
+                  "height": 18,
+                  "width": 18,
+                },
+                {
+                  "borderColor": "#F3F1F1",
+                  "borderWidth": 5.5,
+                },
+              ]
+            }
+          />
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                undefined,
+                {
+                  "color": "#F3F1F1",
+                },
+                {
+                  "flex": 1,
+                },
+              ]
+            }
+          >
+            1 month
+          </Text>
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 11,
+                  "justifyContent": "center",
+                  "minHeight": 22,
+                  "paddingHorizontal": 8,
+                },
+                {
+                  "backgroundColor": "#302221",
+                },
+              ]
+            }
+          >
+            <Text
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.2}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_600SemiBold",
+                    "fontSize": 10.5,
+                    "letterSpacing": 0.21,
+                    "lineHeight": 22,
+                  },
+                  undefined,
+                  {
+                    "color": "#E58A89",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Save 56%
+            </Text>
+          </View>
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Sora_600SemiBold",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                {
+                  "transform": [
+                    {
+                      "translateY": 0.4350000000000005,
+                    },
+                  ],
+                },
+                {
+                  "color": "#F3F1F1",
+                },
+                {
+                  "minWidth": 74,
+                  "textAlign": "right",
+                },
+              ]
+            }
+          >
+            $15.99/wk
+          </Text>
+        </View>
+        <View
+          accessibilityLabel="3 months, Not available right now"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": true,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 18,
+                "flexDirection": "row",
+                "gap": 12,
+                "minHeight": 52,
+                "paddingHorizontal": 16,
+              },
+              {
+                "backgroundColor": "rgba(48,34,33,.62)",
+                "borderColor": "rgba(255,255,255,.14)",
+                "borderWidth": 1,
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 9,
+                  "height": 18,
+                  "width": 18,
+                },
+                {
+                  "borderColor": "#3D3333",
+                  "borderWidth": 1.5,
+                },
+              ]
+            }
+          />
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                undefined,
+                {
+                  "color": "#A59797",
+                },
+                {
+                  "flex": 1,
+                },
+              ]
+            }
+          >
+            3 months
+          </Text>
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_400Regular",
+                  "fontSize": 12.5,
+                  "lineHeight": 18.125,
+                },
+                undefined,
+                {
+                  "color": "#A59797",
+                },
+                undefined,
+              ]
+            }
+          >
+            Not available right now
+          </Text>
+        </View>
+      </View>
+      <View
+        accessibilityLiveRegion="polite"
+        accessible={true}
+        style={
+          {
+            "gap": 4,
+            "marginTop": 16,
+          }
+        }
+      >
+        <Text
+          lineBreakStrategyIOS="push-out"
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_500Medium",
+                "fontSize": 14.5,
+                "lineHeight": 17.4,
+              },
+              undefined,
+              {
+                "color": "#F3F1F1",
+              },
+              {
+                "textAlign": "center",
+              },
+            ]
+          }
+        >
+          Total today: $69.99, plus any tax
+        </Text>
+        <Text
+          lineBreakStrategyIOS="push-out"
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_400Regular",
+                "fontSize": 12.5,
+                "lineHeight": 18.125,
+              },
+              undefined,
+              {
+                "color": "#A59797",
+              },
+              {
+                "textAlign": "center",
+              },
+            ]
+          }
+        >
+          Renews at $69.99 every month, starting January 24, 2027, until you cancel.
+        </Text>
+      </View>
+    </View>
+  </RNCSafeAreaProvider>
+</View>
+`;
+
 exports[`dark theme Progress › Continuous 1`] = `
 <View
   style={
@@ -27323,6 +29018,1701 @@ exports[`light theme Navigation › Tab bar with counts 1`] = `
             }
           />
         </View>
+      </View>
+    </View>
+  </RNCSafeAreaProvider>
+</View>
+`;
+
+exports[`light theme Plan lengths › Loading 1`] = `
+<View
+  style={
+    {
+      "flex": 1,
+    }
+  }
+>
+  <RNCSafeAreaProvider
+    onInsetsChange={[Function]}
+    style={
+      [
+        {
+          "flex": 1,
+        },
+        undefined,
+      ]
+    }
+  >
+    <View>
+      <View
+        accessibilityLabel="Plan length"
+        accessibilityRole="radiogroup"
+        style={
+          {
+            "gap": 8,
+          }
+        }
+      >
+        <View
+          accessibilityLabel="1 week, Loading"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": true,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 18,
+                "flexDirection": "row",
+                "gap": 12,
+                "minHeight": 52,
+                "paddingHorizontal": 16,
+              },
+              {
+                "backgroundColor": "rgba(251,244,244,.86)",
+                "borderColor": "rgba(54,22,22,.14)",
+                "borderWidth": 1,
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 9,
+                  "height": 18,
+                  "width": 18,
+                },
+                {
+                  "borderColor": "#E9D2D2",
+                  "borderWidth": 1.5,
+                },
+              ]
+            }
+          />
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                undefined,
+                {
+                  "color": "#886363",
+                },
+                {
+                  "flex": 1,
+                },
+              ]
+            }
+          >
+            1 week
+          </Text>
+          <View
+            accessibilityElementsHidden={true}
+            importantForAccessibility="no-hide-descendants"
+            style={
+              [
+                {
+                  "backgroundColor": "#F1DDDD",
+                  "borderRadius": 8,
+                  "height": 16,
+                  "width": 74,
+                },
+                {
+                  "backgroundColor": "#F1DDDD",
+                },
+              ]
+            }
+          />
+        </View>
+        <View
+          accessibilityLabel="1 month, Loading"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": true,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 18,
+                "flexDirection": "row",
+                "gap": 12,
+                "minHeight": 52,
+                "paddingHorizontal": 16,
+              },
+              {
+                "backgroundColor": "rgba(251,244,244,.86)",
+                "borderColor": "rgba(54,22,22,.14)",
+                "borderWidth": 1,
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 9,
+                  "height": 18,
+                  "width": 18,
+                },
+                {
+                  "borderColor": "#E9D2D2",
+                  "borderWidth": 1.5,
+                },
+              ]
+            }
+          />
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                undefined,
+                {
+                  "color": "#886363",
+                },
+                {
+                  "flex": 1,
+                },
+              ]
+            }
+          >
+            1 month
+          </Text>
+          <View
+            accessibilityElementsHidden={true}
+            importantForAccessibility="no-hide-descendants"
+            style={
+              [
+                {
+                  "backgroundColor": "#F1DDDD",
+                  "borderRadius": 8,
+                  "height": 16,
+                  "width": 74,
+                },
+                {
+                  "backgroundColor": "#F1DDDD",
+                },
+              ]
+            }
+          />
+        </View>
+        <View
+          accessibilityLabel="3 months, Loading"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": true,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 18,
+                "flexDirection": "row",
+                "gap": 12,
+                "minHeight": 52,
+                "paddingHorizontal": 16,
+              },
+              {
+                "backgroundColor": "rgba(251,244,244,.86)",
+                "borderColor": "rgba(54,22,22,.14)",
+                "borderWidth": 1,
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 9,
+                  "height": 18,
+                  "width": 18,
+                },
+                {
+                  "borderColor": "#E9D2D2",
+                  "borderWidth": 1.5,
+                },
+              ]
+            }
+          />
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                undefined,
+                {
+                  "color": "#886363",
+                },
+                {
+                  "flex": 1,
+                },
+              ]
+            }
+          >
+            3 months
+          </Text>
+          <View
+            accessibilityElementsHidden={true}
+            importantForAccessibility="no-hide-descendants"
+            style={
+              [
+                {
+                  "backgroundColor": "#F1DDDD",
+                  "borderRadius": 8,
+                  "height": 16,
+                  "width": 74,
+                },
+                {
+                  "backgroundColor": "#F1DDDD",
+                },
+              ]
+            }
+          />
+        </View>
+      </View>
+    </View>
+  </RNCSafeAreaProvider>
+</View>
+`;
+
+exports[`light theme Plan lengths › None on sale 1`] = `
+<View
+  style={
+    {
+      "flex": 1,
+    }
+  }
+>
+  <RNCSafeAreaProvider
+    onInsetsChange={[Function]}
+    style={
+      [
+        {
+          "flex": 1,
+        },
+        undefined,
+      ]
+    }
+  >
+    <View>
+      <View
+        accessibilityLabel="Plan length"
+        accessibilityRole="radiogroup"
+        style={
+          {
+            "gap": 8,
+          }
+        }
+      >
+        <View
+          accessibilityLabel="1 week, Not available right now"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": true,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 18,
+                "flexDirection": "row",
+                "gap": 12,
+                "minHeight": 52,
+                "paddingHorizontal": 16,
+              },
+              {
+                "backgroundColor": "rgba(251,244,244,.86)",
+                "borderColor": "rgba(54,22,22,.14)",
+                "borderWidth": 1,
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 9,
+                  "height": 18,
+                  "width": 18,
+                },
+                {
+                  "borderColor": "#E9D2D2",
+                  "borderWidth": 1.5,
+                },
+              ]
+            }
+          />
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                undefined,
+                {
+                  "color": "#886363",
+                },
+                {
+                  "flex": 1,
+                },
+              ]
+            }
+          >
+            1 week
+          </Text>
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_400Regular",
+                  "fontSize": 12.5,
+                  "lineHeight": 18.125,
+                },
+                undefined,
+                {
+                  "color": "#886363",
+                },
+                undefined,
+              ]
+            }
+          >
+            Not available right now
+          </Text>
+        </View>
+        <View
+          accessibilityLabel="1 month, Not available right now"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": true,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 18,
+                "flexDirection": "row",
+                "gap": 12,
+                "minHeight": 52,
+                "paddingHorizontal": 16,
+              },
+              {
+                "backgroundColor": "rgba(251,244,244,.86)",
+                "borderColor": "rgba(54,22,22,.14)",
+                "borderWidth": 1,
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 9,
+                  "height": 18,
+                  "width": 18,
+                },
+                {
+                  "borderColor": "#E9D2D2",
+                  "borderWidth": 1.5,
+                },
+              ]
+            }
+          />
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                undefined,
+                {
+                  "color": "#886363",
+                },
+                {
+                  "flex": 1,
+                },
+              ]
+            }
+          >
+            1 month
+          </Text>
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_400Regular",
+                  "fontSize": 12.5,
+                  "lineHeight": 18.125,
+                },
+                undefined,
+                {
+                  "color": "#886363",
+                },
+                undefined,
+              ]
+            }
+          >
+            Not available right now
+          </Text>
+        </View>
+        <View
+          accessibilityLabel="3 months, Not available right now"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": true,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 18,
+                "flexDirection": "row",
+                "gap": 12,
+                "minHeight": 52,
+                "paddingHorizontal": 16,
+              },
+              {
+                "backgroundColor": "rgba(251,244,244,.86)",
+                "borderColor": "rgba(54,22,22,.14)",
+                "borderWidth": 1,
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 9,
+                  "height": 18,
+                  "width": 18,
+                },
+                {
+                  "borderColor": "#E9D2D2",
+                  "borderWidth": 1.5,
+                },
+              ]
+            }
+          />
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                undefined,
+                {
+                  "color": "#886363",
+                },
+                {
+                  "flex": 1,
+                },
+              ]
+            }
+          >
+            3 months
+          </Text>
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_400Regular",
+                  "fontSize": 12.5,
+                  "lineHeight": 18.125,
+                },
+                undefined,
+                {
+                  "color": "#886363",
+                },
+                undefined,
+              ]
+            }
+          >
+            Not available right now
+          </Text>
+        </View>
+      </View>
+    </View>
+  </RNCSafeAreaProvider>
+</View>
+`;
+
+exports[`light theme Plan lengths › On sale 1`] = `
+<View
+  style={
+    {
+      "flex": 1,
+    }
+  }
+>
+  <RNCSafeAreaProvider
+    onInsetsChange={[Function]}
+    style={
+      [
+        {
+          "flex": 1,
+        },
+        undefined,
+      ]
+    }
+  >
+    <View>
+      <View
+        accessibilityLabel="Plan length"
+        accessibilityRole="radiogroup"
+        style={
+          {
+            "gap": 8,
+          }
+        }
+      >
+        <View
+          accessibilityLabel="1 week, $35.99"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 18,
+                "flexDirection": "row",
+                "gap": 12,
+                "minHeight": 52,
+                "paddingHorizontal": 16,
+              },
+              {
+                "backgroundColor": "rgba(251,244,244,.86)",
+                "borderColor": "rgba(54,22,22,.14)",
+                "borderWidth": 1,
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 9,
+                  "height": 18,
+                  "width": 18,
+                },
+                {
+                  "borderColor": "#886363",
+                  "borderWidth": 1.5,
+                },
+              ]
+            }
+          />
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                undefined,
+                {
+                  "color": "#361616",
+                },
+                {
+                  "flex": 1,
+                },
+              ]
+            }
+          >
+            1 week
+          </Text>
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Sora_600SemiBold",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                {
+                  "transform": [
+                    {
+                      "translateY": 0.4350000000000005,
+                    },
+                  ],
+                },
+                {
+                  "color": "#361616",
+                },
+                {
+                  "minWidth": 74,
+                  "textAlign": "right",
+                },
+              ]
+            }
+          >
+            $35.99
+          </Text>
+        </View>
+        <View
+          accessibilityLabel="1 month, $15.99 per week, Save 56%"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 18,
+                "flexDirection": "row",
+                "gap": 12,
+                "minHeight": 52,
+                "paddingHorizontal": 16,
+              },
+              {
+                "backgroundColor": "rgba(251,244,244,.86)",
+                "borderColor": "rgba(54,22,22,.14)",
+                "borderWidth": 1,
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 9,
+                  "height": 18,
+                  "width": 18,
+                },
+                {
+                  "borderColor": "#886363",
+                  "borderWidth": 1.5,
+                },
+              ]
+            }
+          />
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                undefined,
+                {
+                  "color": "#361616",
+                },
+                {
+                  "flex": 1,
+                },
+              ]
+            }
+          >
+            1 month
+          </Text>
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 11,
+                  "justifyContent": "center",
+                  "minHeight": 22,
+                  "paddingHorizontal": 8,
+                },
+                {
+                  "backgroundColor": "#F5D8D5",
+                },
+              ]
+            }
+          >
+            <Text
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.2}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_600SemiBold",
+                    "fontSize": 10.5,
+                    "letterSpacing": 0.21,
+                    "lineHeight": 22,
+                  },
+                  undefined,
+                  {
+                    "color": "#A62625",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Save 56%
+            </Text>
+          </View>
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Sora_600SemiBold",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                {
+                  "transform": [
+                    {
+                      "translateY": 0.4350000000000005,
+                    },
+                  ],
+                },
+                {
+                  "color": "#361616",
+                },
+                {
+                  "minWidth": 74,
+                  "textAlign": "right",
+                },
+              ]
+            }
+          >
+            $15.99/wk
+          </Text>
+        </View>
+        <View
+          accessibilityLabel="3 months, $10.99 per week, Save 69%"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": true,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 18,
+                "flexDirection": "row",
+                "gap": 12,
+                "minHeight": 52,
+                "paddingHorizontal": 16,
+              },
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#361616",
+                "borderWidth": 1.5,
+                "boxShadow": "0 8px 22px rgba(54,22,22,.12)",
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 9,
+                  "height": 18,
+                  "width": 18,
+                },
+                {
+                  "borderColor": "#361616",
+                  "borderWidth": 5.5,
+                },
+              ]
+            }
+          />
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                undefined,
+                {
+                  "color": "#361616",
+                },
+                {
+                  "flex": 1,
+                },
+              ]
+            }
+          >
+            3 months
+          </Text>
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 11,
+                  "justifyContent": "center",
+                  "minHeight": 22,
+                  "paddingHorizontal": 8,
+                },
+                {
+                  "backgroundColor": "#F5D8D5",
+                },
+              ]
+            }
+          >
+            <Text
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.2}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_600SemiBold",
+                    "fontSize": 10.5,
+                    "letterSpacing": 0.21,
+                    "lineHeight": 22,
+                  },
+                  undefined,
+                  {
+                    "color": "#A62625",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Save 69%
+            </Text>
+          </View>
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Sora_600SemiBold",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                {
+                  "transform": [
+                    {
+                      "translateY": 0.4350000000000005,
+                    },
+                  ],
+                },
+                {
+                  "color": "#361616",
+                },
+                {
+                  "minWidth": 74,
+                  "textAlign": "right",
+                },
+              ]
+            }
+          >
+            $10.99/wk
+          </Text>
+        </View>
+      </View>
+      <View
+        accessibilityLiveRegion="polite"
+        accessible={true}
+        style={
+          {
+            "gap": 4,
+            "marginTop": 16,
+          }
+        }
+      >
+        <Text
+          lineBreakStrategyIOS="push-out"
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_500Medium",
+                "fontSize": 14.5,
+                "lineHeight": 17.4,
+              },
+              undefined,
+              {
+                "color": "#361616",
+              },
+              {
+                "textAlign": "center",
+              },
+            ]
+          }
+        >
+          Total today: $142.99, plus any tax
+        </Text>
+        <Text
+          lineBreakStrategyIOS="push-out"
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_400Regular",
+                "fontSize": 12.5,
+                "lineHeight": 18.125,
+              },
+              undefined,
+              {
+                "color": "#886363",
+              },
+              {
+                "textAlign": "center",
+              },
+            ]
+          }
+        >
+          Renews at $142.99 every 3 months, starting March 24, 2027, until you cancel.
+        </Text>
+      </View>
+    </View>
+  </RNCSafeAreaProvider>
+</View>
+`;
+
+exports[`light theme Plan lengths › One not on sale 1`] = `
+<View
+  style={
+    {
+      "flex": 1,
+    }
+  }
+>
+  <RNCSafeAreaProvider
+    onInsetsChange={[Function]}
+    style={
+      [
+        {
+          "flex": 1,
+        },
+        undefined,
+      ]
+    }
+  >
+    <View>
+      <View
+        accessibilityLabel="Plan length"
+        accessibilityRole="radiogroup"
+        style={
+          {
+            "gap": 8,
+          }
+        }
+      >
+        <View
+          accessibilityLabel="1 week, $35.99"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 18,
+                "flexDirection": "row",
+                "gap": 12,
+                "minHeight": 52,
+                "paddingHorizontal": 16,
+              },
+              {
+                "backgroundColor": "rgba(251,244,244,.86)",
+                "borderColor": "rgba(54,22,22,.14)",
+                "borderWidth": 1,
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 9,
+                  "height": 18,
+                  "width": 18,
+                },
+                {
+                  "borderColor": "#886363",
+                  "borderWidth": 1.5,
+                },
+              ]
+            }
+          />
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                undefined,
+                {
+                  "color": "#361616",
+                },
+                {
+                  "flex": 1,
+                },
+              ]
+            }
+          >
+            1 week
+          </Text>
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Sora_600SemiBold",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                {
+                  "transform": [
+                    {
+                      "translateY": 0.4350000000000005,
+                    },
+                  ],
+                },
+                {
+                  "color": "#361616",
+                },
+                {
+                  "minWidth": 74,
+                  "textAlign": "right",
+                },
+              ]
+            }
+          >
+            $35.99
+          </Text>
+        </View>
+        <View
+          accessibilityLabel="1 month, $15.99 per week, Save 56%"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": true,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 18,
+                "flexDirection": "row",
+                "gap": 12,
+                "minHeight": 52,
+                "paddingHorizontal": 16,
+              },
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#361616",
+                "borderWidth": 1.5,
+                "boxShadow": "0 8px 22px rgba(54,22,22,.12)",
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 9,
+                  "height": 18,
+                  "width": 18,
+                },
+                {
+                  "borderColor": "#361616",
+                  "borderWidth": 5.5,
+                },
+              ]
+            }
+          />
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                undefined,
+                {
+                  "color": "#361616",
+                },
+                {
+                  "flex": 1,
+                },
+              ]
+            }
+          >
+            1 month
+          </Text>
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 11,
+                  "justifyContent": "center",
+                  "minHeight": 22,
+                  "paddingHorizontal": 8,
+                },
+                {
+                  "backgroundColor": "#F5D8D5",
+                },
+              ]
+            }
+          >
+            <Text
+              lineBreakStrategyIOS="push-out"
+              maxFontSizeMultiplier={1.2}
+              style={
+                [
+                  {
+                    "fontFamily": "Outfit_600SemiBold",
+                    "fontSize": 10.5,
+                    "letterSpacing": 0.21,
+                    "lineHeight": 22,
+                  },
+                  undefined,
+                  {
+                    "color": "#A62625",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Save 56%
+            </Text>
+          </View>
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Sora_600SemiBold",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                {
+                  "transform": [
+                    {
+                      "translateY": 0.4350000000000005,
+                    },
+                  ],
+                },
+                {
+                  "color": "#361616",
+                },
+                {
+                  "minWidth": 74,
+                  "textAlign": "right",
+                },
+              ]
+            }
+          >
+            $15.99/wk
+          </Text>
+        </View>
+        <View
+          accessibilityLabel="3 months, Not available right now"
+          accessibilityRole="radio"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": false,
+              "disabled": true,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 18,
+                "flexDirection": "row",
+                "gap": 12,
+                "minHeight": 52,
+                "paddingHorizontal": 16,
+              },
+              {
+                "backgroundColor": "rgba(251,244,244,.86)",
+                "borderColor": "rgba(54,22,22,.14)",
+                "borderWidth": 1,
+              },
+            ]
+          }
+        >
+          <View
+            style={
+              [
+                {
+                  "borderRadius": 9,
+                  "height": 18,
+                  "width": 18,
+                },
+                {
+                  "borderColor": "#E9D2D2",
+                  "borderWidth": 1.5,
+                },
+              ]
+            }
+          />
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_500Medium",
+                  "fontSize": 14.5,
+                  "lineHeight": 17.4,
+                },
+                undefined,
+                {
+                  "color": "#886363",
+                },
+                {
+                  "flex": 1,
+                },
+              ]
+            }
+          >
+            3 months
+          </Text>
+          <Text
+            lineBreakStrategyIOS="push-out"
+            maxFontSizeMultiplier={1.4}
+            style={
+              [
+                {
+                  "fontFamily": "Outfit_400Regular",
+                  "fontSize": 12.5,
+                  "lineHeight": 18.125,
+                },
+                undefined,
+                {
+                  "color": "#886363",
+                },
+                undefined,
+              ]
+            }
+          >
+            Not available right now
+          </Text>
+        </View>
+      </View>
+      <View
+        accessibilityLiveRegion="polite"
+        accessible={true}
+        style={
+          {
+            "gap": 4,
+            "marginTop": 16,
+          }
+        }
+      >
+        <Text
+          lineBreakStrategyIOS="push-out"
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_500Medium",
+                "fontSize": 14.5,
+                "lineHeight": 17.4,
+              },
+              undefined,
+              {
+                "color": "#361616",
+              },
+              {
+                "textAlign": "center",
+              },
+            ]
+          }
+        >
+          Total today: $69.99, plus any tax
+        </Text>
+        <Text
+          lineBreakStrategyIOS="push-out"
+          maxFontSizeMultiplier={1.4}
+          style={
+            [
+              {
+                "fontFamily": "Outfit_400Regular",
+                "fontSize": 12.5,
+                "lineHeight": 18.125,
+              },
+              undefined,
+              {
+                "color": "#886363",
+              },
+              {
+                "textAlign": "center",
+              },
+            ]
+          }
+        >
+          Renews at $69.99 every month, starting January 24, 2027, until you cancel.
+        </Text>
       </View>
     </View>
   </RNCSafeAreaProvider>

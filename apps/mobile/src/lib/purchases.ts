@@ -19,24 +19,51 @@ import { usageKeys } from './usage';
 export type Tier = 'free' | 'spark' | 'elite';
 export type Term = 'week' | 'month' | 'quarter';
 
-// The six version-1 products, by the ID shared by both stores and RevenueCat. A Google product
-// arrives as "<product>:<base plan>". Kept in step with PRODUCTS in
-// supabase/functions/_shared/store-plan.ts.
-const PRODUCTS: Readonly<Record<string, { tier: Exclude<Tier, 'free'>; term: Term }>> = {
-  spark_week: { tier: 'spark', term: 'week' },
-  spark_month: { tier: 'spark', term: 'month' },
-  spark_quarter: { tier: 'spark', term: 'quarter' },
-  elite_week: { tier: 'elite', term: 'week' },
-  elite_month: { tier: 'elite', term: 'month' },
-  elite_quarter: { tier: 'elite', term: 'quarter' },
+type Product = {
+  tier: Exclude<Tier, 'free'>;
+  term: Term;
+  // The founder's prices in Canadian dollars, approved 2 November 2026 (PRD "Plan prices"): the
+  // weekly price members see, and the total the store's own price must be close to. The total is
+  // only compared with, never shown.
+  weekly: number;
+  total: number;
 };
+
+// The six version-1 products, by the ID shared by both stores and RevenueCat. A Google product
+// arrives as "<product>:<base plan>". IDs, plans and terms are kept in step with PRODUCTS in
+// supabase/functions/_shared/store-plan.ts.
+const PRODUCTS: Readonly<Record<string, Product>> = {
+  spark_week: { tier: 'spark', term: 'week', weekly: 14.99, total: 14.99 },
+  spark_month: { tier: 'spark', term: 'month', weekly: 8.99, total: 38.93 },
+  spark_quarter: { tier: 'spark', term: 'quarter', weekly: 6.99, total: 90.87 },
+  elite_week: { tier: 'elite', term: 'week', weekly: 35.99, total: 35.99 },
+  elite_month: { tier: 'elite', term: 'month', weekly: 15.99, total: 69.24 },
+  elite_quarter: { tier: 'elite', term: 'quarter', weekly: 10.99, total: 142.87 },
+};
+
+// The billing period the store must report for each term.
+const PERIODS: Readonly<Record<Term, readonly string[]>> = {
+  week: ['P1W', 'P7D'],
+  month: ['P1M'],
+  quarter: ['P3M'],
+};
+
+// Weeks in each period, as in the founder's prices (PRD "Plan prices"). RevenueCat's own price per
+// week counts a month as 4 weeks, so it isn't used.
+const WEEKS: Readonly<Record<Term, number>> = { week: 1, month: 4.33, quarter: 13 };
+
+// Stores only sell at set price points, so a month or three months may differ from the approved
+// total by up to a dollar. A week is a price point of its own and must match.
+const PRICE_POINT_GAP = 1;
 
 export type PlanOption = {
   tier: Exclude<Tier, 'free'>;
   term: Term;
-  // The store's own price text, in the member's currency and format (PRD F5: the price shown is
-  // the store's).
+  // What the store charges each period: its own text, in the member's currency and format.
   price: string;
+  // The price per week, as text and as a number (for the "Save" tags).
+  weekly: string;
+  weeklyAmount: number;
   pkg: PurchasesPackage;
 };
 
@@ -92,14 +119,39 @@ export async function stopPurchases(): Promise<void> {
   }
 }
 
-// What is on sale now, from the store, for the plans screen (FT-059).
+// What is on sale now, from the store, for the plans screen (FT-059). A plan missing here can't be
+// bought: the store doesn't have it, or has it other than as approved. Its row is disabled.
 export async function loadPlanOptions(): Promise<PlanOption[]> {
   if (!(await ready())) return [];
   const offerings = await Purchases.getOfferings();
-  return (offerings.current?.availablePackages ?? []).flatMap((pkg) => {
-    const product = PRODUCTS[pkg.product.identifier.split(':')[0] ?? ''];
-    return product ? [{ ...product, price: pkg.product.priceString, pkg }] : [];
-  });
+  return (offerings.current?.availablePackages ?? []).flatMap((pkg) => optionFor(pkg) ?? []);
+}
+
+function optionFor(pkg: PurchasesPackage): PlanOption | null {
+  const store = pkg.product;
+  const product = PRODUCTS[baseId(store.identifier)];
+  if (!product) return null;
+  const { tier, term, weekly, total } = product;
+  // A wrong length would show a wrong renewal, and no trial or starter price is approved.
+  if (!PERIODS[term].includes(store.subscriptionPeriod ?? '') || store.introPrice) return null;
+  const option = { tier, term, price: store.priceString, pkg };
+
+  // The founder's list is in Canadian dollars. A store account from elsewhere (App Review's, say)
+  // is charged in its own currency, so its weekly price is worked out from the store's price.
+  if (store.currencyCode !== 'CAD') {
+    if (term === 'week') return { ...option, weekly: store.priceString, weeklyAmount: store.price };
+    const weeklyAmount = store.price / WEEKS[term];
+    const money = new Intl.NumberFormat(undefined, {
+      style: 'currency',
+      currency: store.currencyCode,
+    });
+    return { ...option, weekly: money.format(weeklyAmount), weeklyAmount };
+  }
+
+  // PRD F3: a price that doesn't match what was approved can't be bought.
+  const allowed = term === 'week' ? 0.001 : PRICE_POINT_GAP;
+  if (Math.abs(store.price - total) > allowed) return null;
+  return { ...option, weekly: `$${weekly.toFixed(2)}`, weeklyAmount: weekly };
 }
 
 const synced = z.object({ tier: z.enum(['free', 'spark', 'elite']) });

@@ -34,7 +34,9 @@ import { TabBar, type Tab } from '@/components/ui/TabBar';
 import { Text } from '@/components/ui/Text';
 import { TextField } from '@/components/ui/TextField';
 import { Toast } from '@/components/ui/Toast';
+import { firstTerm, PlanTerms } from '@/features/plans/PlanTerms';
 import { en } from '@/i18n/en';
+import type { PlanOption, Term } from '@/lib/purchases';
 import { useTheme } from '@/theme/useTheme';
 
 // Every component state from Frontend Specification section 05, in one list. The gallery screen
@@ -55,6 +57,33 @@ const tabs = (badges: Record<string, number> = {}): Tab[] =>
     { name: 'events', label: 'Events', icon: CalendarBlankIcon },
     { name: 'profile', label: 'Profile', icon: UserIcon },
   ].map((tab) => ({ ...tab, badge: badges[tab.name] }));
+
+// Sample store prices, near the approved totals.
+const plan = (term: Term, price: string, weeklyAmount: number): PlanOption => ({
+  tier: 'elite',
+  term,
+  price,
+  weekly: `$${weeklyAmount}`,
+  weeklyAmount,
+  pkg: {} as PlanOption['pkg'],
+});
+const elite = [
+  plan('week', '$35.99', 35.99),
+  plan('month', '$69.99', 15.99),
+  plan('quarter', '$142.99', 10.99),
+];
+
+function Lengths({ options }: { options?: PlanOption[] }) {
+  const [chosen, setChosen] = useState(firstTerm(options ?? []));
+  return (
+    <PlanTerms
+      options={options}
+      chosen={chosen}
+      onChoose={setChosen}
+      today={new Date(2026, 11, 24)}
+    />
+  );
+}
 
 function Field(
   props: Omit<Parameters<typeof TextField>[0], 'value' | 'onChangeText'> & { initial?: string },
@@ -323,6 +352,16 @@ export const catalog: Section[] = [
       },
       { name: 'Count', render: () => <CountBadge count={3} /> },
       { name: 'Count over 9', render: () => <CountBadge count={12} /> },
+    ],
+  },
+  {
+    title: 'Plan lengths',
+    wide: true,
+    demos: [
+      { name: 'On sale', render: () => <Lengths options={elite} /> },
+      { name: 'One not on sale', render: () => <Lengths options={elite.slice(0, 2)} /> },
+      { name: 'None on sale', render: () => <Lengths options={[]} /> },
+      { name: 'Loading', render: () => <Lengths /> },
     ],
   },
   {

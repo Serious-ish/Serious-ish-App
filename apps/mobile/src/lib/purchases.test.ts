@@ -17,13 +17,30 @@ jest.mock('@/config/env', () => ({
 jest.mock('./api', () => ({ ...jest.requireActual('./api'), edge: jest.fn() }));
 
 const member = '00000000-0000-4000-8000-000000000001';
-const pkg = (identifier: string, priceString: string) =>
-  ({ identifier: `$rc_${identifier}`, product: { identifier, priceString } }) as never;
+const pkg = (identifier: string, priceString: string, product: object = {}) =>
+  ({
+    identifier: `$rc_${identifier}`,
+    product: {
+      identifier,
+      priceString,
+      price: Number(priceString.replace(/[^0-9.]/g, '')),
+      currencyCode: 'CAD',
+      subscriptionPeriod: /_week/.test(identifier)
+        ? 'P1W'
+        : /_month/.test(identifier)
+          ? 'P1M'
+          : 'P3M',
+      introPrice: null,
+      ...product,
+    },
+  }) as never;
 const elite = {
   tier: 'elite',
   term: 'month',
-  price: '$15.99',
-  pkg: pkg('elite_month', '$15.99'),
+  price: '$69.99',
+  weekly: '$15.99',
+  weeklyAmount: 15.99,
+  pkg: pkg('elite_month', '$69.99'),
 } as const;
 const serverSays = (tier: string) =>
   jest
@@ -55,20 +72,69 @@ describe('signing in to RevenueCat', () => {
 });
 
 describe('the plans on sale', () => {
-  it('lists the six products with the store price, and leaves out anything else', async () => {
-    jest.mocked(Purchases.getOfferings).mockResolvedValue({
-      current: {
-        availablePackages: [
-          pkg('spark_week', '$14.99'),
-          pkg('elite_quarter:three-months', '$32.97'),
-          pkg('boost_pack', '$2.99'),
-        ],
-      },
-    } as never);
-    const options = await loadPlanOptions();
-    expect(options.map(({ tier, term, price }) => ({ tier, term, price }))).toEqual([
-      { tier: 'spark', term: 'week', price: '$14.99' },
-      { tier: 'elite', term: 'quarter', price: '$32.97' },
+  const onSale = async (...packages: never[]) => {
+    jest
+      .mocked(Purchases.getOfferings)
+      .mockResolvedValue({ current: { availablePackages: packages } } as never);
+    return (await loadPlanOptions()).map((o) => [o.tier, o.term, o.weekly, o.price]);
+  };
+
+  it('lists the six products with the approved weekly price and the store total', async () => {
+    expect(
+      await onSale(
+        pkg('spark_week', '$14.99'),
+        pkg('spark_month', '$38.99'),
+        pkg('spark_quarter', '$90.99'),
+        pkg('elite_week', '$35.99'),
+        pkg('elite_month', '$69.00'),
+        pkg('elite_quarter:three-months', '$142.99'),
+      ),
+    ).toEqual([
+      ['spark', 'week', '$14.99', '$14.99'],
+      ['spark', 'month', '$8.99', '$38.99'],
+      ['spark', 'quarter', '$6.99', '$90.99'],
+      ['elite', 'week', '$35.99', '$35.99'],
+      ['elite', 'month', '$15.99', '$69.00'],
+      ['elite', 'quarter', '$10.99', '$142.99'],
+    ]);
+  });
+
+  it('leaves out anything that is not a launch product', async () => {
+    expect(
+      await onSale(
+        pkg('boost_pack', '$2.99'),
+        pkg('spark_half_year', '$155.99'),
+        pkg('elite_year', '$274.99'),
+        pkg('elite_lifetime', '$544.99'),
+      ),
+    ).toEqual([]);
+  });
+
+  it('leaves out a price, a length or a trial that was not approved', async () => {
+    expect(
+      await onSale(
+        pkg('spark_week', '$15.49'),
+        pkg('spark_month', '$8.99'),
+        pkg('spark_quarter', '$92.99'),
+        pkg('elite_week', '$35.99', { subscriptionPeriod: 'P1M' }),
+        pkg('elite_month', '$69.99', { subscriptionPeriod: null }),
+        pkg('elite_quarter', '$142.99', { introPrice: { price: 0 } }),
+      ),
+    ).toEqual([]);
+  });
+
+  it('works out the weekly price in another currency from the same weeks as the approved list', async () => {
+    const usd = { currencyCode: 'USD' };
+    expect(
+      await onSale(
+        pkg('spark_week', 'US$10.99', usd),
+        pkg('spark_month', 'US$27.99', usd),
+        pkg('spark_quarter', 'US$64.99', usd),
+      ),
+    ).toEqual([
+      ['spark', 'week', 'US$10.99', 'US$10.99'],
+      ['spark', 'month', expect.stringMatching(/\$6\.46$/), 'US$27.99'],
+      ['spark', 'quarter', expect.stringMatching(/\$5\.00$/), 'US$64.99'],
     ]);
   });
 });

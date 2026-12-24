@@ -314,6 +314,8 @@ export const depth = (t: Theme) => {
     button: `0 12px 26px ${redGlow(0.3)}`,
     small: `0 6px 14px ${redGlow(0.28)}`,
     knob: '0 1px 3px rgba(0,0,0,.28)',
+    // The chosen length on the plans sheet: the same in both themes, as the deck has it.
+    choice: '0 8px 22px rgba(54,22,22,.12)',
   };
 };
 
@@ -463,6 +465,10 @@ export const typography = {
   codeDigitL: { fontFamily: font.headMedium, fontSize: 26, lineHeight: 33, textAlign: 'center' },
   tabLabel: { fontFamily: font.bodyMedium, fontSize: 12, lineHeight: 16 },
   chat: { fontFamily: font.body, fontSize: 16, lineHeight: 22 },
+  // The plans sheet's price rows.
+  term: { fontFamily: font.bodyMedium, fontSize: 14.5, lineHeight: 17.4 },
+  termPrice: { fontFamily: font.head, fontSize: 14.5, lineHeight: 17.4 },
+  termSave: { fontFamily: font.bodyBold, fontSize: 10.5, lineHeight: 22, letterSpacing: 0.21 },
   link: { fontFamily: font.bodyMedium, textDecorationLine: 'underline' },
 } as const;
 
