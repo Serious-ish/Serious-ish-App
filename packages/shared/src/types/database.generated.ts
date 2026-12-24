@@ -978,6 +978,9 @@ isOneToOne: false
 "fail_store_check":
 { Args: { "p_error": string,"p_subject": string }; Returns: undefined
                            },
+"finish_staff_enrolment":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
 "forgive_phone_code_miss":
 { Args: { "p_device": string,"p_network": string }; Returns: undefined
                            },

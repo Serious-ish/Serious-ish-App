@@ -23,7 +23,16 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       lang="en"
       className={`${prata.variable} ${sora.variable} ${outfit.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col font-sans">{children}</body>
+      <body className="font-sans text-[15px]/[22px]">
+        <div className="hidden min-h-dvh flex-col lg:flex">{children}</div>
+        {/* Case material needs a private, full-size screen. */}
+        <main className="flex min-h-dvh flex-col items-center justify-center gap-2 p-8 text-center lg:hidden">
+          <p className="font-head text-[22px]/[28px] font-medium tracking-[-0.66px]">
+            Please use a desktop browser
+          </p>
+          <p className="text-muted">The moderation page needs a wider window than this one.</p>
+        </main>
+      </body>
     </html>
   );
 }
