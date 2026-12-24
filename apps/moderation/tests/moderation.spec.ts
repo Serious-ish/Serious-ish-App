@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { devices, expect, test, type Page } from '@playwright/test';
 
 import { accessOf, safeNext } from '../lib/access/session';
 import { hideContacts } from '../lib/evidence';
@@ -220,6 +220,27 @@ test('a narrow screen asks for a desktop browser, in light and dark', async ({ p
   expect(await colour()).not.toBe(light);
 });
 
+test('a phone loads no page and logs no view', async ({ browser, page, baseURL }) => {
+  await logIn(page);
+  const phone = await browser.newContext({
+    ...devices['iPhone 15'],
+    baseURL,
+    storageState: await page.context().storageState(),
+  });
+  const onPhone = await phone.newPage();
+  for (const path of ['/login', '/queue', `/cases/${CASES.mine}`]) {
+    await onPhone.goto(path);
+    await expect(onPhone.getByText('Please use a desktop browser')).toBeVisible();
+    expect(await onPhone.content()).not.toMatch(/Answer me or else|Harassment|Passphrase/);
+  }
+  await phone.close();
+  expect(await views()).toEqual([]);
+  // The same session still opens the case on a computer.
+  await page.goto(`/cases/${CASES.mine}`);
+  await expect(page.getByText('Answer me or else.')).toBeVisible();
+  expect(await views()).toEqual([CASES.mine]);
+});
+
 test('the rules on their own', () => {
   const now = Date.UTC(2026, 11, 23);
   const claims = (hours: number, aal = 'aal2') => ({
@@ -244,5 +265,15 @@ test('the rules on their own', () => {
 
   expect(hideContacts('Call (416) 555-0199, +1 416.555.0199 or a.b@c.test, aged 31')).toBe(
     'Call [phone number hidden], [phone number hidden] or [email hidden] aged 31',
+  );
+  // Dates and times are evidence, also right beside a number.
+  for (const kept of [
+    'Doors 2027-01-15 19:30 at the hall',
+    'Be there 15-01-2027 19:30:00 or 15.01.2027 9:05',
+    '2027-01-15 2027-01-16 2027-01-17',
+  ])
+    expect(hideContacts(kept)).toBe(kept);
+  expect(hideContacts('2027-01-15 19:30 416-555-0199 2027-01-16, +44 20 7946 0958')).toBe(
+    '2027-01-15 19:30 [phone number hidden] 2027-01-16, [phone number hidden]',
   );
 });

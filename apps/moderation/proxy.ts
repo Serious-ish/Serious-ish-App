@@ -1,5 +1,5 @@
 import { createServerClient } from '@supabase/ssr';
-import { NextResponse, type NextRequest } from 'next/server';
+import { NextResponse, userAgent, type NextRequest } from 'next/server';
 
 import { accessOf, IDLE_MINUTES, safeNext, SEEN_COOKIE } from '@/lib/access/session';
 import { sessionCookieName, supabaseKey, supabaseUrl } from '@/lib/env';
@@ -7,6 +7,11 @@ import { cookieOptions } from '@/lib/supabase/cookies';
 
 // Runs before every page: without both sign-in steps, only /login loads (P04, P05).
 export async function proxy(request: NextRequest) {
+  // The layout only hides pages that are too narrow. A phone never fits one, so it must not load a
+  // case either: that would log a view nobody had and send the evidence to the phone.
+  if (userAgent(request).device.type === 'mobile')
+    return NextResponse.rewrite(new URL('/phone', request.url));
+
   let response = NextResponse.next({ request });
   const supabase = createServerClient(supabaseUrl(), supabaseKey(), {
     cookieOptions: { name: sessionCookieName(), ...cookieOptions() },

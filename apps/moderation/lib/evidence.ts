@@ -39,9 +39,21 @@ const list = (v: Json | undefined) => (Array.isArray(v) ? v : []);
 
 // People type their number or email into bios and messages; a reviewer does not need it.
 const EMAIL = /[^\s@<>()]+@[^\s@<>()]+\.[^\s@<>()]+/g;
+const HIDDEN_PHONE = '[phone number hidden]';
 const PHONE = /(?<![\d])\+?\(?\d(?:[\s().-]{0,3}\d){9,14}(?!\d)/g;
-export const hideContacts = (text: string) =>
-  text.replace(EMAIL, '[email hidden]').replace(PHONE, '[phone number hidden]');
+// Dates (2027-01-15, 15-01-2027, 15.01.2027) and times (19:30) are evidence. They are set aside
+// before looking for phone numbers, which can be written with the same dashes, dots and spaces.
+const DATE_OR_TIME =
+  /(?<!\d)(?:(?:19|20)\d\d([-.])(?:0[1-9]|1[0-2])\1(?:0[1-9]|[12]\d|3[01])|(?:0?[1-9]|[12]\d|3[01])([-.])(?:0?[1-9]|[12]\d|3[01])\2(?:19|20)\d\d|(?:[01]?\d|2[0-3]):[0-5]\d(?::[0-5]\d)?)(?!\d)/;
+export const hideContacts = (text: string) => {
+  let out = '';
+  let rest = text.replace(EMAIL, '[email hidden]');
+  for (let m = DATE_OR_TIME.exec(rest); m; m = DATE_OR_TIME.exec(rest)) {
+    out += rest.slice(0, m.index).replace(PHONE, HIDDEN_PHONE) + m[0];
+    rest = rest.slice(m.index + m[0].length);
+  }
+  return out + rest.replace(PHONE, HIDDEN_PHONE);
+};
 
 const text = (v: Json | undefined) =>
   typeof v === 'string' || typeof v === 'number' ? hideContacts(String(v).trim()) : '';
