@@ -872,7 +872,7 @@ isOneToOne: false
 { Args: Record<PropertyKey, never>; Returns: string
                            },
 "apply_store_state":
-{ Args: { "p_event"?: string,"p_member": string,"p_state": Json }; Returns: string
+{ Args: { "p_event"?: string,"p_member": string,"p_source"?: string,"p_state": Json }; Returns: string
                            },
 "case_for_review":
 { Args: { "p_report": string }; Returns: Json
@@ -923,6 +923,11 @@ isOneToOne: false
               "attempts": number,"bucket": string,"id": string,"path": string
             }[]
                            },
+"claim_store_checks":
+{ Args: { "p_limit"?: number }; Returns: {
+              "attempts": number,"event_id": string,"reason": string,"subject": string
+            }[]
+                           },
 "complete_event_link_check":
 { Args: { "p_error"?: string,"p_event": string,"p_http_status"?: number,"p_outcome": string,"p_url": string }; Returns: string
                            },
@@ -961,11 +966,17 @@ isOneToOne: false
 "drop_phone_code":
 { Args: { "p_purpose": string,"p_user_id": string }; Returns: undefined
                            },
+"drop_store_check":
+{ Args: { "p_subject": string }; Returns: undefined
+                           },
 "end_break_glass":
 { Args: { "p_grant": string }; Returns: undefined
                            },
 "fail_photo_screening":
 { Args: { "p_error": string,"p_photo_id": string }; Returns: undefined
+                           },
+"fail_store_check":
+{ Args: { "p_error": string,"p_subject": string }; Returns: undefined
                            },
 "forgive_phone_code_miss":
 { Args: { "p_device": string,"p_network": string }; Returns: undefined
@@ -1047,7 +1058,7 @@ isOneToOne: false
 { Args: { "p_photo_id": string }; Returns: undefined
                            },
 "request_store_check":
-{ Args: { "p_members": (string)[] }; Returns: undefined
+{ Args: { "p_event"?: string,"p_members": (string)[] }; Returns: undefined
                            },
 "request_support":
 { Args: { "p_details": string,"p_type": string }; Returns: string
