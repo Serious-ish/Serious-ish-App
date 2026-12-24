@@ -387,8 +387,28 @@ staff call checks, in order:
 4. An audit entry, written before anything is shown or changed. If it cannot be written the
    call fails with `AUDIT_UNAVAILABLE` and nothing is returned or changed.
 
-`case_queue`, `case_for_review` and `decide_case` are what the moderation page (FT-048) calls.
+The moderation page (FT-048) calls `case_queue`, `claim_case` and `case_for_review`; `decide_case`
+follows with enforcement (FT-053).
 A permanent ban is refused until enforcement with a second approver arrives (FT-053, SEC-07).
+
+The page signs staff in on the server, with email and passphrase, then a code from an authenticator
+app, and keeps the session in a cookie no script can read. A session ends eight hours after the
+passphrase, or after 30 minutes without loading a page (SEC-02). Only the fields listed in
+`apps/moderation/lib/evidence.ts` are ever sent to the browser, with phone numbers and emails
+hidden; the reporting functions (FT-049) must save evidence in the shapes described there.
+
+To add a staff member (an owner does this; there is no sign-up for staff):
+
+1. Once per project, in Supabase under Authentication, Multi-Factor, turn on the authenticator app
+   (TOTP). Leave phone off.
+2. Under Authentication, Users, add a user with their work email, a long random passphrase and
+   "Auto confirm". It must not be an email they use as a member.
+3. In the SQL editor: `insert into public.staff (auth_user_id, role) values ('<user id>', 'moderator');`
+4. Give them the passphrase in person or through a password manager, and have them sign in straight
+   away: the first sign-in sets up their authenticator app, and nothing opens until it has.
+
+If they lose the phone, check it is really them, then delete the row in `auth.mfa_factors` for that
+user. Their next sign-in sets up a new app. When someone leaves, set `active` to `false`.
 
 Break-glass (`start_break_glass`) gives an admin read-only access to one named case for at most
 an hour, with an incident ID and a written reason, and queues an alert. A job runs every minute

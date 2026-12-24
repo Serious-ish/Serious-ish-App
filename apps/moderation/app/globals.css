@@ -18,3 +18,33 @@ body {
   background: var(--bg);
   color: var(--ink);
 }
+
+/* Fields show focus with the app's red edge instead. */
+:focus-visible:not(input) {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* The red ball at the top of the app's contact screens. */
+.ball {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  background: var(--ball);
+  box-shadow: var(--ball-shadow);
+  color: var(--on-ball);
+}
+
+/* A phone camera needs dark squares on light, in dark mode too. */
+.qr {
+  align-self: center;
+  width: 200px;
+  height: 200px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--on-ball);
+}

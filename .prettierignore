@@ -4,6 +4,7 @@ pnpm-lock.yaml
 .next
 dist
 coverage
+test-results
 next-env.d.ts
 expo-env.d.ts
 supabase/.temp
